@@ -1,0 +1,399 @@
+/* 색과 글자 크기는 여기 한 곳에서 바꿉니다. */
+:root {
+  /* 바탕과 글자 */
+  --bg: #f5f5f4; /* Soft clouds */
+  --card: #ffffff;
+  --ink: #2b2622;
+  --ink-soft: #6f6862;
+  --line: #e2e0dc;
+
+  /* 고궁 = 라임 계통(메인), 카페 = 하늘색 계통. 한 숫자 묶음 안에서는 한 계통만 씁니다. */
+  --palace: #d7ee93;
+  --palace-edge: #b3cf66;
+  --palace-wash: #e3f4b6; /* Greener grass */
+  --cafe: #97daff; /* Blue skies */
+  --cafe-edge: #6dbfe9;
+  --cafe-wash: #dcf2ff;
+
+  --none: #c4c1bc; /* 답하지 않은 사람 */
+  --alert: #ff4b16; /* Red sunset: 문제 자리 표시에만 */
+
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
+    'Noto Sans KR', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px 120px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+/* 초안 띠 */
+.draft {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  padding: 8px 16px;
+}
+
+/* 표지 */
+.cover {
+  padding: 96px 0 72px;
+}
+.cover__kicker {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+.cover h1 {
+  font-size: clamp(30px, 6vw, 52px);
+  font-weight: 800;
+}
+.cover__by {
+  margin-top: 20px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+/* 장 */
+.chapter {
+  padding: 72px 0 24px;
+  border-top: 1px solid var(--line);
+}
+.chapter__head {
+  max-width: 680px;
+  margin-bottom: 40px;
+}
+.chapter h2 {
+  font-size: clamp(26px, 5vw, 40px);
+  font-weight: 800;
+  margin: 20px 0 20px;
+}
+.chapter--soon {
+  padding: 40px 0;
+}
+.chapter--soon h2 {
+  font-size: 22px;
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+}
+.lead {
+  font-size: 19px;
+}
+
+/* 세 칸 진행 표시 */
+.steps {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+}
+.steps li {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.steps li.is-current {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+.steps__num {
+  margin-right: 4px;
+}
+
+/* 장면 */
+.scene {
+  padding: 40px 0;
+}
+.scene h3 {
+  font-size: clamp(22px, 4.2vw, 30px);
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+.method {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  letter-spacing: 0;
+  margin-bottom: 4px;
+}
+.scene__body {
+  max-width: 680px;
+}
+.bridge {
+  margin-top: 32px;
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .scene--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 56px;
+    align-items: start;
+  }
+  .scene__aside {
+    position: sticky;
+    top: 72px;
+  }
+}
+
+/* 숫자 묶음 */
+.finding {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+.finding p {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.finding p.sub {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.finding p.note {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+/* 출처 꼬리표 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+.finding p.tag {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+.tag--palace {
+  background: var(--palace-wash);
+}
+.tag--cafe {
+  background: var(--cafe-wash);
+}
+.tag__proto {
+  font-weight: 400;
+  padding-left: 8px;
+  border-left: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+/* 점 그림 */
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 16px;
+}
+.dots__row {
+  --dot: 20px;
+  --cols: var(--n);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--dot));
+  gap: 5px;
+}
+/* 좁은 화면에서 18명은 9개씩 두 줄로 나눕니다. */
+.dots--wide .dots__row {
+  --cols: var(--half);
+}
+@media (min-width: 600px) {
+  .dots__row {
+    --dot: 22px;
+    gap: 6px;
+  }
+  .dots--wide .dots__row {
+    --cols: var(--n);
+  }
+}
+.dot {
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease;
+  transform: scale(0.85);
+}
+.is-seen .dot {
+  transform: scale(1);
+}
+.dots--palace.is-seen .dot--on {
+  background: var(--palace);
+  border-color: var(--palace-edge);
+}
+.dots--cafe.is-seen .dot--on {
+  background: var(--cafe);
+  border-color: var(--cafe-edge);
+}
+.dots--palace.is-seen .dot--mid {
+  background: var(--palace-wash);
+  border: 1.5px dashed var(--palace-edge);
+}
+.dots--cafe.is-seen .dot--mid {
+  background: var(--cafe-wash);
+  border: 1.5px dashed var(--cafe-edge);
+}
+.is-seen .dot--none {
+  background: var(--none);
+  border-color: var(--none);
+}
+.dots__count {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.dots__count strong {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1;
+}
+.dots__count em {
+  font-style: normal;
+  margin-left: 6px;
+}
+
+.before-after__arrow {
+  font-size: 22px;
+  line-height: 1;
+  margin: -6px 0 10px 4px;
+  color: var(--ink-soft);
+}
+
+/* 말풍선 */
+.bubble {
+  margin: 0 0 40px;
+  max-width: 420px;
+}
+.bubble blockquote {
+  margin: 0;
+  padding: 16px 20px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+/* 지어낸 독자 목소리: 둥근 테두리만 */
+.bubble--reader blockquote {
+  border: 2px dashed var(--ink);
+  border-radius: 24px 24px 24px 4px;
+  background: transparent;
+}
+/* 관찰에서 실제로 나온 말: 색을 채운 풍선 + '관찰' 꼬리표 */
+.bubble--observed blockquote {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 24px 24px 4px 24px;
+}
+.bubble figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* 화면 그림 */
+.thumb {
+  margin: 24px auto 0;
+  max-width: 240px;
+}
+.thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.thumb figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+@media (min-width: 900px) {
+  .thumb {
+    margin: 0;
+    max-width: none;
+  }
+}
+
+/* 재료 자리 */
+.placeholder {
+  border: 2px dashed var(--none);
+  border-radius: 16px;
+  padding: 28px 20px;
+  color: var(--ink-soft);
+  font-size: 16px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    transition: none;
+    transform: none;
+  }
+}

@@ -1,0 +1,16 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# 설문 원자료와 응답자 정보는 저장소에 올리지 않습니다.
+# 집계한 숫자만 src/data/numbers.ts 에 적습니다.
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.numbers
+원자료*
+raw/
+raw-data/
+responses/
