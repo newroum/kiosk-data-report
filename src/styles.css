@@ -568,3 +568,41 @@ p {
   border: 1.5px solid currentColor;
   border-radius: 999px;
 }
+
+/* 사람이 말하는 장면: 인물 옆에서 말풍선이 떠오릅니다. */
+.speaker {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin: 0 0 2.5rem;
+}
+.speaker--right {
+  flex-direction: row-reverse;
+}
+.speaker .draw--small {
+  width: 5.5rem;
+  min-height: 7.5rem;
+}
+.speaker .bubble {
+  margin: 0 0 2rem;
+  opacity: 0;
+  transform: translateY(0.5rem) scale(0.92);
+  transform-origin: bottom left;
+  transition:
+    opacity 0.4s ease 0.25s,
+    transform 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) 0.25s;
+}
+.speaker--right .bubble {
+  transform-origin: bottom right;
+}
+.speaker.is-seen .bubble {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .speaker .bubble {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

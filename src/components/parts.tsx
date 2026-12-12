@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { surveys, type Survey } from '../data/numbers'
+import { useInView } from './useInView'
 
 // 초안 띠: 공개 전까지 맨 위에 붙여 둡니다.
 export function DraftBanner() {
@@ -151,5 +152,31 @@ export function HelpBar() {
         고대비
       </button>
     </nav>
+  )
+}
+
+// 사람이 말하는 장면: 인물 그림 옆에서 말풍선이 떠오릅니다.
+// reader = 지어낸 독자 목소리(점선 풍선) / observed = 관찰에서 실제로 나온 말(검은 풍선 + '관찰' 꼬리표).
+// 관찰 말풍선의 인물은 누구인지 알 수 없는 그림으로 그리고, 이름이나 나이를 붙이지 않습니다.
+export function Speaker({
+  kind,
+  who,
+  side = 'left',
+  children,
+}: {
+  kind: 'observed' | 'reader'
+  who: string
+  side?: 'left' | 'right'
+  children: ReactNode
+}) {
+  const { ref, seen } = useInView<HTMLDivElement>(0.6)
+  return (
+    <div ref={ref} className={`speaker speaker--${side} ${seen ? 'is-seen' : ''}`}>
+      <IllustrationSlot small>{who}</IllustrationSlot>
+      <figure className={`bubble bubble--${kind} bubble--tail`}>
+        <blockquote>{children}</blockquote>
+        {kind === 'observed' && <figcaption>관찰</figcaption>}
+      </figure>
+    </div>
   )
 }
