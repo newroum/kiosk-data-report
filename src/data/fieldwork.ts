@@ -192,9 +192,9 @@ export const sites: Record<string, Site> = {
   },
 }
 
-export const fields: { key: 'seen' | 'use' | 'care' | 'etc'; label: string }[] = [
-  { key: 'seen', label: '잘 보이는지' },
+// 화면에는 묶음 제목을 뒷받침하는 두 칸만 보여 줍니다(Rom 결정 12/13).
+// '잘 보이는지(seen)'와 '결제와 그 밖의 것(etc)'은 자료로만 남겨 둡니다.
+export const fields: { key: 'use' | 'care'; label: string }[] = [
   { key: 'use', label: '쓰면서 불편했던 점' },
   { key: 'care', label: '관람약자를 위한 것' },
-  { key: 'etc', label: '결제와 그 밖의 것' },
 ]

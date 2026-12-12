@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { Bars, FlipCard, Grid100, Reveal, Timeline } from '../components/charts'
 import { ChapterBand, IllustrationSlot, Placeholder, Scene } from '../components/parts'
 import { ch0 } from '../data/numbers'
@@ -8,7 +8,8 @@ import { sites, fields } from '../data/fieldwork'
 // 문장은 구성안 문서의 '장면별 전문'에서 확정된 것만 옮깁니다. 여기서 고쳐 쓰지 않습니다.
 // 맨 처음 그림에 나온 관람약자 인물들이 리포트 끝까지 이어서 나옵니다.
 // 그 가운데 시니어 인물이 6번 장면에서 앞으로 나오고, 1장부터 장 사이의 말을 맡습니다.
-// 12곳을 세 묶음으로 나눠 이름만 보여 주고, 이름을 누르면 한 자리에서 그곳의 관찰 내용이 바뀝니다.
+// 12곳을 세 묶음으로 나누고, 묶음마다 이름 칩 바로 아래에 설명 자리를 하나씩 둡니다.
+// 칩을 누르면 그 묶음의 설명 자리만 바뀝니다. 처음에는 묶음의 첫 곳이 골라져 있습니다.
 // (펼쳤다 접는 방식은 리포트 어디에서도 쓰지 않습니다. Rom 결정 12/13)
 const siteGroups: { title: string; ids: string[] }[] = [
   { title: '도움 기능이 하나도 없던 곳', ids: ['palace', 'hangaram', 'wolji', 'gogung', 'hillmadang'] },
@@ -16,62 +17,49 @@ const siteGroups: { title: string; ids: string[] }[] = [
   { title: '잘 갖춘 곳', ids: ['sejong', 'dojaMuseum', 'cheonmachong', 'mmca'] },
 ]
 
-function SiteBrowser() {
-  const [picked, setPicked] = useState('palace')
+function SiteGroup({ title, ids }: { title: string; ids: string[] }) {
+  const [picked, setPicked] = useState(ids[0])
   const site = sites[picked]
-  const panel = useRef<HTMLDivElement>(null)
-  // 이름을 누르면 바뀐 내용이 보이도록 그 자리로 부드럽게 옮겨 줍니다.
-  const pick = (id: string) => {
-    setPicked(id)
-    requestAnimationFrame(() => {
-      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      panel.current?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' })
-    })
-  }
   return (
-    <div className="sitegroups">
-      {siteGroups.map((g) => (
-        <section key={g.title} className="sitegroup">
-          <h4>
-            <b>{g.ids.length}</b>곳 <span>{g.title}</span>
-          </h4>
-          <div className="sitechips">
-            {g.ids.map((id) => (
-              <button key={id} type="button" className={id === picked ? 'is-on' : ''} aria-pressed={id === picked} onClick={() => pick(id)}>
-                {sites[id].short}
-              </button>
+    <section className="sitegroup">
+      <h4>
+        <b>{ids.length}</b>곳 <span>{title}</span>
+      </h4>
+      <div className="sitechips">
+        {ids.map((id) => (
+          <button key={id} type="button" className={id === picked ? 'is-on' : ''} aria-pressed={id === picked} onClick={() => setPicked(id)}>
+            {sites[id].short}
+          </button>
+        ))}
+      </div>
+      <div className="sitepanel" key={picked} aria-live="polite">
+        <h5>{site.name}</h5>
+        <p className="sitepanel__meta">
+          {site.where} · {site.form}
+        </p>
+        {site.photos && (
+          <div className="site__photos">
+            {site.photos.map((p) => (
+              <img key={p.src} src={`${import.meta.env.BASE_URL}img/${p.src}`} alt={p.alt} loading="lazy" />
             ))}
           </div>
-        </section>
-      ))}
-        <div className="sitepanel" key={picked} ref={panel} aria-live="polite">
-          <h5>{site.name}</h5>
-          <p className="sitepanel__meta">
-            {site.where} · {site.form}
-          </p>
-          {site.photos && (
-            <div className="site__photos">
-              {site.photos.map((p) => (
-                <img key={p.src} src={`${import.meta.env.BASE_URL}img/${p.src}`} alt={p.alt} loading="lazy" />
-              ))}
+        )}
+        <dl>
+          {fields.map((f) => (
+            <div key={f.key}>
+              <dt>{f.label}</dt>
+              <dd>
+                <ul>
+                  {site[f.key].map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              </dd>
             </div>
-          )}
-          <dl>
-            {fields.map((f) => (
-              <div key={f.key}>
-                <dt>{f.label}</dt>
-                <dd>
-                  <ul>
-                    {site[f.key].map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-    </div>
+          ))}
+        </dl>
+      </div>
+    </section>
   )
 }
 
@@ -214,7 +202,11 @@ export function Chapter0() {
         </p>
         <p className="sitehint">곳 이름을 누르면 그곳에서 관찰한 내용을 볼 수 있어요.</p>
 
-        <SiteBrowser />
+        <div className="sitegroups">
+          {siteGroups.map((g) => (
+            <SiteGroup key={g.title} {...g} />
+          ))}
+        </div>
 
         <p className="bridge">같은 문화공간인데도 곳마다 제각각이었어요.</p>
         <p className="closing">
