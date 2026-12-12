@@ -1,11 +1,58 @@
 import { Bars, FlipCard, Fold, Grid100, Reveal, Timeline } from '../components/charts'
 import { ChapterBand, IllustrationSlot, Placeholder, Scene } from '../components/parts'
 import { ch0 } from '../data/numbers'
+import { sites, fields } from '../data/fieldwork'
 
 // 0장. 배경 (일곱 장면)
 // 문장은 구성안 문서의 '장면별 전문'에서 확정된 것만 옮깁니다. 여기서 고쳐 쓰지 않습니다.
 // 맨 처음 그림에 나온 관람약자 인물들이 리포트 끝까지 이어서 나옵니다.
 // 그 가운데 시니어 인물이 6번 장면에서 앞으로 나오고, 1장부터 장 사이의 말을 맡습니다.
+function SiteGroup({ title, ids }: { title: string; ids: string[] }) {
+  return (
+    <section className="sitegroup">
+      <h4>
+        {title} <span>{ids.length}곳</span>
+      </h4>
+      {ids.map((id) => {
+        const site = sites[id]
+        return (
+          <details key={id} className="site">
+            <summary>
+              <strong>{site.name}</strong>
+              <span>
+                {site.where} · {site.form}
+              </span>
+            </summary>
+            <div className="site__body">
+              {site.photos && (
+                <div className="site__photos">
+                  {site.photos.map((p) => (
+                    <img key={p.src} src={`${import.meta.env.BASE_URL}img/${p.src}`} alt={p.alt} loading="lazy" />
+                  ))}
+                </div>
+              )}
+              <dl>
+                {fields.map((f) => (
+                  <div key={f.key}>
+                    <dt>{f.label}</dt>
+                    <dd>
+                      <ul>
+                        {site[f.key].map((line) => (
+                          <li key={line}>{line}</li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </details>
+        )
+      })}
+    </section>
+  )
+}
+
 export function Chapter0() {
   return (
     <article className="chapter chapter--first" id="ch0">
@@ -139,39 +186,18 @@ export function Chapter0() {
       <Scene>
         <h3>직접 다녀 봤어요</h3>
         <p>
-          경복궁과 국공립 박물관·미술관의 키오스크는 시니어에게 편할까요? 저희가 직접 다니며 관찰하고 써
+          국공립 박물관·미술관 그리고 고궁의 키오스크는 시니어에게 편할까요? 저희가 직접 다니며 관찰하고 써
           봤어요.
         </p>
         <p className="keyword">
           <strong>12곳, 키오스크 14대</strong>
         </p>
-        <Placeholder>현장 사진 모음 (제안서 12쪽) 들어갈 곳</Placeholder>
+        <p className="sitehint">곳 이름을 누르면 그곳에서 관찰한 내용이 펼쳐져요.</p>
 
-        <div className="groups">
-          <Fold title={<strong>도움 기능이 하나도 없던 곳</strong>}>
-            <ul>
-              <li>경복궁 발권기</li>
-              <li>한가람디자인미술관 발권기</li>
-              <li>경주 동궁과 월지(입구)</li>
-              <li>국립고궁박물관 미디어 월</li>
-              <li>경기도자미술관 힐마당 카페</li>
-            </ul>
-          </Fold>
-          <Fold title={<strong>있어도 쓰기 어려웠던 곳</strong>}>
-            <ul>
-              <li>서울역사박물관 카페: 휠체어 아이콘을 눌러도 작동하지 않고, 아이콘도 찾기 어려움</li>
-              <li>국립공예박물관: 배리어프리 안내 팻말이 인테리어처럼 놓여 잘 안 보임</li>
-              <li>국립민속박물관: 관람약자용 설치물이 일부 전시물에만 있음</li>
-            </ul>
-          </Fold>
-          <Fold title={<strong>잘 갖춘 곳</strong>}>
-            <ul>
-              <li>세종문화회관: 높이 조절, 돋보기, 음성 다시 듣기</li>
-              <li>경기도자미술관: 음성, 고대비, 화면 확대</li>
-              <li>경주 천마총: 점자와 기기 모형, 자원봉사자 1:1 안내</li>
-              <li>국립현대미술관: 배리어프리 키오스크, 쉬운 글 설명 자료</li>
-            </ul>
-          </Fold>
+        <div className="sitegroups">
+          <SiteGroup title="도움 기능이 하나도 없던 곳" ids={['palace', 'hangaram', 'wolji', 'gogung', 'hillmadang']} />
+          <SiteGroup title="있어도 쓰기 어려웠던 곳" ids={['pascucci', 'gongye', 'minsok']} />
+          <SiteGroup title="잘 갖춘 곳" ids={['sejong', 'dojaMuseum', 'cheonmachong', 'mmca']} />
         </div>
 
         <p className="bridge">같은 문화공간인데도 곳마다 제각각이었어요.</p>

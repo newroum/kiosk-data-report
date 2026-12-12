@@ -1727,3 +1727,138 @@ html[data-high-contrast] .fix__half--after .fix__label {
     margin-bottom: 30vh;
   }
 }
+
+/* 사람이 한 명씩 차례로 칠해집니다 */
+.dots .unit {
+  transition-delay: var(--d, 0ms);
+}
+.dots .person path,
+.dots .person circle {
+  transition: fill 0.25s ease var(--d, 0ms);
+}
+.dots.is-seen .unit:has(.person--on) {
+  animation: hop 0.35s ease var(--d, 0ms) both;
+}
+@keyframes hop {
+  0% {
+    transform: translateY(0.25rem);
+  }
+  55% {
+    transform: translateY(-0.2rem);
+  }
+  100% {
+    transform: none;
+  }
+}
+.dots__count strong {
+  display: inline-block;
+  min-width: 1.2em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dots.is-seen .unit:has(.person--on) {
+    animation: none;
+  }
+  .dots .person path,
+  .dots .person circle {
+    transition: none;
+  }
+}
+
+/* 0장 7번: 현장 관찰 표 (곳마다 펼쳐 보기) */
+.sitehint {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+.sitegroup {
+  margin: 1.75rem 0;
+}
+.sitegroup h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.sitegroup h4 span {
+  margin-left: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.site {
+  border-top: var(--line);
+}
+.site:last-child {
+  border-bottom: var(--line);
+}
+.site summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+  padding: 0.85rem 2rem 0.85rem 0;
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+}
+.site summary::-webkit-details-marker {
+  display: none;
+}
+.site summary::after {
+  content: '+';
+  position: absolute;
+  right: 0.25rem;
+  top: 0.7rem;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+}
+.site[open] summary::after {
+  content: '−';
+}
+.site summary strong {
+  font-size: 1.1rem;
+}
+.site summary span {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+.site__body {
+  padding: 0 0 1.25rem;
+}
+.site__photos {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  scroll-snap-type: x proximity;
+}
+.site__photos img {
+  flex: none;
+  width: 9.5rem;
+  height: auto;
+  border: var(--line);
+  border-radius: 0.5rem;
+  scroll-snap-align: start;
+}
+.site dl {
+  margin: 0;
+}
+.site dl > div {
+  padding: 0.6rem 0;
+  border-top: 1.5px dashed var(--ink);
+}
+.site dt {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+}
+.site dd {
+  margin: 0;
+}
+.site dd ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
