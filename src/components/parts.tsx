@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { surveys, type Survey } from '../data/numbers'
 
 // 초안 띠: 공개 전까지 맨 위에 붙여 둡니다.
@@ -71,6 +71,85 @@ export function Scene({ children, aside }: { children: ReactNode; aside?: ReactN
 }
 
 // 큰 숫자 하나와 문장, 그 밖의 덧붙임
-export function Finding({ children }: { children: ReactNode }) {
-  return <div className="finding">{children}</div>
+export function Finding({ children, stacked }: { children: ReactNode; stacked?: boolean }) {
+  // stacked: 겹친 카드. 장마다 가장 강조할 숫자 하나에만 씁니다.
+  return <div className={`finding ${stacked ? 'finding--stacked' : ''}`}>{children}</div>
+}
+
+// 장 머리 띠: 장 번호와 제목. 발표 자료의 섹션 쪽을 잇습니다.
+export function ChapterBand({ num, title, children }: { num: string; title: string; children?: ReactNode }) {
+  return (
+    <header className="band">
+      <div className="band__inner">
+        <span className="band__num" aria-hidden="true">
+          #{num}
+        </span>
+        {children}
+        <h2>{title}</h2>
+      </div>
+    </header>
+  )
+}
+
+// 방법 머리: 네 묶음의 이름. 왼쪽에 작은 그림 자리가 있습니다.
+export function MethodHead({ num, title, drawing }: { num: number; title: string; drawing: string }) {
+  return (
+    <div className="method-head">
+      <IllustrationSlot small>{drawing}</IllustrationSlot>
+      <h3>
+        <span className="method">방법 {num}</span>
+        {title}
+      </h3>
+    </div>
+  )
+}
+
+// Rom이 그려서 채울 그림 자리. 무엇을 그릴지 한 줄로 적어 둡니다.
+export function IllustrationSlot({ children, small }: { children: ReactNode; small?: boolean }) {
+  return (
+    <div className={`draw ${small ? 'draw--small' : ''}`} role="img" aria-label={`그림 자리: ${children}`}>
+      <span className="draw__who">Rom이 그릴 그림</span>
+      <span className="draw__what">{children}</span>
+    </div>
+  )
+}
+
+// 리포트의 도움 버튼 줄. 키오스크에 권하는 것을 리포트가 먼저 합니다.
+function usePref(key: string) {
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    try {
+      setOn(localStorage.getItem(key) === '1')
+    } catch {
+      /* 저장소를 못 쓰는 환경에서는 기억하지 않습니다 */
+    }
+  }, [key])
+  useEffect(() => {
+    document.documentElement.toggleAttribute(`data-${key}`, on)
+    try {
+      localStorage.setItem(key, on ? '1' : '0')
+    } catch {
+      /* 위와 같음 */
+    }
+  }, [key, on])
+  return [on, () => setOn((v) => !v)] as const
+}
+
+export function HelpBar() {
+  const [big, toggleBig] = usePref('big-text')
+  const [contrast, toggleContrast] = usePref('high-contrast')
+  return (
+    <nav className="helpbar" aria-label="도움 기능">
+      <button type="button" aria-pressed={big} onClick={toggleBig}>
+        <span className="helpbar__icon" aria-hidden="true">
+          가
+        </span>
+        큰 글씨
+      </button>
+      <button type="button" aria-pressed={contrast} onClick={toggleContrast}>
+        <span className="helpbar__icon helpbar__icon--contrast" aria-hidden="true" />
+        고대비
+      </button>
+    </nav>
+  )
 }
