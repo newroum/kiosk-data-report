@@ -1,0 +1,182 @@
+import { useEffect, useState, type ReactNode } from 'react'
+import { surveys, type Survey } from '../data/numbers'
+import { useInView } from './useInView'
+
+// 초안 띠: 공개 전까지 맨 위에 붙여 둡니다.
+export function DraftBanner() {
+  return (
+    <div className="draft" role="note">
+      초안입니다. 문장과 숫자, 디자인이 바뀔 수 있어요.
+    </div>
+  )
+}
+
+// 장 시작마다 띄우는 세 칸 진행 표시. 지금 장만 진하게 칠합니다.
+const STEPS = ['불편 모으기', '잘게 나누기', '효과 확인']
+export function ProgressSteps({ current }: { current: 1 | 2 | 3 }) {
+  return (
+    <ol className="steps" aria-label={`세 단계 중 ${current}단계: ${STEPS[current - 1]}`}>
+      {STEPS.map((name, i) => (
+        <li key={name} className={i + 1 === current ? 'is-current' : ''} aria-current={i + 1 === current ? 'step' : undefined}>
+          <span className="steps__num">{'①②③'[i]}</span>
+          {name}
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+// 숫자마다 붙이는 출처 꼬리표
+export function SourceTag({ survey, prototype }: { survey: Survey; prototype?: boolean }) {
+  return (
+    <p className={`tag tag--${survey}`}>
+      {surveys[survey].label} · {surveys[survey].total}명
+      {prototype && <span className="tag__proto">시제품 화면</span>}
+    </p>
+  )
+}
+
+// 말풍선 두 종류. 관찰에서 실제로 나온 말(observed)과 지어낸 독자 목소리(reader)는 모양과 색으로 구분합니다.
+export function Bubble({ kind, children }: { kind: 'observed' | 'reader'; children: ReactNode }) {
+  return (
+    <figure className={`bubble bubble--${kind}`}>
+      <blockquote>{children}</blockquote>
+      {kind === 'observed' && <figcaption>관찰</figcaption>}
+    </figure>
+  )
+}
+
+// 2장에서 본 고친 화면을 작게 다시 보여 주는 그림
+export function ScreenThumb({ src, alt }: { src: string; alt: string }) {
+  return (
+    <figure className="thumb">
+      <img src={`${import.meta.env.BASE_URL}img/${src}`} alt={alt} loading="lazy" width={540} height={960} />
+      <figcaption>시제품 화면</figcaption>
+    </figure>
+  )
+}
+
+// 아직 재료가 없는 자리
+export function Placeholder({ children }: { children: ReactNode }) {
+  return <div className="placeholder">{children}</div>
+}
+
+// 장면 하나: 왼쪽(또는 위)에 글과 점 그림, 오른쪽(또는 아래)에 화면 그림
+export function Scene({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
+  return (
+    <section className={`scene ${aside ? 'scene--split' : ''}`}>
+      <div className="scene__body">{children}</div>
+      {aside && <div className="scene__aside">{aside}</div>}
+    </section>
+  )
+}
+
+// 큰 숫자 하나와 문장, 그 밖의 덧붙임
+export function Finding({ children, stacked }: { children: ReactNode; stacked?: boolean }) {
+  // stacked: 겹친 카드. 장마다 가장 강조할 숫자 하나에만 씁니다.
+  return <div className={`finding ${stacked ? 'finding--stacked' : ''}`}>{children}</div>
+}
+
+// 장 머리 띠: 장 번호와 제목. 발표 자료의 섹션 쪽을 잇습니다.
+export function ChapterBand({ num, title, children }: { num: string; title: string; children?: ReactNode }) {
+  return (
+    <header className="band">
+      <div className="band__inner">
+        <span className="band__num" aria-hidden="true">
+          #{num}
+        </span>
+        {children}
+        <h2>{title}</h2>
+      </div>
+    </header>
+  )
+}
+
+// 방법 머리: 네 묶음의 이름. 왼쪽에 작은 그림 자리가 있습니다.
+export function MethodHead({ num, title, drawing }: { num: number; title: string; drawing: string }) {
+  return (
+    <div className="method-head">
+      <IllustrationSlot small>{drawing}</IllustrationSlot>
+      <h3>
+        <span className="method">방법 {num}</span>
+        {title}
+      </h3>
+    </div>
+  )
+}
+
+// Rom이 그려서 채울 그림 자리. 무엇을 그릴지 한 줄로 적어 둡니다.
+export function IllustrationSlot({ children, small }: { children: ReactNode; small?: boolean }) {
+  return (
+    <div className={`draw ${small ? 'draw--small' : ''}`} role="img" aria-label={`그림 자리: ${children}`}>
+      <span className="draw__who">Rom이 그릴 그림</span>
+      <span className="draw__what">{children}</span>
+    </div>
+  )
+}
+
+// 리포트의 도움 버튼 줄. 키오스크에 권하는 것을 리포트가 먼저 합니다.
+function usePref(key: string) {
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    try {
+      setOn(localStorage.getItem(key) === '1')
+    } catch {
+      /* 저장소를 못 쓰는 환경에서는 기억하지 않습니다 */
+    }
+  }, [key])
+  useEffect(() => {
+    document.documentElement.toggleAttribute(`data-${key}`, on)
+    try {
+      localStorage.setItem(key, on ? '1' : '0')
+    } catch {
+      /* 위와 같음 */
+    }
+  }, [key, on])
+  return [on, () => setOn((v) => !v)] as const
+}
+
+export function HelpBar() {
+  const [big, toggleBig] = usePref('big-text')
+  const [contrast, toggleContrast] = usePref('high-contrast')
+  return (
+    <nav className="helpbar" aria-label="도움 기능">
+      <button type="button" aria-pressed={big} onClick={toggleBig}>
+        <span className="helpbar__icon" aria-hidden="true">
+          가
+        </span>
+        큰 글씨
+      </button>
+      <button type="button" aria-pressed={contrast} onClick={toggleContrast}>
+        <span className="helpbar__icon helpbar__icon--contrast" aria-hidden="true" />
+        고대비
+      </button>
+    </nav>
+  )
+}
+
+// 사람이 말하는 장면: 인물 그림 옆에서 말풍선이 떠오릅니다.
+// reader = 지어낸 독자 목소리(점선 풍선) / observed = 관찰에서 실제로 나온 말(검은 풍선 + '관찰' 꼬리표).
+// 관찰 말풍선의 인물은 누구인지 알 수 없는 그림으로 그리고, 이름이나 나이를 붙이지 않습니다.
+export function Speaker({
+  kind,
+  who,
+  side = 'left',
+  children,
+}: {
+  kind: 'observed' | 'reader'
+  who: string
+  side?: 'left' | 'right'
+  children: ReactNode
+}) {
+  const { ref, seen } = useInView<HTMLDivElement>(0.6)
+  return (
+    <div ref={ref} className={`speaker speaker--${side} ${seen ? 'is-seen' : ''}`}>
+      <IllustrationSlot small>{who}</IllustrationSlot>
+      <figure className={`bubble bubble--${kind} bubble--tail`}>
+        <blockquote>{children}</blockquote>
+        {kind === 'observed' && <figcaption>관찰</figcaption>}
+      </figure>
+    </div>
+  )
+}
