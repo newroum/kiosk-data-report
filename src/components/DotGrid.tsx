@@ -1,4 +1,5 @@
-import type { CSSProperties } from 'react'
+import { useContext, useEffect, useState, type CSSProperties } from 'react'
+import { StepActive } from './Pinned'
 import { useInView } from './useInView'
 import { Person, type Tone } from './Crowd'
 import type { Survey } from '../data/numbers'
@@ -16,8 +17,32 @@ type Props = {
   caption?: string // 점 옆에 붙는 짧은 이름
 }
 
+const STEP = 70 // 한 명이 칠해지는 간격(ms)
+
 export function DotGrid({ survey, total, on, mid = 0, none = 0, faint = 0, label, caption }: Props) {
-  const { ref, seen } = useInView<HTMLDivElement>()
+  const { ref, seen: inView } = useInView<HTMLDivElement>()
+  // 고정 화면의 설명 카드 안에서는 카드가 자기 차례일 때 채웁니다.
+  const stepActive = useContext(StepActive)
+  const seen = stepActive === null ? inView : stepActive
+  // 숫자가 0에서부터 올라갑니다 (사람이 한 명씩 칠해지는 속도에 맞춤).
+  const [shown, setShown] = useState(0)
+  useEffect(() => {
+    if (!seen) {
+      setShown(0)
+      return
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setShown(on)
+      return
+    }
+    let n = 0
+    const id = window.setInterval(() => {
+      n += 1
+      setShown(n)
+      if (n >= on) window.clearInterval(id)
+    }, STEP)
+    return () => window.clearInterval(id)
+  }, [seen, on])
   const dots = Array.from({ length: total }, (_, i) => {
     if (i < on) return 'on'
     if (i < on + mid) return 'mid'
@@ -36,13 +61,13 @@ export function DotGrid({ survey, total, on, mid = 0, none = 0, faint = 0, label
     >
       <div className="dots__row" aria-hidden="true">
         {dots.map((tone, i) => (
-          <span key={i} className="unit" style={{ transitionDelay: `${i * 45}ms` }}>
+          <span key={i} className="unit" style={{ '--d': `${i * STEP}ms` } as CSSProperties}>
             <Person tone={tone as Tone} />
           </span>
         ))}
       </div>
       <div className="dots__count" aria-hidden="true">
-        <strong>{on}</strong>
+        <strong>{shown}</strong>
         <span>/ {total - faint}명</span>
         {caption && <em>{caption}</em>}
       </div>

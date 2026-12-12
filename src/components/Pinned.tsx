@@ -1,4 +1,7 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { createContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+
+// 설명 카드가 자기 차례인지 알려 줍니다. 카드 안의 사람 그림은 차례가 됐을 때 채워집니다.
+export const StepActive = createContext<boolean | null>(null)
 
 // 키오스크 화면을 위쪽에 고정해 두고, 스크롤할 때마다 문제 번호가 하나씩 켜지는 장면.
 // 번호가 켜지면 화면의 해당 자리에 빨간 테두리가 생기고, 화면이 그 자리로 움직입니다.
@@ -103,7 +106,7 @@ export function Pinned({
             <h4>
               <b>{NUM[i]}</b> {p.title}
             </h4>
-            {p.children}
+            <StepActive.Provider value={i === active}>{p.children}</StepActive.Provider>
           </div>
         ))}
       </div>
