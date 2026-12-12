@@ -6,13 +6,13 @@ export type Problem = {
   title: string
   // 화면에서 문제가 있는 자리 (왼쪽, 위, 너비, 높이. 모두 0~100, 화면 전체에 대한 비율)
   rect?: [number, number, number, number]
-  // 관찰에서 실제로 나온 말. 화면의 문제 자리 옆에서 말풍선으로 떠오릅니다(말한 사람은 밝히지 않음).
+  // 관찰에서 실제로 나온 말. 자료 화면과 겹치지 않게 설명 글 바로 위에서 말풍선으로 떠오릅니다(말한 사람은 밝히지 않음).
   says?: string
   children: ReactNode
 }
 
 const NUM = '①②③④⑤⑥⑦⑧⑨'
-const STAGE = 1 // 고정 창의 세로/가로 비율 (정사각형: 휴대폰 화면의 위쪽 절반쯤)
+const STAGE = 2 / 3 // 고정 창의 세로/가로 비율 (납작한 창: 휴대폰 화면의 위쪽 3분의 1쯤, 설명 글이 주인공)
 const SCREEN = 16 / 9 // 키오스크 화면의 세로/가로 비율
 
 export function Pinned({
@@ -37,7 +37,7 @@ export function Pinned({
           if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.step))
         })
       },
-      { rootMargin: '-60% 0px -35% 0px' },
+      { rootMargin: '-50% 0px -45% 0px' },
     )
     refs.current.forEach((el) => el && io.observe(el))
     return () => io.disconnect()
@@ -73,18 +73,6 @@ export function Pinned({
             </div>
           )}
         </div>
-        {problems.map(
-          (p, i) =>
-            p.says && (
-              <div key={p.title} className={`pinned__say ${i === active ? 'is-on' : ''}`} aria-hidden={i !== active}>
-                <span className="pinned__who">Rom이 그릴 그림: 키오스크 앞에 선 시니어 인물</span>
-                <figure className="bubble bubble--observed">
-                  <blockquote>{p.says}</blockquote>
-                  <figcaption>관찰</figcaption>
-                </figure>
-              </div>
-            ),
-        )}
         <ol className="pinned__dots" aria-hidden="true">
           {problems.map((p, i) => (
             <li key={p.title} className={i === active ? 'is-on' : ''}>
@@ -103,6 +91,15 @@ export function Pinned({
             data-step={i}
             className={`pinned__step ${i === active ? 'is-active' : ''}`}
           >
+            {p.says && (
+              <div className="pinned__say">
+                <span className="pinned__who">Rom이 그릴 그림: 시니어 인물</span>
+                <figure className="bubble bubble--observed">
+                  <blockquote>{p.says}</blockquote>
+                  <figcaption>관찰</figcaption>
+                </figure>
+              </div>
+            )}
             <h4>
               <b>{NUM[i]}</b> {p.title}
             </h4>
