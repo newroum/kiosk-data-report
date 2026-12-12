@@ -144,6 +144,10 @@ export function Chapter0() {
             { when: '2026년 1월 28일', what: '배리어프리 키오스크 의무화 전면 시행' },
           ]}
         />
+        <p className="termnote">
+          배리어프리(barrier-free)는 '장벽이 없다'는 뜻이에요. 화면 높이를 낮추거나 글자를 키울 수 있는 키오스크처럼,
+          나이가 많거나 장애가 있어도 누구나 쓸 수 있게 만든 것을 말해요.
+        </p>
         <div className="finding finding--stacked">
           <Grid100
             value={ch0.textResizable}
