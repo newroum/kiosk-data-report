@@ -2073,3 +2073,12 @@ html[data-high-contrast] .flip__back {
 .beat--pair {
   gap: 0.6rem;
 }
+
+/* 낱말 풀이 한 줄 */
+.termnote {
+  margin: 0 0 1.5rem;
+  padding-left: 0.9rem;
+  border-left: 4px solid var(--ink);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
