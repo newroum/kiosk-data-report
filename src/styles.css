@@ -1009,3 +1009,53 @@ html[data-high-contrast] .lineup__one.is-front {
     transform: none;
   }
 }
+
+/* ── 숫자 묶음은 상자에 가두지 않습니다 (Rom 결정, 2026-12-12) ──
+   글과 점 그림을 바탕 위에 그대로 놓고, 묶음 사이는 여백과 가는 선으로만 나눕니다.
+   상자는 누를 수 있는 것(카드, 펼치기, 버튼)과 표지에만 씁니다. */
+.finding,
+.finding--stacked {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0 0 2.75rem;
+}
+.finding + .finding {
+  padding-top: 2.25rem;
+  border-top: 1.5px dashed var(--ink);
+}
+.finding p {
+  font-size: 1.3rem;
+  line-height: 1.55;
+}
+.finding p.sub {
+  font-size: 1.1rem;
+}
+.dots__count strong {
+  font-size: 2.6rem;
+}
+.dots--wide .dots__row,
+.dots__row {
+  --dot: 1.5rem;
+}
+@media (min-width: 37.5rem) {
+  .dots__row {
+    --dot: 1.6rem;
+  }
+}
+.closing {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 1.3rem;
+  line-height: 1.6;
+}
+html[data-high-contrast] .closing {
+  color: inherit;
+}
+.grid100 {
+  max-width: 19rem;
+}
