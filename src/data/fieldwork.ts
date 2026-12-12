@@ -2,6 +2,7 @@
 // 사람이 찍힌 사진은 넣지 않았습니다.
 export type Site = {
   name: string
+  short: string // 이름 칩에 쓰는 짧은 이름
   where: string // 설치 위치
   seen: string[] // 가독성을 포함한 시인성
   form: string // 크기 / 형태
@@ -14,6 +15,7 @@ export type Site = {
 export const sites: Record<string, Site> = {
   palace: {
     name: '경복궁 티켓 발권기',
+    short: '경복궁',
     where: '야외',
     seen: ['없음'],
     form: '스탠딩',
@@ -35,6 +37,7 @@ export const sites: Record<string, Site> = {
   },
   pascucci: {
     name: '서울역사박물관 1층 파스쿠찌',
+    short: '서울역사박물관 카페',
     where: '실내',
     seen: ['화면 확대 가능, 고대비 모드 가능', '장기지연시 안내 팝업 노출'],
     form: '스탠딩',
@@ -52,6 +55,7 @@ export const sites: Record<string, Site> = {
   },
   hillmadang: {
     name: '경기도자미술관 1층 힐마당 카페',
+    short: '경기도자미술관 힐마당 카페',
     where: '실내',
     seen: ['없음'],
     form: '스탠딩',
@@ -68,6 +72,7 @@ export const sites: Record<string, Site> = {
   },
   hangaram: {
     name: '한가람디자인미술관 예매티켓 발권기',
+    short: '한가람디자인미술관',
     where: '실내',
     seen: ['없음'],
     form: '스탠딩',
@@ -84,6 +89,7 @@ export const sites: Record<string, Site> = {
   },
   cheonmachong: {
     name: '경주 천마총',
+    short: '경주 천마총',
     where: '야외',
     seen: ['다크모드, 고대비'],
     form: '스탠딩형',
@@ -93,6 +99,7 @@ export const sites: Record<string, Site> = {
   },
   wolji: {
     name: '경주 동궁과 월지 (입구)',
+    short: '경주 동궁과 월지',
     where: '야외',
     seen: ['세부 텍스트 작음'],
     form: '스탠딩형',
@@ -102,6 +109,7 @@ export const sites: Record<string, Site> = {
   },
   woljiParking: {
     name: '경주 동궁과 월지 (공영주차장)',
+    short: '동궁과 월지 주차장',
     where: '야외',
     seen: ['빛 반사 심함'],
     form: '스탠딩형 / 차량용',
@@ -111,6 +119,7 @@ export const sites: Record<string, Site> = {
   },
   mmca: {
     name: '국립현대미술관',
+    short: '국립현대미술관',
     where: '실내',
     seen: ['글자 확대 상시 노출'],
     form: '스탠딩과 버튼식 혼합 배리어프리형',
@@ -120,6 +129,7 @@ export const sites: Record<string, Site> = {
   },
   gogung: {
     name: '국립고궁박물관',
+    short: '국립고궁박물관',
     where: '실내',
     seen: ['없음'],
     form: '매립형 대형 미디어 월',
@@ -134,6 +144,7 @@ export const sites: Record<string, Site> = {
   },
   minsok: {
     name: '국립민속박물관',
+    short: '국립민속박물관',
     where: '실내',
     seen: ['확대해서 볼 수 있는 아이콘 있음'],
     form: '매립형 대형 미디어 월',
@@ -147,6 +158,7 @@ export const sites: Record<string, Site> = {
   },
   gongye: {
     name: '국립공예박물관',
+    short: '국립공예박물관',
     where: '실내',
     seen: ['없음'],
     form: '매립형 대형 미디어 월',
@@ -160,6 +172,7 @@ export const sites: Record<string, Site> = {
   },
   dojaMuseum: {
     name: '경기도자미술관',
+    short: '경기도자미술관',
     where: '실내',
     seen: ['다크모드'],
     form: '스탠딩',
@@ -169,6 +182,7 @@ export const sites: Record<string, Site> = {
   },
   sejong: {
     name: '세종문화회관',
+    short: '세종문화회관',
     where: '실내',
     seen: ['다크모드'],
     form: '스탠딩',

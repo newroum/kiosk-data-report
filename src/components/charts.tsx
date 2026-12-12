@@ -62,17 +62,23 @@ export function Timeline({ items }: { items: { when: string; what: string }[] })
   )
 }
 
-// 뒤집는 카드: 앞면은 누구, 누르면 그분의 어려움. dim = 흐리게(다른 카드가 주인공일 때)
+// 뒤집는 카드: 앞면은 누구, 누르면 카드가 돌아가며 뒷면에 그분의 어려움이 나옵니다.
 export function FlipCard({ who, children }: { who: string; children: ReactNode }) {
   const [open, setOpen] = useState(false)
   return (
-    <button type="button" className={`flip ${open ? 'is-open' : ''}`} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-      <span className="flip__front">
-        <IllustrationSlot small>{who}</IllustrationSlot>
-        <strong>{who}</strong>
-        <span className="flip__hint">{open ? '닫기' : '눌러서 듣기'}</span>
+    <button type="button" className={`flip ${open ? 'is-open' : ''}`} aria-pressed={open} onClick={() => setOpen((v) => !v)}>
+      <span className="flip__inner">
+        <span className="flip__front" aria-hidden={open}>
+          <IllustrationSlot small>{who}</IllustrationSlot>
+          <strong>{who}</strong>
+          <span className="flip__hint">눌러서 뒤집기</span>
+        </span>
+        <span className="flip__back" aria-hidden={!open}>
+          <strong>{who}</strong>
+          <span className="flip__say">{children}</span>
+          <span className="flip__hint">다시 뒤집기</span>
+        </span>
       </span>
-      {open && <span className="flip__back">{children}</span>}
     </button>
   )
 }
@@ -87,12 +93,3 @@ export function Reveal({ children, delay = 0, className = '' }: { children: Reac
   )
 }
 
-// 누르면 펼쳐지는 묶음
-export function Fold({ title, children }: { title: ReactNode; children: ReactNode }) {
-  return (
-    <details className="fold">
-      <summary>{title}</summary>
-      <div className="fold__body">{children}</div>
-    </details>
-  )
-}
