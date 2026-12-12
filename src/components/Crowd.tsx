@@ -53,7 +53,24 @@ function layout(groups: Group[], total: number) {
 // 한 무리가 화면에 머물고, 글이 지나갈 때마다 사람들이 걸어가 무리를 나눕니다.
 export function Crowd({ survey, total, steps }: { survey: Survey; total: number; steps: Step[] }) {
   const [active, setActive] = useState(0)
+  // 무리는 자기 차례가 되어 화면 가운데쯤 올라왔을 때 나타납니다.
+  // 앞 무리의 이야기가 끝나기 전에 다음 무리가 먼저 보이지 않게 하려는 것입니다.
+  const [entered, setEntered] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
   const refs = useRef<(HTMLDivElement | null)[]>([])
+
+  useEffect(() => {
+    const el = root.current
+    if (!el || !('IntersectionObserver' in window)) {
+      setEntered(true)
+      return
+    }
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setEntered(true), {
+      rootMargin: '0px 0px -55% 0px',
+    })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return
@@ -75,7 +92,7 @@ export function Crowd({ survey, total, steps }: { survey: Survey; total: number;
   const order = orders[active]
 
   return (
-    <div className={`crowd crowd--${survey}`}>
+    <div ref={root} className={`crowd crowd--${survey} ${entered ? 'is-entered' : ''}`}>
       <div className="crowd__stage" aria-hidden="true">
         <p className={`tag tag--${survey}`}>
           {surveys[survey].label} · {surveys[survey].total}명

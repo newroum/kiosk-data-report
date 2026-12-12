@@ -1195,3 +1195,26 @@ html[data-high-contrast] .closing {
     transition: none;
   }
 }
+
+/* 무리와 무리 사이: 앞 무리가 올라간 뒤에 다음 무리가 나타납니다. */
+.crowd + .crowd {
+  margin-top: 45vh;
+}
+.crowd__stage {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+.crowd.is-entered .crowd__stage {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .crowd__stage {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
