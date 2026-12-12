@@ -1,3 +1,4 @@
+import { Crowd } from '../components/Crowd'
 import { DotGrid } from '../components/DotGrid'
 import {
   ChapterBand,
@@ -35,31 +36,42 @@ export function Chapter3() {
       </div>
 
       <Scene>
-        <Finding stacked>
-          <SourceTag survey="palace" />
-          <DotGrid
-            survey="palace"
-            total={18}
-            on={ch3.palaceEasier.count}
-            label="고궁 키오스크를 써 본 18명 중 14명이 전보다 편해졌다고 답했어요."
-          />
-          <p>고궁 키오스크를 써 본 18명 중 14명이 전보다 편해졌다고 답했어요.</p>
-          <p className="sub">가장 좋아진 점으로는 '화면 구성이 더 명확해졌다'를 가장 많이(13명) 골랐어요.</p>
-        </Finding>
-        <Finding>
-          <SourceTag survey="cafe" />
-          <DotGrid
-            survey="cafe"
-            total={11}
-            on={ch3.cafeEasier.count}
-            mid={ch3.cafeEasier.same}
-            label="카페 키오스크를 써 본 11명 중 6명이 평소 쓰던 키오스크보다 쉬웠다고 답했어요. 5명은 비슷했다고 답했어요."
-          />
-          <p>
-            카페 키오스크를 써 본 11명 중 6명이 평소 쓰던 키오스크보다 쉬웠다고 답했어요. 더 어려웠다는 분은
-            없었어요.
-          </p>
-        </Finding>
+        <Crowd
+          survey="palace"
+          total={18}
+          steps={[
+            { text: '고궁 키오스크를 써 본 18명', groups: [{ label: '고궁 키오스크', count: 18, tone: 'off' }] },
+            {
+              text: '고궁 키오스크를 써 본 18명 중 14명이 전보다 편해졌다고 답했어요.',
+              groups: [
+                { label: '편해졌다', count: ch3.palaceEasier.count, tone: 'on' },
+                { label: '그 밖', count: 18 - ch3.palaceEasier.count, tone: 'off' },
+              ],
+            },
+            {
+              text: "가장 좋아진 점으로는 '화면 구성이 더 명확해졌다'를 가장 많이(13명) 골랐어요.",
+              groups: [
+                { label: '화면 구성이 더 명확해졌다', count: ch3.palaceClearerLayout.count, tone: 'on' },
+                { label: '고르지 않음', count: 18 - ch3.palaceClearerLayout.count, tone: 'off' },
+              ],
+            },
+          ]}
+        />
+        <Crowd
+          survey="cafe"
+          total={11}
+          steps={[
+            { text: '카페 키오스크를 써 본 11명', groups: [{ label: '카페 키오스크', count: 11, tone: 'off' }] },
+            {
+              text: '카페 키오스크를 써 본 11명 중 6명이 평소 쓰던 키오스크보다 쉬웠다고 답했어요. 더 어려웠다는 분은 없었어요.',
+              groups: [
+                { label: '쉬웠다', count: ch3.cafeEasier.count, tone: 'on' },
+                { label: '비슷했다', count: ch3.cafeEasier.same, tone: 'mid' },
+                { label: '어려웠다', count: ch3.cafeEasier.harder, tone: 'off' },
+              ],
+            },
+          ]}
+        />
         <p className="bridge">무엇이 달라졌는지, 2장의 네 가지 방법을 따라 하나씩 볼게요.</p>
       </Scene>
 
@@ -175,7 +187,7 @@ export function Chapter3() {
           </div>
           <p>예전 화면을 쓴 뒤에는 18명 중 13명이 글자를 더 크게 해 달라고 했어요.</p>
           <p>고친 화면을 쓴 뒤에는 글자가 아직 작다고 한 분이 3명이었어요.</p>
-          <p className="note">회색 점은 답하지 않은 분이에요.</p>
+          <p className="note">회색으로 칠한 사람은 답하지 않은 분이에요.</p>
         </Finding>
         <Finding>
           <SourceTag survey="cafe" />

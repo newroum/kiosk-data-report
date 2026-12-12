@@ -1059,3 +1059,139 @@ html[data-high-contrast] .closing {
 .grid100 {
   max-width: 19rem;
 }
+
+/* ── 사람 그림 ─────────────────────── */
+.person {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.person path,
+.person circle {
+  fill: var(--card);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  transition: fill 0.4s ease;
+}
+.dots--palace.is-seen .person--on *,
+.crowd--palace .person--on * {
+  fill: var(--palace);
+}
+.dots--cafe.is-seen .person--on *,
+.crowd--cafe .person--on * {
+  fill: var(--cafe);
+}
+/* 가운데 답: 몸만 칠합니다 */
+.dots--palace.is-seen .person--mid path,
+.crowd--palace .person--mid path {
+  fill: var(--palace);
+}
+.dots--cafe.is-seen .person--mid path,
+.crowd--cafe .person--mid path {
+  fill: var(--cafe);
+}
+.is-seen .person--none * {
+  fill: var(--none);
+}
+
+/* 줄지어 선 사람들 (움직이지 않는 그림) */
+.dots__row,
+.dots--wide .dots__row {
+  --dot: 1.15rem;
+  gap: 0.3rem 0.2rem;
+}
+@media (min-width: 37.5rem) {
+  .dots__row {
+    --dot: 1.3rem;
+  }
+}
+.unit {
+  width: var(--dot);
+  transition: transform 0.35s ease;
+  transform: translateY(0.25rem);
+}
+.is-seen .unit {
+  transform: none;
+}
+
+/* 한 무리가 머물고 글이 지나가는 장면 */
+.crowd {
+  position: relative;
+  margin-bottom: 3rem;
+}
+.crowd__stage {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 1rem 0 0.75rem;
+  background-color: var(--bg);
+  border-bottom: 1.5px dashed var(--ink);
+}
+.crowd__stage .tag {
+  margin-bottom: 0.75rem;
+}
+.crowd__people {
+  position: relative;
+  height: 4.6rem;
+}
+.crowd__people--rows2 {
+  height: 9.4rem;
+}
+.crowd__one {
+  position: absolute;
+  max-width: 2.1rem;
+  padding: 0 0.12rem;
+  transition:
+    left 0.9s cubic-bezier(0.5, 0, 0.2, 1),
+    top 0.9s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.crowd__labels {
+  position: relative;
+  height: 3.2rem;
+  margin-top: 0.4rem;
+}
+.crowd__label {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  transition: left 0.9s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.crowd__label strong {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.crowd__step {
+  min-height: 62vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0.25;
+  transition: opacity 0.4s ease;
+}
+.crowd__step.is-active {
+  opacity: 1;
+}
+.crowd__step p {
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .crowd__one,
+  .crowd__label,
+  .person path,
+  .person circle,
+  .unit {
+    transition: none;
+  }
+}
