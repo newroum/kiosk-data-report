@@ -1,0 +1,59 @@
+import type { ReactNode } from 'react'
+
+// 고친 자리만 확대해서 보여 주는 전·후 카드.
+// 카드마다 '1장 카페 ③' 같은 표시를 달아 1장의 어느 문제를 고친 것인지 알려 줍니다.
+type Side = { text: string; img?: string; alt?: string; slot?: string; small?: string }
+
+function Half({ kind, side }: { kind: 'before' | 'after'; side: Side }) {
+  return (
+    <div className={`fix__half fix__half--${kind}`}>
+      <span className="fix__label">{kind === 'before' ? '고치기 전' : '고친 뒤'}</span>
+      {side.img ? (
+        <img src={`${import.meta.env.BASE_URL}img/${side.img}`} alt={side.alt ?? ''} loading="lazy" />
+      ) : side.slot ? (
+        <div className="fix__slot">{side.slot} 들어갈 곳</div>
+      ) : null}
+      <p>{side.text}</p>
+      {side.small && <p className="fix__small">{side.small}</p>}
+    </div>
+  )
+}
+
+export function Fix({
+  tag,
+  prototype,
+  before,
+  after,
+  children,
+}: {
+  tag: string
+  prototype?: boolean
+  before: Side
+  after: Side
+  children?: ReactNode
+}) {
+  return (
+    <article className="fix">
+      <header className="fix__tag">
+        {tag}
+        {prototype && <span>시제품 화면</span>}
+      </header>
+      <Half kind="before" side={before} />
+      <div className="fix__arrow" aria-hidden="true">
+        ↓
+      </div>
+      <Half kind="after" side={after} />
+      {children && <p className="fix__note">{children}</p>}
+    </article>
+  )
+}
+
+// 카드가 세 장 이상이면 옆으로 넘기고(swipe), 두 장 이하면 세로로 둡니다.
+export function FixRow({ swipe, children }: { swipe?: boolean; children: ReactNode }) {
+  return (
+    <div className="fixrow-wrap">
+      <div className={`fixrow ${swipe ? 'fixrow--swipe' : ''}`}>{children}</div>
+      {swipe && <p className="fixrow__hint">옆으로 넘겨 보세요 →</p>}
+    </div>
+  )
+}

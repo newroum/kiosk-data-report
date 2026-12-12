@@ -2,11 +2,13 @@
 // 집계한 값만 적습니다. 응답자 한 사람 한 사람의 답(원자료)은 이 저장소에 올리지 않습니다.
 // 숫자를 바꿀 때는 원자료로 다시 센 뒤 '확인한 날'을 함께 고칩니다.
 
-export type Survey = 'palace' | 'cafe'
+export type Survey = 'palace' | 'cafe' | 'tour' | 'observe'
 
 export const surveys = {
   palace: { label: '고궁 전·후 설문', total: 18 },
   cafe: { label: '카페 개선 후 설문', total: 11 },
+  tour: { label: '함께투어', total: 18 }, // 1장: 경복궁 발권기와 서울역사박물관 카페 키오스크를 직접 써 본 18명
+  observe: { label: '관찰', total: 0 }, // 현장 관찰에서 나온 내용. 사람 수를 세지 않습니다.
 } as const
 
 // 확인한 날: 2026-12-10 (3-1~3-3), 2026-12-11 (3-4, 3-5)
@@ -45,4 +47,24 @@ export const ch0 = {
     { name: '어려운 용어', value: 38.0 },
     { name: '도움 요청 수단 없음', value: 32.3 },
   ],
+} as const
+
+// 1장: 함께투어 18명(고궁 ⑥만 고궁 전·후 설문 18명).
+// 구성안 문서의 확정 문장에 적힌 숫자를 옮겼습니다. 공개 전에 원자료로 한 번 더 셉니다.
+export const ch1 = {
+  // 1-2 고궁
+  palaceNight: { count: 16, total: 18 }, // '(야간관람 제외)'의 뜻을 맞히지 못함
+  palaceSteps: { count: 1, total: 18 }, // 단계 표시의 뜻을 맞힘
+  palaceFree: { count: 13, total: 18 }, // 무료 관람 대상을 가려내지 못함
+  palaceBolder: { count: 7, total: 18 }, // 글씨가 더 굵었으면
+  palaceQty: { count: 2, total: 18 }, // 3장을 사는 네 가지 방법을 모두 찾음
+  palaceGroupSure: { count: 7, total: 18 }, // 요금을 확실히 이해했다 (고궁 전·후 설문, 5점)
+  // 1-3 카페
+  cafeWheelchair: { count: 6, total: 18 }, // 휠체어 버튼의 뜻을 맞힘 (정답만 고른 사람)
+  cafeBotong: { count: 16, total: 18 }, // '보통'의 뜻을 맞히지 못함
+  cafeClose: { count: 10, total: 18 }, // '닫기'를 고르지 못함
+  cafeStaff: { count: 14, total: 18 }, // 직원을 부르고 싶었던 적이 있음
+  // 1-4
+  easyButMissedPalace: { count: 11, of: 12, total: 18 }, // 발권이 쉬웠다고 답한 12명 중
+  easyButMissedCafe: { count: 6, of: 7, total: 18 }, // 주문이 쉬웠다고 답한 7명 중
 } as const

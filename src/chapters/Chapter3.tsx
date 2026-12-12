@@ -10,7 +10,6 @@ import {
   Scene,
   ScreenThumb,
   SourceTag,
-  Speaker,
 } from '../components/parts'
 import { ch3 } from '../data/numbers'
 
@@ -19,10 +18,6 @@ import { ch3 } from '../data/numbers'
 export function Chapter3() {
   return (
     <article className="chapter" id="ch3">
-      <Speaker kind="reader" who="시니어 인물 (궁금해하는 표정)">
-        정말 더 쉬워졌을까?
-      </Speaker>
-
       {/* 3-1 */}
       <ChapterBand num="3" title="시니어 사용자가 확인한 개선 효과">
         <ProgressSteps current={3} />

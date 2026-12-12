@@ -27,10 +27,13 @@ export function ProgressSteps({ current }: { current: 1 | 2 | 3 }) {
 }
 
 // 숫자마다 붙이는 출처 꼬리표
-export function SourceTag({ survey, prototype }: { survey: Survey; prototype?: boolean }) {
+export function SourceTag({ survey, prototype, extra }: { survey: Survey; prototype?: boolean; extra?: string }) {
+  const { label, total } = surveys[survey]
   return (
     <p className={`tag tag--${survey}`}>
-      {surveys[survey].label} · {surveys[survey].total}명
+      {label}
+      {total > 0 && ` · ${total}명`}
+      {extra && `, ${extra}`}
       {prototype && <span className="tag__proto">시제품 화면</span>}
     </p>
   )
