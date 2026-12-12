@@ -1218,3 +1218,379 @@ html[data-high-contrast] .closing {
     transition: none;
   }
 }
+
+/* ── 1장: 화면을 고정하고 문제 번호가 켜지는 장면 ───────── */
+.scene-lead {
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.tag--tour {
+  background: var(--card);
+}
+.tag--observe,
+.tag--plain {
+  background: var(--card);
+  border-style: dashed;
+}
+/* 1장의 사람 그림은 검은 면: '문제'를 겪은 사람 수 */
+.dots--tour.is-seen .person--on * {
+  fill: var(--ink);
+}
+.person--faint {
+  opacity: 0.22;
+}
+.pinned {
+  position: relative;
+}
+.pinned__stage {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 0.75rem 0;
+  background-color: var(--bg);
+  border-bottom: 1.5px dashed var(--ink);
+}
+.pinned__window {
+  position: relative;
+  width: min(100%, 22rem);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  overflow: hidden;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.pinned__screen {
+  position: relative;
+  transition: transform 0.7s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.pinned__screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pinned__mark {
+  position: absolute;
+  border: 3px solid var(--alert);
+  border-radius: 6px;
+  box-shadow: 0 0 0 100vmax rgba(255, 255, 255, 0.55);
+  transition: all 0.5s ease;
+}
+.pinned__mark b {
+  position: absolute;
+  top: -1.1rem;
+  left: -0.6rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--alert);
+  color: #fff;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.pinned__empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  background: repeating-linear-gradient(-45deg, transparent 0 0.5rem, var(--grid) 0.5rem 0.6rem);
+}
+.pinned__empty b {
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--alert);
+}
+.pinned__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.pinned__dots li {
+  opacity: 0.3;
+}
+.pinned__dots li.is-on {
+  opacity: 1;
+  color: var(--alert);
+}
+.pinned__step {
+  min-height: 70vh;
+  padding: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0.25;
+  transition: opacity 0.4s ease;
+}
+.pinned__step.is-active {
+  opacity: 1;
+}
+.pinned__step h4 {
+  margin: 0 0 0.75rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+.pinned__step h4 b {
+  color: var(--alert);
+}
+.pinned__step p {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.pinned__step p.sub {
+  margin-top: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.pinned__step p.tag {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  align-self: flex-start;
+}
+.pinned__step .bubble {
+  margin: 1rem 0 0;
+}
+@media (min-width: 56rem) {
+  .pinned {
+    display: grid;
+    grid-template-columns: 22rem minmax(0, 1fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+  .pinned__stage {
+    top: 1.5rem;
+    border-bottom: 0;
+  }
+}
+
+/* ── 2장: 문제 칩과 네 묶음, 전·후 카드 ───────────────── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 1.25rem 0;
+  padding: 0;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.8rem 0.15rem 0.3rem;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.chip small {
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  background: var(--ink);
+  color: var(--bg);
+}
+.chip--cafe small {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.baskets {
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.baskets > li {
+  padding: 1rem 1rem 0.25rem;
+  border: 1.5px dashed var(--ink);
+  border-radius: var(--radius);
+}
+.baskets h4 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.baskets .chips {
+  margin: 0.75rem 0;
+}
+@media (min-width: 45rem) {
+  .baskets {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.aside-note {
+  margin-top: 1.5rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--ink);
+  font-size: 1rem;
+}
+
+.fixrow {
+  display: grid;
+  gap: 1.25rem;
+}
+/* 카드가 세 장 이상이면 옆으로 넘깁니다. */
+.fixrow--swipe {
+  display: flex;
+  gap: 1rem;
+  margin: 0 -1.25rem;
+  padding: 0 1.25rem 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.fixrow--swipe .fix {
+  flex: 0 0 min(84%, 22rem);
+  scroll-snap-align: center;
+}
+.fixrow__hint {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-align: right;
+}
+.fix {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.fix__tag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+.fix__tag span {
+  padding: 0 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-weight: 400;
+}
+.fix__half {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.fix__label {
+  padding: 0.05rem 0.6rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+.fix__half--before .fix__label {
+  background: var(--none);
+  color: #fff;
+}
+.fix__half--after .fix__label {
+  background: var(--lime);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+html[data-high-contrast] .fix__half--after .fix__label {
+  color: #000;
+}
+.fix__half img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: var(--line);
+  border-radius: 0.5rem;
+}
+.fix__half--before img {
+  border-color: var(--alert);
+  border-width: 2px;
+}
+.fix__slot {
+  width: 100%;
+  padding: 1rem;
+  border: 1.5px dashed var(--ink-soft);
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+.fix__half p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.fix__half--before p {
+  color: var(--ink-soft);
+}
+.fix__half--after p {
+  font-weight: 700;
+}
+.fix__small {
+  font-size: 0.8125rem !important;
+  font-weight: 400 !important;
+}
+.fix__arrow {
+  margin: 0.4rem 0;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.fix__note {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1.5px dashed var(--ink);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.helpbars {
+  margin-bottom: 1.5rem;
+}
+.helpbars figure {
+  margin: 0 0 1rem;
+}
+.helpbars img {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+  border: var(--line);
+  border-radius: 0.5rem;
+}
+.helpbars img + img {
+  margin-top: 0.4rem;
+}
+.helpbars figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+.scene .speaker {
+  margin-top: 2.5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pinned__screen,
+  .pinned__mark {
+    transition: none;
+  }
+}

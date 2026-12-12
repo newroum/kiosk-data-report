@@ -11,7 +11,7 @@ export function Person({ tone = 'off' }: { tone?: Tone }) {
   )
 }
 
-export type Tone = 'on' | 'mid' | 'none' | 'off'
+export type Tone = 'on' | 'mid' | 'none' | 'off' | 'faint'
 type Group = { label: string; count: number; tone: Tone }
 type Step = { text: ReactNode; sub?: ReactNode; groups: Group[] }
 
