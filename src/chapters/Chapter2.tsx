@@ -199,7 +199,7 @@ export function Chapter2() {
           </Fix>
           <Fix
             tag="1장 카페 ③ 옵션 고르기"
-            before={{ text: '크기와 옵션이 한 화면에 글자로만 늘어서 있음', slot: '카페 고치기 전 옵션 화면 사진' }}
+            before={{ text: '크기와 옵션이 한 화면에 글자로만 늘어서 있음', slot: '카페 고치기 전 옵션 화면 사진', quote: '그림이라도 있으면' }}
             after={{
               text: '온도 → 크기 → 카페인 → 얼음 순서로 한 화면에 한 가지씩, 보기마다 그림',
               img: 'c3b-after.webp',

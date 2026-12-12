@@ -1,6 +1,6 @@
 import { DotGrid } from '../components/DotGrid'
 import { Pinned } from '../components/Pinned'
-import { Bubble, ChapterBand, Placeholder, ProgressSteps, Scene, SourceTag, Speaker } from '../components/parts'
+import { ChapterBand, Placeholder, ProgressSteps, Scene, SourceTag, Speaker } from '../components/parts'
 import { ch1 } from '../data/numbers'
 
 // 1장. 시니어 사용자 문제 발견
@@ -145,11 +145,11 @@ export function Chapter1() {
             },
             {
               title: '메뉴 카테고리',
+              says: '따뜻한 거가 어느 거야?',
               children: (
                 <>
                   <SourceTag survey="observe" />
                   <p>메뉴가 여덟 갈래로 나뉘어 있지만, 따뜻한 음료와 차가운 음료는 나뉘어 있지 않아요.</p>
-                  <Bubble kind="observed">따뜻한 거가 어느 거야?</Bubble>
                 </>
               ),
             },
@@ -169,11 +169,11 @@ export function Chapter1() {
             },
             {
               title: '옵션 버튼 찾기',
+              says: '옵션 변경 어떻게 해야 돼요?',
               children: (
                 <>
                   <SourceTag survey="observe" />
                   <p>옵션을 바꾸는 버튼은 글자 없는 연필 그림이고, 지우는 X 버튼 바로 옆에 있어요.</p>
-                  <Bubble kind="observed">옵션 변경 어떻게 해야 돼요?</Bubble>
                 </>
               ),
             },

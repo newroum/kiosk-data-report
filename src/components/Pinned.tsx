@@ -6,6 +6,8 @@ export type Problem = {
   title: string
   // 화면에서 문제가 있는 자리 (왼쪽, 위, 너비, 높이. 모두 0~100, 화면 전체에 대한 비율)
   rect?: [number, number, number, number]
+  // 관찰에서 실제로 나온 말. 화면의 문제 자리 옆에서 말풍선으로 떠오릅니다(말한 사람은 밝히지 않음).
+  says?: string
   children: ReactNode
 }
 
@@ -71,6 +73,18 @@ export function Pinned({
             </div>
           )}
         </div>
+        {problems.map(
+          (p, i) =>
+            p.says && (
+              <div key={p.title} className={`pinned__say ${i === active ? 'is-on' : ''}`} aria-hidden={i !== active}>
+                <span className="pinned__who">Rom이 그릴 그림: 키오스크 앞에 선 시니어 인물</span>
+                <figure className="bubble bubble--observed">
+                  <blockquote>{p.says}</blockquote>
+                  <figcaption>관찰</figcaption>
+                </figure>
+              </div>
+            ),
+        )}
         <ol className="pinned__dots" aria-hidden="true">
           {problems.map((p, i) => (
             <li key={p.title} className={i === active ? 'is-on' : ''}>
