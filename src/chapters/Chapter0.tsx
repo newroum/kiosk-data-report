@@ -33,26 +33,32 @@ export function Chapter0() {
 
       <ChapterBand num="0" title="배경" />
 
-      {/* 3. 관람약자라는 말 */}
-      <Scene>
-        <p>디지털 기기를 쓰기 어려운 분들을 부르는 말은 이미 여럿 있어요.</p>
-        <ul className="hashtags" aria-label="이미 있는 말들">
-          <li>#교통약자</li>
-          <li>#이동약자</li>
-          <li>#시각약자</li>
-          <li>#디지털취약계층</li>
-        </ul>
-        <p>그런데 이 말들로는 전시를 보러 온 사람이 겪는 어려움이 드러나지 않았어요.</p>
-        <Reveal>
-          <p className="keyword">
+      {/* 3. 관람약자라는 말: 한 화면에 한 가지씩 */}
+      <section className="beats">
+        <Reveal className="beat">
+          <p>디지털 기기를 쓰기 어려운 분들을 부르는 말은 이미 여럿 있어요.</p>
+          <ul className="hashtags" aria-label="이미 있는 말들">
+            <li>#교통약자</li>
+            <li>#이동약자</li>
+            <li>#시각약자</li>
+            <li>#디지털취약계층</li>
+          </ul>
+        </Reveal>
+        <Reveal className="beat">
+          <p>그런데 이 말들로는 전시를 보러 온 사람이 겪는 어려움이 드러나지 않았어요.</p>
+        </Reveal>
+        <Reveal className="beat">
+          <p className="keyword keyword--big">
             그래서 저희는 <strong>'관람약자'</strong>라는 말을 만들었어요.
           </p>
         </Reveal>
-        <p>문화예술 공간에서 관람할 때 키오스크, QR코드, 미디어 월 같은 디지털 기기를 쓰기 어려운 분들이에요.</p>
-        <Fold title="이미 있는 말들의 공식 정의 보기">
-          <Placeholder>제안서 24쪽의 정의 표를 옮길 자리</Placeholder>
-        </Fold>
-      </Scene>
+        <Reveal className="beat">
+          <p>문화예술 공간에서 관람할 때 키오스크, QR코드, 미디어 월 같은 디지털 기기를 쓰기 어려운 분들이에요.</p>
+          <Fold title="이미 있는 말들의 공식 정의 보기">
+            <Placeholder>제안서 24쪽의 정의 표를 옮길 자리</Placeholder>
+          </Fold>
+        </Reveal>
+      </section>
 
       {/* 4. 관람약자의 어려움 */}
       <Scene>
