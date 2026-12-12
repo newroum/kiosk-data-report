@@ -101,10 +101,8 @@ export function Chapter0() {
             <li>#디지털취약계층</li>
           </ul>
         </Reveal>
-        <Reveal className="beat">
+        <Reveal className="beat beat--pair">
           <p>그런데 이 말들로는 전시를 보러 온 사람이 겪는 어려움이 드러나지 않았어요.</p>
-        </Reveal>
-        <Reveal className="beat">
           <p className="keyword keyword--big">
             그래서 저희는 <strong>'관람약자'</strong>라는 말을 만들었어요.
           </p>
@@ -130,13 +128,15 @@ export function Chapter0() {
           <FlipCard who="시각 장애">촉각 전시물이 배치된 전시물의 갯수가 너무 적습니다.</FlipCard>
           <FlipCard who="하반신 장애">휠체어가 들어갈 수 있는 공간이 충분히 확보되지 않았습니다.</FlipCard>
         </div>
-        <IllustrationSlot>관람 여정 네 칸: 입장권 사기 → 길 찾기 → 전시 보기 → 카페</IllustrationSlot>
-        <p className="after-figure">입장권을 살 때도, 길을 찾을 때도, 작품을 볼 때도, 카페에서 쉴 때도 장벽을 만나요.</p>
+        <div className="journey">
+          <IllustrationSlot>관람 여정 네 칸: 입장권 사기 → 길 찾기 → 전시 보기 → 카페</IllustrationSlot>
+          <p className="linked">입장권을 살 때도, 길을 찾을 때도, 작품을 볼 때도, 카페에서 쉴 때도 장벽을 만나요.</p>
+        </div>
       </Scene>
 
       {/* 5. 현장은 그대로 */}
       <Scene>
-        <p>이분들을 위한 연구도 나오고, 의무 규정도 생겼어요.</p>
+        <p className="linked">이분들을 위한 연구도 나오고, 의무 규정도 생겼어요.</p>
         <Timeline
           items={[
             { when: '2025년 3월', what: '키오스크 운영자 편의 제공 의무' },
