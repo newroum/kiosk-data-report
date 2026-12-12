@@ -32,3 +32,17 @@ export const ch3 = {
   cafeBigTextKnown: { survey: 'cafe', count: 10, total: 11 }, // Q07
   cafeBigTextHelped: { survey: 'cafe', count: 8, total: 10 }, // Q11 (눌러 본 10명 중)
 } as const
+
+// 0장: 바깥 통계. 우리 설문이 아니므로 %로 적습니다.
+// 2025년 숫자는 서울AI재단 「2025년 서울시민 디지털역량실태조사」 본문 표와 맞춰 봄 (확인한 날: 2026-12-12)
+export const ch0 = {
+  textResizable: 6.4, // 과학기술정보통신부, 2025년 키오스크 정보접근성 현황 조사 (키오스크 83만 대 가운데)
+  troubleAdult: 16.3, // 불편 경험 있음, 성인(19~54세), 키오스크 이용자 기준
+  troubleSenior: 63.3, // 불편 경험 있음, 55세 이상
+  reasons: [
+    { name: '선택 사항 고르기 어려움', value: 50.9 },
+    { name: '뒷사람 눈치', value: 47.2 },
+    { name: '어려운 용어', value: 38.0 },
+    { name: '도움 요청 수단 없음', value: 32.3 },
+  ],
+} as const

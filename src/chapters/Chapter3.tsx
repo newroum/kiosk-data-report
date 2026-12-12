@@ -18,7 +18,7 @@ import { ch3 } from '../data/numbers'
 export function Chapter3() {
   return (
     <article className="chapter" id="ch3">
-      <Speaker kind="reader" who="독자 (궁금해하는 표정)">
+      <Speaker kind="reader" who="시니어 인물 (궁금해하는 표정)">
         정말 더 쉬워졌을까?
       </Speaker>
 
