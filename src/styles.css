@@ -1862,3 +1862,177 @@ html[data-high-contrast] .fix__half--after .fix__label {
   font-size: 1rem;
   line-height: 1.55;
 }
+
+/* 관람약자 카드: 누르면 돌아가며 뒷면이 나옵니다 (12/13) */
+.flip,
+.flip.is-open,
+html[data-high-contrast] .flip.is-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 60rem;
+  text-align: left;
+  color: inherit;
+}
+.flip__inner {
+  display: grid;
+  min-height: 15rem;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.1, 0.2, 1);
+}
+.flip.is-open .flip__inner {
+  transform: rotateY(180deg);
+}
+.flip__front,
+.flip__back {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.9rem;
+  border: var(--line);
+  border-radius: var(--radius);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip__front {
+  align-items: center;
+  justify-content: center;
+  background: var(--card);
+}
+.flip__back {
+  margin: 0;
+  transform: rotateY(180deg);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.flip__back strong {
+  font-size: 0.8125rem;
+  opacity: 0.75;
+}
+.flip__say {
+  flex: 1;
+  font-weight: 600;
+}
+.flip__back .flip__hint {
+  color: inherit;
+  opacity: 0.7;
+}
+html[data-high-contrast] .flip__back {
+  background: #fff;
+  color: #000;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip__inner {
+    transition: none;
+  }
+}
+
+/* 0장 7번: 세 묶음 + 이름 칩 + 한 자리에서 바뀌는 관찰 내용 */
+.sitegroup {
+  margin: 1.5rem 0;
+}
+.sitegroup h4 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.15rem;
+  margin: 0 0 0.6rem;
+  font-size: 1.1rem;
+}
+.sitegroup h4 b {
+  font-size: 2.4rem;
+  line-height: 1;
+  font-weight: 800;
+}
+.sitegroup h4 span {
+  margin-left: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.sitechips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.sitechips button {
+  padding: 0.5rem 0.85rem;
+  min-height: 2.75rem;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sitechips button.is-on {
+  background: var(--ink);
+  color: var(--bg);
+}
+.sitepanel {
+  margin-top: 0.9rem;
+  padding: 1.1rem;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  animation: panel-in 0.3s ease both;
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+}
+.sitepanel h5 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+.sitepanel__meta {
+  margin: 0.15rem 0 0.9rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+.sitepanel dl {
+  margin: 0;
+}
+.sitepanel dl > div {
+  padding: 0.6rem 0;
+  border-top: 1.5px dashed var(--ink);
+}
+.sitepanel dl > div:last-child {
+  padding-bottom: 0;
+}
+.sitepanel dt {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+}
+.sitepanel dd {
+  margin: 0;
+}
+.sitepanel dd ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sitepanel {
+    animation: none;
+  }
+}
+.flip__back .flip__hint {
+  align-self: flex-start;
+  border-color: currentColor;
+}
+.sitepanel {
+  scroll-margin: 5rem 0;
+}
+.sitegroup {
+  margin: 1.1rem 0;
+}
