@@ -10,7 +10,7 @@ npm run dev      # 개발 서버
 npm run build    # dist 폴더에 빌드
 ```
 
-`main`에 올리면 GitHub Actions가 GitHub Pages로 배포합니다. 저장소 Settings → Pages → Source를 **GitHub Actions**로 한 번 바꿔 두어야 합니다.
+`main`에 올리면 GitHub Actions가 GitHub Pages로 배포합니다. 저장소 Settings → Pages → Source는 **GitHub Actions**로 맞춰 두었습니다(2026-12-12).
 
 ## 폴더
 
