@@ -2039,3 +2039,37 @@ html[data-high-contrast] .flip__back {
 .sitegroup {
   margin: 1.5rem 0 2.5rem;
 }
+
+/* 이어지는 두 문장은 붙여서 보여 줍니다 (12/13) */
+.beat--pair {
+  gap: 0.9rem;
+}
+.beat--pair .keyword--big {
+  margin: 0;
+}
+/* 관람 여정 네 칸: 위의 카드와는 띄우고, 아래 문장과는 붙입니다 */
+.journey {
+  margin-top: 4.5rem;
+  padding-top: 2rem;
+  border-top: 1.5px dashed var(--ink);
+}
+.linked {
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.journey .linked {
+  margin-top: 1.25rem;
+}
+.scene:has(.journey) {
+  padding-bottom: 0;
+}
+.scene:has(.journey) + .scene {
+  padding-top: 0.6rem;
+}
+.beat--pair p {
+  margin: 0;
+}
+.beat--pair {
+  gap: 0.6rem;
+}
