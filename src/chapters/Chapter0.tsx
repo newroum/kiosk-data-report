@@ -198,8 +198,7 @@ export function Chapter0() {
       <Scene>
         <h3 className="ask">공공 문화공간에서 만나는 키오스크, 관람약자도 쓰기 편할까요?</h3>
         <p className="ask__sub">
-          저희가 박물관, 미술관, 고궁 등 <strong>12곳</strong>을 직접 다니며 입장권 발권기부터 카페 주문 키오스크까지{' '}
-          <strong>14대</strong>를 써 봤어요.
+          박물관부터 고궁까지 <strong>12곳</strong>을 돌며 키오스크 <strong>14대</strong>를 직접 사용해 봤어요.
         </p>
         <p className="sitehint">곳 이름을 누르면 그곳에서 관찰한 내용을 볼 수 있어요.</p>
 
