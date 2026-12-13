@@ -7,7 +7,7 @@ export type Survey = 'palace' | 'cafe' | 'tour' | 'observe'
 export const surveys = {
   palace: { label: '고궁 전·후 설문', total: 18 },
   cafe: { label: '카페 개선 후 설문', total: 11 },
-  tour: { label: '함께투어', total: 18 }, // 1장: 경복궁 발권기와 서울역사박물관 카페 키오스크를 직접 써 본 18명
+  tour: { label: '함께투어', total: 18 }, // 1장: 경복궁 발권기와 서울역사박물관 카페 키오스크를 직접 사용해 본 18명
   observe: { label: '관찰', total: 0 }, // 현장 관찰에서 나온 내용. 사람 수를 세지 않습니다.
 } as const
 

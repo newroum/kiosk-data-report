@@ -15,7 +15,7 @@ export function Chapter1() {
       </ChapterBand>
       <Scene>
         <p className="keyword">숫자로 본 불편함. 실제로도 그럴까요?</p>
-        <p>50~70대 18명과 함께 경복궁 매표소 발권기와 서울역사박물관 카페 키오스크를 직접 써 봤어요.</p>
+        <p>50~70대 18명과 함께 경복궁 매표소 발권기와 서울역사박물관 카페 키오스크를 직접 사용해 봤어요.</p>
         <Placeholder>사진: 경복궁 매표소의 무인 발권기 앞 (제안서 11쪽, 글자 없는 원본)</Placeholder>
       </Scene>
 
@@ -205,7 +205,7 @@ export function Chapter1() {
 
       {/* 1-4 */}
       <Scene>
-        <p>두 키오스크를 써 본 분들에게 "얼마나 어려웠나요?"라고도 물었어요.</p>
+        <p>두 키오스크를 사용해 본 분들에게 "얼마나 어려웠나요?"라고도 물었어요.</p>
         <p className="keyword">어렵지 않았다고 답한 분들도, 화면 속 문구의 뜻을 물으면 많이 헤맸어요.</p>
         <div className="finding">
           <SourceTag survey="tour" />
