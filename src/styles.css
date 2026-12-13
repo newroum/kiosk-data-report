@@ -2082,3 +2082,28 @@ html[data-high-contrast] .flip__back {
   font-size: 1.05rem;
   line-height: 1.6;
 }
+
+/* 0장 7번 머리: 질문을 크게, 설명을 그 아래 작게 (12/13) */
+.scene .ask {
+  font-size: clamp(1.6rem, 6vw, 2.3rem);
+  line-height: 1.4;
+  margin-bottom: 0.9rem;
+  word-break: keep-all;
+}
+.ask__sub {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin-bottom: 2rem;
+  word-break: keep-all;
+}
+.ask__sub strong {
+  color: var(--ink);
+  font-weight: 800;
+  background: var(--lime);
+  padding: 0 0.2em;
+  border-radius: 0.25em;
+}
+html[data-high-contrast] .ask__sub strong {
+  color: #000;
+}
