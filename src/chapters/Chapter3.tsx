@@ -23,10 +23,10 @@ export function Chapter3() {
         <ProgressSteps current={3} />
       </ChapterBand>
       <div className="chapter__head">
-        <IllustrationSlot>고친 화면을 다시 써 보는 사람들</IllustrationSlot>
+        <IllustrationSlot>고친 화면을 다시 사용해 보는 사람들</IllustrationSlot>
         <p className="lead">
-          고친 화면을 다시 써 보게 했어요. 고궁 키오스크는 예전 화면과 고친 화면을 모두 써 본 18명이, 카페
-          키오스크는 고친 화면을 써 본 11명이 답했어요. 카페 11명은 1장의 18명과 다른 분들이에요.
+          고친 화면을 다시 사용해 보게 했어요. 고궁 키오스크는 예전 화면과 고친 화면을 모두 사용해 본 18명이, 카페
+          키오스크는 고친 화면을 사용해 본 11명이 답했어요. 카페 11명은 1장의 18명과 다른 분들이에요.
         </p>
       </div>
 
@@ -35,9 +35,9 @@ export function Chapter3() {
           survey="palace"
           total={18}
           steps={[
-            { text: '고궁 키오스크를 써 본 18명', groups: [{ label: '고궁 키오스크', count: 18, tone: 'off' }] },
+            { text: '고궁 키오스크를 사용해 본 18명', groups: [{ label: '고궁 키오스크', count: 18, tone: 'off' }] },
             {
-              text: '고궁 키오스크를 써 본 18명 중 14명이 전보다 편해졌다고 답했어요.',
+              text: '고궁 키오스크를 사용해 본 18명 중 14명이 전보다 편해졌다고 답했어요.',
               groups: [
                 { label: '편해졌다', count: ch3.palaceEasier.count, tone: 'on' },
                 { label: '그 밖', count: 18 - ch3.palaceEasier.count, tone: 'off' },
@@ -56,9 +56,9 @@ export function Chapter3() {
           survey="cafe"
           total={11}
           steps={[
-            { text: '카페 키오스크를 써 본 11명', groups: [{ label: '카페 키오스크', count: 11, tone: 'off' }] },
+            { text: '카페 키오스크를 사용해 본 11명', groups: [{ label: '카페 키오스크', count: 11, tone: 'off' }] },
             {
-              text: '카페 키오스크를 써 본 11명 중 6명이 평소 쓰던 키오스크보다 쉬웠다고 답했어요. 더 어려웠다는 분은 없었어요.',
+              text: '카페 키오스크를 사용해 본 11명 중 6명이 평소 쓰던 키오스크보다 쉬웠다고 답했어요. 더 어려웠다는 분은 없었어요.',
               groups: [
                 { label: '쉬웠다', count: ch3.cafeEasier.count, tone: 'on' },
                 { label: '비슷했다', count: ch3.cafeEasier.same, tone: 'mid' },
@@ -136,7 +136,7 @@ export function Chapter3() {
             label="고궁 키오스크 18명 중 17명이 단체 요금은 10명부터라는 걸 맞혔어요."
           />
           <p>
-            10명이 되면 단체 요금으로 바꿀지 묻는 화면을 써 본 18명 중 17명이, 단체 요금은 10명부터라는 걸
+            10명이 되면 단체 요금으로 바꿀지 묻는 화면을 사용해 본 18명 중 17명이, 단체 요금은 10명부터라는 걸
             맞혔어요.
           </p>
           <p className="sub">화면에 적힌 단체 요금(1인 2,300원)을 맞힌 분은 12명이었어요.</p>
