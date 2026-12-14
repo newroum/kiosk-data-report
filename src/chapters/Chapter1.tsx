@@ -20,7 +20,7 @@ export function Chapter1() {
       </Scene>
 
       {/* 1-2 */}
-      <Scene>
+      <Scene id="ch1-palace">
         <p className="scene-lead">
           먼저 관람의 첫 관문, 경복궁 매표소의 무인 발권기예요. 입장권을 사는 순서대로 따라가 볼게요.
         </p>
@@ -117,7 +117,7 @@ export function Chapter1() {
       </Scene>
 
       {/* 1-3 */}
-      <Scene>
+      <Scene id="ch1-cafe">
         <Speaker kind="reader" who="시니어 인물 (기대하는 표정)">
           커피 한 잔 시키는 건 좀 쉽겠지?
         </Speaker>

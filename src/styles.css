@@ -2107,3 +2107,98 @@ html[data-high-contrast] .flip__back {
 html[data-high-contrast] .ask__sub strong {
   color: #000;
 }
+
+/* ── 4장: 권고안 (12/14) ──────────────────────────
+   권고 문장을 크게, 점검 질문은 빈 네모 칸과 함께, 근거는 앞 장으로 이어지는 작은 표시로.
+   빈 네모 칸은 눌러서 체크되지 않는 그림입니다. 근거 표시는 누를 수 있어서 테두리를 씁니다. */
+.footnote {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+.rec__text {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+.checklist {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  border-top: 1.5px dashed var(--ink);
+}
+.checklist li:last-child {
+  border-bottom: 1.5px dashed var(--ink);
+}
+.checklist__box {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15rem;
+  border: var(--line);
+  border-radius: 3px;
+  background: var(--card);
+}
+.evidence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+}
+.evidence__label {
+  margin-right: 0.25rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.evidence__chip {
+  padding: 0.1rem 0.65rem;
+  border: var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--card);
+  text-decoration: none;
+  font-weight: 600;
+}
+.evidence__chip:focus-visible,
+.evidence__chip:hover {
+  background: var(--lime);
+}
+html[data-high-contrast] .evidence__chip:hover,
+html[data-high-contrast] .evidence__chip:focus-visible {
+  color: #000000;
+}
+.rec-summary {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rec-summary li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.6rem 0;
+  font-size: clamp(1.25rem, 4.6vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+.rec-summary__num {
+  flex: none;
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
