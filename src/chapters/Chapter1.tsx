@@ -127,10 +127,11 @@ export function Chapter1() {
         </p>
         <Pinned
           alt="서울역사박물관 1층 카페 키오스크의 고치기 전 화면"
-          placeholder="카페 고치기 전 화면 들어갈 곳 (발표 자료에 넣은 보정 사진)"
           problems={[
             {
               title: '휠체어 버튼',
+              rect: [57, 66, 15, 30],
+              shot: { src: 'cafe-before-help.webp', ratio: 348 / 720, alt: '서울역사박물관 1층 카페 키오스크 첫 화면 구석의 도움 버튼 세 개. 고대비, 휠체어, 돋보기 그림만 있다.' },
               children: (
                 <>
                   <SourceTag survey="tour" extra="관찰" />
@@ -145,6 +146,8 @@ export function Chapter1() {
             },
             {
               title: '메뉴 카테고리',
+              rect: [1, 6.2, 98, 10.4],
+              shot: { src: 'cafe-before-menu.webp', ratio: 1286 / 720, alt: '서울역사박물관 1층 카페 키오스크의 메뉴 화면. 위쪽에 시즌&이벤트, 커피, 젤라또, 음료 등 여덟 갈래 메뉴가 있다.' },
               says: '따뜻한 거가 어느 거야?',
               children: (
                 <>
@@ -155,6 +158,8 @@ export function Chapter1() {
             },
             {
               title: '옵션 단어',
+              rect: [17, 18.5, 28, 11],
+              shot: { src: 'cafe-before-option.webp', ratio: 393 / 720, alt: "서울역사박물관 1층 카페 키오스크 장바구니의 한 줄. 아이스 아메리카노 아래에 '얼음 보통,변경안함,보통'이라고 적혀 있다." },
               children: (
                 <>
                   <SourceTag survey="tour" />
@@ -169,6 +174,8 @@ export function Chapter1() {
             },
             {
               title: '옵션 버튼 찾기',
+              rect: [84, 13.2, 8, 4.2],
+              shot: { src: 'cafe-before-cart.webp', ratio: 1286 / 720, alt: '서울역사박물관 1층 카페 키오스크의 장바구니 화면. 아메리카노 줄 끝에 연필 그림과 X 버튼이 있고, 아래에 닫기 버튼과 결제하기 버튼이 있다.' },
               says: '옵션 변경 어떻게 해야 돼요?',
               children: (
                 <>
@@ -179,6 +186,8 @@ export function Chapter1() {
             },
             {
               title: '닫기 버튼',
+              rect: [1, 68.9, 26, 6],
+              shot: { src: 'cafe-before-cart.webp', ratio: 1286 / 720, alt: '서울역사박물관 1층 카페 키오스크의 장바구니 화면. 아메리카노 줄 끝에 연필 그림과 X 버튼이 있고, 아래에 닫기 버튼과 결제하기 버튼이 있다.' },
               children: (
                 <>
                   <SourceTag survey="tour" />
@@ -190,6 +199,7 @@ export function Chapter1() {
             },
             {
               title: '직원 부르기',
+              shot: { src: 'cafe-before-help.webp', ratio: 348 / 720, alt: '서울역사박물관 1층 카페 키오스크의 도움 버튼 세 개. 고대비, 휠체어, 돋보기뿐이고 직원을 부르는 버튼은 없다.' },
               children: (
                 <>
                   <SourceTag survey="tour" />

@@ -11,6 +11,8 @@ export type Problem = {
   rect?: [number, number, number, number]
   // 관찰에서 실제로 나온 말. 자료 화면과 겹치지 않게 설명 글 바로 위에서 말풍선으로 떠오릅니다(말한 사람은 밝히지 않음).
   says?: string
+  // 문제마다 다른 화면을 보여 줄 때 (카페처럼 문제가 여러 화면에 흩어져 있을 때). ratio는 세로/가로.
+  shot?: { src: string; ratio: number; alt: string }
   children: ReactNode
 }
 
@@ -47,17 +49,31 @@ export function Pinned({
   }, [])
 
   const rect = problems[active].rect
+  const shot = problems[active].shot ?? (image ? { src: image, ratio: SCREEN, alt } : undefined)
+  const ratio = shot?.ratio ?? SCREEN
   // 문제 자리가 고정 창 가운데에 오도록 화면을 위아래로 움직입니다.
+  // 창보다 납작한 사진은 움직이지 않고 창 가운데에 둡니다.
   const centre = rect ? rect[1] + rect[3] / 2 : 50
-  const shift = Math.min(Math.max(centre - (STAGE / SCREEN) * 50, 0), 100 - (STAGE / SCREEN) * 100)
+  const view = (STAGE / ratio) * 100
+  const move =
+    ratio > STAGE
+      ? -Math.min(Math.max(centre - view / 2, 0), 100 - view)
+      : ((STAGE - ratio) / (2 * ratio)) * 100
 
   return (
     <div className="pinned">
       <div className="pinned__stage">
         <div className="pinned__window">
-          {image ? (
-            <div className="pinned__screen" style={{ transform: `translateY(-${shift}%)` }}>
-              <img src={`${import.meta.env.BASE_URL}img/${image}`} alt={alt} width={720} height={1280} />
+          {shot ? (
+            <div className="pinned__screen" style={{ transform: `translateY(${move}%)` }}>
+              <img
+                key={shot.src}
+                className="pinned__img"
+                src={`${import.meta.env.BASE_URL}img/${shot.src}`}
+                alt={shot.alt}
+                width={720}
+                height={Math.round(720 * shot.ratio)}
+              />
               {rect && (
                 <span
                   className="pinned__mark"
