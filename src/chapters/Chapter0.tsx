@@ -163,7 +163,7 @@ export function Chapter0() {
           </FlipCard>
           <FlipCard who="청각 장애">수어 영상 설명이 있는 전시 내용이 너무 적습니다.</FlipCard>
           <FlipCard who="어린이">어려운 말이 많아서 무슨 뜻인지 모르겠어요.</FlipCard>
-          <FlipCard who="시각 장애">촉각 전시물이 배치된 전시물의 갯수가 너무 적습니다.</FlipCard>
+          <FlipCard who="시각약자">촉각 전시물이 배치된 전시물의 갯수가 너무 적습니다.</FlipCard>
           <FlipCard who="휠체어 사용자">휠체어가 들어갈 수 있는 공간이 충분히 확보되지 않았습니다.</FlipCard>
         </div>
         <div className="journey">
@@ -201,7 +201,7 @@ export function Chapter0() {
       {/* 6. 그중 중장년부터 */}
       <Scene>
         <div className="lineup" aria-hidden="true">
-          {['중장년', '외국인', '청각 장애', '어린이', '시각 장애', '휠체어 사용자'].map((who, i) => (
+          {['중장년', '외국인', '청각 장애', '어린이', '시각약자', '휠체어 사용자'].map((who, i) => (
             <span key={who} className={`lineup__one ${i === 0 ? 'is-front' : ''}`}>
               {who}
             </span>
