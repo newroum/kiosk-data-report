@@ -2202,3 +2202,57 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* 1-1 현장 사진 (12/14 이미지 넣기) */
+.scene-photo {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  margin: 1.25rem auto 0;
+  border-radius: 0.5rem;
+}
+
+/* 0장 3번: 이미 있는 말들의 정의 (상자 없이 선으로만 나눔) */
+.termdefs {
+  margin: 0.75rem 0 0;
+  text-align: left;
+}
+.termdefs > div {
+  padding: 0.85rem 0;
+  border-top: 1px solid #d6d3d1;
+}
+.termdefs > div:last-child {
+  border-bottom: 1px solid #d6d3d1;
+}
+.termdefs dt {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.termdefs dd {
+  margin: 0.25rem 0 0;
+  line-height: 1.6;
+}
+.termdefs .termdefs__src {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+.beat .termdefs dt {
+  font-size: 1.05rem;
+}
+.beat .termdefs dd {
+  font-size: 1rem;
+  font-weight: 400;
+}
+.beat .termdefs .termdefs__src,
+.beat p.note {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.beat p.chart-title {
+  font-size: 1rem;
+}
+.beat .termdefs + p.note {
+  margin-top: 0.75rem;
+}

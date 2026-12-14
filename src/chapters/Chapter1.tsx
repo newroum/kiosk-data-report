@@ -1,6 +1,6 @@
 import { DotGrid } from '../components/DotGrid'
 import { Pinned } from '../components/Pinned'
-import { ChapterBand, Placeholder, ProgressSteps, Scene, SourceTag, Speaker } from '../components/parts'
+import { ChapterBand, ProgressSteps, Scene, SourceTag, Speaker } from '../components/parts'
 import { ch1 } from '../data/numbers'
 
 // 1장. 시니어 사용자 문제 발견
@@ -16,7 +16,7 @@ export function Chapter1() {
       <Scene>
         <p className="keyword">숫자로 본 불편함. 실제로도 그럴까요?</p>
         <p>50~70대 18명과 함께 경복궁 매표소 발권기와 서울역사박물관 카페 키오스크를 직접 사용해 봤어요.</p>
-        <Placeholder>사진: 경복궁 매표소의 무인 발권기 앞 (제안서 11쪽, 글자 없는 원본)</Placeholder>
+        <img className="scene-photo" src={`${import.meta.env.BASE_URL}img/field-palace-kiosk.webp`} alt="경복궁 매표소의 무인 발권기. 입장권 수량을 고르는 화면이 켜져 있고, 옆에 한복 무료 입장 안내문이 붙어 있다." loading="lazy" />
       </Scene>
 
       {/* 1-2 */}
