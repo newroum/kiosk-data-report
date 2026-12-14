@@ -161,7 +161,7 @@ export function Chapter0() {
             다국어 지원이 전 영역에 있었으면 좋겠습니다. 영어로 된 버튼 디자인이 이상합니다.
           </FlipCard>
           <FlipCard who="청각 장애">수어 영상 설명이 있는 전시 내용이 너무 적습니다.</FlipCard>
-          <FlipCard who="어린이">전문용어와 외래어가 많은 내용은 이해하기 어려워요.</FlipCard>
+          <FlipCard who="어린이">어려운 말이 많아서 무슨 뜻인지 모르겠어요.</FlipCard>
           <FlipCard who="시각 장애">촉각 전시물이 배치된 전시물의 갯수가 너무 적습니다.</FlipCard>
           <FlipCard who="하반신 장애">휠체어가 들어갈 수 있는 공간이 충분히 확보되지 않았습니다.</FlipCard>
         </div>
