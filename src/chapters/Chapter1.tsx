@@ -137,7 +137,7 @@ export function Chapter1() {
                   <DotGrid survey="tour" total={18} on={ch1.cafeWheelchair.count} label="휠체어 그림 버튼이 화면을 낮춰 주는 버튼이라고 맞힌 사람은 18명 중 6명이었어요." />
                   <p>휠체어 그림 버튼이 화면을 낮춰 주는 버튼이라고 맞힌 사람은 18명 중 6명이었어요.</p>
                   <p className="sub">
-                    7명은 휠체어를 탄 사람만 쓰는 버튼으로 여겼어요. 현장에서 눌러 봤을 때는 화면이 내려오지
+                    7명은 휠체어를 탄 사람만 사용하는 버튼으로 여겼어요. 현장에서 눌러 봤을 때는 화면이 내려오지
                     않았어요.
                   </p>
                 </>
@@ -193,8 +193,8 @@ export function Chapter1() {
               children: (
                 <>
                   <SourceTag survey="tour" />
-                  <DotGrid survey="tour" total={18} on={ch1.cafeStaff.count} label="18명 중 14명이 평소 카페 키오스크를 쓰다가 직원을 부르고 싶었던 적이 있다고 답했어요." />
-                  <p>18명 중 14명이 평소 카페 키오스크를 쓰다가 직원을 부르고 싶었던 적이 있다고 답했어요.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.cafeStaff.count} label="18명 중 14명이 평소 카페 키오스크를 사용하다가 직원을 부르고 싶었던 적이 있다고 답했어요." />
+                  <p>18명 중 14명이 평소 카페 키오스크를 사용하다가 직원을 부르고 싶었던 적이 있다고 답했어요.</p>
                   <p className="sub">꼭 있었으면 하는 기능으로도 '직원 부르는 버튼'을 가장 많이(11명) 골랐어요.</p>
                 </>
               ),

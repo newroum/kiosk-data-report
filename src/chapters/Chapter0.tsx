@@ -13,7 +13,7 @@ import { sites, fields } from '../data/fieldwork'
 // (펼쳤다 접는 방식은 리포트 어디에서도 쓰지 않습니다. Rom 결정 12/13)
 const siteGroups: { title: string; ids: string[] }[] = [
   { title: '도움 기능이 하나도 없던 곳', ids: ['palace', 'hangaram', 'wolji', 'gogung', 'hillmadang'] },
-  { title: '있어도 쓰기 어려웠던 곳', ids: ['pascucci', 'gongye', 'minsok'] },
+  { title: '있어도 사용하기 어려웠던 곳', ids: ['pascucci', 'gongye', 'minsok'] },
   { title: '잘 갖춘 곳', ids: ['sejong', 'dojaMuseum', 'cheonmachong', 'mmca'] },
 ]
 
@@ -93,7 +93,7 @@ export function Chapter0() {
       {/* 3. 관람약자라는 말: 한 화면에 한 가지씩 */}
       <section className="beats">
         <Reveal className="beat">
-          <p>디지털 기기를 쓰기 어려운 분들을 부르는 말은 이미 여럿 있어요.</p>
+          <p>디지털 기기를 사용하기 어려운 분들을 부르는 말은 이미 여럿 있어요.</p>
           <ul className="hashtags" aria-label="이미 있는 말들">
             <li>#교통약자</li>
             <li>#이동약자</li>
@@ -108,7 +108,7 @@ export function Chapter0() {
           </p>
         </Reveal>
         <Reveal className="beat">
-          <p>문화예술 공간에서 관람할 때 키오스크, QR코드, 미디어 월 같은 디지털 기기를 쓰기 어려운 분들이에요.</p>
+          <p>문화예술 공간에서 관람할 때 키오스크, QR코드, 미디어 월 같은 디지털 기기를 사용하기 어려운 분들이에요.</p>
           <Placeholder>이미 있는 말들의 공식 정의 표 (제안서 24쪽)를 옮길 자리</Placeholder>
         </Reveal>
       </section>
@@ -146,7 +146,7 @@ export function Chapter0() {
         />
         <p className="termnote">
           배리어프리(barrier-free)는 '장벽이 없다'는 뜻이에요. 화면 높이를 낮추거나 글자를 키울 수 있는 키오스크처럼,
-          나이가 많거나 장애가 있어도 누구나 쓸 수 있게 만든 것을 말해요.
+          나이가 많거나 장애가 있어도 누구나 사용할 수 있게 만든 것을 말해요.
         </p>
         <div className="finding finding--stacked">
           <Grid100
@@ -196,7 +196,7 @@ export function Chapter0() {
 
       {/* 7. 직접 다녀 봤어요 */}
       <Scene>
-        <h3 className="ask">공공 문화공간에서 만나는 키오스크, 관람약자도 쓰기 편할까요?</h3>
+        <h3 className="ask">공공 문화공간에서 만나는 키오스크, 관람약자도 사용하기 편할까요?</h3>
         <p className="ask__sub">
           박물관부터 고궁까지 <strong>12곳</strong>을 돌며 키오스크 <strong>14대</strong>를 직접 사용해 봤어요.
         </p>
