@@ -138,22 +138,19 @@ export function Chapter0() {
               </div>
             ))}
           </dl>
-          <p className="note">출처: 모두의 키오스크 제안서(2026) 24쪽 표. 정의와 출처는 표에 적힌 그대로 옮겼습니다.</p>
         </Reveal>
         <Reveal className="beat beat--pair">
           <p>그런데 이 말들로는 전시를 보러 온 사람이 겪는 어려움이 드러나지 않았어요.</p>
           <p className="keyword keyword--big">
             그래서 저희는 <strong>'관람약자'</strong>라는 말을 만들었어요.
           </p>
-        </Reveal>
-        <Reveal className="beat">
-          <p>문화예술 공간에서 관람할 때 키오스크, QR코드, 미디어 월 같은 디지털 기기를 사용하기 어려운 분들이에요.</p>
+          <p className="beat__def">문화예술 공간에서 관람할 때 키오스크, QR코드, 미디어 월 같은 디지털 기기를 사용하기 어려운 분들이에요.</p>
         </Reveal>
       </section>
 
       {/* 4. 관람약자의 어려움 */}
       <Scene>
-        <h3>불편을 겪는 이유는 사람마다 달라요.</h3>
+        <h3>같은 관람약자라도 불편을 겪는 이유는 사람마다 달라요.</h3>
         <div className="flips">
           <FlipCard who="중장년">
             작은 글씨, 빠른 속도로 전환되는 화면의 글 내용을 읽기 어려워요. 흐릿한 색의 버튼을 못 찾겠습니다.
@@ -167,8 +164,8 @@ export function Chapter0() {
           <FlipCard who="휠체어 사용자">휠체어가 들어갈 수 있는 공간이 충분히 확보되지 않았습니다.</FlipCard>
         </div>
         <div className="journey">
-          <IllustrationSlot>관람 여정 네 칸: 입장권 사기 → 길 찾기 → 전시 보기 → 카페</IllustrationSlot>
           <p className="linked">입장권을 살 때도, 길을 찾을 때도, 작품을 볼 때도, 카페에서 쉴 때도 장벽을 만나요.</p>
+          <IllustrationSlot>관람 여정 네 칸: 입장권 사기 → 길 찾기 → 전시 보기 → 카페</IllustrationSlot>
         </div>
       </Scene>
 
@@ -187,19 +184,21 @@ export function Chapter0() {
           나이가 많거나 장애가 있어도 누구나 사용할 수 있게 만든 것을 말해요.
         </p>
         <div className="finding finding--stacked">
+          <p>
+            그런데 키오스크 83만 대 가운데 글자를 키울 수 있는 기기는 <strong className="big">6.4%</strong>뿐이에요.
+          </p>
           <Grid100
             value={ch0.textResizable}
             label="키오스크 100대 가운데 글자를 키울 수 있는 기기는 6.4대꼴이에요."
           />
-          <p>
-            그런데 키오스크 83만 대 가운데 글자를 키울 수 있는 기기는 <strong className="big">6.4%</strong>뿐이에요.
-          </p>
           <p className="note">출처: 과학기술정보통신부, 2025년 키오스크 정보접근성 현황 조사</p>
         </div>
       </Scene>
 
       {/* 6. 그중 중장년부터 */}
       <Scene>
+        <div className="s6-group">
+        <p className="s6-start">저희는 55세 이상 시니어부터 시작했어요.</p>
         <div className="lineup" aria-hidden="true">
           {['중장년', '외국인', '청각 장애', '어린이', '시각약자', '휠체어 사용자'].map((who, i) => (
             <span key={who} className={`lineup__one ${i === 0 ? 'is-front' : ''}`}>
@@ -208,11 +207,15 @@ export function Chapter0() {
           ))}
         </div>
         <p className="lineup__note">Rom이 그릴 그림: 여섯 인물 가운데 시니어 인물만 앞으로 나오고 나머지는 흐려짐</p>
-        <p>
-          저희는 55세 이상 시니어부터 시작했어요. 이분들의 불편에는 다른 관람약자의 불편이 겹쳐 있거든요. 먼저 고쳐
-          본 사례를 바탕으로 다른 관람약자까지 넓혀 가려 해요.
-        </p>
-        <SharedNeeds />
+        </div>
+
+        <div className="s6-group s6-group--why">
+          <p>
+            이분들의 불편에는 다른 관람약자의 불편이 겹쳐 있거든요. 먼저 고쳐 본 사례를 바탕으로 다른 관람약자까지 넓혀
+            가려 해요.
+          </p>
+          <SharedNeeds />
+        </div>
 
         <div className="finding">
           <p className="chart-title">키오스크가 불편했던 사람</p>

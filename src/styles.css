@@ -2059,7 +2059,7 @@ html[data-high-contrast] .flip__back {
   line-height: 1.6;
 }
 .journey .linked {
-  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
 }
 .scene:has(.journey) {
   padding-bottom: 0;
@@ -2329,4 +2329,59 @@ html {
     stroke-dashoffset: 0;
     transition: none;
   }
+}
+
+/* 0장 3번: 관람약자 정의 문장은 '관람약자라는 말을 만들었어요' 바로 아래에 붙임 (12/14) */
+.beat--pair .beat__def {
+  margin-top: 0.25rem;
+}
+
+/* 0장 6번: 묶음 나누기 (12/14)
+   묶음 1 = 인물 줄 + "시니어부터 시작했어요", 묶음 2 = 까닭 문장 + 연결 그림, 묶음 3 = 그래프 */
+.s6-start {
+  margin: 0 0 1.25rem;
+}
+.s6-group--why {
+  margin-top: 4rem;
+}
+.s6-group--why + .finding {
+  margin-top: 4.5rem;
+}
+
+/* 막대: 강조하지 않는 막대는 옅게, 강조 막대만 진하게 (12/14) */
+.bars__row:not(.is-strong) .bars__fill {
+  background: var(--ink);
+  opacity: 0.22;
+  border-right: 0;
+}
+.bars__row:not(.is-strong) .bars__name,
+.bars__row:not(.is-strong) .bars__value {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+.bars:has(.bars__row:not(.is-strong)) .is-strong .bars__name {
+  font-weight: 700;
+}
+
+/* 글이 먼저, 그림·그래프는 그 아래 (Rom 규칙 12/14) */
+.finding p + .dots,
+.pinned__step p + .dots,
+.finding p + .before-after,
+.finding p + .grid100 {
+  margin-top: 1rem;
+}
+.lineup__note {
+  margin-bottom: 0 !important;
+}
+.chapter__head .lead + * {
+  margin-top: 1.5rem;
+}
+.fix__note {
+  margin: 0.2rem 0 0.9rem;
+  padding: 0 0 0.9rem;
+  border-top: 0;
+  border-bottom: 1.5px dashed var(--ink);
+}
+.helpbars figcaption {
+  margin: 0 0 0.4rem;
 }
