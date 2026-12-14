@@ -13,7 +13,7 @@ const N: Record<string, Node> = {
   senior: { x: 360, y: 390, r: 100, label: ['시니어'], person: true },
   sight: { x: 128, y: 140, r: 70, label: ['시각약자'], person: true },
   hearing: { x: 594, y: 140, r: 70, label: ['청각 장애'], person: true },
-  wheel: { x: 124, y: 660, r: 70, label: ['하반신', '장애'], person: true },
+  wheel: { x: 124, y: 660, r: 70, label: ['휠체어', '사용자'], person: true },
   child: { x: 598, y: 660, r: 70, label: ['어린이'], person: true },
   voice: { x: 336, y: 165, r: 56, label: ['음성', '안내'] },
   big: { x: 175, y: 345, r: 62, label: ['큰 글씨', '고대비'] },
@@ -124,7 +124,7 @@ export function SharedNeeds() {
       <svg viewBox="0 0 720 760" role="img" aria-labelledby="needsmap-title">
         <title id="needsmap-title">
           시니어와 다른 관람약자가 함께 필요한 것. 큰 글씨·고대비와 음성 안내는 시각약자와, 글로 보는 안내는 청각 장애와,
-          쉬운 말은 어린이와 함께 필요해요. 낮은 화면은 하반신 장애와 어린이에게 필요하고, 시니어 가운데
+          쉬운 말은 어린이와 함께 필요해요. 낮은 화면은 휠체어 사용자와 어린이에게 필요하고, 시니어 가운데
           휠체어 사용자·저신장자에게도 필요해요.
         </title>
         <defs>
