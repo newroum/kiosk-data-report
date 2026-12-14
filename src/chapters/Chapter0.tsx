@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Bars, FlipCard, Grid100, Reveal, Timeline } from '../components/charts'
-import { ChapterBand, IllustrationSlot, Placeholder, Scene } from '../components/parts'
+import { ChapterBand, IllustrationSlot, Scene } from '../components/parts'
+import { SharedNeeds } from '../components/SharedNeeds'
 import { ch0 } from '../data/numbers'
 import { sites, fields } from '../data/fieldwork'
 
@@ -11,6 +12,29 @@ import { sites, fields } from '../data/fieldwork'
 // 12곳을 세 묶음으로 나누고, 묶음마다 이름 칩 바로 아래에 설명 자리를 하나씩 둡니다.
 // 칩을 누르면 그 묶음의 설명 자리만 바뀝니다. 처음에는 묶음의 첫 곳이 골라져 있습니다.
 // (펼쳤다 접는 방식은 리포트 어디에서도 쓰지 않습니다. Rom 결정 12/13)
+// 제안서 24쪽 표: 이미 있는 말들의 공식 정의 (원문 그대로)
+const termDefs = [
+  {
+    term: '교통약자',
+    def: '신체적·정신적 장애, 고령, 임신, 영유아 동반 등으로 이동에 불편을 느끼는 사람',
+    kind: '법적 정의',
+    src: '교통약자의 이동편의 증진법',
+  },
+  { term: '이동약자', def: '이동 능력 또는 접근성이 제한된 사람', kind: '비법적 / 준공식 개념', src: '국토교통부 및 지자체 정책 문서' },
+  {
+    term: '시각약자',
+    def: '시각 기능 저하로 정보 인지 및 접근에 어려움이 있는 사람',
+    kind: '비법적 / 준공식 개념',
+    src: '한국장애인고용공단 웹접근성 관련 자료, 국회도서관 웹접근성 연구자료',
+  },
+  {
+    term: '디지털 취약계층',
+    def: '디지털 기술에 대한 접근·이용·활용 능력이 부족하여 정보격차를 겪는 계층',
+    kind: '정책/연구 기반 정의',
+    src: '한국정보화진흥원(NIA)의 디지털 권리/포용 정책 보고서, 보건사회연구원 보고서',
+  },
+]
+
 const siteGroups: { title: string; ids: string[] }[] = [
   { title: '도움 기능이 하나도 없던 곳', ids: ['palace', 'hangaram', 'wolji', 'gogung', 'hillmadang'] },
   { title: '있어도 사용하기 어려웠던 곳', ids: ['pascucci', 'gongye', 'minsok'] },
@@ -101,6 +125,21 @@ export function Chapter0() {
             <li>#디지털취약계층</li>
           </ul>
         </Reveal>
+        <Reveal className="beat">
+          <p className="chart-title">이미 있는 말들의 정의</p>
+          <dl className="termdefs">
+            {termDefs.map((t) => (
+              <div key={t.term}>
+                <dt>{t.term}</dt>
+                <dd>{t.def}</dd>
+                <dd className="termdefs__src">
+                  {t.kind} · {t.src}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="note">출처: 모두의 키오스크 제안서(2026) 24쪽 표. 정의와 출처는 표에 적힌 그대로 옮겼습니다.</p>
+        </Reveal>
         <Reveal className="beat beat--pair">
           <p>그런데 이 말들로는 전시를 보러 온 사람이 겪는 어려움이 드러나지 않았어요.</p>
           <p className="keyword keyword--big">
@@ -109,7 +148,6 @@ export function Chapter0() {
         </Reveal>
         <Reveal className="beat">
           <p>문화예술 공간에서 관람할 때 키오스크, QR코드, 미디어 월 같은 디지털 기기를 사용하기 어려운 분들이에요.</p>
-          <Placeholder>이미 있는 말들의 공식 정의 표 (제안서 24쪽)를 옮길 자리</Placeholder>
         </Reveal>
       </section>
 
@@ -124,9 +162,9 @@ export function Chapter0() {
             다국어 지원이 전 영역에 있었으면 좋겠습니다. 영어로 된 버튼 디자인이 이상합니다.
           </FlipCard>
           <FlipCard who="청각 장애">수어 영상 설명이 있는 전시 내용이 너무 적습니다.</FlipCard>
-          <FlipCard who="어린이">전문용어와 외래어가 많은 내용은 이해하기 어려워요.</FlipCard>
-          <FlipCard who="시각 장애">촉각 전시물이 배치된 전시물의 갯수가 너무 적습니다.</FlipCard>
-          <FlipCard who="하반신 장애">휠체어가 들어갈 수 있는 공간이 충분히 확보되지 않았습니다.</FlipCard>
+          <FlipCard who="어린이">어려운 말이 많아서 무슨 뜻인지 모르겠어요.</FlipCard>
+          <FlipCard who="시각약자">촉각 전시물이 배치된 전시물의 갯수가 너무 적습니다.</FlipCard>
+          <FlipCard who="휠체어 사용자">휠체어가 들어갈 수 있는 공간이 충분히 확보되지 않았습니다.</FlipCard>
         </div>
         <div className="journey">
           <IllustrationSlot>관람 여정 네 칸: 입장권 사기 → 길 찾기 → 전시 보기 → 카페</IllustrationSlot>
@@ -163,7 +201,7 @@ export function Chapter0() {
       {/* 6. 그중 중장년부터 */}
       <Scene>
         <div className="lineup" aria-hidden="true">
-          {['중장년', '외국인', '청각 장애', '어린이', '시각 장애', '하반신 장애'].map((who, i) => (
+          {['중장년', '외국인', '청각 장애', '어린이', '시각약자', '휠체어 사용자'].map((who, i) => (
             <span key={who} className={`lineup__one ${i === 0 ? 'is-front' : ''}`}>
               {who}
             </span>
@@ -171,9 +209,10 @@ export function Chapter0() {
         </div>
         <p className="lineup__note">Rom이 그릴 그림: 여섯 인물 가운데 시니어 인물만 앞으로 나오고 나머지는 흐려짐</p>
         <p>
-          저희는 관람약자 가운데 55세 이상 중장년부터 시작했어요. 가장 많은 분들이 겪는 불편이고, 숫자로 봐도
-          뚜렷했기 때문이에요. 먼저 고쳐 본 사례를 바탕으로 다른 관람약자까지 넓혀 가려 해요.
+          저희는 55세 이상 시니어부터 시작했어요. 이분들의 불편에는 다른 관람약자의 불편이 겹쳐 있거든요. 먼저 고쳐
+          본 사례를 바탕으로 다른 관람약자까지 넓혀 가려 해요.
         </p>
+        <SharedNeeds />
 
         <div className="finding">
           <p className="chart-title">키오스크가 불편했던 사람</p>
