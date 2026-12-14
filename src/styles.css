@@ -2330,3 +2330,35 @@ html {
     transition: none;
   }
 }
+
+/* 0장 3번: 관람약자 정의 문장은 '관람약자라는 말을 만들었어요' 바로 아래에 붙임 (12/14) */
+.beat--pair .beat__def {
+  margin-top: 0.25rem;
+}
+
+/* 0장 6번: 묶음 나누기 (12/14)
+   묶음 1 = 인물 줄 + "시니어부터 시작했어요", 묶음 2 = 까닭 문장 + 연결 그림, 묶음 3 = 그래프 */
+.s6-start {
+  margin-top: 0.25rem;
+}
+.s6-group--why {
+  margin-top: 4rem;
+}
+.s6-group--why + .finding {
+  margin-top: 4.5rem;
+}
+
+/* 막대: 강조하지 않는 막대는 옅게, 강조 막대만 진하게 (12/14) */
+.bars__row:not(.is-strong) .bars__fill {
+  background: var(--ink);
+  opacity: 0.22;
+  border-right: 0;
+}
+.bars__row:not(.is-strong) .bars__name,
+.bars__row:not(.is-strong) .bars__value {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+.bars:has(.bars__row:not(.is-strong)) .is-strong .bars__name {
+  font-weight: 700;
+}

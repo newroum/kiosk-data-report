@@ -138,16 +138,13 @@ export function Chapter0() {
               </div>
             ))}
           </dl>
-          <p className="note">출처: 모두의 키오스크 제안서(2026) 24쪽 표. 정의와 출처는 표에 적힌 그대로 옮겼습니다.</p>
         </Reveal>
         <Reveal className="beat beat--pair">
           <p>그런데 이 말들로는 전시를 보러 온 사람이 겪는 어려움이 드러나지 않았어요.</p>
           <p className="keyword keyword--big">
             그래서 저희는 <strong>'관람약자'</strong>라는 말을 만들었어요.
           </p>
-        </Reveal>
-        <Reveal className="beat">
-          <p>문화예술 공간에서 관람할 때 키오스크, QR코드, 미디어 월 같은 디지털 기기를 사용하기 어려운 분들이에요.</p>
+          <p className="beat__def">문화예술 공간에서 관람할 때 키오스크, QR코드, 미디어 월 같은 디지털 기기를 사용하기 어려운 분들이에요.</p>
         </Reveal>
       </section>
 
@@ -200,6 +197,7 @@ export function Chapter0() {
 
       {/* 6. 그중 중장년부터 */}
       <Scene>
+        <div className="s6-group">
         <div className="lineup" aria-hidden="true">
           {['중장년', '외국인', '청각 장애', '어린이', '시각약자', '휠체어 사용자'].map((who, i) => (
             <span key={who} className={`lineup__one ${i === 0 ? 'is-front' : ''}`}>
@@ -208,11 +206,16 @@ export function Chapter0() {
           ))}
         </div>
         <p className="lineup__note">Rom이 그릴 그림: 여섯 인물 가운데 시니어 인물만 앞으로 나오고 나머지는 흐려짐</p>
-        <p>
-          저희는 55세 이상 시니어부터 시작했어요. 이분들의 불편에는 다른 관람약자의 불편이 겹쳐 있거든요. 먼저 고쳐
-          본 사례를 바탕으로 다른 관람약자까지 넓혀 가려 해요.
-        </p>
-        <SharedNeeds />
+        <p className="s6-start">저희는 55세 이상 시니어부터 시작했어요.</p>
+        </div>
+
+        <div className="s6-group s6-group--why">
+          <p>
+            이분들의 불편에는 다른 관람약자의 불편이 겹쳐 있거든요. 먼저 고쳐 본 사례를 바탕으로 다른 관람약자까지 넓혀
+            가려 해요.
+          </p>
+          <SharedNeeds />
+        </div>
 
         <div className="finding">
           <p className="chart-title">키오스크가 불편했던 사람</p>
