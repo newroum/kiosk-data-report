@@ -12,12 +12,19 @@ export function DraftBanner() {
 }
 
 // 장 시작마다 띄우는 세 칸 진행 표시. 지금 장만 진하게 칠합니다.
+// 4장은 세 단계를 모두 거친 뒤라 세 칸을 모두 칠합니다(current="all").
 const STEPS = ['불편 모으기', '잘게 나누기', '효과 확인']
-export function ProgressSteps({ current }: { current: 1 | 2 | 3 }) {
+export function ProgressSteps({ current }: { current: 1 | 2 | 3 | 'all' }) {
+  const all = current === 'all'
+  const label = all ? `세 단계를 모두 거쳤어요: ${STEPS.join(', ')}` : `세 단계 중 ${current}단계: ${STEPS[current - 1]}`
   return (
-    <ol className="steps" aria-label={`세 단계 중 ${current}단계: ${STEPS[current - 1]}`}>
+    <ol className="steps" aria-label={label}>
       {STEPS.map((name, i) => (
-        <li key={name} className={i + 1 === current ? 'is-current' : ''} aria-current={i + 1 === current ? 'step' : undefined}>
+        <li
+          key={name}
+          className={all || i + 1 === current ? 'is-current' : ''}
+          aria-current={!all && i + 1 === current ? 'step' : undefined}
+        >
           <span className="steps__num">{'①②③'[i]}</span>
           {name}
         </li>
@@ -65,9 +72,10 @@ export function Placeholder({ children }: { children: ReactNode }) {
 }
 
 // 장면 하나: 왼쪽(또는 위)에 글과 점 그림, 오른쪽(또는 아래)에 화면 그림
-export function Scene({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
+// id: 다른 장의 근거 표시가 이 장면으로 이어질 때 씁니다.
+export function Scene({ children, aside, id }: { children: ReactNode; aside?: ReactNode; id?: string }) {
   return (
-    <section className={`scene ${aside ? 'scene--split' : ''}`}>
+    <section id={id} className={`scene ${aside ? 'scene--split' : ''}`}>
       <div className="scene__body">{children}</div>
       {aside && <div className="scene__aside">{aside}</div>}
     </section>
@@ -96,12 +104,25 @@ export function ChapterBand({ num, title, children }: { num: string; title: stri
 }
 
 // 방법 머리: 네 묶음의 이름. 왼쪽에 작은 그림 자리가 있습니다.
-export function MethodHead({ num, title, drawing }: { num: number; title: string; drawing: string }) {
+// 4장에서는 같은 네 묶음을 '권고'라고 부릅니다(label="권고").
+export function MethodHead({
+  num,
+  title,
+  drawing,
+  label = '방법',
+}: {
+  num: number
+  title: string
+  drawing: string
+  label?: string
+}) {
   return (
     <div className="method-head">
       <IllustrationSlot small>{drawing}</IllustrationSlot>
       <h3>
-        <span className="method">방법 {num}</span>
+        <span className="method">
+          {label} {num}
+        </span>
         {title}
       </h3>
     </div>

@@ -5,7 +5,6 @@ import {
   Finding,
   IllustrationSlot,
   MethodHead,
-  Placeholder,
   ProgressSteps,
   Scene,
   ScreenThumb,
@@ -71,7 +70,7 @@ export function Chapter3() {
       </Scene>
 
       {/* 3-2 */}
-      <Scene aside={<ScreenThumb src="cafe-after-size.webp" alt="카페 키오스크 시제품의 크기 고르기 화면. 기본, 대, 특대 가운데 특대가 골라져 있다." />}>
+      <Scene id="s3-2" aside={<ScreenThumb src="cafe-after-size.webp" alt="카페 키오스크 시제품의 크기 고르기 화면. 기본, 대, 특대 가운데 특대가 골라져 있다." />}>
         <MethodHead num={1} title="쉬운 우리말로" drawing="어려운 말이 쉬운 말로 바뀌는 모습" />
         <Finding>
           <SourceTag survey="cafe" />
@@ -105,7 +104,7 @@ export function Chapter3() {
       </Scene>
 
       {/* 3-3 */}
-      <Scene aside={<ScreenThumb src="cafe-after-cart.webp" alt="카페 키오스크 시제품의 장바구니 화면. 아래 왼쪽에 '메뉴 더 고르기' 버튼이 있다." />}>
+      <Scene id="s3-3" aside={<ScreenThumb src="cafe-after-cart.webp" alt="카페 키오스크 시제품의 장바구니 화면. 아래 왼쪽에 '메뉴 더 고르기' 버튼이 있다." />}>
         <MethodHead num={2} title="버튼에 이름과 할 일을" drawing="이름표가 붙은 버튼" />
         <Finding>
           <SourceTag survey="cafe" />
@@ -125,7 +124,7 @@ export function Chapter3() {
       </Scene>
 
       {/* 3-4 */}
-      <Scene aside={<ScreenThumb src="palace-after-group.webp" alt="고궁 키오스크 시제품의 수량 선택 화면. 단체 관람표 10명, 인당 2,300원으로 적혀 있다." />}>
+      <Scene id="s3-4" aside={<ScreenThumb src="palace-after-group.webp" alt="고궁 키오스크 시제품의 수량 선택 화면. 단체 관람표 10명, 인당 2,300원으로 적혀 있다." />}>
         <MethodHead num={3} title="알아야 할 것은 먼저, 고를 것은 하나씩" drawing="하나씩 차례로 놓인 선택지" />
         <Finding>
           <SourceTag survey="palace" prototype />
@@ -155,7 +154,7 @@ export function Chapter3() {
       </Scene>
 
       {/* 3-5 */}
-      <Scene aside={<ScreenThumb src="cafe-after-bigtext.webp" alt="카페 키오스크 시제품의 장바구니 화면. 아래 도움 버튼 줄에서 '큰 글씨'가 켜져 있다." />}>
+      <Scene id="s3-5" aside={<ScreenThumb src="cafe-after-bigtext.webp" alt="카페 키오스크 시제품의 장바구니 화면. 아래 도움 버튼 줄에서 '큰 글씨'가 켜져 있다." />}>
         <MethodHead num={4} title="막히면 바로 도움 기능을" drawing="도움 버튼을 누르는 손" />
         <Finding>
           <SourceTag survey="palace" prototype />
@@ -200,11 +199,7 @@ export function Chapter3() {
         </Finding>
       </Scene>
 
-      {/* 3-6 */}
-      <Scene>
-        <h3>전문가 자문</h3>
-        <Placeholder>전문가 자문 내용을 받은 뒤 채웁니다.</Placeholder>
-      </Scene>
+      {/* 3-6(전문가 자문)은 넣지 않습니다(Rom, 2026-12-14). NIA 자문은 4장 각주·근거, 남은 숙제, 조사 방법으로 옮겼습니다. */}
     </article>
   )
 }
