@@ -153,15 +153,15 @@ export function Chapter0() {
         <h3>같은 관람약자라도 불편을 겪는 이유는 사람마다 달라요.</h3>
         <div className="flips">
           <FlipCard who="중장년">
-            작은 글씨, 빠른 속도로 전환되는 화면의 글 내용을 읽기 어려워요. 흐릿한 색의 버튼을 못 찾겠습니다.
+            작은 글씨나 빨리 넘어가는 화면의 글은 읽기 어려워요. 흐릿한 색의 버튼은 찾지 못하겠어요.
           </FlipCard>
           <FlipCard who="외국인">
-            다국어 지원이 전 영역에 있었으면 좋겠습니다. 영어로 된 버튼 디자인이 이상합니다.
+            모든 곳에서 원하는 언어를 고를 수 있으면 좋겠어요. 영어로 된 버튼은 디자인이 어색해요.
           </FlipCard>
-          <FlipCard who="청각 장애">수어 영상 설명이 있는 전시 내용이 너무 적습니다.</FlipCard>
+          <FlipCard who="청각 장애">수어 영상으로 설명해 주는 전시가 너무 적어요.</FlipCard>
           <FlipCard who="어린이">어려운 말이 많아서 무슨 뜻인지 모르겠어요.</FlipCard>
-          <FlipCard who="시각약자">촉각 전시물이 배치된 전시물의 갯수가 너무 적습니다.</FlipCard>
-          <FlipCard who="휠체어 사용자">휠체어가 들어갈 수 있는 공간이 충분히 확보되지 않았습니다.</FlipCard>
+          <FlipCard who="시각약자">손으로 만져 볼 수 있는 전시물이 너무 적어요.</FlipCard>
+          <FlipCard who="휠체어 사용자">휠체어가 들어갈 공간이 넉넉하지 않아요.</FlipCard>
         </div>
         <div className="journey">
           <p className="linked">입장권을 살 때도, 길을 찾을 때도, 작품을 볼 때도, 카페에서 쉴 때도 장벽을 만나요.</p>
@@ -252,8 +252,8 @@ export function Chapter0() {
 
         <p className="bridge">같은 문화공간인데도 곳마다 제각각이었어요.</p>
         <p className="closing">
-          그래서 두 곳을 골랐어요. 관람의 첫 관문인 입장권 발권 키오스크, 그리고 관람을 마치고 이야기 나누며
-          쉬어 가는 카페 키오스크예요.
+          관람을 시작하며 만나는 입장권 발권 키오스크, 그리고 관람을 마치고 이야기 나누며 쉬어 가는 카페
+          키오스크, 이렇게 두 가지를 골랐어요.
         </p>
       </Scene>
     </article>
