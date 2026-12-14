@@ -2268,3 +2268,72 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .pinned__img { animation: none; }
 }
+
+/* 0장 6번: 함께 필요한 것 연결 그림 (12/14) */
+.needsmap {
+  margin: 1.75rem auto 0.5rem;
+  max-width: 30rem;
+}
+.needsmap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.needsmap__neck,
+.needsmap__dot {
+  fill: var(--ink);
+}
+.needsmap__label {
+  fill: var(--bg);
+  font-family: inherit;
+}
+.needsmap__grow {
+  transform-box: view-box;
+  transform: scale(0);
+  transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0ms);
+}
+.needsmap.is-seen .needsmap__grow {
+  transform: none;
+}
+.needsmap__dot,
+.needsmap__label {
+  transform-box: view-box;
+  opacity: 0;
+  transition:
+    opacity 0.5s ease var(--d, 0ms),
+    transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) var(--d, 0ms);
+}
+.needsmap__dot {
+  transform: scale(0.4);
+}
+.needsmap__label {
+  transform: translateY(6px);
+}
+.needsmap.is-seen .needsmap__dot,
+.needsmap.is-seen .needsmap__label {
+  opacity: 1;
+  transform: none;
+}
+.needsmap__note {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.6s ease 3.6s;
+}
+.needsmap.is-seen .needsmap__note {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .needsmap__grow,
+  .needsmap__dot,
+  .needsmap__label,
+  .needsmap__note {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

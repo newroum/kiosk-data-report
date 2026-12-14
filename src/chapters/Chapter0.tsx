@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Bars, FlipCard, Grid100, Reveal, Timeline } from '../components/charts'
 import { ChapterBand, IllustrationSlot, Scene } from '../components/parts'
+import { SharedNeeds } from '../components/SharedNeeds'
 import { ch0 } from '../data/numbers'
 import { sites, fields } from '../data/fieldwork'
 
@@ -208,9 +209,10 @@ export function Chapter0() {
         </div>
         <p className="lineup__note">Rom이 그릴 그림: 여섯 인물 가운데 시니어 인물만 앞으로 나오고 나머지는 흐려짐</p>
         <p>
-          저희는 관람약자 가운데 55세 이상 중장년부터 시작했어요. 가장 많은 분들이 겪는 불편이고, 숫자로 봐도
-          뚜렷했기 때문이에요. 먼저 고쳐 본 사례를 바탕으로 다른 관람약자까지 넓혀 가려 해요.
+          저희는 55세 이상 시니어부터 시작했어요. 이분들의 불편에는 다른 관람약자의 불편이 겹쳐 있거든요. 먼저 고쳐
+          본 사례를 바탕으로 다른 관람약자까지 넓혀 가려 해요.
         </p>
+        <SharedNeeds />
 
         <div className="finding">
           <p className="chart-title">키오스크가 불편했던 사람</p>
