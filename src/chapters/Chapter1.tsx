@@ -22,7 +22,7 @@ export function Chapter1() {
       {/* 1-2 */}
       <Scene id="ch1-palace">
         <p className="scene-lead">
-          먼저 관람의 첫 관문, 경복궁 매표소의 무인 발권기예요. 입장권을 사는 순서대로 따라가 볼게요.
+          먼저 관람의 첫 관문, 경복궁 매표소의 발권기예요. 입장권을 사는 순서대로 따라가 볼게요.
         </p>
         <Pinned
           image="palace-before-full.webp"
@@ -63,8 +63,7 @@ export function Chapter1() {
                   <p>18명 중 13명이 무료 관람 대상을 제대로 가려내지 못했어요.</p>
                   <DotGrid survey="tour" total={18} on={ch1.palaceFree.count} label="18명 중 13명이 무료 관람 대상을 제대로 가려내지 못했어요." />
                   <p className="sub">
-                    3명은 입장권을 뽑을 때까지 자기가 사야 하는지 몰랐다고 답했어요. 무료 입장권을 고르면 매표소로
-                    가라는 알림 창이 떠요.
+                    무료 입장권은 발권기에서 뽑을 수 없어요. 그런데 고르고 나서야 매표소로 가라는 알림 창이 떠요.
                   </p>
                 </>
               ),
@@ -75,8 +74,8 @@ export function Chapter1() {
               children: (
                 <>
                   <SourceTag survey="tour" />
-                  <p>18명 중 7명이 글씨가 더 굵었으면 했어요.</p>
-                  <DotGrid survey="tour" total={18} on={ch1.palaceBolder.count} label="18명 중 7명이 글씨가 더 굵었으면 했어요." />
+                  <p>18명 중 7명이 글자가 더 굵었으면 했어요.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.palaceBolder.count} label="18명 중 7명이 글자가 더 굵었으면 했어요." />
                   <p className="sub">
                     더 컸으면 좋겠다는 사람도 6명이었어요. 입장권 이름과 가격, 설명이 한 줄에 작게 붙어 있어요.
                   </p>
@@ -104,10 +103,10 @@ export function Chapter1() {
               children: (
                 <>
                   <SourceTag survey="palace" />
-                  <p>요금을 확실히 이해했다고 답한 사람은 18명 중 7명이었어요.</p>
-                  <DotGrid survey="palace" total={18} on={ch1.palaceGroupSure.count} label="요금을 확실히 이해했다고 답한 사람은 18명 중 7명이었어요." />
+                  <p>입장권 요금을 확실히 이해했다고 답한 사람은 18명 중 7명이었어요.</p>
+                  <DotGrid survey="palace" total={18} on={ch1.palaceGroupSure.count} label="입장권 요금을 확실히 이해했다고 답한 사람은 18명 중 7명이었어요." />
                   <p className="sub">
-                    한 장에 3,000원인 입장권이 10명 이상이면 2,400원으로 바뀌는데, 화면에는 이 안내가 없어요.
+                    입장권은 10명부터 단체 요금으로 할인되는데, 화면에는 이 안내가 없어요.
                   </p>
                 </>
               ),
@@ -138,14 +137,14 @@ export function Chapter1() {
                   <p>휠체어 그림 버튼이 화면을 낮춰 주는 버튼이라고 맞힌 사람은 18명 중 6명이었어요.</p>
                   <DotGrid survey="tour" total={18} on={ch1.cafeWheelchair.count} label="휠체어 그림 버튼이 화면을 낮춰 주는 버튼이라고 맞힌 사람은 18명 중 6명이었어요." />
                   <p className="sub">
-                    7명은 휠체어를 탄 사람만 사용하는 버튼으로 여겼어요. 현장에서 눌러 봤을 때는 화면이 내려오지
-                    않았어요.
+                    7명은 휠체어 사용자만 사용하는 버튼으로 여겼어요. 화면이 높아 불편한 사람이라면 누구나 누를 수
+                    있는 버튼인데, 그림만 보고는 알 수 없어요. 현장에서 눌러 봤을 때는 화면이 내려오지 않았어요.
                   </p>
                 </>
               ),
             },
             {
-              title: '메뉴 카테고리',
+              title: '메뉴 분류',
               rect: [1, 6.2, 98, 10.4],
               shot: { src: 'cafe-before-menu.webp', ratio: 1286 / 720, alt: '서울역사박물관 1층 카페 키오스크의 메뉴 화면. 위쪽에 시즌&이벤트, 커피, 젤라또, 음료 등 여덟 갈래 메뉴가 있다.' },
               says: '따뜻한 거가 어느 거야?',
@@ -216,7 +215,7 @@ export function Chapter1() {
       {/* 1-4 */}
       <Scene>
         <p>두 키오스크를 사용해 본 분들에게 "얼마나 어려웠나요?"라고도 물었어요.</p>
-        <p className="keyword">어렵지 않았다고 답한 분들도, 화면 속 문구의 뜻을 물으면 많이 헤맸어요.</p>
+        <p className="keyword">쉬웠다고 답한 분들도, 화면 속 문구의 뜻을 물으면 많이 헤맸어요.</p>
         <div className="finding">
           <SourceTag survey="tour" />
           <p>발권이 쉬웠다고 답한 12명 중 11명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요.</p>
