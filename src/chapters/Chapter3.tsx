@@ -58,7 +58,7 @@ export function Chapter3() {
           steps={[
             { text: '카페 키오스크를 사용해 본 11명', groups: [{ label: '카페 키오스크', count: 11, tone: 'off' }] },
             {
-              text: '카페 키오스크를 사용해 본 11명 중 6명이 평소 쓰던 키오스크보다 쉬웠다고 답했어요. 더 어려웠다는 분은 없었어요.',
+              text: '카페 키오스크를 사용해 본 11명 중 6명이 평소 사용하던 키오스크보다 쉬웠다고 답했어요. 더 어려웠다는 분은 없었어요.',
               groups: [
                 { label: '쉬웠다', count: ch3.cafeEasier.count, tone: 'on' },
                 { label: '비슷했다', count: ch3.cafeEasier.same, tone: 'mid' },
@@ -87,10 +87,10 @@ export function Chapter3() {
             total={11}
             on={ch3.cafeLargestUsual.count}
             caption="평소 키오스크 '벤티'"
-            label="같은 11명 중 평소 쓰던 키오스크의 가장 큰 컵 '벤티'를 맞힌 사람은 5명이에요."
+            label="같은 11명 중 평소 사용하던 키오스크의 가장 큰 컵 '벤티'를 맞힌 사람은 5명이에요."
           />
           <p>가장 큰 컵을 '특대'로 바꾸자, 11명 중 7명이 가장 큰 컵을 맞혔어요.</p>
-          <p className="sub">같은 분들이 평소 쓰던 키오스크의 가장 큰 컵(벤티)을 맞힌 건 5명이었어요.</p>
+          <p className="sub">같은 분들이 평소 사용하던 키오스크의 가장 큰 컵(벤티)을 맞힌 건 5명이었어요.</p>
         </Finding>
         <Finding>
           <SourceTag survey="palace" prototype />
@@ -165,8 +165,8 @@ export function Chapter3() {
               total={18}
               on={ch3.palaceTextBefore.count}
               none={ch3.palaceTextBefore.noAnswer}
-              caption="예전 화면을 쓴 뒤"
-              label="예전 화면을 쓴 뒤에는 18명 중 13명이 글자를 더 크게 해 달라고 했어요. 1명은 답하지 않았어요."
+              caption="예전 화면을 사용한 뒤"
+              label="예전 화면을 사용한 뒤에는 18명 중 13명이 글자를 더 크게 해 달라고 했어요. 1명은 답하지 않았어요."
             />
             <div className="before-after__arrow" aria-hidden="true">
               ↓
@@ -176,12 +176,12 @@ export function Chapter3() {
               total={18}
               on={ch3.palaceTextAfter.count}
               none={ch3.palaceTextAfter.noAnswer}
-              caption="고친 화면을 쓴 뒤"
-              label="고친 화면을 쓴 뒤에는 글자가 아직 작다고 한 분이 18명 중 3명이었어요. 1명은 답하지 않았어요."
+              caption="고친 화면을 사용한 뒤"
+              label="고친 화면을 사용한 뒤에는 글자가 아직 작다고 한 분이 18명 중 3명이었어요. 1명은 답하지 않았어요."
             />
           </div>
-          <p>예전 화면을 쓴 뒤에는 18명 중 13명이 글자를 더 크게 해 달라고 했어요.</p>
-          <p>고친 화면을 쓴 뒤에는 글자가 아직 작다고 한 분이 3명이었어요.</p>
+          <p>예전 화면을 사용한 뒤에는 18명 중 13명이 글자를 더 크게 해 달라고 했어요.</p>
+          <p>고친 화면을 사용한 뒤에는 글자가 아직 작다고 한 분이 3명이었어요.</p>
           <p className="note">회색으로 칠한 사람은 답하지 않은 분이에요.</p>
         </Finding>
         <Finding>
