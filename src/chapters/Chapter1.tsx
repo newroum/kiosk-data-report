@@ -34,8 +34,8 @@ export function Chapter1() {
               children: (
                 <>
                   <SourceTag survey="tour" />
-                  <DotGrid survey="tour" total={18} on={ch1.palaceNight.count} label="18명 중 16명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요." />
                   <p>18명 중 16명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.palaceNight.count} label="18명 중 16명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요." />
                   <p className="sub">
                     밤에 오는 관람객은 미리 예매한 입장권만 뽑을 수 있고, 발권기에서 새로 살 수는 없다는 뜻이에요.
                   </p>
@@ -48,8 +48,8 @@ export function Chapter1() {
               children: (
                 <>
                   <SourceTag survey="tour" />
-                  <DotGrid survey="tour" total={18} on={ch1.palaceSteps.count} label="'01 프로그램선택 · 02 회차선택'의 뜻을 맞힌 사람은 18명 중 1명이었어요." />
                   <p>'01 프로그램선택 · 02 회차선택'의 뜻을 맞힌 사람은 18명 중 1명이었어요.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.palaceSteps.count} label="'01 프로그램선택 · 02 회차선택'의 뜻을 맞힌 사람은 18명 중 1명이었어요." />
                   <p className="sub">이 표시는 누를 필요가 없어요. 그런데 8명은 꼭 골라야 하는 단계로 여겼어요.</p>
                 </>
               ),
@@ -60,8 +60,8 @@ export function Chapter1() {
               children: (
                 <>
                   <SourceTag survey="tour" extra="관찰" />
-                  <DotGrid survey="tour" total={18} on={ch1.palaceFree.count} label="18명 중 13명이 무료 관람 대상을 제대로 가려내지 못했어요." />
                   <p>18명 중 13명이 무료 관람 대상을 제대로 가려내지 못했어요.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.palaceFree.count} label="18명 중 13명이 무료 관람 대상을 제대로 가려내지 못했어요." />
                   <p className="sub">
                     3명은 입장권을 뽑을 때까지 자기가 사야 하는지 몰랐다고 답했어요. 무료 입장권을 고르면 매표소로
                     가라는 알림 창이 떠요.
@@ -75,8 +75,8 @@ export function Chapter1() {
               children: (
                 <>
                   <SourceTag survey="tour" />
-                  <DotGrid survey="tour" total={18} on={ch1.palaceBolder.count} label="18명 중 7명이 글씨가 더 굵었으면 했어요." />
                   <p>18명 중 7명이 글씨가 더 굵었으면 했어요.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.palaceBolder.count} label="18명 중 7명이 글씨가 더 굵었으면 했어요." />
                   <p className="sub">
                     더 컸으면 좋겠다는 사람도 6명이었어요. 입장권 이름과 가격, 설명이 한 줄에 작게 붙어 있어요.
                   </p>
@@ -89,8 +89,8 @@ export function Chapter1() {
               children: (
                 <>
                   <SourceTag survey="tour" extra="관찰" />
-                  <DotGrid survey="tour" total={18} on={ch1.palaceQty.count} label="입장권 3장을 사는 네 가지 방법을 모두 찾은 사람은 18명 중 2명이었어요." />
                   <p>입장권 3장을 사는 네 가지 방법을 모두 찾은 사람은 18명 중 2명이었어요.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.palaceQty.count} label="입장권 3장을 사는 네 가지 방법을 모두 찾은 사람은 18명 중 2명이었어요." />
                   <p className="sub">
                     +5를 누른 뒤 −1을 두 번 누르는 방법은 3명만 찾았어요. '0' 버튼은 수량을 지우는 버튼인데,
                     화면에는 숫자만 적혀 있어요.
@@ -104,8 +104,8 @@ export function Chapter1() {
               children: (
                 <>
                   <SourceTag survey="palace" />
-                  <DotGrid survey="palace" total={18} on={ch1.palaceGroupSure.count} label="요금을 확실히 이해했다고 답한 사람은 18명 중 7명이었어요." />
                   <p>요금을 확실히 이해했다고 답한 사람은 18명 중 7명이었어요.</p>
+                  <DotGrid survey="palace" total={18} on={ch1.palaceGroupSure.count} label="요금을 확실히 이해했다고 답한 사람은 18명 중 7명이었어요." />
                   <p className="sub">
                     한 장에 3,000원인 입장권이 10명 이상이면 2,400원으로 바뀌는데, 화면에는 이 안내가 없어요.
                   </p>
@@ -135,8 +135,8 @@ export function Chapter1() {
               children: (
                 <>
                   <SourceTag survey="tour" extra="관찰" />
-                  <DotGrid survey="tour" total={18} on={ch1.cafeWheelchair.count} label="휠체어 그림 버튼이 화면을 낮춰 주는 버튼이라고 맞힌 사람은 18명 중 6명이었어요." />
                   <p>휠체어 그림 버튼이 화면을 낮춰 주는 버튼이라고 맞힌 사람은 18명 중 6명이었어요.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.cafeWheelchair.count} label="휠체어 그림 버튼이 화면을 낮춰 주는 버튼이라고 맞힌 사람은 18명 중 6명이었어요." />
                   <p className="sub">
                     7명은 휠체어를 탄 사람만 사용하는 버튼으로 여겼어요. 현장에서 눌러 봤을 때는 화면이 내려오지
                     않았어요.
@@ -163,8 +163,8 @@ export function Chapter1() {
               children: (
                 <>
                   <SourceTag survey="tour" />
-                  <DotGrid survey="tour" total={18} on={ch1.cafeBotong.count} label="18명 중 16명이 장바구니의 마지막 '보통'이 무슨 뜻인지 맞히지 못했어요." />
                   <p>18명 중 16명이 장바구니의 마지막 '보통'이 무슨 뜻인지 맞히지 못했어요.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.cafeBotong.count} label="18명 중 16명이 장바구니의 마지막 '보통'이 무슨 뜻인지 맞히지 못했어요." />
                   <p className="sub">
                     커피 진하기(샷 수)가 보통이라는 뜻이에요. 가운데 '변경 안함'은 디카페인으로 바꾸지 않았다는
                     뜻인데, 맞힌 사람이 없었어요.
@@ -191,8 +191,8 @@ export function Chapter1() {
               children: (
                 <>
                   <SourceTag survey="tour" />
-                  <DotGrid survey="tour" total={18} on={ch1.cafeClose.count} label="케이크를 더 담으려면 '닫기'를 눌러야 하는데, 18명 중 10명이 고르지 못했어요." />
                   <p>케이크를 더 담으려면 '닫기'를 눌러야 하는데, 18명 중 10명이 고르지 못했어요.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.cafeClose.count} label="케이크를 더 담으려면 '닫기'를 눌러야 하는데, 18명 중 10명이 고르지 못했어요." />
                   <p className="sub">그중 9명은 연필 그림 버튼을 골랐어요.</p>
                 </>
               ),
@@ -203,8 +203,8 @@ export function Chapter1() {
               children: (
                 <>
                   <SourceTag survey="tour" />
-                  <DotGrid survey="tour" total={18} on={ch1.cafeStaff.count} label="18명 중 14명이 평소 카페 키오스크를 사용하다가 직원을 부르고 싶었던 적이 있다고 답했어요." />
                   <p>18명 중 14명이 평소 카페 키오스크를 사용하다가 직원을 부르고 싶었던 적이 있다고 답했어요.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.cafeStaff.count} label="18명 중 14명이 평소 카페 키오스크를 사용하다가 직원을 부르고 싶었던 적이 있다고 답했어요." />
                   <p className="sub">꼭 있었으면 하는 기능으로도 '직원 부르는 버튼'을 가장 많이(11명) 골랐어요.</p>
                 </>
               ),
@@ -219,6 +219,7 @@ export function Chapter1() {
         <p className="keyword">어렵지 않았다고 답한 분들도, 화면 속 문구의 뜻을 물으면 많이 헤맸어요.</p>
         <div className="finding">
           <SourceTag survey="tour" />
+          <p>발권이 쉬웠다고 답한 12명 중 11명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요.</p>
           <DotGrid
             survey="tour"
             total={18}
@@ -227,10 +228,10 @@ export function Chapter1() {
             caption="쉬웠다고 답한 12명 가운데"
             label="발권이 쉬웠다고 답한 12명 중 11명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요."
           />
-          <p>발권이 쉬웠다고 답한 12명 중 11명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요.</p>
         </div>
         <div className="finding">
           <SourceTag survey="tour" />
+          <p>주문이 쉬웠다고 답한 7명 중 6명이 '보통'의 뜻을 맞히지 못했어요.</p>
           <DotGrid
             survey="tour"
             total={18}
@@ -239,7 +240,6 @@ export function Chapter1() {
             caption="쉬웠다고 답한 7명 가운데"
             label="주문이 쉬웠다고 답한 7명 중 6명이 '보통'의 뜻을 맞히지 못했어요."
           />
-          <p>주문이 쉬웠다고 답한 7명 중 6명이 '보통'의 뜻을 맞히지 못했어요.</p>
         </div>
         <Speaker kind="reader" who="시니어 인물 (고개를 갸웃하는 모습)">
           그럼 화면을 어떻게 바꾸면 될까?

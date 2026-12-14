@@ -220,13 +220,13 @@ export function Chapter2() {
             두 키오스크의 도움 버튼 줄<span className="tag__proto">시제품 화면</span>
           </p>
           <figure>
+            <figcaption>고궁: 위 '처음으로 · 직원 도움', 아래 '선명하게 · 화면 내리기 · 큰글자 · 음성안내'</figcaption>
             <img src={`${import.meta.env.BASE_URL}img/help-palace-top.webp`} alt="고궁 키오스크 위쪽의 처음으로, 직원 도움 버튼" loading="lazy" />
             <img src={`${import.meta.env.BASE_URL}img/help-palace-bottom.webp`} alt="고궁 키오스크 아래쪽의 선명하게, 화면 내리기, 큰글자, 음성안내 버튼" loading="lazy" />
-            <figcaption>고궁: 위 '처음으로 · 직원 도움', 아래 '선명하게 · 화면 내리기 · 큰글자 · 음성안내'</figcaption>
           </figure>
           <figure>
-            <img src={`${import.meta.env.BASE_URL}img/c1-after.webp`} alt="카페 키오스크 아래쪽의 큰 글씨, 고대비, 낮은 화면, 음성 안내, 직원 부르기, 처음으로 버튼" loading="lazy" />
             <figcaption>카페: 아래 '큰 글씨 · 고대비 · 낮은 화면 · 음성 안내 · 직원 부르기 · 처음으로'</figcaption>
+            <img src={`${import.meta.env.BASE_URL}img/c1-after.webp`} alt="카페 키오스크 아래쪽의 큰 글씨, 고대비, 낮은 화면, 음성 안내, 직원 부르기, 처음으로 버튼" loading="lazy" />
           </figure>
         </div>
         <FixRow swipe>

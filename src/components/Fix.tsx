@@ -9,13 +9,13 @@ function Half({ kind, side }: { kind: 'before' | 'after'; side: Side }) {
   return (
     <div className={`fix__half fix__half--${kind}`}>
       <span className="fix__label">{kind === 'before' ? '고치기 전' : '고친 뒤'}</span>
+      <p>{side.text}</p>
+      {side.small && <p className="fix__small">{side.small}</p>}
       {side.img ? (
         <img src={`${import.meta.env.BASE_URL}img/${side.img}`} alt={side.alt ?? ''} loading="lazy" />
       ) : side.slot ? (
         <div className="fix__slot">{side.slot} 들어갈 곳</div>
       ) : null}
-      <p>{side.text}</p>
-      {side.small && <p className="fix__small">{side.small}</p>}
       {side.quote && (
         <figure className="bubble bubble--observed fix__quote">
           <blockquote>{side.quote}</blockquote>
@@ -45,12 +45,12 @@ export function Fix({
         {tag}
         {prototype && <span>시제품 화면</span>}
       </header>
+      {children && <p className="fix__note">{children}</p>}
       <Half kind="before" side={before} />
       <div className="fix__arrow" aria-hidden="true">
         ↓
       </div>
       <Half kind="after" side={after} />
-      {children && <p className="fix__note">{children}</p>}
     </article>
   )
 }

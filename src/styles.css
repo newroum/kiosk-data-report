@@ -2059,7 +2059,7 @@ html[data-high-contrast] .flip__back {
   line-height: 1.6;
 }
 .journey .linked {
-  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
 }
 .scene:has(.journey) {
   padding-bottom: 0;
@@ -2339,7 +2339,7 @@ html {
 /* 0장 6번: 묶음 나누기 (12/14)
    묶음 1 = 인물 줄 + "시니어부터 시작했어요", 묶음 2 = 까닭 문장 + 연결 그림, 묶음 3 = 그래프 */
 .s6-start {
-  margin-top: 0.25rem;
+  margin: 0 0 1.25rem;
 }
 .s6-group--why {
   margin-top: 4rem;
@@ -2361,4 +2361,27 @@ html {
 }
 .bars:has(.bars__row:not(.is-strong)) .is-strong .bars__name {
   font-weight: 700;
+}
+
+/* 글이 먼저, 그림·그래프는 그 아래 (Rom 규칙 12/14) */
+.finding p + .dots,
+.pinned__step p + .dots,
+.finding p + .before-after,
+.finding p + .grid100 {
+  margin-top: 1rem;
+}
+.lineup__note {
+  margin-bottom: 0 !important;
+}
+.chapter__head .lead + * {
+  margin-top: 1.5rem;
+}
+.fix__note {
+  margin: 0.2rem 0 0.9rem;
+  padding: 0 0 0.9rem;
+  border-top: 0;
+  border-bottom: 1.5px dashed var(--ink);
+}
+.helpbars figcaption {
+  margin: 0 0 0.4rem;
 }
