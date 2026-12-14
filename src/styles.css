@@ -2284,22 +2284,17 @@ html {
   fill: var(--ink);
   transform-box: fill-box;
   transform-origin: center;
-  transform: translate(var(--dx), var(--dy)) scale(0.25);
+  transform: scale(0.2);
   opacity: 0;
   transition:
-    transform 1.7s cubic-bezier(0.45, 0, 0.25, 1) var(--d, 0ms),
-    opacity 0.6s ease var(--d, 0ms);
+    transform 1.3s cubic-bezier(0.45, 0, 0.25, 1) var(--d, 0ms),
+    opacity 0.5s ease var(--d, 0ms);
 }
-.needsmap__dot--grow {
+/* 시니어는 흘러든 이음새를 모아 천천히 부풀어 오름 */
+.needsmap__dot--senior {
   transition:
-    transform 1.4s cubic-bezier(0.45, 0, 0.25, 1) var(--d, 0ms),
-    opacity 0.6s ease var(--d, 0ms);
-}
-.needsmap__dot--first {
-  transform: scale(0.6);
-  transition:
-    transform 1.4s cubic-bezier(0.45, 0, 0.25, 1) 0ms,
-    opacity 0.9s ease 0ms;
+    transform 1.8s cubic-bezier(0.35, 0, 0.2, 1) var(--d, 0ms),
+    opacity 0.5s ease var(--d, 0ms);
 }
 .needsmap__line {
   fill: none;
@@ -2325,23 +2320,10 @@ html {
 .needsmap.is-seen .needsmap__label {
   opacity: 1;
 }
-.needsmap__note {
-  margin-top: 0.75rem;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--ink-soft);
-  text-align: center;
-  opacity: 0;
-  transition: opacity 0.9s ease var(--end, 6000ms);
-}
-.needsmap.is-seen .needsmap__note {
-  opacity: 1;
-}
 @media (prefers-reduced-motion: reduce) {
   .needsmap__dot,
   .needsmap__line,
-  .needsmap__label,
-  .needsmap__note {
+  .needsmap__label {
     transform: none;
     opacity: 1;
     stroke-dashoffset: 0;

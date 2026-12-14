@@ -4,8 +4,8 @@ import { useInView } from './useInView'
 // 0장 6번: 시니어와 다른 관람약자가 '함께 필요한 것'을 잇는 연결 그림 (Figma '안 G · 올블랙'을 옮김)
 // 큰 원은 사람, 작은 원은 함께 필요한 것.
 // 액체처럼 보이게: 원과 선을 한 묶음으로 흐리게 한 뒤 다시 또렷하게 잘라(goo 필터) 맞닿는 곳이 둥글게 녹아 붙습니다.
-// 화면에 들어오면 다른 관람약자 방울이 시니어에서 천천히 흘러나와 제자리로 가고,
-// 마지막에 함께 필요한 것이 그 사이에 생기며 양쪽을 잇습니다. 글은 방울이 자리를 잡은 뒤에 서서히 나타납니다.
+// 화면에 들어오면 다른 관람약자가 먼저 맺히고, 함께 필요한 것이 그 사이를 잇고,
+// 마지막에 모든 이음새가 가운데로 흘러들며 시니어로 모입니다. 글은 방울이 자리를 잡은 뒤에 서서히 나타납니다.
 
 type Node = { x: number; y: number; r: number; label: string[]; person?: boolean }
 
@@ -22,47 +22,44 @@ const N: Record<string, Node> = {
   low: { x: 360, y: 672, r: 58, label: ['낮은 화면'] },
 }
 
-// 나타나는 차례 (Rom 결정 12/14): 사람이 먼저, 함께 필요한 것은 마지막에.
-// 1단계: 시니어에서 다른 관람약자 방울이 흘러나와 제자리로 갑니다(아직 이어지지 않음).
-// 2단계: 함께 필요한 것이 그 사이에 하나씩 생기고, 거기서 양쪽 사람에게 이음새가 뻗어 이어집니다.
+// 나타나는 차례 (Rom 결정 12/14, 두 번째): 시니어로 모이는 연출.
+// 1단계: 다른 관람약자(어린이·시각약자·청각 장애·하반신 장애)가 제자리에 하나씩 맺힙니다.
+// 2단계: 함께 필요한 것이 그 사이에 생기며 다른 관람약자와 이어집니다.
+// 3단계: 함께 필요한 것에서 가운데로 이음새가 흘러들고, 시니어가 맺히며 모두 하나로 이어집니다.
 const PEOPLE = ['child', 'sight', 'hearing', 'wheel']
-const NEEDS: { key: string; to: string[]; thinTo?: string }[] = [
-  { key: 'big', to: ['senior', 'sight'] },
-  { key: 'easy', to: ['senior', 'child'] },
-  { key: 'low', to: ['wheel', 'child'], thinTo: 'senior' }, // 시니어와는 일부(휠체어를 쓰는 시니어): 가는 이음새
-  { key: 'voice', to: ['senior', 'sight'] },
-  { key: 'text', to: ['senior', 'hearing'] },
+const NEEDS: { key: string; to: string[]; senior: 'full' | 'thin' }[] = [
+  { key: 'big', to: ['sight'], senior: 'full' },
+  { key: 'easy', to: ['child'], senior: 'full' },
+  { key: 'low', to: ['wheel', 'child'], senior: 'thin' }, // 시니어와는 일부(휠체어를 쓰는 시니어): 가는 이음새
+  { key: 'voice', to: ['sight'], senior: 'full' },
+  { key: 'text', to: ['hearing'], senior: 'full' },
 ]
 
 // 차례 (밀리초). 천천히, 한꺼번에 많이 움직이지 않게.
-const FLOW = 1700 // 방울 하나가 흘러가는 시간
-const START1 = 700
-const GAP1 = 380
-const START2 = START1 + (PEOPLE.length - 1) * GAP1 + FLOW + 200
-const GAP2 = 420
-const GROW = 1400 // 함께 필요한 것이 생기고 이음새가 뻗는 시간
-const END = START2 + (NEEDS.length - 1) * GAP2 + GROW + 600
+const GROW = 1300 // 방울이 맺히고 이음새가 뻗는 시간
+const START1 = 500
+const GAP1 = 320
+const START2 = START1 + (PEOPLE.length - 1) * GAP1 + GROW - 200
+const GAP2 = 360
+const START3 = START2 + (NEEDS.length - 1) * GAP2 + GROW
+const SENIOR = START3 + 500 // 이음새가 가운데에 닿을 즈음 시니어가 맺힘
 
 const css = (o: Record<string, string | number>) => o as CSSProperties
 
 export function SharedNeeds() {
   const { ref, seen } = useInView<HTMLDivElement>(0.4)
 
-  // 원마다 나타나는 때와, 흘러나오는 출발점
-  const start: Record<string, number> = { senior: 0 }
-  const from: Record<string, string> = {}
-  PEOPLE.forEach((k, i) => {
-    start[k] = START1 + i * GAP1
-    from[k] = 'senior'
-  })
+  // 원마다 나타나는 때
+  const start: Record<string, number> = { senior: SENIOR }
+  PEOPLE.forEach((k, i) => (start[k] = START1 + i * GAP1))
   NEEDS.forEach((n, i) => (start[n.key] = START2 + i * GAP2))
-  const arrive = (k: string) => (k === 'senior' ? 0 : start[k] + (from[k] ? FLOW : GROW * 0.6))
+  const arrive = (k: string) => start[k] + GROW * 0.7
 
-  // 이음새는 함께 필요한 것에서 양쪽으로 뻗습니다
-  const lines = NEEDS.flatMap((n) => [
-    ...n.to.map((t) => ({ a: n.key, b: t, thin: false, at: start[n.key] + 150 })),
-    ...(n.thinTo ? [{ a: n.key, b: n.thinTo, thin: true, at: start[n.key] + 150 }] : []),
-  ])
+  // 이음새는 모두 함께 필요한 것에서 뻗습니다: 먼저 다른 관람약자 쪽으로, 마지막에 가운데(시니어) 쪽으로
+  const lines = [
+    ...NEEDS.flatMap((n) => n.to.map((t) => ({ a: n.key, b: t, thin: false, at: start[n.key] + 150 }))),
+    ...NEEDS.map((n, i) => ({ a: n.key, b: 'senior', thin: n.senior === 'thin', at: START3 + i * 80 })),
+  ]
 
   const line = ({ a: ka, b: kb, thin, at }: { a: string; b: string; thin: boolean; at: number }) => {
     const a = N[ka]
@@ -81,20 +78,14 @@ export function SharedNeeds() {
 
   const dot = (key: string) => {
     const n = N[key]
-    const src = from[key] ? N[from[key]] : n
-    const isNeed = !n.person
     return (
       <circle
         key={`c-${key}`}
-        className={`needsmap__dot ${key === 'senior' ? 'needsmap__dot--first' : ''} ${isNeed ? 'needsmap__dot--grow' : ''}`}
+        className={`needsmap__dot ${key === 'senior' ? 'needsmap__dot--senior' : ''}`}
         cx={n.x}
         cy={n.y}
         r={n.r}
-        style={css({
-          '--d': `${start[key]}ms`,
-          '--dx': `${src.x - n.x}px`,
-          '--dy': `${src.y - n.y}px`,
-        })}
+        style={css({ '--d': `${start[key]}ms` })}
       />
     )
   }
@@ -108,7 +99,7 @@ export function SharedNeeds() {
       <text
         key={`t-${key}`}
         className="needsmap__label"
-        style={css({ '--d': `${arrive(key) + (key === 'senior' ? 500 : n.person ? -150 : 300)}ms` })}
+        style={css({ '--d': `${arrive(key) + (key === 'senior' ? 400 : 0)}ms` })}
         fontSize={size}
         fontWeight={key === 'senior' ? 700 : n.person ? 600 : 500}
         textAnchor="middle"
@@ -124,7 +115,7 @@ export function SharedNeeds() {
   }
 
   return (
-    <figure ref={ref} className={`needsmap ${seen ? 'is-seen' : ''}`} style={css({ '--end': `${END}ms` })}>
+    <figure ref={ref} className={`needsmap ${seen ? 'is-seen' : ''}`}>
       <svg viewBox="0 0 720 760" role="img" aria-labelledby="needsmap-title">
         <title id="needsmap-title">
           시니어와 다른 관람약자가 함께 필요한 것. 큰 글씨와 음성 안내는 시각약자와, 글로 보는 안내는 청각 장애와,
@@ -145,9 +136,6 @@ export function SharedNeeds() {
           {Object.keys(N).map(label)}
         </g>
       </svg>
-      <figcaption className="needsmap__note">
-        큰 원은 사람, 작은 원은 함께 필요한 것이에요. 가는 이음새는 일부(휠체어를 쓰는 시니어)예요.
-      </figcaption>
     </figure>
   )
 }
