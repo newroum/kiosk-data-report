@@ -23,7 +23,7 @@ const RECOMMENDATIONS: Recommendation[] = [
     num: 1,
     title: '쉬운 우리말로',
     drawing: '어려운 말이 쉬운 말로 바뀌는 모습',
-    text: '꼭 알아야 할 조건은 괄호나 작은 글씨에 숨기지 말고, 문장으로 풀어 써야 해요. 고른 내용도 읽자마자 뜻을 알 수 있는 말이면 좋아요.',
+    text: '꼭 알아야 할 조건은 괄호나 작은 글자에 숨기지 말고, 문장으로 풀어 써야 해요. 고른 내용도 읽자마자 뜻을 알 수 있는 말이면 좋아요.',
     questions: [
       '괄호 속에 꼭 알아야 할 조건이 숨어 있지 않나요?',
       '장바구니만 보고 무엇을 골랐는지 알 수 있나요?',
@@ -32,7 +32,7 @@ const RECOMMENDATIONS: Recommendation[] = [
     evidence: [
       { label: '1장 고궁 ①', href: '#ch1-palace' },
       { label: '1장 카페 ③', href: '#ch1-cafe' },
-      { label: '3-2', href: '#s3-2' },
+      { label: '3장 방법 1', href: '#s3-2' },
       NIA,
     ],
   },
@@ -49,7 +49,7 @@ const RECOMMENDATIONS: Recommendation[] = [
     evidence: [
       { label: '1장 카페 ①④⑤', href: '#ch1-cafe' },
       { label: '1장 고궁 ②⑤', href: '#ch1-palace' },
-      { label: '3-3', href: '#s3-3' },
+      { label: '3장 방법 2', href: '#s3-3' },
       NIA,
     ],
   },
@@ -66,7 +66,7 @@ const RECOMMENDATIONS: Recommendation[] = [
     evidence: [
       { label: '1장 고궁 ③⑥', href: '#ch1-palace' },
       { label: '1장 카페 ③', href: '#ch1-cafe' },
-      { label: '3-4', href: '#s3-4' },
+      { label: '3장 방법 3', href: '#s3-4' },
     ],
   },
   {
@@ -82,7 +82,7 @@ const RECOMMENDATIONS: Recommendation[] = [
     evidence: [
       { label: '1장 고궁 ④', href: '#ch1-palace' },
       { label: '1장 카페 ⑥', href: '#ch1-cafe' },
-      { label: '3-5', href: '#s3-5' },
+      { label: '3장 방법 4', href: '#s3-5' },
       NIA,
     ],
   },
@@ -100,7 +100,7 @@ export function Chapter4() {
           다른 키오스크도 이렇게 바뀔 수 있을까?
         </Speaker>
         <p className="lead">
-          앞서 시니어가 직접 사용해 보고, 고친 화면으로 다시 확인하며 알게 된 것을 네 가지 권고로 묶었어요.
+          앞서 시니어 참여자들이 고치기 전 화면과 고친 화면을 사용해 보며 알게 된 것을 네 가지 권고로 묶었어요.
           권고마다 붙인 질문으로, 다른 키오스크도 바로 점검해 볼 수 있어요.
         </p>
         <p className="footnote">
@@ -140,9 +140,7 @@ export function Chapter4() {
         <ol className="rec-summary" aria-label="네 가지 권고">
           {RECOMMENDATIONS.map((r) => (
             <li key={r.num}>
-              <span className="rec-summary__num" aria-hidden="true">
-                {'①②③④'[r.num - 1]}
-              </span>
+              <span className="rec-summary__num">권고 {r.num}</span>
               {r.title}
             </li>
           ))}
