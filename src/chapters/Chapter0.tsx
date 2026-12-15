@@ -36,9 +36,9 @@ const termDefs = [
 ]
 
 const siteGroups: { title: string; ids: string[] }[] = [
-  { title: '도움 기능이 하나도 없던 곳', ids: ['palace', 'hangaram', 'wolji', 'gogung', 'hillmadang'] },
-  { title: '있어도 사용하기 어려웠던 곳', ids: ['pascucci', 'gongye', 'minsok'] },
-  { title: '잘 갖춘 곳', ids: ['sejong', 'dojaMuseum', 'cheonmachong', 'mmca'] },
+  { title: '도움 기능이 하나도 없던 키오스크', ids: ['palace', 'hangaram', 'wolji', 'gogung', 'hillmadang'] },
+  { title: '있어도 사용하기 어려웠던 키오스크', ids: ['pascucci', 'gongye', 'minsok'] },
+  { title: '잘 갖춘 키오스크', ids: ['sejong', 'dojaMuseum', 'cheonmachong', 'mmca'] },
 ]
 
 function SiteGroup({ title, ids }: { title: string; ids: string[] }) {
@@ -47,7 +47,7 @@ function SiteGroup({ title, ids }: { title: string; ids: string[] }) {
   return (
     <section className="sitegroup">
       <h4>
-        <b>{ids.length}</b>곳 <span>{title}</span>
+        <b>{ids.length}</b>대 <span>{title}</span>
       </h4>
       <div className="sitechips">
         {ids.map((id) => (
