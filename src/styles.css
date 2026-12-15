@@ -2191,8 +2191,17 @@ html[data-high-contrast] .evidence__chip:focus-visible {
   font-weight: 800;
   line-height: 1.4;
 }
+.rec-summary li {
+  align-items: center;
+}
 .rec-summary__num {
   flex: none;
+  padding: 0.05rem 0.7rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--card);
 }
 html {
   scroll-behavior: smooth;
