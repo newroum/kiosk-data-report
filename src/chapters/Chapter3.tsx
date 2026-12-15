@@ -23,7 +23,7 @@ export function Chapter3() {
       </ChapterBand>
       <div className="chapter__head">
         <p className="lead">
-          고친 화면을 다시 사용해 보게 했어요. 고궁 키오스크는 예전 화면과 고친 화면을 모두 사용해 본 18명이, 카페
+          시니어 참여자들이 고친 화면을 직접 사용해 봤어요. 고궁 키오스크는 고치기 전 화면과 고친 화면을 모두 사용해 본 18명이, 카페
           키오스크는 고친 화면을 사용해 본 11명이 답했어요. 카페 11명은 1장의 18명과 다른 분들이에요.
         </p>
         <IllustrationSlot>고친 화면을 다시 사용해 보는 사람들</IllustrationSlot>
@@ -43,7 +43,7 @@ export function Chapter3() {
               ],
             },
             {
-              text: "가장 좋아진 점으로는 '화면 구성이 더 명확해졌다'를 가장 많이(13명) 골랐어요.",
+              text: "좋아진 점으로는 '화면 구성이 더 명확해졌다'를 가장 많이(18명 중 13명) 골랐어요.",
               groups: [
                 { label: '화면 구성이 더 명확해졌다', count: ch3.palaceClearerLayout.count, tone: 'on' },
                 { label: '고르지 않음', count: 18 - ch3.palaceClearerLayout.count, tone: 'off' },
@@ -79,8 +79,8 @@ export function Chapter3() {
             survey="cafe"
             total={11}
             on={ch3.cafeLargestToday.count}
-            caption="오늘 화면 '특대'"
-            label="오늘 화면에서 가장 큰 컵 '특대'를 맞힌 사람은 11명 중 7명이에요."
+            caption="고친 화면 '특대'"
+            label="고친 화면에서 가장 큰 컵 '특대'를 맞힌 사람은 11명 중 7명이에요."
           />
           <DotGrid
             survey="cafe"
@@ -118,7 +118,7 @@ export function Chapter3() {
             label="케이크를 더 담으려는 상황에서 11명 중 7명이 '메뉴 더 고르기' 버튼을 골랐어요."
           />
           <p className="sub">
-            휠체어 그림 대신 이름을 붙인 '낮은 화면' 버튼도 7명이 무슨 일을 하는 버튼인지 맞혔어요.
+            휠체어 그림 대신 이름을 붙인 '낮은 화면' 버튼도 11명 중 7명이 무슨 일을 하는 버튼인지 맞혔어요.
           </p>
         </Finding>
       </Scene>
@@ -138,7 +138,7 @@ export function Chapter3() {
             on={ch3.palaceGroupFrom10.count}
             label="고궁 키오스크 18명 중 17명이 단체 요금은 10명부터라는 걸 맞혔어요."
           />
-          <p className="sub">화면에 적힌 단체 요금(1인 2,300원)을 맞힌 분은 12명이었어요.</p>
+          <p className="sub">화면에 적힌 단체 요금이 얼마인지 맞힌 사람은 18명 중 12명이었어요.</p>
         </Finding>
         <Finding>
           <SourceTag survey="cafe" />
@@ -158,16 +158,16 @@ export function Chapter3() {
         <MethodHead num={4} title="막히면 바로 도움 기능을" drawing="도움 버튼을 누르는 손" />
         <Finding>
           <SourceTag survey="palace" prototype />
-          <p>예전 화면을 사용한 뒤에는 18명 중 13명이 글자를 더 크게 해 달라고 했어요.</p>
-          <p>고친 화면을 사용한 뒤에는 글자가 아직 작다고 한 분이 3명이었어요.</p>
+          <p>고치기 전 화면을 사용한 뒤에는 18명 중 13명이 글자를 더 크게 해 달라고 했어요.</p>
+          <p>고친 화면을 사용한 뒤에는 글자가 아직 작다고 한 사람이 18명 중 3명이었어요.</p>
           <div className="before-after">
             <DotGrid
               survey="palace"
               total={18}
               on={ch3.palaceTextBefore.count}
               none={ch3.palaceTextBefore.noAnswer}
-              caption="예전 화면을 사용한 뒤"
-              label="예전 화면을 사용한 뒤에는 18명 중 13명이 글자를 더 크게 해 달라고 했어요. 1명은 답하지 않았어요."
+              caption="고치기 전 화면을 사용한 뒤"
+              label="고치기 전 화면을 사용한 뒤에는 18명 중 13명이 글자를 더 크게 해 달라고 했어요. 1명은 답하지 않았어요."
             />
             <div className="before-after__arrow" aria-hidden="true">
               ↓
@@ -178,7 +178,7 @@ export function Chapter3() {
               on={ch3.palaceTextAfter.count}
               none={ch3.palaceTextAfter.noAnswer}
               caption="고친 화면을 사용한 뒤"
-              label="고친 화면을 사용한 뒤에는 글자가 아직 작다고 한 분이 18명 중 3명이었어요. 1명은 답하지 않았어요."
+              label="고친 화면을 사용한 뒤에는 글자가 아직 작다고 한 사람이 18명 중 3명이었어요. 1명은 답하지 않았어요."
             />
           </div>
           <p className="note">회색으로 칠한 사람은 답하지 않은 분이에요.</p>
