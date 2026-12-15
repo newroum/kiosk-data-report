@@ -36,9 +36,9 @@ const termDefs = [
 ]
 
 const siteGroups: { title: string; ids: string[] }[] = [
-  { title: '도움 기능이 하나도 없던 곳', ids: ['palace', 'hangaram', 'wolji', 'gogung', 'hillmadang'] },
-  { title: '있어도 사용하기 어려웠던 곳', ids: ['pascucci', 'gongye', 'minsok'] },
-  { title: '잘 갖춘 곳', ids: ['sejong', 'dojaMuseum', 'cheonmachong', 'mmca'] },
+  { title: '도움 기능이 하나도 없던 키오스크', ids: ['palace', 'hangaram', 'wolji', 'gogung', 'hillmadang'] },
+  { title: '있어도 사용하기 어려웠던 키오스크', ids: ['pascucci', 'gongye', 'minsok'] },
+  { title: '잘 갖춘 키오스크', ids: ['sejong', 'dojaMuseum', 'cheonmachong', 'mmca'] },
 ]
 
 function SiteGroup({ title, ids }: { title: string; ids: string[] }) {
@@ -47,7 +47,7 @@ function SiteGroup({ title, ids }: { title: string; ids: string[] }) {
   return (
     <section className="sitegroup">
       <h4>
-        <b>{ids.length}</b>곳 <span>{title}</span>
+        <b>{ids.length}</b>대 <span>{title}</span>
       </h4>
       <div className="sitechips">
         {ids.map((id) => (
@@ -195,7 +195,28 @@ export function Chapter0() {
         </div>
       </Scene>
 
-      {/* 6. 그중 중장년부터 */}
+      {/* 6. 직접 다녀 봤어요 (12/15 Rom: 6·7번 순서 바꿈 — 1장 첫 문장 '숫자로 본 불편함'이 통계 바로 뒤에 오도록) */}
+      <Scene>
+        <h3 className="ask">공공 문화공간에서 만나는 키오스크, 관람약자도 사용하기 편할까요?</h3>
+        <p className="ask__sub">
+          박물관부터 고궁까지 <strong>11곳</strong>을 돌며 키오스크 <strong>12대</strong>를 직접 사용해 봤어요.
+        </p>
+        <p className="sitehint">곳 이름을 누르면 그곳에서 관찰한 내용을 볼 수 있어요.</p>
+
+        <div className="sitegroups">
+          {siteGroups.map((g) => (
+            <SiteGroup key={g.title} {...g} />
+          ))}
+        </div>
+
+        <p className="bridge">같은 문화공간인데도 곳마다 제각각이었어요.</p>
+        <p className="closing">
+          관람을 시작하며 만나는 입장권 발권 키오스크, 그리고 관람을 마치고 이야기 나누며 쉬어 가는 카페
+          키오스크, 이렇게 두 가지를 골랐어요.
+        </p>
+      </Scene>
+
+      {/* 7. 그중 시니어부터 */}
       <Scene>
         <div className="s6-group">
         <p className="s6-start">저희는 55세 이상 시니어부터 시작했어요.</p>
@@ -234,27 +255,6 @@ export function Chapter0() {
           <p className="note">서울시민 5,500명, 2025년 · 출처: 서울AI재단, 2025년 서울시민 디지털역량 실태조사</p>
         </div>
 
-      </Scene>
-
-      {/* 7. 직접 다녀 봤어요 */}
-      <Scene>
-        <h3 className="ask">공공 문화공간에서 만나는 키오스크, 관람약자도 사용하기 편할까요?</h3>
-        <p className="ask__sub">
-          박물관부터 고궁까지 <strong>12곳</strong>을 돌며 키오스크 <strong>14대</strong>를 직접 사용해 봤어요.
-        </p>
-        <p className="sitehint">곳 이름을 누르면 그곳에서 관찰한 내용을 볼 수 있어요.</p>
-
-        <div className="sitegroups">
-          {siteGroups.map((g) => (
-            <SiteGroup key={g.title} {...g} />
-          ))}
-        </div>
-
-        <p className="bridge">같은 문화공간인데도 곳마다 제각각이었어요.</p>
-        <p className="closing">
-          관람을 시작하며 만나는 입장권 발권 키오스크, 그리고 관람을 마치고 이야기 나누며 쉬어 가는 카페
-          키오스크, 이렇게 두 가지를 골랐어요.
-        </p>
       </Scene>
     </article>
   )
