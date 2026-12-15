@@ -117,7 +117,7 @@ export function Chapter0() {
       {/* 3. 관람약자라는 말: 한 화면에 한 가지씩 */}
       <section className="beats">
         <Reveal className="beat">
-          <p>디지털 기기를 사용하기 어려운 분들을 부르는 말은 이미 여럿 있어요.</p>
+          <p>불편을 겪는 분들을 부르는 말은 이미 여럿 있어요.</p>
           <ul className="hashtags" aria-label="이미 있는 말들">
             <li>#교통약자</li>
             <li>#이동약자</li>
@@ -140,7 +140,7 @@ export function Chapter0() {
           </dl>
         </Reveal>
         <Reveal className="beat beat--pair">
-          <p>그런데 이 말들로는 전시를 보러 온 사람이 겪는 어려움이 드러나지 않았어요.</p>
+          <p>그런데 이 말들에는 문화예술 공간에서 관람할 때 겪는 어려움이 담기지 않았어요.</p>
           <p className="keyword keyword--big">
             그래서 저희는 <strong>'관람약자'</strong>라는 말을 만들었어요.
           </p>
@@ -171,7 +171,7 @@ export function Chapter0() {
 
       {/* 5. 현장은 그대로 */}
       <Scene>
-        <p className="linked">이분들을 위한 연구도 나오고, 의무 규정도 생겼어요.</p>
+        <p className="linked">그사이 키오스크 의무 규정이 하나씩 생겼어요.</p>
         <Timeline
           items={[
             { when: '2025년 3월', what: '키오스크 운영자 편의 제공 의무' },
@@ -209,7 +209,10 @@ export function Chapter0() {
           ))}
         </div>
 
-        <p className="bridge">같은 문화공간인데도 곳마다 제각각이었어요.</p>
+        <p className="bridge">
+          같은 문화공간인데도 사정은 제각각이었어요. 도움 기능이 아예 없는 곳도, 있는데 작동하지 않는 곳도
+          있었어요.
+        </p>
         <p className="closing">
           관람을 시작하며 만나는 입장권 발권 키오스크, 그리고 관람을 마치고 이야기 나누며 쉬어 가는 카페
           키오스크, 이렇게 두 가지를 골랐어요.
@@ -232,7 +235,7 @@ export function Chapter0() {
 
         <div className="s6-group s6-group--why">
           <p>
-            이분들의 불편에는 다른 관람약자의 불편이 겹쳐 있거든요. 먼저 고쳐 본 사례를 바탕으로 다른 관람약자까지 넓혀
+            이분들에게 필요한 것은 다른 관람약자에게도 필요하거든요. 먼저 고쳐 본 사례를 바탕으로 다른 관람약자까지 넓혀
             가려 해요.
           </p>
           <SharedNeeds />
