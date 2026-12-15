@@ -161,27 +161,22 @@ export function Chapter3() {
           <SourceTag survey="palace" prototype />
           <p>고치기 전 화면을 사용한 뒤에는 18명 중 13명이 보완할 점으로 '전체 글자 크기 확대'를 골랐어요.</p>
           <p>고친 화면을 사용한 뒤 '아직도 글자 크기가 작음'을 고른 사람은 18명 중 3명이었어요.</p>
-          <div className="before-after">
-            <DotGrid
-              survey="palace"
-              total={18}
-              on={ch3.palaceTextBefore.count}
-              none={ch3.palaceTextBefore.noAnswer}
-              caption="고치기 전 화면을 사용한 뒤"
-              label="고치기 전 화면을 사용한 뒤에는 18명 중 13명이 보완할 점으로 '전체 글자 크기 확대'를 골랐어요. 1명은 답하지 않았어요."
-            />
-            <div className="before-after__arrow" aria-hidden="true">
-              ↓
-            </div>
-            <DotGrid
-              survey="palace"
-              total={18}
-              on={ch3.palaceTextAfter.count}
-              none={ch3.palaceTextAfter.noAnswer}
-              caption="고친 화면을 사용한 뒤"
-              label="고친 화면을 사용한 뒤 '아직도 글자 크기가 작음'을 고른 사람은 18명 중 3명이었어요. 1명은 답하지 않았어요."
-            />
-          </div>
+          <DotGrid
+            survey="palace"
+            total={18}
+            on={ch3.palaceTextBefore.count}
+            none={ch3.palaceTextBefore.noAnswer}
+            caption="고치기 전 화면을 사용한 뒤"
+            label="고치기 전 화면을 사용한 뒤에는 18명 중 13명이 보완할 점으로 '전체 글자 크기 확대'를 골랐어요. 1명은 답하지 않았어요."
+          />
+          <DotGrid
+            survey="palace"
+            total={18}
+            on={ch3.palaceTextAfter.count}
+            none={ch3.palaceTextAfter.noAnswer}
+            caption="고친 화면을 사용한 뒤"
+            label="고친 화면을 사용한 뒤 '아직도 글자 크기가 작음'을 고른 사람은 18명 중 3명이었어요. 1명은 답하지 않았어요."
+          />
           <p className="note">회색으로 칠한 사람은 답하지 않은 분이에요.</p>
         </Finding>
         <Finding>
