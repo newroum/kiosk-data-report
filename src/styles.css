@@ -2418,3 +2418,30 @@ html {
 .helpbars figcaption {
   margin: 0 0 0.4rem;
 }
+
+/* 결말 '남은 숙제' (12/15) */
+.hw {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: var(--line);
+}
+.hw .tag {
+  margin-bottom: 0.75rem;
+}
+.hw__title {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.15rem, 4.4vw, 1.4rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+.hw p {
+  margin: 0 0 0.75rem;
+  line-height: 1.75;
+}
+.hw p.sub {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.hw .dots {
+  margin: 1rem 0 0.75rem;
+}
