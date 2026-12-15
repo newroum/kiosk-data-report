@@ -12,7 +12,7 @@ const CHIPS: { name: string; where: '고궁' | '카페'; basket: number }[] = [
   { name: '수량 버튼', where: '고궁', basket: 1 },
   { name: '단체 요금', where: '고궁', basket: 2 },
   { name: '휠체어 버튼', where: '카페', basket: 1 },
-  { name: '메뉴 카테고리', where: '카페', basket: 2 },
+  { name: '메뉴 분류', where: '카페', basket: 2 },
   { name: '옵션 단어', where: '카페', basket: 0 },
   { name: '옵션 버튼 찾기', where: '카페', basket: 1 },
   { name: '닫기 버튼', where: '카페', basket: 1 },
@@ -187,7 +187,7 @@ export function Chapter2() {
             요금이 바뀌는 순간에, 바꿀지 물어봐요.
           </Fix>
           <Fix
-            tag="1장 카페 ② 메뉴 카테고리"
+            tag="1장 카페 ② 메뉴 분류"
             before={{ text: '여덟 갈래 메뉴, 따뜻한 음료와 차가운 음료 구분 없음', img: 'c2-before.webp', alt: '고치기 전 카페 키오스크의 메뉴 갈래. 시즌&이벤트, 커피, 젤라또, 음료, 케이크, 푸드, 베이커리, 디저트&선물세트 여덟 개다.' }}
             after={{
               text: "'전체 · 따뜻한 음료 · 차가운 음료 · 디저트'",
