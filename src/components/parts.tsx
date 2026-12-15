@@ -93,9 +93,11 @@ export function ChapterBand({ num, title, children }: { num: string; title: stri
   return (
     <header className="band">
       <div className="band__inner">
-        <span className="band__num" aria-hidden="true">
-          #{num}
-        </span>
+        {num && (
+          <span className="band__num" aria-hidden="true">
+            #{num}
+          </span>
+        )}
         {children}
         <h2>{title}</h2>
       </div>

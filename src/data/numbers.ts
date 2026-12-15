@@ -68,3 +68,15 @@ export const ch1 = {
   easyButMissedPalace: { count: 11, of: 12, total: 18 }, // 발권이 쉬웠다고 답한 12명 중
   easyButMissedCafe: { count: 6, of: 7, total: 18 }, // 주문이 쉬웠다고 답한 7명 중
 } as const
+
+// 결말 '남은 숙제' — 확인한 날: 2026-12-15 (원자료로 다시 셈)
+export const ending = {
+  // 결말-2 기관이 운영으로 풀어야 할 일
+  tourCardOnly: { count: 7, total: 18 }, // 함께투어 고궁 Q2 '결제를 카드로만 할 수 있었다'(여럿 고름). 그중 3명은 기타 칸에 현금을 받아 달라고 씀
+  tourCashWrote: { count: 3 },
+  palaceReceipt: { count: 11, none: 1, total: 18 }, // 고궁 전·후 설문 후Q8 '영수증 발권 기능'. 동작구 9 + 온라인 2, 무응답 1(동작구 응답자 3)
+  cafeStaffComes: { count: 6, voice: 5, total: 11 }, // 카페 Q25 '직원이 이 자리로 온다' 6, '기계에서 직원 목소리가 나온다' 5
+  // 결말-3 실제 기기에서 다시 확인해야 할 일
+  cafeTextSeen: { count: 4, notSeen: 3, total: 11 }, // 카페 Q28 '잘 보였다' 4, 보통 4, '잘 안 보였다' 2 + '전혀 안 보였다' 1
+  cafeTimerRushed: { count: 6, total: 11 }, // 카페 Q21 시간 알림 창 사진을 보고 '재촉받는 느낌이 들어 초조하다'
+} as const
