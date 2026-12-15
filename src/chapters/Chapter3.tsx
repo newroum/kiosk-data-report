@@ -124,7 +124,7 @@ export function Chapter3() {
       </Scene>
 
       {/* 3-4 */}
-      <Scene id="s3-4" aside={<ScreenThumb src="palace-after-group.webp" alt="고궁 키오스크 시제품의 수량 선택 화면. 단체 관람표 10명, 인당 2,300원으로 적혀 있다." />}>
+      <Scene id="s3-4" aside={<ScreenThumb src="palace-after-group.webp" alt="고궁 키오스크 시제품의 수량 선택 화면. 10명을 고르자 단체 관람표로 바뀐 화면이다." />}>
         <MethodHead num={3} title="알아야 할 것은 먼저, 고를 것은 하나씩" drawing="하나씩 차례로 놓인 선택지" />
         <Finding>
           <SourceTag survey="palace" prototype />
