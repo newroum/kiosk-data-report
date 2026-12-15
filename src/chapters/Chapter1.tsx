@@ -5,7 +5,7 @@ import { ch1 } from '../data/numbers'
 
 // 1장. 시니어 사용자 문제 발견
 // 문장은 구성안 문서의 '장면별 전문'에서 확정된 것만 옮깁니다. 여기서 고쳐 쓰지 않습니다.
-// 기관 이름 대신 '고궁 발권기', '카페 키오스크'라고 씁니다(Rom 결정 12/15).
+// 기관 이름 대신 씁니다: 함께투어 소개 문장만 '고궁 발권기와 박물관 카페 키오스크', 나머지는 '고궁 키오스크', '카페 키오스크'(Rom 결정 12/15).
 export function Chapter1() {
   return (
     <article className="chapter" id="ch1">
@@ -16,17 +16,17 @@ export function Chapter1() {
       <Scene>
         <p className="keyword">숫자로 본 불편함. 실제로도 그럴까요?</p>
         <p>50~70대 18명과 함께 고궁 발권기와 박물관 카페 키오스크를 직접 사용해 봤어요.</p>
-        <img className="scene-photo" src={`${import.meta.env.BASE_URL}img/field-palace-kiosk.webp`} alt="고궁 매표소의 발권기. 입장권 수량을 고르는 화면이 켜져 있고, 옆에 한복 무료 입장 안내문이 붙어 있다." loading="lazy" />
+        <img className="scene-photo" src={`${import.meta.env.BASE_URL}img/field-palace-kiosk.webp`} alt="고궁 키오스크. 입장권 수량을 고르는 화면이 켜져 있고, 옆에 한복 무료 입장 안내문이 붙어 있다." loading="lazy" />
       </Scene>
 
       {/* 1-2 */}
       <Scene id="ch1-palace">
         <p className="scene-lead">
-          먼저 관람의 첫 관문, 고궁 발권기예요. 입장권을 사는 순서대로 따라가 볼게요.
+          먼저 관람의 첫 관문, 고궁 키오스크예요. 입장권을 사는 순서대로 따라가 볼게요.
         </p>
         <Pinned
           image="palace-before-full.webp"
-          alt="고궁 발권기의 관람권 선택 화면을 다시 만든 그림. 위쪽에 결제 안내문이 있고, 가운데에 단계 표시와 입장권 종류별 수량 버튼이 있다."
+          alt="고궁 키오스크의 관람권 선택 화면을 다시 만든 그림. 위쪽에 결제 안내문이 있고, 가운데에 단계 표시와 입장권 종류별 수량 버튼이 있다."
           problems={[
             {
               title: '야간관람 안내',
