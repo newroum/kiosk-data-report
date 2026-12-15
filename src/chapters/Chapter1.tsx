@@ -5,7 +5,7 @@ import { ch1 } from '../data/numbers'
 
 // 1장. 시니어 사용자 문제 발견
 // 문장은 구성안 문서의 '장면별 전문'에서 확정된 것만 옮깁니다. 여기서 고쳐 쓰지 않습니다.
-// 기관 이름 대신 '고궁 발권기', '박물관 카페 키오스크'라고 씁니다(Rom 결정 12/15).
+// 기관 이름 대신 '고궁 발권기', '카페 키오스크'라고 씁니다(Rom 결정 12/15).
 export function Chapter1() {
   return (
     <article className="chapter" id="ch1">
@@ -121,16 +121,16 @@ export function Chapter1() {
           커피 한 잔 시키는 건 좀 쉽겠지?
         </Speaker>
         <p className="scene-lead">
-          이번에는 관람을 마치고 쉬어 가는 곳, 박물관 카페 키오스크예요. 음료를 고르고 케이크를 더
+          이번에는 관람을 마치고 쉬어 가는 곳, 카페 키오스크예요. 음료를 고르고 케이크를 더
           담는 순서로 따라가 볼게요.
         </p>
         <Pinned
-          alt="박물관 카페 키오스크의 고치기 전 화면"
+          alt="카페 키오스크의 고치기 전 화면"
           problems={[
             {
               title: '휠체어 버튼',
               rect: [57, 66, 15, 30],
-              shot: { src: 'cafe-before-help.webp', ratio: 348 / 720, alt: '박물관 카페 키오스크 첫 화면 구석의 도움 버튼 세 개. 고대비, 휠체어, 돋보기 그림만 있다.' },
+              shot: { src: 'cafe-before-help.webp', ratio: 348 / 720, alt: '카페 키오스크 첫 화면 구석의 도움 버튼 세 개. 고대비, 휠체어, 돋보기 그림만 있다.' },
               children: (
                 <>
                   <SourceTag survey="tour" extra="관찰" />
@@ -146,7 +146,7 @@ export function Chapter1() {
             {
               title: '메뉴 분류',
               rect: [1, 6.2, 98, 10.4],
-              shot: { src: 'cafe-before-menu.webp', ratio: 1286 / 720, alt: '박물관 카페 키오스크의 메뉴 화면. 위쪽에 시즌&이벤트, 커피, 젤라또, 음료 등 여덟 갈래 메뉴가 있다.' },
+              shot: { src: 'cafe-before-menu.webp', ratio: 1286 / 720, alt: '카페 키오스크의 메뉴 화면. 위쪽에 시즌&이벤트, 커피, 젤라또, 음료 등 여덟 갈래 메뉴가 있다.' },
               says: '따뜻한 거가 어느 거야?',
               children: (
                 <>
@@ -158,7 +158,7 @@ export function Chapter1() {
             {
               title: '옵션 단어',
               rect: [17, 18.5, 28, 11],
-              shot: { src: 'cafe-before-option.webp', ratio: 393 / 720, alt: "박물관 카페 키오스크 장바구니의 한 줄. 아이스 아메리카노 아래에 '얼음 보통,변경안함,보통'이라고 적혀 있다." },
+              shot: { src: 'cafe-before-option.webp', ratio: 393 / 720, alt: "카페 키오스크 장바구니의 한 줄. 아이스 아메리카노 아래에 '얼음 보통,변경안함,보통'이라고 적혀 있다." },
               children: (
                 <>
                   <SourceTag survey="tour" />
@@ -174,7 +174,7 @@ export function Chapter1() {
             {
               title: '옵션 버튼 찾기',
               rect: [84, 13.2, 8, 4.2],
-              shot: { src: 'cafe-before-cart.webp', ratio: 1286 / 720, alt: '박물관 카페 키오스크의 장바구니 화면. 아메리카노 줄 끝에 연필 그림과 X 버튼이 있고, 아래에 닫기 버튼과 결제하기 버튼이 있다.' },
+              shot: { src: 'cafe-before-cart.webp', ratio: 1286 / 720, alt: '카페 키오스크의 장바구니 화면. 아메리카노 줄 끝에 연필 그림과 X 버튼이 있고, 아래에 닫기 버튼과 결제하기 버튼이 있다.' },
               says: '옵션 변경 어떻게 해야 돼요?',
               children: (
                 <>
@@ -186,7 +186,7 @@ export function Chapter1() {
             {
               title: '닫기 버튼',
               rect: [1, 68.9, 26, 6],
-              shot: { src: 'cafe-before-cart.webp', ratio: 1286 / 720, alt: '박물관 카페 키오스크의 장바구니 화면. 아메리카노 줄 끝에 연필 그림과 X 버튼이 있고, 아래에 닫기 버튼과 결제하기 버튼이 있다.' },
+              shot: { src: 'cafe-before-cart.webp', ratio: 1286 / 720, alt: '카페 키오스크의 장바구니 화면. 아메리카노 줄 끝에 연필 그림과 X 버튼이 있고, 아래에 닫기 버튼과 결제하기 버튼이 있다.' },
               children: (
                 <>
                   <SourceTag survey="tour" />
@@ -198,7 +198,7 @@ export function Chapter1() {
             },
             {
               title: '직원 부르기',
-              shot: { src: 'cafe-before-help.webp', ratio: 348 / 720, alt: '박물관 카페 키오스크의 도움 버튼 세 개. 고대비, 휠체어, 돋보기뿐이고 직원을 부르는 버튼은 없다.' },
+              shot: { src: 'cafe-before-help.webp', ratio: 348 / 720, alt: '카페 키오스크의 도움 버튼 세 개. 고대비, 휠체어, 돋보기뿐이고 직원을 부르는 버튼은 없다.' },
               children: (
                 <>
                   <SourceTag survey="tour" />
