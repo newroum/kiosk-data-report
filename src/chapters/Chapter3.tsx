@@ -159,15 +159,17 @@ export function Chapter3() {
         <MethodHead num={4} title="막히면 바로 도움 기능을" drawing="도움 버튼을 누르는 손" />
         <Finding>
           <SourceTag survey="palace" prototype />
-          <p>고치기 전 화면을 사용한 뒤에는 18명 중 13명이 보완할 점으로 '전체 글자 크기 확대'를 골랐어요.</p>
-          <p>고친 화면을 사용한 뒤 '아직도 글자 크기가 작음'을 고른 사람은 18명 중 3명이었어요.</p>
+          <p>
+            고치기 전에는 18명 중 13명이 글자를 키워 달라고 했어요. 글자를 키우고 '큰글자' 버튼을 단 뒤에는, 아직 글자가
+            작다고 답한 사람이 18명 중 3명이었어요.
+          </p>
           <DotGrid
             survey="palace"
             total={18}
             on={ch3.palaceTextBefore.count}
             none={ch3.palaceTextBefore.noAnswer}
             caption="고치기 전 화면을 사용한 뒤"
-            label="고치기 전 화면을 사용한 뒤에는 18명 중 13명이 보완할 점으로 '전체 글자 크기 확대'를 골랐어요. 1명은 답하지 않았어요."
+            label="고치기 전 화면을 사용한 뒤 18명 중 13명이 글자를 키워 달라고 했어요. 1명은 답하지 않았어요."
           />
           <DotGrid
             survey="palace"
@@ -175,7 +177,7 @@ export function Chapter3() {
             on={ch3.palaceTextAfter.count}
             none={ch3.palaceTextAfter.noAnswer}
             caption="고친 화면을 사용한 뒤"
-            label="고친 화면을 사용한 뒤 '아직도 글자 크기가 작음'을 고른 사람은 18명 중 3명이었어요. 1명은 답하지 않았어요."
+            label="글자를 키우고 '큰글자' 버튼을 단 뒤 아직 글자가 작다고 답한 사람은 18명 중 3명이었어요. 1명은 답하지 않았어요."
           />
           <p className="note">회색으로 칠한 사람은 답하지 않은 분이에요.</p>
         </Finding>
