@@ -103,6 +103,18 @@ export function Chapter4() {
           앞서 시니어 참여자들이 고치기 전 화면과 고친 화면을 사용해 보며 알게 된 것을 네 가지 권고로 묶었어요.
           권고마다 붙인 질문으로, 다른 키오스크도 바로 점검해 볼 수 있어요.
         </p>
+        {/* 네 권고를 미리 보여 주는 목차. 누르면 그 권고로 내려갑니다. */}
+        <ol className="rec-summary" aria-label="네 가지 권고">
+          {RECOMMENDATIONS.map((r) => (
+            <li key={r.num}>
+              <a href={`#s4-${r.num + 1}`}>
+                <span className="rec-summary__num">권고 {r.num}</span>
+                <span className="rec-summary__title">{r.title}</span>
+                <span className="rec-summary__arrow" aria-hidden="true">↓</span>
+              </a>
+            </li>
+          ))}
+        </ol>
         <p className="footnote">
           *NIA(한국지능정보사회진흥원)의 자문과 「무인정보단말기 접근성 표준」을 참고했습니다.
         </p>
@@ -137,14 +149,6 @@ export function Chapter4() {
 
       {/* 4-6 */}
       <Scene>
-        <ol className="rec-summary" aria-label="네 가지 권고">
-          {RECOMMENDATIONS.map((r) => (
-            <li key={r.num}>
-              <span className="rec-summary__num">권고 {r.num}</span>
-              {r.title}
-            </li>
-          ))}
-        </ol>
         <p className="bridge">하지만 화면을 고치는 것만으로는 풀리지 않는 일도 남아 있어요.</p>
         <Speaker kind="reader" who="시니어 인물 (생각하는 표정)">
           그럼 아직 남은 건 뭘까?
