@@ -43,7 +43,7 @@ export function Chapter2() {
             <Chip key={c.name} {...c} />
           ))}
         </ul>
-        <p className="keyword">하나씩 떼어 놓고 보니, 고칠 방법은 네 가지로 모였어요.</p>
+        <p className="keyword">열두 가지 불편을 살펴보니, 고칠 방법은 네 가지로 나눌 수 있었어요.</p>
         <ol className="baskets">
           {BASKETS.map((b, i) => (
             <li key={b}>
@@ -67,7 +67,7 @@ export function Chapter2() {
       {/* 2-2 */}
       <Scene>
         <MethodHead num={1} title="쉬운 우리말로" drawing="어려운 말이 쉬운 말로 바뀌는 모습" />
-        <p className="scene-lead">뜻을 몰라 헤맸던 말을, 읽으면 바로 알 수 있는 말로 바꿨어요.</p>
+        <p className="scene-lead">뜻을 몰라 헤맸던 말과 괄호 속 조건을, 읽으면 바로 알 수 있게 풀어 썼어요.</p>
         <FixRow>
           <Fix
             tag="1장 카페 ③ 옵션 단어"
@@ -99,7 +99,7 @@ export function Chapter2() {
       <Scene>
         <MethodHead num={2} title="버튼에 이름과 할 일을" drawing="이름표가 붙은 버튼" />
         <p className="scene-lead">
-          그림이나 숫자만 보고 짐작해야 했던 버튼에, 누르면 무슨 일이 생기는지 적었어요.
+          그림이나 숫자만 보고 짐작해야 했던 버튼에는 누르면 무슨 일이 생기는지 적고, 단계 표시는 실제로 거치는 단계와 맞췄어요.
         </p>
         <FixRow swipe>
           <Fix
@@ -155,7 +155,7 @@ export function Chapter2() {
       {/* 2-4 */}
       <Scene>
         <MethodHead num={3} title="알아야 할 것은 먼저, 고를 것은 하나씩" drawing="하나씩 차례로 놓인 선택지" />
-        <p className="scene-lead">꼭 알아야 할 정보는 고르기 전에 알려 주고, 고를 것은 한 번에 하나씩 물어요.</p>
+        <p className="scene-lead">꼭 알아야 할 조건은 고르기 전에 알려 주고, 고를 것은 한 화면에 하나씩만 묻게 바꿨어요.</p>
         <FixRow swipe>
           <Fix
             tag="1장 고궁 ③ 무료 대상 안내"
@@ -213,7 +213,7 @@ export function Chapter2() {
       {/* 2-5 */}
       <Scene>
         <MethodHead num={4} title="막히면 바로 도움 기능을" drawing="도움 버튼을 누르는 손" />
-        <p className="scene-lead">두 키오스크 모두, 어느 화면에서든 도움 버튼을 누를 수 있게 했어요.</p>
+        <p className="scene-lead">두 키오스크 모두 화면 아래에 이름을 적은 도움 버튼을 두어, 어느 화면에서든 누를 수 있게 했어요.</p>
         <div className="helpbars">
           <p className="tag tag--plain">
             두 키오스크의 도움 버튼 줄<span className="tag__proto">시제품 화면</span>

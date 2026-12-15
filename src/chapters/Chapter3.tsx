@@ -74,7 +74,7 @@ export function Chapter3() {
         <MethodHead num={1} title="쉬운 우리말로" drawing="어려운 말이 쉬운 말로 바뀌는 모습" />
         <Finding>
           <SourceTag survey="cafe" />
-          <p>가장 큰 컵을 '특대'로 바꾸자, 11명 중 7명이 가장 큰 컵을 맞혔어요.</p>
+          <p>가장 큰 컵을 '특대'라고 적은 화면에서는 11명 중 7명이 가장 큰 컵을 맞혔어요.</p>
           <DotGrid
             survey="cafe"
             total={11}
@@ -109,7 +109,8 @@ export function Chapter3() {
         <Finding>
           <SourceTag survey="cafe" />
           <p>
-            '닫기'를 '메뉴 더 고르기'로 바꾸자, 케이크를 더 담으려는 상황에서 11명 중 7명이 이 버튼을 골랐어요.
+            '닫기' 대신 '메뉴 더 고르기'라고 적은 화면에서는, 케이크를 더 담으려는 상황에서 11명 중 7명이 이 버튼을
+            골랐어요.
           </p>
           <DotGrid
             survey="cafe"
@@ -158,29 +159,26 @@ export function Chapter3() {
         <MethodHead num={4} title="막히면 바로 도움 기능을" drawing="도움 버튼을 누르는 손" />
         <Finding>
           <SourceTag survey="palace" prototype />
-          <p>고치기 전 화면을 사용한 뒤에는 18명 중 13명이 글자를 더 크게 해 달라고 했어요.</p>
-          <p>고친 화면을 사용한 뒤에는 글자가 아직 작다고 한 사람이 18명 중 3명이었어요.</p>
-          <div className="before-after">
-            <DotGrid
-              survey="palace"
-              total={18}
-              on={ch3.palaceTextBefore.count}
-              none={ch3.palaceTextBefore.noAnswer}
-              caption="고치기 전 화면을 사용한 뒤"
-              label="고치기 전 화면을 사용한 뒤에는 18명 중 13명이 글자를 더 크게 해 달라고 했어요. 1명은 답하지 않았어요."
-            />
-            <div className="before-after__arrow" aria-hidden="true">
-              ↓
-            </div>
-            <DotGrid
-              survey="palace"
-              total={18}
-              on={ch3.palaceTextAfter.count}
-              none={ch3.palaceTextAfter.noAnswer}
-              caption="고친 화면을 사용한 뒤"
-              label="고친 화면을 사용한 뒤에는 글자가 아직 작다고 한 사람이 18명 중 3명이었어요. 1명은 답하지 않았어요."
-            />
-          </div>
+          <p>
+            고치기 전에는 18명 중 13명이 글자를 키워 달라고 했어요. 글자를 키우고 '큰글자' 버튼을 단 뒤에는, 아직 글자가
+            작다고 답한 사람이 18명 중 3명이었어요.
+          </p>
+          <DotGrid
+            survey="palace"
+            total={18}
+            on={ch3.palaceTextBefore.count}
+            none={ch3.palaceTextBefore.noAnswer}
+            caption="고치기 전 화면을 사용한 뒤"
+            label="고치기 전 화면을 사용한 뒤 18명 중 13명이 글자를 키워 달라고 했어요. 1명은 답하지 않았어요."
+          />
+          <DotGrid
+            survey="palace"
+            total={18}
+            on={ch3.palaceTextAfter.count}
+            none={ch3.palaceTextAfter.noAnswer}
+            caption="고친 화면을 사용한 뒤"
+            label="글자를 키우고 '큰글자' 버튼을 단 뒤 아직 글자가 작다고 답한 사람은 18명 중 3명이었어요. 1명은 답하지 않았어요."
+          />
           <p className="note">회색으로 칠한 사람은 답하지 않은 분이에요.</p>
         </Finding>
         <Finding>
