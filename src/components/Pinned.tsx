@@ -116,7 +116,11 @@ export function Pinned({
           >
             {p.says && (
               <div className="pinned__say">
-                <span className="pinned__who">Rom이 그릴 그림: 시니어 인물</span>
+                <span className="pinned__who">
+                  {typeof p.says !== 'string' && p.says.every((v) => v.kind === 'written')
+                    ? 'Rom이 그릴 그림: 설문 참여자'
+                    : 'Rom이 그릴 그림: 시니어 인물'}
+                </span>
                 <div className="pinned__bubbles">
                   {(typeof p.says === 'string' ? [{ kind: 'observed' as const, text: p.says }] : p.says).map((v) => {
                     const cap = bubbleCaption(v.kind, v.tag)

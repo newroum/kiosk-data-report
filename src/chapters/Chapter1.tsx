@@ -111,6 +111,7 @@ export function Chapter1() {
             {
               title: '단체 요금',
               rect: [7.5, 52.5, 18, 6],
+              says: [{ kind: 'written', text: '단체 할인시 경우 처음부터 선택 안내가 없음' }],
               children: (
                 <>
                   <SourceTag survey="palace" />
