@@ -46,12 +46,26 @@ export function SourceTag({ survey, prototype, extra }: { survey: Survey; protot
   )
 }
 
-// 말풍선 두 종류. 관찰에서 실제로 나온 말(observed)과 지어낸 독자 목소리(reader)는 모양과 색으로 구분합니다.
-export function Bubble({ kind, children }: { kind: 'observed' | 'reader'; children: ReactNode }) {
+// 말풍선 네 종류. 모양과 꼬리표로 구분합니다.
+// observed = 관찰에서 실제로 나온 말(검은 풍선 + '관찰')
+// reader = 지어낸 시니어 인물의 목소리(점선 풍선)
+// written = 참여자가 설문 빈칸에 직접 쓴 글(실선 풍선 + '설문에 쓴 글'). 원문 그대로, 띄어쓰기도 고치지 않습니다.
+// answer = 설문에서 고른 보기 원문(생각 풍선 + 'OO명 중 OO명이 고른 답'). 본문에 이미 있는 숫자에만 붙입니다.
+export type BubbleKind = 'observed' | 'reader' | 'written' | 'answer'
+
+export function bubbleCaption(kind: BubbleKind, tag?: string) {
+  if (kind === 'observed') return '관찰'
+  if (kind === 'written') return '설문에 쓴 글'
+  if (kind === 'answer') return tag
+  return undefined
+}
+
+export function Bubble({ kind, tag, children }: { kind: BubbleKind; tag?: string; children: ReactNode }) {
+  const cap = bubbleCaption(kind, tag)
   return (
     <figure className={`bubble bubble--${kind}`}>
       <blockquote>{children}</blockquote>
-      {kind === 'observed' && <figcaption>관찰</figcaption>}
+      {cap && <figcaption>{cap}</figcaption>}
     </figure>
   )
 }
@@ -182,16 +196,17 @@ export function HelpBar() {
 }
 
 // 사람이 말하는 장면: 인물 그림 옆에서 말풍선이 떠오릅니다.
-// reader = 지어낸 독자 목소리(점선 풍선) / observed = 관찰에서 실제로 나온 말(검은 풍선 + '관찰' 꼬리표).
-// 관찰 말풍선의 인물은 누구인지 알 수 없는 그림으로 그리고, 이름이나 나이를 붙이지 않습니다.
+// 말풍선 종류는 Bubble 설명을 봅니다. 관찰·설문 말풍선의 인물은 누구인지 알 수 없는 그림으로 그리고, 이름이나 나이를 붙이지 않습니다.
 export function Speaker({
   kind,
   who,
+  tag,
   side = 'left',
   children,
 }: {
-  kind: 'observed' | 'reader'
+  kind: BubbleKind
   who: string
+  tag?: string
   side?: 'left' | 'right'
   children: ReactNode
 }) {
@@ -201,7 +216,7 @@ export function Speaker({
       <IllustrationSlot small>{who}</IllustrationSlot>
       <figure className={`bubble bubble--${kind} bubble--tail`}>
         <blockquote>{children}</blockquote>
-        {kind === 'observed' && <figcaption>관찰</figcaption>}
+        {bubbleCaption(kind, tag) && <figcaption>{bubbleCaption(kind, tag)}</figcaption>}
       </figure>
     </div>
   )

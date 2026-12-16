@@ -81,7 +81,7 @@ export function Ending() {
           <p className="sub">회색으로 칠한 사람은 답하지 않은 분이에요.</p>
         </Homework>
 
-        <Homework title="무료 입장권도 키오스크에서 받을 수 있어야 해요." evidence={{ label: '1장 고궁 ③', href: '#ch1-palace' }}>
+        <Homework title="무료 입장권도 키오스크에서 받을 수 있어야 해요." evidence={{ label: '1장 고궁 ②', href: '#ch1-palace' }}>
           <p>지금은 무료 입장권을 고른 뒤에야 매표소로 가라는 알림이 떠요.</p>
         </Homework>
 

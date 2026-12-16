@@ -2485,3 +2485,82 @@ html {
     grid-template-columns: 1fr;
   }
 }
+
+/* ── 말풍선 두 종류 더하기 (12/16) ───────────────
+   written = 설문에 직접 쓴 글: 흰 바탕 실선 풍선
+   answer  = 설문에서 고른 답: 생각 풍선(둥근 구름 + 작은 동그라미 두 개) */
+.bubble--written blockquote {
+  background: var(--card);
+  border-radius: 1.5rem 1.5rem 0.25rem 1.5rem;
+}
+.bubble--answer {
+  position: relative;
+  padding-bottom: 0.9rem;
+}
+.bubble--answer blockquote {
+  position: relative;
+  background: var(--card);
+  border-radius: 2.5rem;
+  padding: 1rem 1.5rem;
+}
+.bubble--answer blockquote::before,
+.bubble--answer blockquote::after {
+  content: '';
+  position: absolute;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--card);
+}
+.bubble--answer blockquote::before {
+  width: 0.9rem;
+  height: 0.9rem;
+  left: 1.1rem;
+  bottom: -1.05rem;
+}
+.bubble--answer blockquote::after {
+  width: 0.5rem;
+  height: 0.5rem;
+  left: 0.5rem;
+  bottom: -1.7rem;
+}
+.speaker--right .bubble--answer blockquote::before {
+  left: auto;
+  right: 1.1rem;
+}
+.speaker--right .bubble--answer blockquote::after {
+  left: auto;
+  right: 0.5rem;
+}
+.bubble--answer figcaption {
+  margin-top: 1.4rem;
+}
+/* 말풍선이 두 개 이상일 때 위아래로 쌓음 */
+.pinned__bubbles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+.pinned__bubbles .bubble {
+  margin: 0;
+}
+.pinned__step.is-active .pinned__bubbles .bubble:nth-child(2) {
+  transition-delay: 0.55s;
+}
+/* 설명 카드 안의 말풍선은 작게: 말풍선이 숫자와 설명 글을 밀어내지 않게 */
+.pinned__bubbles .bubble blockquote {
+  font-size: 1.05rem;
+  padding: 0.7rem 1rem;
+}
+.pinned__bubbles .bubble--answer blockquote {
+  padding: 0.7rem 1.2rem;
+}
+.pinned__bubbles .bubble--answer figcaption {
+  margin-top: 1.2rem;
+}
+/* 생각 풍선의 작은 동그라미와 꼬리표가 겹치지 않게 */
+.bubble--answer figcaption,
+.pinned__bubbles .bubble--answer figcaption {
+  margin-top: 0.5rem;
+  padding-left: 2rem;
+}

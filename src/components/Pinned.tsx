@@ -1,3 +1,4 @@
+import { bubbleCaption, type BubbleKind } from './parts'
 import { createContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 // 설명 카드가 자기 차례인지 알려 줍니다. 카드 안의 사람 그림은 차례가 됐을 때 채워집니다.
@@ -9,12 +10,15 @@ export type Problem = {
   title: string
   // 화면에서 문제가 있는 자리 (왼쪽, 위, 너비, 높이. 모두 0~100, 화면 전체에 대한 비율)
   rect?: [number, number, number, number]
-  // 관찰에서 실제로 나온 말. 자료 화면과 겹치지 않게 설명 글 바로 위에서 말풍선으로 떠오릅니다(말한 사람은 밝히지 않음).
-  says?: string
+  // 말풍선. 글자만 주면 관찰에서 실제로 나온 말입니다. 여러 개는 종류와 함께 줍니다(종류는 parts의 Bubble 설명).
+  // 자료 화면과 겹치지 않게 설명 글 바로 위에서 떠오릅니다(말한 사람은 밝히지 않음).
+  says?: string | Voice[]
   // 문제마다 다른 화면을 보여 줄 때 (카페처럼 문제가 여러 화면에 흩어져 있을 때). ratio는 세로/가로.
   shot?: { src: string; ratio: number; alt: string }
   children: ReactNode
 }
+
+type Voice = { kind: BubbleKind; text: string; tag?: string }
 
 const NUM = '①②③④⑤⑥⑦⑧⑨'
 const STAGE = 2 / 3 // 고정 창의 세로/가로 비율 (납작한 창: 휴대폰 화면의 위쪽 3분의 1쯤, 설명 글이 주인공)
@@ -113,10 +117,17 @@ export function Pinned({
             {p.says && (
               <div className="pinned__say">
                 <span className="pinned__who">Rom이 그릴 그림: 시니어 인물</span>
-                <figure className="bubble bubble--observed">
-                  <blockquote>{p.says}</blockquote>
-                  <figcaption>관찰</figcaption>
-                </figure>
+                <div className="pinned__bubbles">
+                  {(typeof p.says === 'string' ? [{ kind: 'observed' as const, text: p.says }] : p.says).map((v) => {
+                    const cap = bubbleCaption(v.kind, v.tag)
+                    return (
+                      <figure key={v.text} className={`bubble bubble--${v.kind}`}>
+                        <blockquote>{v.text}</blockquote>
+                        {cap && <figcaption>{cap}</figcaption>}
+                      </figure>
+                    )
+                  })}
+                </div>
               </div>
             )}
             <h4>

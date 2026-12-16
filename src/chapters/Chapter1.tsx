@@ -21,6 +21,12 @@ export function Chapter1() {
 
       {/* 1-2 */}
       <Scene id="ch1-palace">
+        <Speaker kind="reader" who="시니어 인물 (기대하는 표정)">
+          입장권 한 장 사는 건 금방이겠지?
+        </Speaker>
+        <Speaker kind="written" side="right" who="설문 참여자 (누구인지 알 수 없는 모습)">
+          읽어야 할게 너무 많아 선택하는데 한참 걸린다.
+        </Speaker>
         <p className="scene-lead">
           먼저 관람의 첫 관문, 고궁 키오스크예요. 입장권을 사는 순서대로 따라가 볼게요.
         </p>
@@ -43,18 +49,6 @@ export function Chapter1() {
               ),
             },
             {
-              title: '단계 표시',
-              rect: [5, 32.5, 90, 5.5],
-              children: (
-                <>
-                  <SourceTag survey="tour" />
-                  <p>'01 프로그램선택 · 02 회차선택'의 뜻을 맞힌 사람은 18명 중 1명이었어요.</p>
-                  <DotGrid survey="tour" total={18} on={ch1.palaceSteps.count} label="'01 프로그램선택 · 02 회차선택'의 뜻을 맞힌 사람은 18명 중 1명이었어요." />
-                  <p className="sub">이 표시는 누를 필요가 없어요. 그런데 8명은 꼭 골라야 하는 단계로 여겼어요.</p>
-                </>
-              ),
-            },
-            {
               title: '무료 대상 안내',
               rect: [4, 23, 86, 4.5],
               children: (
@@ -69,8 +63,24 @@ export function Chapter1() {
               ),
             },
             {
+              title: '단계 표시',
+              rect: [5, 32.5, 90, 5.5],
+              children: (
+                <>
+                  <SourceTag survey="tour" />
+                  <p>'01 프로그램선택 · 02 회차선택'의 뜻을 맞힌 사람은 18명 중 1명이었어요.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.palaceSteps.count} label="'01 프로그램선택 · 02 회차선택'의 뜻을 맞힌 사람은 18명 중 1명이었어요." />
+                  <p className="sub">이 표시는 누를 필요가 없어요. 그런데 8명은 꼭 골라야 하는 단계로 여겼어요.</p>
+                </>
+              ),
+            },
+            {
               title: '글자',
               rect: [7.5, 52.5, 47, 6],
+              says: [
+                { kind: 'reader', text: '글자가 작아서 읽기 힘드네…' },
+                { kind: 'answer', text: '글씨체가 더 굵거나 읽기 편했으면', tag: '18명 중 7명이 고른 답' },
+              ],
               children: (
                 <>
                   <SourceTag survey="tour" />
