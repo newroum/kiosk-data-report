@@ -22,6 +22,21 @@ type Voice = { kind: BubbleKind; text: string; tag?: string }
 
 const NUM = '①②③④⑤⑥⑦⑧⑨'
 const STAGE = 2 / 3 // 고정 창의 세로/가로 비율 (납작한 창: 휴대폰 화면의 위쪽 3분의 1쯤, 설명 글이 주인공)
+const STAGE_WIDE = 1 // 넓은 화면에서는 화면이 왼쪽 칸에 따로 있어 정사각형 창으로 더 많이 보여 줍니다. styles.css와 맞춥니다.
+const WIDE = '(min-width: 56rem)'
+
+function useWide() {
+  const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.matchMedia?.(WIDE).matches)
+  useEffect(() => {
+    const mq = window.matchMedia?.(WIDE)
+    if (!mq) return
+    const on = () => setWide(mq.matches)
+    on()
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
+  return wide
+}
 const SCREEN = 16 / 9 // 키오스크 화면의 세로/가로 비율
 
 export function Pinned({
@@ -36,6 +51,7 @@ export function Pinned({
   problems: Problem[]
 }) {
   const [active, setActive] = useState(0)
+  const stage = useWide() ? STAGE_WIDE : STAGE
   const refs = useRef<(HTMLDivElement | null)[]>([])
 
   useEffect(() => {
@@ -58,11 +74,11 @@ export function Pinned({
   // 문제 자리가 고정 창 가운데에 오도록 화면을 위아래로 움직입니다.
   // 창보다 납작한 사진은 움직이지 않고 창 가운데에 둡니다.
   const centre = rect ? rect[1] + rect[3] / 2 : 50
-  const view = (STAGE / ratio) * 100
+  const view = (stage / ratio) * 100
   const move =
-    ratio > STAGE
+    ratio > stage
       ? -Math.min(Math.max(centre - view / 2, 0), 100 - view)
-      : ((STAGE - ratio) / (2 * ratio)) * 100
+      : ((stage - ratio) / (2 * ratio)) * 100
 
   return (
     <div className="pinned">
