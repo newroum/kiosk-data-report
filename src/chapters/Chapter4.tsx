@@ -48,7 +48,7 @@ const RECOMMENDATIONS: Recommendation[] = [
     ],
     evidence: [
       { label: '1장 카페 ①④⑤', href: '#ch1-cafe' },
-      { label: '1장 고궁 ②⑤', href: '#ch1-palace' },
+      { label: '1장 고궁 ③⑤', href: '#ch1-palace' },
       { label: '3장 방법 2', href: '#s3-3' },
       NIA,
     ],
@@ -64,7 +64,7 @@ const RECOMMENDATIONS: Recommendation[] = [
       '한 화면에서 한 가지씩만 묻나요?',
     ],
     evidence: [
-      { label: '1장 고궁 ③⑥', href: '#ch1-palace' },
+      { label: '1장 고궁 ②⑥', href: '#ch1-palace' },
       { label: '1장 카페 ③', href: '#ch1-cafe' },
       { label: '3장 방법 3', href: '#s3-4' },
     ],

@@ -21,6 +21,12 @@ export function Chapter1() {
 
       {/* 1-2 */}
       <Scene id="ch1-palace">
+        <Speaker kind="reader" who="시니어 인물 (기대하는 표정)">
+          입장권 한 장 사는 건 금방이겠지?
+        </Speaker>
+        <Speaker kind="reader" side="right" who="시니어 인물 (당황한 표정)">
+          글자가 왜 이렇게 작아?
+        </Speaker>
         <p className="scene-lead">
           먼저 관람의 첫 관문, 고궁 키오스크예요. 입장권을 사는 순서대로 따라가 볼게요.
         </p>
@@ -31,6 +37,7 @@ export function Chapter1() {
             {
               title: '야간관람 안내',
               rect: [4, 12.5, 90, 9],
+              says: [{ kind: 'reader', text: '야간관람 제외? 밤에는 사용할 수 없다는 건가?' }],
               children: (
                 <>
                   <SourceTag survey="tour" />
@@ -39,18 +46,6 @@ export function Chapter1() {
                   <p className="sub">
                     밤에 오는 관람객은 미리 예매한 입장권만 뽑을 수 있고, 발권기에서 새로 살 수는 없다는 뜻이에요.
                   </p>
-                </>
-              ),
-            },
-            {
-              title: '단계 표시',
-              rect: [5, 32.5, 90, 5.5],
-              children: (
-                <>
-                  <SourceTag survey="tour" />
-                  <p>'01 프로그램선택 · 02 회차선택'의 뜻을 맞힌 사람은 18명 중 1명이었어요.</p>
-                  <DotGrid survey="tour" total={18} on={ch1.palaceSteps.count} label="'01 프로그램선택 · 02 회차선택'의 뜻을 맞힌 사람은 18명 중 1명이었어요." />
-                  <p className="sub">이 표시는 누를 필요가 없어요. 그런데 8명은 꼭 골라야 하는 단계로 여겼어요.</p>
                 </>
               ),
             },
@@ -69,8 +64,24 @@ export function Chapter1() {
               ),
             },
             {
+              title: '단계 표시',
+              rect: [5, 32.5, 90, 5.5],
+              children: (
+                <>
+                  <SourceTag survey="tour" />
+                  <p>'01 프로그램선택 · 02 회차선택'의 뜻을 맞힌 사람은 18명 중 1명이었어요.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.palaceSteps.count} label="'01 프로그램선택 · 02 회차선택'의 뜻을 맞힌 사람은 18명 중 1명이었어요." />
+                  <p className="sub">이 표시는 누를 필요가 없어요. 그런데 8명은 꼭 골라야 하는 단계로 여겼어요.</p>
+                </>
+              ),
+            },
+            {
               title: '글자',
               rect: [7.5, 52.5, 47, 6],
+              says: [
+                { kind: 'reader', text: '글자가 작아서 읽기가 힘들어…' },
+                { kind: 'answer', text: '글자가 더 굵고 읽기 편하면 좋겠는데…' },
+              ],
               children: (
                 <>
                   <SourceTag survey="tour" />
@@ -100,6 +111,7 @@ export function Chapter1() {
             {
               title: '단체 요금',
               rect: [7.5, 52.5, 18, 6],
+              says: [{ kind: 'reader', text: '단체로 오면 할인된다고 처음부터 알려 줘야지.' }],
               children: (
                 <>
                   <SourceTag survey="palace" />
@@ -147,7 +159,10 @@ export function Chapter1() {
               title: '메뉴 분류',
               rect: [1, 6.2, 98, 10.4],
               shot: { src: 'cafe-before-menu.webp', ratio: 1286 / 720, alt: '카페 키오스크의 메뉴 화면. 위쪽에 시즌&이벤트, 커피, 젤라또, 음료 등 여덟 갈래 메뉴가 있다.' },
-              says: '따뜻한 거가 어느 거야?',
+              says: [
+                { kind: 'observed', text: '따뜻한 거가 어느 거야?' },
+                { kind: 'reader', text: '뭐가 뭔지 메뉴가 눈에 안 들어와.' },
+              ],
               children: (
                 <>
                   <SourceTag survey="observe" />
@@ -186,6 +201,7 @@ export function Chapter1() {
             {
               title: '닫기 버튼',
               rect: [1, 68.9, 26, 6],
+              says: [{ kind: 'reader', text: "더 시키려는데 왜 '닫기'를 눌러야 해?" }],
               shot: { src: 'cafe-before-cart.webp', ratio: 1286 / 720, alt: '카페 키오스크의 장바구니 화면. 아메리카노 줄 끝에 연필 그림과 X 버튼이 있고, 아래에 닫기 버튼과 결제하기 버튼이 있다.' },
               children: (
                 <>
@@ -198,6 +214,7 @@ export function Chapter1() {
             },
             {
               title: '직원 부르기',
+              says: [{ kind: 'reader', text: '뒤로 갔다가 취소했다가… 그냥 나가야겠다.' }],
               shot: { src: 'cafe-before-help.webp', ratio: 348 / 720, alt: '카페 키오스크의 도움 버튼 세 개. 고대비, 휠체어, 돋보기뿐이고 직원을 부르는 버튼은 없다.' },
               children: (
                 <>

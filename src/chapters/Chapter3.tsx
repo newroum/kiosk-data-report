@@ -9,6 +9,7 @@ import {
   Scene,
   ScreenThumb,
   SourceTag,
+  Speaker,
 } from '../components/parts'
 import { ch3 } from '../data/numbers'
 
@@ -51,6 +52,9 @@ export function Chapter3() {
             },
           ]}
         />
+        <Speaker kind="reader" side="right" who="시니어 인물 (편안한 표정)">
+          이번엔 어디에 뭐가 있는지 한눈에 보여.
+        </Speaker>
         <Crowd
           survey="cafe"
           total={11}
@@ -66,6 +70,9 @@ export function Chapter3() {
             },
           ]}
         />
+        <Speaker kind="reader" who="시니어 인물 (아직 어려워하는 표정)">
+          그래도 아직은 처음부터 끝까지 다 어려워.
+        </Speaker>
         <p className="bridge">무엇이 달라졌는지, 2장의 네 가지 방법을 따라 하나씩 볼게요.</p>
       </Scene>
 
@@ -141,6 +148,9 @@ export function Chapter3() {
           />
           <p className="sub">화면에 적힌 단체 요금이 얼마인지 맞힌 사람은 18명 중 12명이었어요.</p>
         </Finding>
+        <Speaker kind="reader" who="시니어 인물 (고개를 끄덕이는 표정)">
+          결제하기 전에 할인된 걸 먼저 보여 주니까 좋다.
+        </Speaker>
         <Finding>
           <SourceTag survey="cafe" />
           <p>한 화면에 한 가지씩 묻자, 11명 모두 다음에 무엇을 고를지 알 수 있었다고 답했어요.</p>
@@ -152,6 +162,9 @@ export function Chapter3() {
           />
           <p className="sub">7명은 바로 알았고, 4명은 조금 헷갈렸지만 알 수 있었어요.</p>
         </Finding>
+        <Speaker kind="reader" side="right" who="시니어 인물 (편안한 표정)">
+          하나씩 물어봐 주니까 누르기가 편하더라.
+        </Speaker>
       </Scene>
 
       {/* 3-5 */}
@@ -195,6 +208,20 @@ export function Chapter3() {
           />
           <p className="sub">'큰 글씨'를 눌러 본 10명 중 8명은 도움이 됐다고 답했어요.</p>
         </Finding>
+        <Finding>
+          <SourceTag survey="cafe" />
+          <p>음성 안내를 켜 본 9명 중 8명은 주문하는 데 도움이 됐다고 답했어요.</p>
+          <DotGrid
+            survey="cafe"
+            total={ch3.cafeVoiceHelped.total}
+            on={ch3.cafeVoiceHelped.count}
+            label="카페 키오스크에서 음성 안내를 켜 본 9명 중 8명이 도움이 됐다고 답했어요."
+          />
+          <p className="sub">1명은 오히려 방해가 됐다고 답했어요.</p>
+        </Finding>
+        <Speaker kind="reader" who="시니어 인물 (신기해하는 표정)">
+          음성으로 나오는 거, 신기하고 편한데?
+        </Speaker>
       </Scene>
 
       {/* 3-6(전문가 자문)은 넣지 않습니다(Rom, 2026-12-14). NIA 자문은 4장 각주·근거, 남은 숙제, 조사 방법으로 옮겼습니다. */}

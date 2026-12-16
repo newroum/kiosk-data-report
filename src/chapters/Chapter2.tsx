@@ -6,8 +6,8 @@ import { Fix, FixRow } from '../components/Fix'
 // 여기서부터는 기관 이름 대신 '고궁 키오스크', '카페 키오스크'라고 부릅니다. 결과 숫자는 넣지 않습니다(3장).
 const CHIPS: { name: string; where: '고궁' | '카페'; basket: number }[] = [
   { name: '야간관람 안내', where: '고궁', basket: 0 },
-  { name: '단계 표시', where: '고궁', basket: 1 },
   { name: '무료 대상 안내', where: '고궁', basket: 2 },
+  { name: '단계 표시', where: '고궁', basket: 1 },
   { name: '글자', where: '고궁', basket: 3 },
   { name: '수량 버튼', where: '고궁', basket: 1 },
   { name: '단체 요금', where: '고궁', basket: 2 },
@@ -122,7 +122,7 @@ export function Chapter2() {
             케이크를 더 담으려는 사람이 찾는 말을 그대로 버튼 이름으로 적었어요.
           </Fix>
           <Fix
-            tag="1장 고궁 ② 단계 표시"
+            tag="1장 고궁 ③ 단계 표시"
             prototype
             before={{
               text: "'01 프로그램선택 · 02 회차선택 · 03 관람권선택 · 04 확인 및 결제'",
@@ -158,9 +158,9 @@ export function Chapter2() {
         <p className="scene-lead">꼭 알아야 할 조건은 고르기 전에 알려 주고, 고를 것은 한 화면에 하나씩만 묻게 바꿨어요.</p>
         <FixRow swipe>
           <Fix
-            tag="1장 고궁 ③ 무료 대상 안내"
+            tag="1장 고궁 ② 무료 대상 안내"
             prototype
-            before={{ text: '무료 입장권을 고르면 마지막에 "매표소로 가세요" 알림 창', img: 'p3-before.webp', alt: "고치기 전 고궁 키오스크의 알림 창을 다시 만든 그림. '무인발권기는 무료티켓만 구입이 불가능합니다. 유인 매표소를 이용 하시기 바랍니다.'라고 적혀 있다." }}
+            before={{ text: '무료 입장권을 고르면 마지막에 "매표소로 가세요" 알림 창', say: { kind: 'reader', text: '경로우대는 첫 화면에서 미리 알려 주면 좋을 텐데.' }, img: 'p3-before.webp', alt: "고치기 전 고궁 키오스크의 알림 창을 다시 만든 그림. '무인발권기는 무료티켓만 구입이 불가능합니다. 유인 매표소를 이용 하시기 바랍니다.'라고 적혀 있다." }}
             after={{
               text: "첫 화면의 '무료 입장 대상자인지 궁금하신가요?' 버튼",
               img: 'p3-after.webp',
@@ -260,7 +260,7 @@ export function Chapter2() {
           <Fix
             tag="참여자가 바란 것: 음성 안내"
             prototype
-            before={{ text: '버튼이 어디 있는지 한 번에 찾기 어렵다며, 말로 알려 주길 바란 분들이 있었어요.', small: '함께투어 18명 중 8명이 음성 안내를 바랐어요' }}
+            before={{ text: '버튼이 어디 있는지 한 번에 찾기 어렵다며, 말로 알려 주길 바란 분들이 있었어요.', small: '함께투어 18명 중 8명이 음성 안내를 바랐어요', say: { kind: 'answer', text: '버튼마다 뭔지 말로 좀 알려 주지.' } }}
             after={{
               text: '고궁 키오스크는 화면이 바뀔 때마다 음성으로 안내해 주고, 카페 키오스크는 할 일과 버튼 자리를 소리로 알려 주면서 그 버튼에 노란 테두리를 둘러요.',
               img: 'c7-after.webp',
