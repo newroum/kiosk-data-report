@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { DotGrid } from '../components/DotGrid'
-import { ChapterBand, Placeholder, Scene, SourceTag } from '../components/parts'
+import { ChapterBand, Placeholder, Scene, SourceTag, Speaker } from '../components/parts'
 import type { Survey } from '../data/numbers'
 import { ending as n } from '../data/numbers'
 
@@ -67,6 +67,9 @@ export function Ending() {
             on={n.tourCardOnly.count}
             label="함께투어 18명 중 7명이 고궁 키오스크에서 가장 불편했던 점으로 카드로만 결제할 수 있었던 것을 골랐어요."
           />
+          <Speaker kind="reader" who="시니어 인물 (지갑을 든 모습)">
+            카드 없는 사람도 많은데, 현금은 안 되나?
+          </Speaker>
         </Homework>
 
         <Homework title="영수증이 필요해요." survey="palace">
@@ -79,6 +82,9 @@ export function Ending() {
             label="고친 화면을 사용한 뒤에도 18명 중 11명이 영수증 발권 기능이 여전히 필요하다고 골랐어요. 1명은 답하지 않았어요."
           />
           <p className="sub">회색으로 칠한 사람은 답하지 않은 분이에요.</p>
+          <Speaker kind="reader" side="right" who="시니어 인물 (두리번거리는 표정)">
+            영수증은 어디서 받지?
+          </Speaker>
         </Homework>
 
         <Homework title="무료 입장권도 키오스크에서 받을 수 있어야 해요." evidence={{ label: '1장 고궁 ②', href: '#ch1-palace' }}>
@@ -103,6 +109,9 @@ export function Ending() {
             on={n.cafeStaffComes.count}
             label="카페 키오스크 11명 중 6명은 직원 부르기를 누르면 직원이 자리로 온다고 답했어요. 나머지 5명은 기계에서 직원 목소리가 나온다고 답했어요."
           />
+          <Speaker kind="reader" who="시니어 인물 (편안한 표정)">
+            직원이 꼭 안 와도 돼. 목소리로만 알려 줘도 괜찮아.
+          </Speaker>
         </Homework>
       </Scene>
 
@@ -135,6 +144,9 @@ export function Ending() {
             on={n.cafeTimerRushed.count}
             label="남은 시간을 알려 주는 창의 사진을 본 11명 중 6명이 재촉받는 느낌이 든다고 답했어요."
           />
+          <Speaker kind="reader" side="right" who="시니어 인물 (당황한 표정)">
+            벌써 시간이 다 됐다고? 괜히 마음이 급해져.
+          </Speaker>
         </Homework>
       </Scene>
 
