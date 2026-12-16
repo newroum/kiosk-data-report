@@ -37,6 +37,7 @@ export function Chapter1() {
             {
               title: '야간관람 안내',
               rect: [4, 12.5, 90, 9],
+              says: [{ kind: 'reader', text: '야간관람 제외? 밤에는 사용할 수 없다는 건가?' }],
               children: (
                 <>
                   <SourceTag survey="tour" />
