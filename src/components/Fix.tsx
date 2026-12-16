@@ -3,7 +3,16 @@ import type { ReactNode } from 'react'
 // 고친 자리만 확대해서 보여 주는 전·후 카드.
 // 카드마다 '1장 카페 ③' 같은 표시를 달아 1장의 어느 문제를 고친 것인지 알려 줍니다.
 // quote: 관찰에서 실제로 나온 말(확인된 것만)
-type Side = { text: string; img?: string; alt?: string; slot?: string; small?: string; quote?: string }
+// say: 시니어 인물의 말(reader, 점선 풍선) 또는 속마음(answer, 생각 풍선). 설문 글·답을 말투로 옮긴 것
+type Side = {
+  text: string
+  img?: string
+  alt?: string
+  slot?: string
+  small?: string
+  quote?: string
+  say?: { kind: 'reader' | 'answer'; text: string }
+}
 
 function Half({ kind, side }: { kind: 'before' | 'after'; side: Side }) {
   return (
@@ -16,6 +25,11 @@ function Half({ kind, side }: { kind: 'before' | 'after'; side: Side }) {
       ) : side.slot ? (
         <div className="fix__slot">{side.slot} 들어갈 곳</div>
       ) : null}
+      {side.say && (
+        <figure className={`bubble bubble--${side.say.kind} fix__quote`}>
+          <blockquote>{side.say.text}</blockquote>
+        </figure>
+      )}
       {side.quote && (
         <figure className="bubble bubble--observed fix__quote">
           <blockquote>{side.quote}</blockquote>

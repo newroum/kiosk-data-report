@@ -2564,3 +2564,7 @@ html {
   margin-top: 0.5rem;
   padding-left: 2rem;
 }
+/* 전·후 카드 안의 생각 풍선: 작은 동그라미가 아래 화살표와 겹치지 않게 */
+.fix__quote.bubble--answer {
+  margin-bottom: 1.6rem;
+}
