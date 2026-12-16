@@ -25,7 +25,7 @@ export function Chapter1() {
           입장권 한 장 사는 건 금방이겠지?
         </Speaker>
         <Speaker kind="written" side="right" who="설문 참여자 (누구인지 알 수 없는 모습)">
-          읽어야 할게 너무 많아 선택하는데 한참 걸린다.
+          글자가 작다.
         </Speaker>
         <p className="scene-lead">
           먼저 관람의 첫 관문, 고궁 키오스크예요. 입장권을 사는 순서대로 따라가 볼게요.
