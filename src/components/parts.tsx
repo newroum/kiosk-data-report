@@ -47,14 +47,13 @@ export function SourceTag({ survey, prototype, extra }: { survey: Survey; protot
 }
 
 // 말풍선 네 종류. 모양과 꼬리표로 구분합니다.
-// observed = 관찰에서 실제로 나온 말(검은 풍선 + '관찰')
+// observed = 관찰에서 실제로 나온 말(검은 풍선, 꼬리표 없음 — 12/16 Rom)
 // reader = 지어낸 시니어 인물의 목소리(점선 풍선)
 // written = 참여자가 설문 빈칸에 직접 쓴 글(실선 풍선 + '설문에 쓴 글'). 원문 그대로, 띄어쓰기도 고치지 않습니다.
 // answer = 설문에서 고른 보기 원문(생각 풍선 + 'OO명 중 OO명이 고른 답'). 본문에 이미 있는 숫자에만 붙입니다.
 export type BubbleKind = 'observed' | 'reader' | 'written' | 'answer'
 
 export function bubbleCaption(kind: BubbleKind, tag?: string) {
-  if (kind === 'observed') return '관찰'
   if (kind === 'written') return '설문에 쓴 글'
   if (kind === 'answer') return tag
   return undefined

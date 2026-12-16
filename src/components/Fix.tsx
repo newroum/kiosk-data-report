@@ -19,7 +19,6 @@ function Half({ kind, side }: { kind: 'before' | 'after'; side: Side }) {
       {side.quote && (
         <figure className="bubble bubble--observed fix__quote">
           <blockquote>{side.quote}</blockquote>
-          <figcaption>관찰</figcaption>
         </figure>
       )}
     </div>
