@@ -233,6 +233,7 @@ export function Chapter1() {
       <Scene>
         <p>두 키오스크를 사용해 본 분들에게 "얼마나 어려웠나요?"라고도 물었어요.</p>
         <p className="keyword">쉬웠다고 답한 분들도, 화면 속 문구의 뜻을 물으면 많이 헤맸어요.</p>
+        <div className="pair">
         <div className="finding">
           <SourceTag survey="tour" />
           <p>발권이 쉬웠다고 답한 12명 중 11명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요.</p>
@@ -256,6 +257,7 @@ export function Chapter1() {
             caption="쉬웠다고 답한 7명 가운데"
             label="주문이 쉬웠다고 답한 7명 중 6명이 '보통'의 뜻을 맞히지 못했어요."
           />
+        </div>
         </div>
         <Speaker kind="reader" who="시니어 인물 (고개를 갸웃하는 모습)">
           그럼 화면을 어떻게 바꾸면 될까?
