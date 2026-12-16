@@ -5,7 +5,7 @@ import { Chapter3 } from './chapters/Chapter3'
 import { Chapter4 } from './chapters/Chapter4'
 import { Ending } from './chapters/Ending'
 import { Method } from './chapters/Method'
-import { DraftBanner, HelpBar } from './components/parts'
+import { DraftBanner } from './components/parts'
 
 export default function App() {
   return (
@@ -20,7 +20,7 @@ export default function App() {
         <Ending />
         <Method />
       </main>
-      <HelpBar />
+      {/* 큰 글씨·고대비 버튼 줄(HelpBar)은 12/17 Rom 결정으로 일단 뺌. 되살리려면 parts의 HelpBar를 여기 다시 넣습니다. */}
     </>
   )
 }
