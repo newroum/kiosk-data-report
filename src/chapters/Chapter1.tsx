@@ -24,8 +24,8 @@ export function Chapter1() {
         <Speaker kind="reader" who="시니어 인물 (기대하는 표정)">
           입장권 한 장 사는 건 금방이겠지?
         </Speaker>
-        <Speaker kind="written" side="right" who="설문 참여자 (누구인지 알 수 없는 모습)">
-          글자가 작다.
+        <Speaker kind="reader" side="right" who="시니어 인물 (당황한 표정)">
+          글자가 왜 이렇게 작아?
         </Speaker>
         <p className="scene-lead">
           먼저 관람의 첫 관문, 고궁 키오스크예요. 입장권을 사는 순서대로 따라가 볼게요.
@@ -80,7 +80,7 @@ export function Chapter1() {
               rect: [7.5, 52.5, 47, 6],
               says: [
                 { kind: 'reader', text: '글자가 작아서 읽기 힘드네…' },
-                { kind: 'answer', text: '글씨체가 더 굵거나 읽기 편했으면', tag: '18명 중 7명이 고른 답' },
+                { kind: 'answer', text: '글자가 더 굵고 읽기 편하면 좋겠는데…' },
               ],
               children: (
                 <>
@@ -111,7 +111,7 @@ export function Chapter1() {
             {
               title: '단체 요금',
               rect: [7.5, 52.5, 18, 6],
-              says: [{ kind: 'written', text: '단체 할인시 경우 처음부터 선택 안내가 없음' }],
+              says: [{ kind: 'reader', text: '단체로 오면 할인된다고 처음부터 알려 줘야지.' }],
               children: (
                 <>
                   <SourceTag survey="palace" />
@@ -159,7 +159,10 @@ export function Chapter1() {
               title: '메뉴 분류',
               rect: [1, 6.2, 98, 10.4],
               shot: { src: 'cafe-before-menu.webp', ratio: 1286 / 720, alt: '카페 키오스크의 메뉴 화면. 위쪽에 시즌&이벤트, 커피, 젤라또, 음료 등 여덟 갈래 메뉴가 있다.' },
-              says: '따뜻한 거가 어느 거야?',
+              says: [
+                { kind: 'observed', text: '따뜻한 거가 어느 거야?' },
+                { kind: 'reader', text: '메뉴가 눈에 잘 안 들어오네.' },
+              ],
               children: (
                 <>
                   <SourceTag survey="observe" />
@@ -198,6 +201,7 @@ export function Chapter1() {
             {
               title: '닫기 버튼',
               rect: [1, 68.9, 26, 6],
+              says: [{ kind: 'reader', text: "더 시키려는데 왜 '닫기'를 눌러야 해?" }],
               shot: { src: 'cafe-before-cart.webp', ratio: 1286 / 720, alt: '카페 키오스크의 장바구니 화면. 아메리카노 줄 끝에 연필 그림과 X 버튼이 있고, 아래에 닫기 버튼과 결제하기 버튼이 있다.' },
               children: (
                 <>
@@ -210,6 +214,7 @@ export function Chapter1() {
             },
             {
               title: '직원 부르기',
+              says: [{ kind: 'reader', text: '뒤로 갔다가 취소했다가… 그냥 나가야겠다.' }],
               shot: { src: 'cafe-before-help.webp', ratio: 348 / 720, alt: '카페 키오스크의 도움 버튼 세 개. 고대비, 휠체어, 돋보기뿐이고 직원을 부르는 버튼은 없다.' },
               children: (
                 <>
