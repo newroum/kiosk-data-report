@@ -217,9 +217,7 @@ export function Chapter3() {
             on={ch3.cafeVoiceHelped.count}
             label="카페 키오스크에서 음성 안내를 켜 본 9명 중 8명이 도움이 됐다고 답했어요."
           />
-          <p className="sub">
-            8명 중 1명은 '도움이 안 됐다'도 함께 골랐고, 나머지 1명은 오히려 방해가 됐다고 답했어요.
-          </p>
+          <p className="sub">1명은 오히려 방해가 됐다고 답했어요.</p>
         </Finding>
         <Speaker kind="reader" who="시니어 인물 (신기해하는 표정)">
           음성으로 나오는 거, 신기하고 편한데?
