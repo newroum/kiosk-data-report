@@ -2613,3 +2613,84 @@ html {
     top: 2rem;
   }
 }
+
+/* ── 넓은 화면: 가운데 정렬 (12/17) ─────────────────────────
+   폭은 세 단계입니다.
+   - 본문 열(--text, 42.5rem): 글, 점 그림, 전·후 카드. 화면 가운데에 둡니다.
+   - 넓은 열(--wide, 최대 62.5rem): 장 머리 띠와 고정 화면 장면. 본문 열보다 양쪽으로 똑같이 넓습니다.
+   - 오른쪽 여백까지 쓰는 열: 3장처럼 글 옆에 화면 그림이 붙는 묶음. 글은 본문 열 왼쪽 선에 맞추고, 그림만 오른쪽 여백으로 나갑니다.
+   휴대폰(56rem 아래)에서는 화면이 본문 열보다 좁아 달라지는 것이 없습니다. */
+:root {
+  --text: 42.5rem;
+}
+main {
+  container-type: inline-size;
+}
+main {
+  --wide: min(62.5rem, 100cqi);
+}
+.opening,
+.cover,
+.beat,
+.chapter__head,
+.scene:not(.scene--split) > .scene__body,
+.colophon {
+  max-width: var(--text);
+  margin-inline: auto;
+}
+
+@media (min-width: 56rem) {
+  /* 1장 고정 화면: 넓은 열로 꺼내 화면은 왼쪽에 크게, 설명 카드는 오른쪽에 */
+  .pinned {
+    width: var(--wide);
+    margin-inline: calc((100% - var(--wide)) / 2);
+    grid-template-columns: minmax(0, 1fr) 30rem;
+    gap: 3rem;
+  }
+  .pinned__stage {
+    top: 4.5rem;
+    padding: 0;
+    background: transparent;
+  }
+  .pinned__window {
+    width: 100%;
+    aspect-ratio: 1; /* Pinned.tsx의 STAGE_WIDE와 맞춥니다 */
+  }
+  .pinned__step:first-child {
+    margin-top: 0;
+  }
+
+  /* 3장: 글은 본문 열에 두고, 옆 화면은 오른쪽 여백까지 */
+  .kpart--split {
+    margin-right: calc((100% - var(--wide)) / 2);
+    grid-template-columns: minmax(0, 1fr) 17.5rem;
+    column-gap: 3rem;
+  }
+  .kpart__aside {
+    top: 4.5rem;
+  }
+
+  /* 2장: 옆으로 넘기던 카드는 두 장을 나란히 */
+  .fixrow--swipe {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .fixrow--swipe + .fixrow__hint {
+    display: none;
+  }
+
+  /* 도움 버튼 줄: 본문 열 너비로 가운데에 */
+  .helpbar {
+    left: 50%;
+    right: auto;
+    width: min(var(--text), 100% - 2.5rem);
+    transform: translateX(-50%);
+    border: var(--line);
+    border-bottom: 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+    overflow: hidden;
+  }
+}
