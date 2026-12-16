@@ -79,7 +79,7 @@ export function Chapter1() {
               title: '글자',
               rect: [7.5, 52.5, 47, 6],
               says: [
-                { kind: 'reader', text: '글자가 작아서 읽기 힘드네…' },
+                { kind: 'reader', text: '글자가 작아서 읽기가 힘들어…' },
                 { kind: 'answer', text: '글자가 더 굵고 읽기 편하면 좋겠는데…' },
               ],
               children: (
@@ -161,7 +161,7 @@ export function Chapter1() {
               shot: { src: 'cafe-before-menu.webp', ratio: 1286 / 720, alt: '카페 키오스크의 메뉴 화면. 위쪽에 시즌&이벤트, 커피, 젤라또, 음료 등 여덟 갈래 메뉴가 있다.' },
               says: [
                 { kind: 'observed', text: '따뜻한 거가 어느 거야?' },
-                { kind: 'reader', text: '메뉴가 눈에 잘 안 들어오네.' },
+                { kind: 'reader', text: '뭐가 뭔지 메뉴가 눈에 안 들어와.' },
               ],
               children: (
                 <>

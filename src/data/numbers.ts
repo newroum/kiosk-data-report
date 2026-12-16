@@ -33,6 +33,8 @@ export const ch3 = {
   palaceTextAfter: { survey: 'palace', count: 3, noAnswer: 1, total: 18 }, // 개선 후 Q8
   cafeBigTextKnown: { survey: 'cafe', count: 10, total: 11 }, // Q07
   cafeBigTextHelped: { survey: 'cafe', count: 8, total: 10 }, // Q11 (눌러 본 10명 중)
+  // Q22 켜 본 9명(끝까지 4 + 켰다가 끔 5) 중 Q23 '많이·조금 도움' 8명(많이 4, 조금 4). 그중 1명은 '도움이 안 됐다'도 함께 고름. 1명은 '오히려 방해'
+  cafeVoiceHelped: { survey: 'cafe', count: 8, total: 9 },
 } as const
 
 // 0장: 바깥 통계. 우리 설문이 아니므로 %로 적습니다.
