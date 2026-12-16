@@ -103,13 +103,13 @@ export function Chapter0() {
       {/* 2. 표지 */}
       <section className="cover">
         <p className="cover__lead">이 질문에서 '모두의 키오스크'가 시작됐어요.</p>
-        <div className="cover__card">
-          <IllustrationSlot>표지 그림: 관람약자 인물들이 함께 서 있는 모습 (시니어 인물 포함)</IllustrationSlot>
+        <div className="cover__title">
+          <p className="cover__part">제1편 · 공공 문화예술 공간의 시니어</p>
           <h1>모두의 키오스크</h1>
           <p className="cover__sub">포용적 관점의 키오스크 UXUI</p>
-          <p className="cover__part">제1편 · 공공 문화예술 공간의 시니어</p>
-          <p className="cover__by">코드포코리아 · 2026년 12월</p>
         </div>
+        <IllustrationSlot>표지 그림: 관람약자 인물들이 함께 서 있는 모습 (시니어 인물 포함)</IllustrationSlot>
+        <p className="cover__by">코드포코리아 · 2026년 12월</p>
       </section>
 
       <ChapterBand num="0" title="배경" />
