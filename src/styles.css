@@ -2568,3 +2568,48 @@ html {
 .fix__quote.bubble--answer {
   margin-bottom: 1.6rem;
 }
+
+/* ── 방법 안에서 고궁·카페 나누기 (12/16) ─────────── */
+.kpart {
+  margin-top: 2.5rem;
+}
+.kpart + .kpart {
+  padding-top: 2.5rem;
+  border-top: 1.5px dashed var(--ink-soft);
+}
+.kpart__name {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.3rem 0.9rem;
+  border: var(--line);
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  background: var(--card);
+}
+.kpart--palace .kpart__name {
+  background: var(--palace);
+}
+.kpart--cafe .kpart__name {
+  background: var(--cafe);
+}
+.kpart--palace .kpart__name,
+.kpart--cafe .kpart__name {
+  color: #1f1b18;
+}
+@media (min-width: 56rem) {
+  .kpart--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16.25rem;
+    column-gap: 3.5rem;
+    align-items: start;
+  }
+  .kpart--split .kpart__name {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .kpart__aside {
+    position: sticky;
+    top: 2rem;
+  }
+}

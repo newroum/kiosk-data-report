@@ -79,6 +79,31 @@ export function ScreenThumb({ src, alt }: { src: string; alt: string }) {
   )
 }
 
+// 2·3장 방법 안에서 고궁과 카페를 나누는 묶음(12/16 Rom, 안 1). 순서는 늘 고궁 → 카페(1장과 같음).
+// thumb를 주면 그 키오스크의 고친 화면을 묶음 끝에(넓은 화면에서는 옆에) 둡니다.
+export function KioskPart({
+  kind,
+  thumb,
+  children,
+}: {
+  kind: 'palace' | 'cafe' | 'both'
+  thumb?: { src: string; alt: string }
+  children: ReactNode
+}) {
+  const name = kind === 'palace' ? '고궁 키오스크' : kind === 'cafe' ? '카페 키오스크' : '두 키오스크 모두'
+  return (
+    <div className={`kpart kpart--${kind}${thumb ? ' kpart--split' : ''}`}>
+      <p className="kpart__name">{name}</p>
+      <div className="kpart__body">{children}</div>
+      {thumb && (
+        <div className="kpart__aside">
+          <ScreenThumb src={thumb.src} alt={thumb.alt} />
+        </div>
+      )}
+    </div>
+  )
+}
+
 // 아직 재료가 없는 자리
 export function Placeholder({ children }: { children: ReactNode }) {
   return <div className="placeholder">{children}</div>
