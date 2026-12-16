@@ -9,6 +9,7 @@ import {
   Scene,
   ScreenThumb,
   SourceTag,
+  Speaker,
 } from '../components/parts'
 import { ch3 } from '../data/numbers'
 
@@ -51,6 +52,9 @@ export function Chapter3() {
             },
           ]}
         />
+        <Speaker kind="reader" side="right" who="시니어 인물 (편안한 표정)">
+          이번엔 어디에 뭐가 있는지 한눈에 보여.
+        </Speaker>
         <Crowd
           survey="cafe"
           total={11}
@@ -141,6 +145,9 @@ export function Chapter3() {
           />
           <p className="sub">화면에 적힌 단체 요금이 얼마인지 맞힌 사람은 18명 중 12명이었어요.</p>
         </Finding>
+        <Speaker kind="reader" who="시니어 인물 (고개를 끄덕이는 표정)">
+          결제하기 전에 할인된 걸 먼저 보여 주니까 좋다.
+        </Speaker>
         <Finding>
           <SourceTag survey="cafe" />
           <p>한 화면에 한 가지씩 묻자, 11명 모두 다음에 무엇을 고를지 알 수 있었다고 답했어요.</p>
