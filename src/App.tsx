@@ -4,17 +4,8 @@ import { Chapter2 } from './chapters/Chapter2'
 import { Chapter3 } from './chapters/Chapter3'
 import { Chapter4 } from './chapters/Chapter4'
 import { Ending } from './chapters/Ending'
-import { DraftBanner, HelpBar, Placeholder } from './components/parts'
-
-// 아직 화면으로 옮기지 않은 장. 글은 구성안 문서에 있습니다.
-function ComingSoon({ title, status, id }: { title: string; status: string; id?: string }) {
-  return (
-    <article className="chapter chapter--soon" id={id}>
-      <h2>{title}</h2>
-      <Placeholder>{status}</Placeholder>
-    </article>
-  )
-}
+import { Method } from './chapters/Method'
+import { DraftBanner, HelpBar } from './components/parts'
 
 export default function App() {
   return (
@@ -27,8 +18,7 @@ export default function App() {
         <Chapter3 />
         <Chapter4 />
         <Ending />
-        {/* 4장 근거 표시 'NIA 자문'이 이곳으로 이어집니다. */}
-        <ComingSoon id="method" title="조사 방법 · 만든 사람들" status="글 쓰는 중" />
+        <Method />
       </main>
       <HelpBar />
     </>

@@ -2445,3 +2445,43 @@ html {
 .hw .dots {
   margin: 1rem 0 0.75rem;
 }
+
+/* 맨 아래: 조사 안내 · 만든 사람들 (정보를 밝히는 자리라 작고 차분하게) */
+.colophon {
+  max-width: 42.5rem;
+  margin-top: 3rem;
+  padding: 2rem 0 4rem;
+  border-top: var(--line);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.colophon h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.colophon__list {
+  margin: 0 0 2.5rem;
+}
+.colophon__list > div {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0.15rem 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+.colophon__list dt {
+  font-weight: 700;
+  color: var(--ink);
+}
+.colophon__list dd {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 30rem) {
+  .colophon__list > div {
+    grid-template-columns: 1fr;
+  }
+}
