@@ -49,7 +49,7 @@ export function Grid100({ value, label }: { value: number; label: string }) {
 }
 
 // 한 줄 타임라인
-export function Timeline({ items }: { items: { when: string; what: string }[] }) {
+export function Timeline({ items }: { items: { when: string; what: ReactNode }[] }) {
   return (
     <ol className="timeline">
       {items.map((it) => (

@@ -168,12 +168,25 @@ export function Chapter0() {
           items={[
             { when: '2025년 3월', what: '키오스크 운영자 편의 제공 의무' },
             { when: '2026년 1월 22일', what: '디지털포용법 시행' },
-            { when: '2026년 1월 28일', what: '배리어프리 키오스크 의무화 전면 시행' },
+            {
+              when: '2026년 1월 28일',
+              what: (
+                <>
+                  배리어프리
+                  <sup className="fnref">
+                    <a href="#fn-barrierfree" aria-label="각주: 배리어프리">*</a>
+                  </sup>{' '}
+                  키오스크 의무화 전면 시행
+                </>
+              ),
+            },
           ]}
         />
-        <p className="termnote">
-          배리어프리(barrier-free)는 '장벽이 없다'는 뜻이에요. 화면 높이를 낮추거나 글자를 키울 수 있는 키오스크처럼,
-          나이가 많거나 장애가 있어도 누구나 사용할 수 있게 만든 것을 말해요.
+        {/* 12/17 Rom: 배리어프리 뜻풀이를 각주로. 각주는 합니다체 */}
+        <p className="fn" id="fn-barrierfree">
+          <span className="fn__mark" aria-hidden="true">*</span>
+          배리어프리(barrier-free)는 '장벽이 없다'는 뜻입니다. 화면 높이를 낮추거나 글자를 키울 수 있는 키오스크처럼,
+          나이가 많거나 장애가 있어도 누구나 사용할 수 있게 만든 것을 말합니다.
         </p>
         <div className="finding finding--stacked">
           <p>
