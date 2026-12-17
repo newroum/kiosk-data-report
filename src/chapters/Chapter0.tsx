@@ -111,7 +111,7 @@ export function Chapter0() {
         <img
           className="cover__art"
           src={`${import.meta.env.BASE_URL}img/crowd-all.webp`}
-          alt="할머니와 할아버지, 휠체어 사용자, 어린이, 여행객, 청각 장애가 있는 사람, 시각 장애가 있는 사람이 나란히 서 있다. 할머니와 할아버지의 옷만 라임색이다."
+          alt="할머니와 할아버지, 휠체어 사용자, 어린이, 여행객, 청각 장애가 있는 사람, 시각 장애가 있는 사람이 나란히 서 있다."
           width={1150}
           height={572}
         />
@@ -232,7 +232,7 @@ export function Chapter0() {
         <div className="lineup" aria-hidden="true">
           {['중장년', '외국인', '청각 장애', '어린이', '시각약자', '휠체어 사용자'].map((who, i) => (
             <span key={who} className={`lineup__one ${i === 0 ? 'is-front' : ''}`}>
-              <WhoImg who={who} />
+              <WhoImg who={who} lime={i === 0} />
               <span className="lineup__name">{who}</span>
             </span>
           ))}
