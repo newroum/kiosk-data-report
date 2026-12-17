@@ -158,7 +158,7 @@ export function Chapter0() {
       <Scene>
         <h3>같은 관람약자라도 불편을 겪는 이유는 사람마다 달라요.</h3>
         <div className="flips">
-          <FlipCard who="중장년">
+          <FlipCard who="장·노년층">
             작은 글씨나 빨리 넘어가는 화면의 글은 읽기 어려워요. 흐릿한 색의 버튼은 찾지 못하겠어요.
           </FlipCard>
           <FlipCard who="외국인">
@@ -230,7 +230,7 @@ export function Chapter0() {
         <div className="s6-group">
         <p className="s6-start">저희는 55세 이상 시니어부터 시작했어요.</p>
         <div className="lineup" aria-hidden="true">
-          {['중장년', '외국인', '청각 장애', '어린이', '시각약자', '휠체어 사용자'].map((who, i) => (
+          {['장·노년층', '외국인', '청각 장애', '어린이', '시각약자', '휠체어 사용자'].map((who, i) => (
             <span key={who} className={`lineup__one ${i === 0 ? 'is-front' : ''}`}>
               <WhoImg who={who} />
               <span className="lineup__name">{who}</span>

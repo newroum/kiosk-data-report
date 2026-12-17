@@ -64,7 +64,7 @@ export function Timeline({ items }: { items: { when: string; what: string }[] })
 
 // 관람약자 인물 그림(12/17 Rom이 준 일러스트에서 한 사람씩 잘라 냄)
 export const WHO_IMG: Record<string, { src: string; alt: string }> = {
-  중장년: { src: 'who-senior.webp', alt: '팔짱을 낀 할머니와 지팡이를 든 할아버지' },
+  '장·노년층': { src: 'who-senior.webp', alt: '팔짱을 낀 할머니와 지팡이를 든 할아버지' },
   외국인: { src: 'who-foreigner.webp', alt: '배낭을 메고 지도를 펼친 여행객' },
   '청각 장애': { src: 'who-deaf.webp', alt: '보청기를 끼고 수어를 하는 사람' },
   어린이: { src: 'who-child.webp', alt: '모자를 쓰고 손을 흔드는 어린이' },
