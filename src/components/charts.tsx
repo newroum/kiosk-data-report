@@ -72,10 +72,12 @@ export const WHO_IMG: Record<string, { src: string; alt: string }> = {
   '휠체어 사용자': { src: 'who-wheelchair.webp', alt: '휠체어에 앉은 사람' },
 }
 
-export function WhoImg({ who, className = '' }: { who: string; className?: string }) {
+// lime: 시니어 인물만 라임 옷을 입힌 그림을 씁니다('그중 시니어부터' 인물 줄). 표지·불편함 카드는 흑백(12/17 Rom).
+export function WhoImg({ who, className = '', lime = false }: { who: string; className?: string; lime?: boolean }) {
   const img = WHO_IMG[who]
   if (!img) return <IllustrationSlot small>{who}</IllustrationSlot>
-  return <img className={`who ${className}`} src={`${import.meta.env.BASE_URL}img/${img.src}`} alt="" loading="lazy" />
+  const src = lime && img.src === 'who-senior.webp' ? 'who-senior-lime.webp' : img.src
+  return <img className={`who ${className}`} src={`${import.meta.env.BASE_URL}img/${src}`} alt="" loading="lazy" />
 }
 
 // 뒤집는 카드: 앞면은 누구, 누르면 카드가 돌아가며 뒷면에 그분의 어려움이 나옵니다.
