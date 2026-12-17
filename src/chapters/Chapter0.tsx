@@ -1,17 +1,14 @@
-import { useState } from 'react'
 import { Bars, FlipCard, Grid100, Reveal, Timeline, WhoImg } from '../components/charts'
 import { ChapterBand, Scene } from '../components/parts'
 import { SharedNeeds } from '../components/SharedNeeds'
 import { ch0 } from '../data/numbers'
-import { sites, fields } from '../data/fieldwork'
+import { FieldMap } from '../components/FieldMap'
 
 // 0장. 배경 (일곱 장면)
 // 문장은 구성안 문서의 '장면별 전문'에서 확정된 것만 옮깁니다. 여기서 고쳐 쓰지 않습니다.
 // 맨 처음 그림에 나온 관람약자 인물들이 리포트 끝까지 이어서 나옵니다.
 // 그 가운데 시니어 인물이 6번 장면에서 앞으로 나오고, 1장부터 장 사이의 말을 맡습니다.
-// 12곳을 세 묶음으로 나누고, 묶음마다 이름 칩 바로 아래에 설명 자리를 하나씩 둡니다.
-// 칩을 누르면 그 묶음의 설명 자리만 바뀝니다. 처음에는 묶음의 첫 곳이 골라져 있습니다.
-// (펼쳤다 접는 방식은 리포트 어디에서도 쓰지 않습니다. Rom 결정 12/13)
+// 현장 12대는 지도로 보여 줍니다(12/17 Rom). 자세한 규칙은 components/FieldMap.tsx 머리말에 있습니다.
 // 제안서 24쪽 표: 이미 있는 말들의 공식 정의 (원문 그대로)
 const termDefs = [
   {
@@ -34,58 +31,6 @@ const termDefs = [
     src: '한국정보화진흥원(NIA)의 디지털 권리/포용 정책 보고서, 보건사회연구원 보고서',
   },
 ]
-
-const siteGroups: { title: string; ids: string[] }[] = [
-  { title: '도움 기능이 하나도 없던 키오스크', ids: ['palace', 'hangaram', 'wolji', 'gogung', 'hillmadang'] },
-  { title: '있어도 사용하기 어려웠던 키오스크', ids: ['pascucci', 'gongye', 'minsok'] },
-  { title: '잘 갖춘 키오스크', ids: ['sejong', 'dojaMuseum', 'cheonmachong', 'mmca'] },
-]
-
-function SiteGroup({ title, ids }: { title: string; ids: string[] }) {
-  const [picked, setPicked] = useState(ids[0])
-  const site = sites[picked]
-  return (
-    <section className="sitegroup">
-      <h4>
-        <b>{ids.length}</b>대 <span>{title}</span>
-      </h4>
-      <div className="sitechips">
-        {ids.map((id) => (
-          <button key={id} type="button" className={id === picked ? 'is-on' : ''} aria-pressed={id === picked} onClick={() => setPicked(id)}>
-            {sites[id].short}
-          </button>
-        ))}
-      </div>
-      <div className="sitepanel" key={picked} aria-live="polite">
-        <h5>{site.name}</h5>
-        <p className="sitepanel__meta">
-          {site.where} · {site.form}
-        </p>
-        {site.photos && (
-          <div className="site__photos">
-            {site.photos.map((p) => (
-              <img key={p.src} src={`${import.meta.env.BASE_URL}img/${p.src}`} alt={p.alt} loading="lazy" />
-            ))}
-          </div>
-        )}
-        <dl>
-          {fields.map((f) => (
-            <div key={f.key}>
-              <dt>{f.label}</dt>
-              <dd>
-                <ul>
-                  {site[f.key].map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-  )
-}
 
 export function Chapter0() {
   return (
@@ -202,13 +147,9 @@ export function Chapter0() {
         <p className="ask__sub">
           박물관부터 고궁까지 <strong>11곳</strong>을 돌며 키오스크 <strong>12대</strong>를 직접 사용해 봤어요.
         </p>
-        <p className="sitehint">곳 이름을 누르면 그곳에서 관찰한 내용을 볼 수 있어요.</p>
+        <p className="ask__tip">지도에서 장소 이름을 눌러&nbsp;보세요.</p>
 
-        <div className="sitegroups">
-          {siteGroups.map((g) => (
-            <SiteGroup key={g.title} {...g} />
-          ))}
-        </div>
+        <FieldMap />
 
         <p className="bridge">
           같은 문화공간인데도 사정은 제각각이었어요. 도움 기능이 아예 없는 곳도, 있는데 작동하지 않는 곳도

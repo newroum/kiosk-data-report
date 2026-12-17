@@ -3414,3 +3414,266 @@ article[id] {
   border-radius: 50%;
   background: linear-gradient(90deg, var(--g-on) var(--shown, 0%), var(--g-off) var(--shown, 0%));
 }
+
+/* ── 0장 현장 12대: 지도 (12/17 Rom 확정 시안 23) ─────────────
+   탭으로 묶음을 고르면 서울 지도 위에 장소 이름 칩이 뜹니다. 칩을 누르면 칩 바로 아래에 메모창이 열립니다.
+   지도 색은 갈색 계열(바탕 / 장소가 있는 구). 메모창은 테두리 없이 그림자로 띄웁니다. */
+:root {
+  --map: #ebe1d4;
+  --map-on: #c7a585;
+  --care-bg: #f6f1eb;
+  --ink-faint: #a8a4a0; /* 꼭 읽지 않아도 되는 안내 */
+}
+html[data-high-contrast] {
+  --map: #2b2b2b;
+  --map-on: #ffe100;
+  --care-bg: #000000;
+  --ink-faint: #ffffff;
+}
+.ask__sub:has(+ .ask__tip) {
+  margin-bottom: 0.25rem;
+}
+.ask__tip {
+  margin: 0 0 1.5rem;
+  font-size: var(--fs-small);
+  color: var(--ink-faint);
+  word-break: keep-all;
+}
+.fmap {
+  margin-bottom: 2.5rem;
+}
+.ftabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--rule);
+}
+.ftabs button {
+  padding: 0.7rem 0.25rem 0.75rem;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+  word-break: keep-all;
+}
+.ftabs button[aria-selected='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.fmap :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.fmap__seoul {
+  position: relative;
+  margin-top: 1.25rem;
+  transition: padding-bottom 0.2s;
+}
+.fmap__seoul svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.fgu {
+  fill: var(--map);
+  stroke: var(--bg);
+  stroke-width: 1.5;
+  transition: fill 0.3s;
+}
+.fgu.is-on {
+  fill: var(--map-on);
+}
+.fpin {
+  fill: var(--ink);
+  stroke: var(--bg);
+  stroke-width: 3;
+}
+.flead {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.fhub {
+  font-size: 18px;
+  font-weight: 700;
+  fill: var(--ink-soft);
+}
+.fchip {
+  display: inline-block;
+  padding: 0.35rem 0.65rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.fchip.is-on {
+  background: var(--ink);
+  color: var(--bg);
+}
+.fmap__canvas {
+  position: relative;
+}
+.fmap__canvas .fchip {
+  position: absolute;
+}
+.fchip--nw { transform: translate(-100%, -100%); }
+.fchip--w { transform: translate(-100%, -50%); }
+.fchip--sw { transform: translate(-100%, 0); }
+.fchip--n { transform: translate(-50%, -100%); }
+.fchip--ne { transform: translate(0, -100%); }
+.fchip--e { transform: translate(0, -50%); }
+.fmap__out {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+.fmap__out > div {
+  position: relative;
+}
+.fmap__outt {
+  margin: 0;
+  font-size: var(--fs-small);
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+.fmap__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.4rem 0;
+}
+.fmap__reg {
+  min-width: 4.5rem;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.fmap__none {
+  font-size: var(--fs-small);
+  color: var(--ink-faint);
+}
+
+/* 메모창: 테두리 없이 그림자. 꼭지는 몸통과 같은 색 삼각형이라 이음매가 없습니다. */
+.fmemo {
+  position: absolute;
+  z-index: 10;
+  padding: 1.1rem 1.1rem 1.15rem;
+  background: var(--card);
+  border-radius: 14px;
+  filter: drop-shadow(0 8px 18px rgba(31, 27, 24, 0.16)) drop-shadow(0 1px 2px rgba(31, 27, 24, 0.14));
+  animation: fmemo-up 0.22s ease-out;
+  scroll-margin: 1rem;
+}
+.fmemo::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: calc(var(--nx, 40px) - 10px);
+  width: 20px;
+  height: 10px;
+  background: var(--card);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.fmemo--flow {
+  position: relative;
+  margin: 0.75rem 0 0.6rem;
+}
+html[data-high-contrast] .fmemo {
+  filter: none;
+  border: 1.5px solid var(--ink);
+}
+@keyframes fmemo-up {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.fmemo__x {
+  position: absolute;
+  right: 1rem;
+  top: 0.9rem;
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.fmemo__meta {
+  margin: 0;
+  padding-right: 3.5rem;
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+.fmemo__name {
+  margin: 0.2rem 0 0;
+  padding-right: 3.5rem;
+  font-size: var(--fs-body);
+  font-weight: 800;
+  line-height: 1.4;
+}
+.fmemo__lead {
+  margin: 0.85rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--ink);
+  font-size: var(--fs-lead);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+.fmemo__sec {
+  margin-top: 1.1rem;
+}
+.fmemo__lab {
+  margin: 0 0 0.2rem;
+  font-size: var(--fs-small);
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+.fmemo__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.fmemo__list li {
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--rule);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+.fmemo__list li:first-child {
+  border-top: 0;
+  padding-top: 0.1rem;
+}
+.fmemo__sec--care {
+  padding: 0.75rem 0.9rem;
+  background: var(--care-bg);
+  border-radius: 10px;
+}
+/* 줄바꿈: 어절로 끊고, 마지막 줄에 한 단어만 남지 않게 */
+.ask, .ask__sub, .ask__tip, .fmemo__name, .fmemo__lead, .fmemo__list li {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.ask, .fmemo__name, .fmemo__lead {
+  text-wrap: balance;
+}
+.ask__sub, .ask__tip, .fmemo__list li {
+  text-wrap: pretty;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fmemo { animation: none; }
+  .fmap__seoul, .fgu, .fchip { transition: none; }
+}
