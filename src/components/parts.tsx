@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { surveys, type Survey } from '../data/numbers'
 import { useInView } from './useInView'
 
@@ -126,20 +126,93 @@ export function Finding({ children, stacked }: { children: ReactNode; stacked?: 
   return <div className={`finding ${stacked ? 'finding--stacked' : ''}`}>{children}</div>
 }
 
-// 장 머리 띠: 장 번호와 제목. 발표 자료의 섹션 쪽을 잇습니다.
+// 리포트의 장 목록. 장 머리 띠, 위에 붙는 장 표시 줄, 넓은 화면 왼쪽 목차가 함께 씁니다.
+export const CHAPTERS = [
+  { id: 'ch0', num: '0', title: '배경' },
+  { id: 'ch1', num: '1', title: '시니어 사용자 문제 발견' },
+  { id: 'ch2', num: '2', title: '시니어 사용자를 위한 개선' },
+  { id: 'ch3', num: '3', title: '시니어 사용자가 확인한 개선 효과' },
+  { id: 'ch4', num: '4', title: '시니어 사용자를 위한 권고안' },
+  { id: 'homework', num: '', title: '남은 숙제' },
+  { id: 'method', num: '', title: '조사 안내 · 만든 사람들' },
+]
+
+// 장 머리 띠: 상자 없이 굵은 윗선 아래 장 번호와 큰 제목을 둡니다(12/17, LG화학 react-to-zero 참고).
+// 띠가 화면 위로 지나가면, 같은 장을 읽는 동안 화면 맨 위에 얇은 장 표시 줄이 붙습니다.
+// 장 표시 줄 오른쪽의 칸은 지나온 장을 보여 줍니다(채운 칸 = 지나온 장).
 export function ChapterBand({ num, title, children }: { num: string; title: string; children?: ReactNode }) {
+  const ref = useRef<HTMLElement>(null)
+  const [past, setPast] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(([e]) => setPast(!e.isIntersecting && e.boundingClientRect.top < 0))
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  const at = CHAPTERS.findIndex((c) => c.title === title)
+  const marks = CHAPTERS.slice(0, 6)
   return (
-    <header className="band">
-      <div className="band__inner">
-        {num && (
-          <span className="band__num" aria-hidden="true">
-            #{num}
-          </span>
-        )}
-        {children}
+    <>
+      <header className="band" ref={ref}>
+        <div className="band__top">
+          {num && (
+            <span className="band__num" aria-hidden="true">
+              #{num}
+            </span>
+          )}
+          {children}
+        </div>
         <h2>{title}</h2>
+      </header>
+      <div className={`chapbar ${past ? 'is-on' : ''}`} aria-hidden="true">
+        <div className="chapbar__in">
+          {num && <span className="chapbar__num">#{num}</span>}
+          <span className="chapbar__title">{title}</span>
+          <span className="chapbar__marks">
+            {marks.map((c, i) => (
+              <i key={c.id} className={i < at ? 'is-past' : i === at ? 'is-now' : ''} />
+            ))}
+          </span>
+        </div>
       </div>
-    </header>
+    </>
+  )
+}
+
+// 넓은 화면 왼쪽에 늘 떠 있는 목차. 지금 읽는 장에 표시가 붙고, 누르면 그 장으로 갑니다.
+export function Toc() {
+  const [now, setNow] = useState(CHAPTERS[0].id)
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setNow((e.target as HTMLElement).id)
+        })
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    CHAPTERS.forEach((c) => {
+      const el = document.getElementById(c.id)
+      if (el) io.observe(el)
+    })
+    return () => io.disconnect()
+  }, [])
+  return (
+    <nav className="toc" aria-label="목차">
+      <p className="toc__head">목차</p>
+      <ol>
+        {CHAPTERS.map((c) => (
+          <li key={c.id} className={c.id === now ? 'is-now' : ''}>
+            <a href={`#${c.id}`} aria-current={c.id === now ? 'location' : undefined}>
+              <span className="toc__num">{c.num && `#${c.num}`}</span>
+              <span>{c.title}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
   )
 }
 

@@ -24,8 +24,11 @@ function Homework({
 }) {
   return (
     <div className="hw">
-      {survey && <SourceTag survey={survey} />}
-      <h4 className="hw__title">{title}</h4>
+      <div className="hw__head">
+        {survey && <SourceTag survey={survey} />}
+        <h4 className="hw__title">{title}</h4>
+      </div>
+      <div className="hw__body">
       {children}
       {evidence && (
         <p className="evidence">
@@ -35,6 +38,7 @@ function Homework({
           </a>
         </p>
       )}
+      </div>
     </div>
   )
 }
