@@ -168,24 +168,33 @@ export function Chapter0() {
           items={[
             { when: '2025년 3월', what: '키오스크 운영자 편의 제공 의무' },
             { when: '2026년 1월 22일', what: '디지털포용법 시행' },
-            { when: '2026년 1월 28일', what: '배리어프리 키오스크 의무화 전면 시행' },
+            {
+              when: '2026년 1월 28일',
+              what: '배리어프리 키오스크 의무화 전면 시행',
+              // 12/17 Rom: 배리어프리 뜻풀이를 이 항목 바로 아래 각주로. 각주는 합니다체
+              note: "배리어프리(barrier-free)는 '장벽이 없다'는 뜻입니다. 화면 높이를 낮추거나 글자를 키울 수 있는 키오스크처럼, 나이가 많거나 장애가 있어도 누구나 사용할 수 있게 만든 것을 말합니다.",
+            },
           ]}
         />
-        <p className="termnote">
-          배리어프리(barrier-free)는 '장벽이 없다'는 뜻이에요. 화면 높이를 낮추거나 글자를 키울 수 있는 키오스크처럼,
-          나이가 많거나 장애가 있어도 누구나 사용할 수 있게 만든 것을 말해요.
-        </p>
-        <div className="finding finding--stacked">
-          <p>
-            그런데 키오스크 83만 대 가운데 글자를 키울 수 있는 기기는 <strong className="big">6.4%</strong>뿐이에요.
-          </p>
+      </Scene>
+
+      {/* 5-2. 반전 장면(12/17 Rom): 화면 끝까지 짙은 바탕, 숫자는 크게 하되 보통 굵기(안 A). 점 그래프는 회색 원 + 흰 원 */}
+      <section className="scene scene--dark" aria-label="키오스크 가운데 글자를 키울 수 있는 기기의 비율">
+        <div className="darkstat">
+          <div className="darkstat__text">
+            <p className="darkstat__num">{ch0.textResizable}%</p>
+            {/* 넓은 화면에서만 두 줄로 끊어 읽힘(12/17 Rom). 휴대폰은 자연스럽게 줄바꿈 */}
+            <p className="darkstat__line">
+              <span>그런데 키오스크 83만 대 가운데</span> <span>글자를 키울 수 있는 기기는 6.4%뿐이에요.</span>
+            </p>
+            <p className="note">출처: 과학기술정보통신부, 2025년 키오스크 정보접근성 현황 조사</p>
+          </div>
           <Grid100
             value={ch0.textResizable}
             label="키오스크 100대 가운데 글자를 키울 수 있는 기기는 6.4대꼴이에요."
           />
-          <p className="note">출처: 과학기술정보통신부, 2025년 키오스크 정보접근성 현황 조사</p>
         </div>
-      </Scene>
+      </section>
 
       {/* 6. 직접 다녀 봤어요 (12/15 Rom: 6·7번 순서 바꿈 — 1장 첫 문장 '숫자로 본 불편함'이 통계 바로 뒤에 오도록) */}
       <Scene>
