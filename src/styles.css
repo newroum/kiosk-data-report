@@ -1,9 +1,9 @@
 /* 색과 글자 크기는 여기 한 곳에서 바꿉니다.
-   방향: 발표 자료의 연장. 밝은 회색 바탕, 검은 선, 겹친 카드, 갈색 섹션 띠.
+   방향(12/17 Rom): 뼈대는 '이야기 그림책'. 흰 바탕, 모눈 없음.
+   검은 테두리는 키오스크 화면 사진에만 두고, 글과 숫자는 여백과 가는 선으로 나눕니다.
    그림은 검은 면과 선으로 그립니다. */
 :root {
-  --bg: #f5f5f4; /* Soft clouds: 따뜻한 기가 없는 밝은 회색 */
-  --grid: rgba(0, 0, 0, 0.06); /* 바탕 모눈 */
+  --bg: #ffffff;
   --card: #ffffff;
   --ink: #1f1b18; /* 선과 글자 */
   --ink-soft: #666461;
@@ -20,6 +20,21 @@
   --alert: #d63135; /* 문제 자리 표시에만 */
 
   --line: 1.5px solid var(--ink);
+  --rule: #d6d3d1; /* 글과 글 사이를 나누는 가는 선 */
+
+  /* 글자 크기 다섯 단계(12/17). 새 글자 크기를 만들지 말고 이 가운데서 고릅니다.
+     표시: 장 제목, 여는 질문
+     제목: 장면 제목, 문제 이름, 권고 이름
+     힘준 문장: 장면의 핵심 문장, 말풍선, 숫자 아래 결론
+     본문: 보통 글
+     작은 글: 출처 꼬리표, 각주, 그림 설명
+     그래프 속 숫자는 따로 --fs-number 하나만 씁니다. */
+  --fs-display: clamp(2.25rem, 7.5vw, 4rem);
+  --fs-title: clamp(1.5rem, 4.6vw, 2rem);
+  --fs-lead: clamp(1.25rem, 3.4vw, 1.4rem);
+  --fs-body: 1.125rem;
+  --fs-small: 0.875rem;
+  --fs-number: clamp(2.25rem, 6vw, 3rem);
   --radius: 12px;
 
   --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
@@ -38,7 +53,6 @@ html[data-big-text] {
 /* 도움 기능: 고대비 */
 html[data-high-contrast] {
   --bg: #000000;
-  --grid: transparent;
   --card: #000000;
   --ink: #ffffff;
   --ink-soft: #ffffff;
@@ -58,12 +72,9 @@ html[data-high-contrast] {
 body {
   margin: 0;
   background-color: var(--bg);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 1.5rem 1.5rem;
   color: var(--ink);
   font-family: var(--font);
-  font-size: 1.125rem;
+  font-size: var(--fs-body);
   line-height: 1.7;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -91,7 +102,7 @@ p {
 .draft {
   background: var(--ink);
   color: var(--bg);
-  font-size: 0.875rem;
+  font-size: var(--fs-small);
   text-align: center;
   padding: 0.5rem 1rem;
 }
@@ -101,17 +112,17 @@ p {
   padding: 5rem 0 4rem;
 }
 .cover__kicker {
-  font-size: 1rem;
+  font-size: var(--fs-body);
   font-weight: 700;
   margin-bottom: 0.75rem;
 }
 .cover h1 {
-  font-size: clamp(1.9rem, 6vw, 3.25rem);
+  font-size: var(--fs-display);
   font-weight: 800;
 }
 .cover__by {
   margin: 1.25rem 0 2rem;
-  font-size: 0.95rem;
+  font-size: var(--fs-small);
   color: var(--ink-soft);
 }
 
@@ -127,19 +138,19 @@ p {
   padding: 1.5rem 0;
 }
 .chapter--soon h2 {
-  font-size: 1.25rem;
+  font-size: var(--fs-lead);
   margin: 0 0 0.75rem;
 }
 .lead {
   margin-top: 1.5rem;
-  font-size: 1.2rem;
+  font-size: var(--fs-lead);
 }
 
 /* 장 머리 띠 (12/17): 상자 없이, 굵은 윗선 아래 장 번호와 큰 제목.
    번호는 고정폭 글꼴(IBM Plex Mono). 색은 장마다 바꾸지 않습니다(색은 고궁·카페·문제 뜻에 씀). */
 :root {
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
-  --bar: 2.75rem; /* 위에 붙는 장 표시 줄 높이 */
+  --bar: 0rem; /* 위에 붙던 장 표시 줄은 12/17에 뺌. 붙는 요소의 top 계산에만 남김 */
 }
 .band {
   margin-top: 3.5rem;
@@ -156,7 +167,7 @@ p {
 }
 .band__num {
   font-family: var(--mono);
-  font-size: 1.25rem;
+  font-size: var(--fs-lead);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -165,7 +176,7 @@ p {
   margin-top: 1rem;
   padding-bottom: 1.25rem;
   border-bottom: 1.5px solid var(--ink);
-  font-size: clamp(2rem, 7vw, 3.75rem);
+  font-size: var(--fs-display);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.04em;
@@ -179,7 +190,7 @@ p {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
 }
 .steps li {
   padding: 0.1rem 0.6rem;
@@ -199,139 +210,6 @@ p {
   margin-right: 0.25rem;
 }
 
-/* 위에 붙는 장 표시 줄: 장 머리 띠가 화면 위로 지나가면 나타납니다.
-   높이 0인 sticky 자리 안에 줄을 띄워, 자리를 차지하지 않습니다. */
-.chapbar {
-  position: sticky;
-  top: 0;
-  height: 0;
-  z-index: 30;
-}
-.chapbar__in {
-  position: absolute;
-  top: 0;
-  left: -1.25rem;
-  right: -1.25rem;
-  height: var(--bar);
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0 1.25rem;
-  background: var(--brown);
-  color: var(--lime);
-  border-bottom: 1.5px solid var(--ink);
-  font-size: 0.95rem;
-  font-weight: 700;
-  opacity: 0;
-  transform: translateY(-100%);
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
-  pointer-events: none;
-}
-.chapbar.is-on .chapbar__in {
-  opacity: 1;
-  transform: none;
-}
-.chapbar__num {
-  font-family: var(--mono);
-  font-weight: 500;
-}
-.chapbar__title {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.chapbar__marks {
-  display: flex;
-  gap: 3px;
-}
-.chapbar__marks i {
-  width: 0.7rem;
-  height: 0.7rem;
-  border: 1.5px solid var(--lime);
-  opacity: 0.55;
-}
-.chapbar__marks i.is-past {
-  background: var(--lime);
-  opacity: 0.55;
-}
-.chapbar__marks i.is-now {
-  background: var(--lime);
-  opacity: 1;
-}
-@media (prefers-reduced-motion: reduce) {
-  .chapbar__in {
-    transition: none;
-  }
-}
-
-/* 넓은 화면 왼쪽 목차: 80rem 이상에서만 */
-.toc {
-  display: none;
-}
-@media (min-width: 80rem) {
-  .frame {
-    display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
-  }
-  .frame > main {
-    width: 100%; /* container-type 때문에 내용 폭이 0으로 잡히지 않게 */
-  }
-  .toc {
-    display: block;
-    position: sticky;
-    top: 0;
-    align-self: start;
-    height: 100vh;
-    padding: 1.5rem 1.25rem;
-    border-right: 1.5px solid var(--ink);
-    background: var(--bg);
-    z-index: 40;
-  }
-  .toc__head {
-    margin-bottom: 1rem;
-    padding-bottom: 0.6rem;
-    border-bottom: 4px solid var(--ink);
-    font-family: var(--mono);
-    font-weight: 500;
-    font-size: 1.1rem;
-  }
-  .toc ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .toc a {
-    display: grid;
-    grid-template-columns: 2rem 1fr;
-    gap: 0.25rem;
-    padding: 0.45rem 0.4rem;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
-    color: var(--ink-soft);
-    text-decoration: none;
-    font-size: 0.9rem;
-    line-height: 1.4;
-  }
-  .toc a:hover {
-    color: var(--ink);
-  }
-  .toc__num {
-    font-family: var(--mono);
-    font-weight: 500;
-  }
-  .toc li.is-now a {
-    background: var(--lime);
-    color: #1f1b18;
-    font-weight: 800;
-  }
-  html[data-high-contrast] .toc li.is-now a {
-    color: #000;
-  }
-}
-
 /* 장면 */
 .scene {
   padding: 2.5rem 0;
@@ -340,7 +218,7 @@ p {
   max-width: 42.5rem;
 }
 .scene h3 {
-  font-size: clamp(1.4rem, 4.4vw, 1.9rem);
+  font-size: var(--fs-title);
   font-weight: 800;
 }
 .method-head {
@@ -355,7 +233,7 @@ p {
   display: inline-block;
   margin-bottom: 0.4rem;
   padding: 0.05rem 0.7rem;
-  font-size: 0.875rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   letter-spacing: 0;
   border: var(--line);
@@ -388,35 +266,27 @@ p {
 /* 숫자 묶음 */
 .finding {
   position: relative;
-  background: var(--card);
-  border: var(--line);
-  border-radius: var(--radius);
-  padding: 1.5rem;
   margin-bottom: 1rem;
+  padding: 0;
 }
 /* 겹친 카드: 강조할 숫자 하나에만 */
 .finding--stacked {
   margin: 1rem 1rem 1.75rem 0;
-  box-shadow:
-    0.375rem -0.375rem 0 -1.5px var(--card),
-    0.375rem -0.375rem 0 0 var(--ink),
-    0.75rem -0.75rem 0 -1.5px var(--card),
-    0.75rem -0.75rem 0 0 var(--ink);
 }
 .finding p {
-  font-size: 1.2rem;
+  font-size: var(--fs-lead);
   font-weight: 600;
   line-height: 1.6;
 }
 .finding p.sub {
   margin-top: 0.5rem;
-  font-size: 1.05rem;
+  font-size: var(--fs-body);
   font-weight: 400;
   color: var(--ink-soft);
 }
 .finding p.note {
   margin-top: 0.5rem;
-  font-size: 0.875rem;
+  font-size: var(--fs-small);
   font-weight: 400;
   color: var(--ink-soft);
 }
@@ -427,7 +297,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   line-height: 1.7;
   padding: 0.1rem 0.7rem;
@@ -509,11 +379,11 @@ p {
   display: flex;
   align-items: baseline;
   gap: 0.375rem;
-  font-size: 0.95rem;
+  font-size: var(--fs-small);
   color: var(--ink-soft);
 }
 .dots__count strong {
-  font-size: 1.9rem;
+  font-size: var(--fs-number);
   font-weight: 800;
   color: var(--ink);
   line-height: 1;
@@ -537,7 +407,7 @@ p {
 .bubble blockquote {
   margin: 0;
   padding: 1rem 1.25rem;
-  font-size: 1.25rem;
+  font-size: var(--fs-lead);
   font-weight: 700;
   line-height: 1.5;
   border: var(--line);
@@ -556,7 +426,7 @@ p {
 }
 .bubble figcaption {
   margin-top: 0.375rem;
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   font-weight: 700;
 }
 
@@ -575,7 +445,7 @@ p {
 }
 .thumb figcaption {
   margin-top: 0.5rem;
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   color: var(--ink-soft);
   text-align: center;
 }
@@ -597,7 +467,7 @@ p {
   padding: 1rem;
   border: 1.5px dashed var(--ink);
   border-radius: var(--radius);
-  background: repeating-linear-gradient(-45deg, transparent 0 0.5rem, var(--grid) 0.5rem 0.6rem);
+  background: repeating-linear-gradient(-45deg, transparent 0 0.5rem, rgba(0, 0, 0, 0.06) 0.5rem 0.6rem);
   text-align: center;
 }
 .draw__who {
@@ -631,7 +501,7 @@ p {
   border-radius: var(--radius);
   padding: 1.5rem 1.25rem;
   color: var(--ink-soft);
-  font-size: 1rem;
+  font-size: var(--fs-body);
   text-align: center;
 }
 
@@ -755,7 +625,7 @@ p {
   padding: 4rem 0;
 }
 .opening__q {
-  font-size: clamp(1.5rem, 5.4vw, 2.4rem);
+  font-size: var(--fs-display);
   font-weight: 800;
   line-height: 1.45;
   letter-spacing: -0.02em;
@@ -780,7 +650,7 @@ p {
   padding: 2rem 0 4rem;
 }
 .cover__lead {
-  font-size: 1.2rem;
+  font-size: var(--fs-lead);
   font-weight: 700;
   margin-bottom: 2rem;
 }
@@ -797,7 +667,7 @@ p {
   letter-spacing: -0.045em;
 }
 .cover__sub {
-  font-size: clamp(1.15rem, 3.4vw, 1.5rem);
+  font-size: var(--fs-lead);
   font-weight: 600;
 }
 .cover .draw {
@@ -809,14 +679,14 @@ p {
   border: var(--line);
   border-radius: 999px;
   background: var(--lime);
-  font-size: 0.95rem;
+  font-size: var(--fs-small);
   font-weight: 700;
 }
 .cover__by {
   margin: 1.5rem 0 0;
   padding-top: 0.75rem;
   border-top: 1.5px solid var(--ink);
-  font-size: 0.95rem;
+  font-size: var(--fs-small);
   color: var(--ink-soft);
 }
 
@@ -834,10 +704,6 @@ p {
 }
 .closing {
   margin-top: 1rem;
-  padding: 1.25rem 1.5rem;
-  border: var(--line);
-  border-radius: var(--radius);
-  background: var(--lime);
   font-weight: 700;
 }
 html[data-high-contrast] .closing,
@@ -859,11 +725,11 @@ html[data-high-contrast] .cover__part {
   border: 1.5px dashed var(--ink-soft);
   border-radius: 999px;
   color: var(--ink-soft);
-  font-size: 1rem;
+  font-size: var(--fs-body);
 }
 .keyword {
   margin: 1.5rem 0 1rem !important;
-  font-size: clamp(1.4rem, 5vw, 2rem);
+  font-size: var(--fs-title);
   font-weight: 700;
   line-height: 1.4;
 }
@@ -888,7 +754,7 @@ html[data-high-contrast] .keyword strong {
 .fold summary {
   padding: 0.9rem 1.25rem;
   cursor: pointer;
-  font-size: 1.05rem;
+  font-size: var(--fs-body);
   list-style: none;
   display: flex;
   justify-content: space-between;
@@ -912,7 +778,7 @@ html[data-high-contrast] .keyword strong {
 }
 .fold__body {
   padding: 0 1.25rem 1.25rem;
-  font-size: 1rem;
+  font-size: var(--fs-body);
 }
 .fold__body ul {
   margin: 0;
@@ -961,10 +827,10 @@ html[data-high-contrast] .keyword strong {
   gap: 0.4rem;
 }
 .flip__front strong {
-  font-size: 1.1rem;
+  font-size: var(--fs-body);
 }
 .flip__hint {
-  font-size: 0.75rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   padding: 0 0.6rem;
   border: var(--line);
@@ -977,7 +843,7 @@ html[data-high-contrast] .flip.is-open {
   color: #000;
 }
 .flip__back {
-  font-size: 1rem;
+  font-size: var(--fs-body);
   line-height: 1.55;
   padding-top: 0.75rem;
   border-top: 1.5px dashed currentColor;
@@ -1006,11 +872,11 @@ html[data-high-contrast] .flip.is-open {
 }
 .timeline__when {
   display: block;
-  font-size: 0.875rem;
+  font-size: var(--fs-small);
   font-weight: 800;
 }
 .timeline__what {
-  font-size: 1.05rem;
+  font-size: var(--fs-body);
 }
 
 /* 100칸 그림 */
@@ -1069,13 +935,13 @@ html[data-high-contrast] .lineup__one.is-front {
 }
 .lineup__note {
   margin: 0.5rem 0 1.5rem !important;
-  font-size: 0.75rem;
+  font-size: var(--fs-small);
   color: var(--ink-soft);
 }
 
 /* 막대 (바깥 통계) */
 .chart-title {
-  font-size: 1rem !important;
+  font-size: var(--fs-body) !important;
   font-weight: 800 !important;
   margin: 0 0 0.6rem;
 }
@@ -1098,11 +964,11 @@ html[data-high-contrast] .lineup__one.is-front {
 }
 .bars__name {
   grid-area: name;
-  font-size: 0.95rem;
+  font-size: var(--fs-small);
 }
 .bars__value {
   grid-area: value;
-  font-size: 1.05rem;
+  font-size: var(--fs-body);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -1155,17 +1021,17 @@ html[data-high-contrast] .lineup__one.is-front {
 }
 .finding + .finding {
   padding-top: 2.25rem;
-  border-top: 1.5px dashed var(--ink);
+  border-top: 1px solid var(--rule);
 }
 .finding p {
-  font-size: 1.3rem;
+  font-size: var(--fs-lead);
   line-height: 1.55;
 }
 .finding p.sub {
-  font-size: 1.1rem;
+  font-size: var(--fs-body);
 }
 .dots__count strong {
-  font-size: 2.6rem;
+  font-size: var(--fs-number);
 }
 .dots--wide .dots__row,
 .dots__row {
@@ -1181,7 +1047,7 @@ html[data-high-contrast] .lineup__one.is-front {
   border: 0;
   border-radius: 0;
   background: none;
-  font-size: 1.3rem;
+  font-size: var(--fs-lead);
   line-height: 1.6;
 }
 html[data-high-contrast] .closing {
@@ -1258,7 +1124,7 @@ html[data-high-contrast] .closing {
   z-index: 5;
   padding: 1rem 0 0.75rem;
   background-color: var(--bg);
-  border-bottom: 1.5px dashed var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 .crowd__stage .tag {
   margin-bottom: 0.75rem;
@@ -1290,14 +1156,14 @@ html[data-high-contrast] .closing {
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   line-height: 1.25;
   text-align: center;
   white-space: nowrap;
   transition: left 0.9s cubic-bezier(0.5, 0, 0.2, 1);
 }
 .crowd__label strong {
-  font-size: 1.5rem;
+  font-size: var(--fs-number);
   font-weight: 800;
   line-height: 1.1;
 }
@@ -1313,7 +1179,7 @@ html[data-high-contrast] .closing {
   opacity: 1;
 }
 .crowd__step p {
-  font-size: 1.3rem;
+  font-size: var(--fs-lead);
   font-weight: 600;
   line-height: 1.55;
 }
@@ -1353,7 +1219,7 @@ html[data-high-contrast] .closing {
 /* ── 1장: 화면을 고정하고 문제 번호가 켜지는 장면 ───────── */
 .scene-lead {
   margin-bottom: 1.5rem;
-  font-size: 1.2rem;
+  font-size: var(--fs-lead);
   font-weight: 600;
 }
 .tag--tour {
@@ -1380,7 +1246,7 @@ html[data-high-contrast] .closing {
   z-index: 5;
   padding: 0.75rem 0;
   background-color: var(--bg);
-  border-bottom: 1.5px dashed var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 .pinned__window {
   position: relative;
@@ -1431,12 +1297,12 @@ html[data-high-contrast] .closing {
   gap: 0.75rem;
   padding: 1.5rem;
   text-align: center;
-  font-size: 0.9rem;
+  font-size: var(--fs-small);
   color: var(--ink-soft);
-  background: repeating-linear-gradient(-45deg, transparent 0 0.5rem, var(--grid) 0.5rem 0.6rem);
+  background: repeating-linear-gradient(-45deg, transparent 0 0.5rem, rgba(0, 0, 0, 0.06) 0.5rem 0.6rem);
 }
 .pinned__empty b {
-  font-size: 3rem;
+  font-size: var(--fs-number);
   line-height: 1;
   color: var(--alert);
 }
@@ -1471,25 +1337,25 @@ html[data-high-contrast] .closing {
 }
 .pinned__step h4 {
   margin: 0 0 0.75rem;
-  font-size: 1.4rem;
+  font-size: var(--fs-title);
   font-weight: 800;
 }
 .pinned__step h4 b {
   color: var(--alert);
 }
 .pinned__step p {
-  font-size: 1.25rem;
+  font-size: var(--fs-lead);
   font-weight: 600;
   line-height: 1.55;
 }
 .pinned__step p.sub {
   margin-top: 0.5rem;
-  font-size: 1.05rem;
+  font-size: var(--fs-body);
   font-weight: 400;
   color: var(--ink-soft);
 }
 .pinned__step p.tag {
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   align-self: flex-start;
 }
@@ -1526,7 +1392,7 @@ html[data-high-contrast] .closing {
   border: var(--line);
   border-radius: 999px;
   background: var(--card);
-  font-size: 0.95rem;
+  font-size: var(--fs-small);
   font-weight: 600;
 }
 .chip small {
@@ -1556,7 +1422,7 @@ html[data-high-contrast] .closing {
 }
 .baskets h4 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: var(--fs-body);
   font-weight: 800;
   display: flex;
   flex-direction: column;
@@ -1574,7 +1440,7 @@ html[data-high-contrast] .closing {
   margin-top: 1.5rem;
   padding-left: 1rem;
   border-left: 3px solid var(--ink);
-  font-size: 1rem;
+  font-size: var(--fs-body);
 }
 
 .fixrow {
@@ -1597,7 +1463,7 @@ html[data-high-contrast] .closing {
 }
 .fixrow__hint {
   margin-top: 0.5rem;
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   color: var(--ink-soft);
   text-align: right;
@@ -1605,10 +1471,6 @@ html[data-high-contrast] .closing {
 .fix {
   display: flex;
   flex-direction: column;
-  padding: 1rem;
-  border: var(--line);
-  border-radius: var(--radius);
-  background: var(--card);
 }
 .fix__tag {
   display: flex;
@@ -1616,7 +1478,7 @@ html[data-high-contrast] .closing {
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 0.9rem;
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   font-weight: 800;
 }
 .fix__tag span {
@@ -1634,7 +1496,7 @@ html[data-high-contrast] .closing {
 .fix__label {
   padding: 0.05rem 0.6rem;
   border-radius: 0.5rem;
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   font-weight: 800;
 }
 .fix__half--before .fix__label {
@@ -1664,12 +1526,12 @@ html[data-high-contrast] .fix__half--after .fix__label {
   padding: 1rem;
   border: 1.5px dashed var(--ink-soft);
   border-radius: 0.5rem;
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   color: var(--ink-soft);
   text-align: center;
 }
 .fix__half p {
-  font-size: 1rem;
+  font-size: var(--fs-body);
   line-height: 1.5;
 }
 .fix__half--before p {
@@ -1679,7 +1541,7 @@ html[data-high-contrast] .fix__half--after .fix__label {
   font-weight: 700;
 }
 .fix__small {
-  font-size: 0.8125rem !important;
+  font-size: var(--fs-small) !important;
   font-weight: 400 !important;
 }
 .fix__arrow {
@@ -1690,8 +1552,8 @@ html[data-high-contrast] .fix__half--after .fix__label {
 .fix__note {
   margin-top: 0.9rem;
   padding-top: 0.9rem;
-  border-top: 1.5px dashed var(--ink);
-  font-size: 1.05rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--fs-body);
   font-weight: 600;
 }
 .helpbars {
@@ -1730,7 +1592,7 @@ html[data-high-contrast] .fix__half--after .fix__label {
   margin: 0.25rem 0 0;
 }
 .fix__quote blockquote {
-  font-size: 1.05rem;
+  font-size: var(--fs-body);
   padding: 0.6rem 0.9rem;
 }
 
@@ -1744,16 +1606,16 @@ html[data-high-contrast] .fix__half--after .fix__label {
   flex-direction: column;
   justify-content: center;
   max-width: 42.5rem;
-  font-size: 1.3rem;
+  font-size: var(--fs-lead);
   font-weight: 600;
   line-height: 1.6;
 }
 .beat .fold {
-  font-size: 1rem;
+  font-size: var(--fs-body);
   font-weight: 400;
 }
 .keyword--big {
-  font-size: clamp(1.9rem, 7.5vw, 3rem);
+  font-size: var(--fs-title);
   font-weight: 800;
   line-height: 1.4;
 }
@@ -1774,8 +1636,6 @@ html[data-high-contrast] .fix__half--after .fix__label {
   padding: 1.25rem 1.1rem 1.4rem;
   justify-content: flex-start;
   background: var(--card);
-  border: var(--line);
-  border-radius: var(--radius);
   opacity: 0.3;
   transform: translateY(0.75rem);
   transition:
@@ -1790,7 +1650,7 @@ html[data-high-contrast] .fix__half--after .fix__label {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1.5rem;
+  font-size: var(--fs-title);
 }
 .pinned__step h4 b {
   flex: none;
@@ -1805,7 +1665,7 @@ html[data-high-contrast] .fix__half--after .fix__label {
   line-height: 1;
 }
 .pinned__step p {
-  font-size: 1.3rem;
+  font-size: var(--fs-lead);
 }
 /* 관찰 말풍선: 자료 화면과 겹치지 않게 설명 카드 맨 위에 */
 .pinned__say {
@@ -1814,7 +1674,7 @@ html[data-high-contrast] .fix__half--after .fix__label {
   gap: 0.5rem;
   margin: 0 0 1.1rem;
   padding-bottom: 1.1rem;
-  border-bottom: 1.5px dashed var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 .pinned__who {
   flex: none;
@@ -1899,7 +1759,7 @@ html[data-high-contrast] .fix__half--after .fix__label {
 
 /* 0장 7번: 현장 관찰 표 (곳마다 펼쳐 보기) */
 .sitehint {
-  font-size: 0.95rem;
+  font-size: var(--fs-small);
   color: var(--ink-soft);
 }
 .sitegroup {
@@ -1907,12 +1767,12 @@ html[data-high-contrast] .fix__half--after .fix__label {
 }
 .sitegroup h4 {
   margin: 0 0 0.5rem;
-  font-size: 1.25rem;
+  font-size: var(--fs-title);
   font-weight: 800;
 }
 .sitegroup h4 span {
   margin-left: 0.35rem;
-  font-size: 0.95rem;
+  font-size: var(--fs-small);
   font-weight: 600;
   color: var(--ink-soft);
 }
@@ -1948,10 +1808,10 @@ html[data-high-contrast] .fix__half--after .fix__label {
   content: '−';
 }
 .site summary strong {
-  font-size: 1.1rem;
+  font-size: var(--fs-body);
 }
 .site summary span {
-  font-size: 0.875rem;
+  font-size: var(--fs-small);
   color: var(--ink-soft);
 }
 .site__body {
@@ -1977,10 +1837,10 @@ html[data-high-contrast] .fix__half--after .fix__label {
 }
 .site dl > div {
   padding: 0.6rem 0;
-  border-top: 1.5px dashed var(--ink);
+  border-top: 1px solid var(--rule);
 }
 .site dt {
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   font-weight: 800;
   margin-bottom: 0.2rem;
 }
@@ -1990,7 +1850,7 @@ html[data-high-contrast] .fix__half--after .fix__label {
 .site dd ul {
   margin: 0;
   padding-left: 1.1rem;
-  font-size: 1rem;
+  font-size: var(--fs-body);
   line-height: 1.55;
 }
 
@@ -2036,11 +1896,11 @@ html[data-high-contrast] .flip.is-open {
   transform: rotateY(180deg);
   background: var(--ink);
   color: var(--bg);
-  font-size: 1rem;
+  font-size: var(--fs-body);
   line-height: 1.5;
 }
 .flip__back strong {
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   opacity: 0.75;
 }
 .flip__say {
@@ -2070,16 +1930,16 @@ html[data-high-contrast] .flip__back {
   align-items: baseline;
   gap: 0.15rem;
   margin: 0 0 0.6rem;
-  font-size: 1.1rem;
+  font-size: var(--fs-title);
 }
 .sitegroup h4 b {
-  font-size: 2.4rem;
+  font-size: var(--fs-number);
   line-height: 1;
   font-weight: 800;
 }
 .sitegroup h4 span {
   margin-left: 0.5rem;
-  font-size: 1.15rem;
+  font-size: var(--fs-body);
   font-weight: 800;
   color: var(--ink);
 }
@@ -2096,7 +1956,7 @@ html[data-high-contrast] .flip__back {
   background: var(--card);
   color: var(--ink);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: var(--fs-small);
   font-weight: 600;
   cursor: pointer;
 }
@@ -2106,11 +1966,8 @@ html[data-high-contrast] .flip__back {
 }
 .sitepanel {
   margin-top: 0.9rem;
-  padding: 1.1rem;
-  border: var(--line);
-  border-radius: var(--radius);
-  background: var(--card);
   animation: panel-in 0.3s ease both;
+  padding-top: 0.25rem;
 }
 @keyframes panel-in {
   from {
@@ -2120,12 +1977,12 @@ html[data-high-contrast] .flip__back {
 }
 .sitepanel h5 {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: var(--fs-lead);
   font-weight: 800;
 }
 .sitepanel__meta {
   margin: 0.15rem 0 0.9rem;
-  font-size: 0.875rem;
+  font-size: var(--fs-small);
   color: var(--ink-soft);
 }
 .sitepanel dl {
@@ -2133,13 +1990,13 @@ html[data-high-contrast] .flip__back {
 }
 .sitepanel dl > div {
   padding: 0.6rem 0;
-  border-top: 1.5px dashed var(--ink);
+  border-top: 1px solid var(--rule);
 }
 .sitepanel dl > div:last-child {
   padding-bottom: 0;
 }
 .sitepanel dt {
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   font-weight: 800;
   margin-bottom: 0.2rem;
 }
@@ -2149,7 +2006,7 @@ html[data-high-contrast] .flip__back {
 .sitepanel dd ul {
   margin: 0;
   padding-left: 1.1rem;
-  font-size: 1rem;
+  font-size: var(--fs-body);
   line-height: 1.55;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2182,10 +2039,10 @@ html[data-high-contrast] .flip__back {
 .journey {
   margin-top: 4.5rem;
   padding-top: 2rem;
-  border-top: 1.5px dashed var(--ink);
+  border-top: 1px solid var(--rule);
 }
 .linked {
-  font-size: 1.3rem;
+  font-size: var(--fs-lead);
   font-weight: 600;
   line-height: 1.6;
 }
@@ -2210,19 +2067,19 @@ html[data-high-contrast] .flip__back {
   margin: 0 0 1.5rem;
   padding-left: 0.9rem;
   border-left: 4px solid var(--ink);
-  font-size: 1.05rem;
+  font-size: var(--fs-body);
   line-height: 1.6;
 }
 
 /* 0장 7번 머리: 질문을 크게, 설명을 그 아래 작게 (12/13) */
 .scene .ask {
-  font-size: clamp(1.6rem, 6vw, 2.3rem);
+  font-size: var(--fs-title);
   line-height: 1.4;
   margin-bottom: 0.9rem;
   word-break: keep-all;
 }
 .ask__sub {
-  font-size: 1.15rem;
+  font-size: var(--fs-body);
   line-height: 1.6;
   color: var(--ink-soft);
   margin-bottom: 2rem;
@@ -2244,11 +2101,11 @@ html[data-high-contrast] .ask__sub strong {
    빈 네모 칸은 눌러서 체크되지 않는 그림입니다. 근거 표시는 누를 수 있어서 테두리를 씁니다. */
 .footnote {
   margin-top: 1rem;
-  font-size: 0.875rem;
+  font-size: var(--fs-small);
   color: var(--ink-soft);
 }
 .rec__text {
-  font-size: 1.3rem;
+  font-size: var(--fs-lead);
   font-weight: 700;
   line-height: 1.55;
 }
@@ -2262,12 +2119,12 @@ html[data-high-contrast] .ask__sub strong {
   align-items: flex-start;
   gap: 0.75rem;
   padding: 0.85rem 0;
-  font-size: 1.1rem;
+  font-size: var(--fs-body);
   line-height: 1.5;
-  border-top: 1.5px dashed var(--ink);
+  border-top: 1px solid var(--rule);
 }
 .checklist li:last-child {
-  border-bottom: 1.5px dashed var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 .checklist__box {
   flex: none;
@@ -2284,7 +2141,7 @@ html[data-high-contrast] .ask__sub strong {
   align-items: center;
   gap: 0.4rem;
   margin-top: 1.25rem;
-  font-size: 0.875rem;
+  font-size: var(--fs-small);
 }
 .evidence__label {
   margin-right: 0.25rem;
@@ -2324,14 +2181,14 @@ html[data-high-contrast] .evidence__chip:focus-visible {
   padding: 0.85rem 0;
   color: inherit;
   text-decoration: none;
-  font-size: clamp(1.15rem, 4.4vw, 1.5rem);
+  font-size: var(--fs-lead);
   font-weight: 800;
   line-height: 1.35;
 }
 .rec-summary__num {
   flex: none;
   padding: 0.05rem 0.7rem;
-  font-size: 0.875rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   border: var(--line);
   border-radius: 999px;
@@ -2391,31 +2248,31 @@ html {
 }
 .termdefs dt {
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: var(--fs-body);
 }
 .termdefs dd {
   margin: 0.25rem 0 0;
   line-height: 1.6;
 }
 .termdefs .termdefs__src {
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   color: var(--ink-soft);
 }
 .beat .termdefs dt {
-  font-size: 1.05rem;
+  font-size: var(--fs-body);
 }
 .beat .termdefs dd {
-  font-size: 1rem;
+  font-size: var(--fs-body);
   font-weight: 400;
 }
 .beat .termdefs .termdefs__src,
 .beat p.note {
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   font-weight: 400;
   line-height: 1.5;
 }
 .beat p.chart-title {
-  font-size: 1rem;
+  font-size: var(--fs-body);
 }
 .beat .termdefs + p.note {
   margin-top: 0.75rem;
@@ -2544,7 +2401,7 @@ html {
   margin: 0.2rem 0 0.9rem;
   padding: 0 0 0.9rem;
   border-top: 0;
-  border-bottom: 1.5px dashed var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 .helpbars figcaption {
   margin: 0 0 0.4rem;
@@ -2561,7 +2418,7 @@ html {
 }
 .hw__title {
   margin: 0 0 0.6rem;
-  font-size: clamp(1.15rem, 4.4vw, 1.4rem);
+  font-size: var(--fs-lead);
   font-weight: 800;
   line-height: 1.4;
 }
@@ -2570,7 +2427,7 @@ html {
   line-height: 1.75;
 }
 .hw p.sub {
-  font-size: 0.9rem;
+  font-size: var(--fs-small);
   color: var(--ink-soft);
 }
 .hw .dots {
@@ -2583,13 +2440,13 @@ html {
   margin-top: 3rem;
   padding: 2rem 0 4rem;
   border-top: var(--line);
-  font-size: 0.9rem;
+  font-size: var(--fs-small);
   line-height: 1.6;
   color: var(--ink-soft);
 }
 .colophon h2 {
   margin: 0 0 0.5rem;
-  font-size: 1rem;
+  font-size: var(--fs-body);
   color: var(--ink);
 }
 .colophon__list {
@@ -2680,7 +2537,7 @@ html {
 }
 /* 설명 카드 안의 말풍선은 작게: 말풍선이 숫자와 설명 글을 밀어내지 않게 */
 .pinned__bubbles .bubble blockquote {
-  font-size: 1.05rem;
+  font-size: var(--fs-body);
   padding: 0.7rem 1rem;
 }
 .pinned__bubbles .bubble--answer blockquote {
@@ -2706,7 +2563,7 @@ html {
 }
 .kpart + .kpart {
   padding-top: 2.5rem;
-  border-top: 1.5px dashed var(--ink-soft);
+  border-top: 1px solid var(--rule);
 }
 .kpart__name {
   display: inline-block;
@@ -2715,7 +2572,7 @@ html {
   border: var(--line);
   border-radius: 999px;
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: var(--fs-body);
   background: var(--card);
 }
 .kpart--palace .kpart__name {
@@ -2857,8 +2714,8 @@ main {
     margin: 0 0 1.5rem;
     padding: 0 0 1.25rem;
     border-top: 0;
-    border-bottom: 1.5px dashed var(--ink);
-    font-size: 1.2rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: var(--fs-lead);
   }
   .fix__arrow {
     align-self: center;
@@ -2876,7 +2733,7 @@ main {
   }
   .opening__q {
     max-width: 15em;
-    font-size: clamp(2.6rem, 4.2vw, 3.6rem);
+    font-size: var(--fs-display);
     line-height: 1.3;
     letter-spacing: -0.035em;
   }
@@ -2896,12 +2753,6 @@ article[id] {
   scroll-margin-top: calc(var(--bar) + 1rem);
 }
 @media (min-width: 56rem) {
-  .chapbar__in {
-    left: calc((100% - var(--wide)) / 2);
-    right: calc((100% - var(--wide)) / 2);
-    padding: 0 1rem;
-  }
-
   /* 0장: 세 묶음을 넓은 칸에 세 단으로 */
   .sitegroups {
     width: var(--wide);
@@ -2966,5 +2817,174 @@ article[id] {
   }
   .hw__body > :first-child {
     margin-top: 0;
+  }
+}
+
+/* ── 목차 버튼과 목차판 (12/17 Rom 결정) ─────────────
+   늘 떠 있는 목차 대신, 오른쪽 아래 '목차' 버튼을 누르면 목차판이 열립니다.
+   버튼에는 그림만 두지 않고 '목차'라는 이름을 함께 씁니다(권고 2를 리포트도 지킴).
+   휴대폰: 아래에서 올라오는 판 / 넓은 화면(56rem~): 버튼 위에 작은 메모처럼 */
+.tocbtn {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.1rem 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+}
+.tocbtn__icon {
+  display: grid;
+  gap: 3px;
+  width: 1rem;
+}
+.tocbtn__icon i {
+  display: block;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.tocbtn__now {
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--palace);
+}
+.tocbtn:focus-visible {
+  outline: 3px solid var(--palace);
+  outline-offset: 3px;
+}
+
+.tocsheet {
+  /* 휴대폰: 화면 아래에 붙는 판 */
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 85vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.15);
+  overflow: auto;
+}
+.tocsheet[open] {
+  animation: sheet-up 0.25s ease both;
+}
+.tocsheet::backdrop {
+  background: rgba(31, 27, 24, 0.35);
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+.tocsheet__in {
+  padding: 1.25rem 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+}
+.tocsheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--ink);
+}
+.tocsheet__head p {
+  font-size: var(--fs-lead);
+  font-weight: 800;
+}
+.tocsheet__head button {
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  cursor: pointer;
+}
+.tocsheet ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tocsheet li + li {
+  border-top: 1px solid var(--rule);
+}
+.tocsheet a {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 0.25rem;
+  padding: 0.85rem 0.25rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: var(--fs-body);
+  line-height: 1.45;
+}
+.tocsheet__num {
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.tocsheet__here {
+  grid-column: 2;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.tocsheet li.is-now a {
+  font-weight: 800;
+}
+.tocsheet__title {
+  justify-self: start;
+}
+.tocsheet li.is-now .tocsheet__title {
+  background: linear-gradient(transparent 55%, var(--palace) 55%);
+}
+.tocsheet a:hover .tocsheet__title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media (min-width: 56rem) {
+  /* 넓은 화면: 버튼 바로 위에 작은 메모처럼 */
+  .tocsheet {
+    inset: auto 1rem 5rem auto;
+    width: 22rem;
+    max-height: min(32rem, 80vh);
+    border-radius: 1rem;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  }
+  .tocsheet::backdrop {
+    background: rgba(31, 27, 24, 0.12);
+  }
+  .tocsheet[open] {
+    animation: sheet-pop 0.2s ease both;
+  }
+}
+@keyframes sheet-pop {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tocsheet[open] {
+    animation: none;
   }
 }

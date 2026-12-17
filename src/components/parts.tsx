@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { surveys, type Survey } from '../data/numbers'
 import { useInView } from './useInView'
 
@@ -126,7 +126,7 @@ export function Finding({ children, stacked }: { children: ReactNode; stacked?: 
   return <div className={`finding ${stacked ? 'finding--stacked' : ''}`}>{children}</div>
 }
 
-// 리포트의 장 목록. 장 머리 띠, 위에 붙는 장 표시 줄, 넓은 화면 왼쪽 목차가 함께 씁니다.
+// 리포트의 장 목록. 목차판이 씁니다.
 export const CHAPTERS = [
   { id: 'ch0', num: '0', title: '배경' },
   { id: 'ch1', num: '1', title: '시니어 사용자 문제 발견' },
@@ -138,50 +138,26 @@ export const CHAPTERS = [
 ]
 
 // 장 머리 띠: 상자 없이 굵은 윗선 아래 장 번호와 큰 제목을 둡니다(12/17, LG화학 react-to-zero 참고).
-// 띠가 화면 위로 지나가면, 같은 장을 읽는 동안 화면 맨 위에 얇은 장 표시 줄이 붙습니다.
-// 장 표시 줄 오른쪽의 칸은 지나온 장을 보여 줍니다(채운 칸 = 지나온 장).
 export function ChapterBand({ num, title, children }: { num: string; title: string; children?: ReactNode }) {
-  const ref = useRef<HTMLElement>(null)
-  const [past, setPast] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el || !('IntersectionObserver' in window)) return
-    const io = new IntersectionObserver(([e]) => setPast(!e.isIntersecting && e.boundingClientRect.top < 0))
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-  const at = CHAPTERS.findIndex((c) => c.title === title)
-  const marks = CHAPTERS.slice(0, 6)
   return (
-    <>
-      <header className="band" ref={ref}>
-        <div className="band__top">
-          {num && (
-            <span className="band__num" aria-hidden="true">
-              #{num}
-            </span>
-          )}
-          {children}
-        </div>
-        <h2>{title}</h2>
-      </header>
-      <div className={`chapbar ${past ? 'is-on' : ''}`} aria-hidden="true">
-        <div className="chapbar__in">
-          {num && <span className="chapbar__num">#{num}</span>}
-          <span className="chapbar__title">{title}</span>
-          <span className="chapbar__marks">
-            {marks.map((c, i) => (
-              <i key={c.id} className={i < at ? 'is-past' : i === at ? 'is-now' : ''} />
-            ))}
+    <header className="band">
+      <div className="band__top">
+        {num && (
+          <span className="band__num" aria-hidden="true">
+            #{num}
           </span>
-        </div>
+        )}
+        {children}
       </div>
-    </>
+      <h2>{title}</h2>
+    </header>
   )
 }
 
-// 넓은 화면 왼쪽에 늘 떠 있는 목차. 지금 읽는 장에 표시가 붙고, 누르면 그 장으로 갑니다.
-export function Toc() {
+// 목차(12/17 Rom 결정): 화면에 늘 띄우지 않고, 오른쪽 아래 '목차' 버튼을 누르면 목차판이 열립니다.
+// 휴대폰에서는 아래에서 올라오고, 넓은 화면에서는 버튼 위에 메모처럼 작게 뜹니다.
+// 목적은 다시 보고 싶은 장을 찾아가는 것이라 장 번호, 장 제목, 지금 읽는 장만 보여 줍니다.
+function useCurrentChapter() {
   const [now, setNow] = useState(CHAPTERS[0].id)
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return
@@ -199,20 +175,75 @@ export function Toc() {
     })
     return () => io.disconnect()
   }, [])
+  return now
+}
+
+export function Toc() {
+  const now = useCurrentChapter()
+  const ref = useRef<HTMLDialogElement>(null)
+  const open = () => {
+    const d = ref.current
+    if (!d) return
+    if (typeof d.showModal === 'function') d.showModal()
+    else d.setAttribute('open', '')
+  }
+  const close = () => {
+    const d = ref.current
+    if (!d) return
+    if (typeof d.close === 'function') d.close()
+    else d.removeAttribute('open')
+  }
+  const go = (id: string) => (e: MouseEvent) => {
+    e.preventDefault()
+    close()
+    const el = document.getElementById(id)
+    if (!el) return
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' })
+    history.replaceState(null, '', `#${id}`)
+  }
+  const at = CHAPTERS.find((c) => c.id === now)
   return (
-    <nav className="toc" aria-label="목차">
-      <p className="toc__head">목차</p>
-      <ol>
-        {CHAPTERS.map((c) => (
-          <li key={c.id} className={c.id === now ? 'is-now' : ''}>
-            <a href={`#${c.id}`} aria-current={c.id === now ? 'location' : undefined}>
-              <span className="toc__num">{c.num && `#${c.num}`}</span>
-              <span>{c.title}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <>
+      <button type="button" className="tocbtn" onClick={open} aria-haspopup="dialog">
+        <span className="tocbtn__icon" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        목차
+        {at?.num && <span className="tocbtn__now">#{at.num}</span>}
+      </button>
+      <dialog
+        ref={ref}
+        className="tocsheet"
+        aria-labelledby="tocsheet-title"
+        onClick={(e) => {
+          // 판 바깥(어두운 바탕)을 누르면 닫습니다.
+          if (e.target === e.currentTarget) close()
+        }}
+      >
+        <div className="tocsheet__in">
+          <div className="tocsheet__head">
+            <p id="tocsheet-title">목차</p>
+            <button type="button" onClick={close}>
+              닫기
+            </button>
+          </div>
+          <ol>
+            {CHAPTERS.map((c) => (
+              <li key={c.id} className={c.id === now ? 'is-now' : ''}>
+                <a href={`#${c.id}`} onClick={go(c.id)} aria-current={c.id === now ? 'location' : undefined}>
+                  <span className="tocsheet__num">{c.num && `#${c.num}`}</span>
+                  <span className="tocsheet__title">{c.title}</span>
+                  {c.id === now && <span className="tocsheet__here">지금 읽는 장</span>}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </dialog>
+    </>
   )
 }
 
