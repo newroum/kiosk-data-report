@@ -175,10 +175,9 @@ export function Chapter0() {
           배리어프리(barrier-free)는 '장벽이 없다'는 뜻이에요. 화면 높이를 낮추거나 글자를 키울 수 있는 키오스크처럼,
           나이가 많거나 장애가 있어도 누구나 사용할 수 있게 만든 것을 말해요.
         </p>
-        <p className="linked">그런데 제도적인 변화와 달리, 실제 현장은 어떨까요?</p>
         <div className="finding finding--stacked">
           <p>
-            키오스크 83만 대 가운데 글자를 키울 수 있는 기기는 <strong className="big">6.4%</strong>뿐이에요.
+            그런데 키오스크 83만 대 가운데 글자를 키울 수 있는 기기는 <strong className="big">6.4%</strong>뿐이에요.
           </p>
           <Grid100
             value={ch0.textResizable}
