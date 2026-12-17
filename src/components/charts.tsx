@@ -49,13 +49,15 @@ export function Grid100({ value, label }: { value: number; label: string }) {
 }
 
 // 한 줄 타임라인
-export function Timeline({ items }: { items: { when: string; what: ReactNode }[] }) {
+// note: 그 항목 바로 아래 붙는 작은 회색 풀이(각주, 합니다체)
+export function Timeline({ items }: { items: { when: string; what: ReactNode; note?: ReactNode }[] }) {
   return (
     <ol className="timeline">
       {items.map((it) => (
         <li key={it.when}>
           <span className="timeline__when">{it.when}</span>
           <span className="timeline__what">{it.what}</span>
+          {it.note && <span className="timeline__note">{it.note}</span>}
         </li>
       ))}
     </ol>

@@ -3320,26 +3320,11 @@ article[id] {
   color: var(--ink-soft);
 }
 
-/* 각주 (12/17): 본문 속 * 표시와, 그 장면 아래 작은 회색 글 */
-.fnref {
-  font-size: 0.7em;
-  line-height: 0;
-  margin-left: 0.1em;
-}
-.fnref a {
-  color: inherit;
-  text-decoration: none;
-  font-weight: 800;
-}
-.fn {
-  display: flex;
-  gap: 0.35rem;
-  margin: 0.5rem 0 2rem;
+/* 연표 항목 바로 아래 붙는 풀이(각주) (12/17 Rom) */
+.timeline__note {
+  display: block;
+  margin-top: 0.35rem;
   font-size: var(--fs-small);
   line-height: 1.6;
   color: var(--ink-soft);
-}
-.fn__mark {
-  flex: none;
-  font-weight: 800;
 }
