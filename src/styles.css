@@ -465,18 +465,19 @@ p {
   gap: 0.25rem;
   min-height: 9rem;
   padding: 1rem;
-  border: 1.5px dashed var(--ink);
   border-radius: var(--radius);
-  background: repeating-linear-gradient(-45deg, transparent 0 0.5rem, rgba(0, 0, 0, 0.06) 0.5rem 0.6rem);
+  background: #f2f1f0; /* 그림이 오기 전까지 조용한 회색 면 (12/17) */
+  color: #a8a29e;
   text-align: center;
 }
+/* 'Rom이 그릴 그림' 알약은 화면에서 숨기고(12/17), 무엇을 그릴지만 연하게 남깁니다. */
 .draw__who {
-  font-size: 0.75rem;
-  font-weight: 800;
-  padding: 0 0.5rem;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--bg);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 .draw__what {
   font-size: 0.875rem;
@@ -1684,8 +1685,9 @@ html[data-high-contrast] .fix__half--after .fix__label {
   align-items: center;
   justify-content: center;
   padding: 0.3rem;
-  border: 1.5px dashed var(--ink);
   border-radius: 999px 999px 0.5rem 0.5rem;
+  background: #f2f1f0; /* 그림 자리: 조용한 회색 면 (12/17) */
+  color: #a8a29e;
   font-size: 0.5625rem;
   line-height: 1.25;
   text-align: center;
@@ -2986,5 +2988,102 @@ article[id] {
 @media (prefers-reduced-motion: reduce) {
   .tocsheet[open] {
     animation: none;
+  }
+}
+
+/* ── 넓은 화면 기준선 (12/17 Rom 결정: 왼쪽 맞춤 + 오른쪽 그림 칸) ─────────
+   넓은 화면에서 글이 시작하는 자리를 둘로 줄입니다.
+   - 왼쪽 선: 모든 글, 장 머리 띠, 넓은 그래프가 여기서 시작합니다.
+   - 그림 칸 선: 글 열(--text) 오른쪽. 키오스크 화면 사진, 고정 화면이 여기에 섭니다.
+   글 열은 38rem(한 줄 서른 자 남짓)으로 줄여 오른쪽에 그림 칸을 냅니다.
+   여는 질문의 계단 배치만 예외로 둡니다. */
+@media (min-width: 56rem) {
+  main {
+    --text: 38rem;
+    --gap: 3rem;
+  }
+  .opening,
+  .cover,
+  .beat,
+  .chapter__head,
+  .scene:not(.scene--split) > .scene__body,
+  .colophon {
+    margin-inline: 0;
+  }
+  .opening,
+  .cover {
+    max-width: var(--wide);
+  }
+
+  /* 글 + 옆 그림: 글은 글 열, 그림은 그림 칸 */
+  .scene--split,
+  .kpart--split {
+    grid-template-columns: var(--text) minmax(0, 1fr);
+    column-gap: var(--gap);
+    margin-right: 0;
+  }
+  /* 글 열 안에 있는 묶음은 그림 칸만큼 오른쪽으로 넓힙니다 */
+  .kpart--split {
+    margin-right: calc(100% - var(--wide));
+  }
+  .scene__aside,
+  .kpart__aside {
+    top: 2rem;
+  }
+
+  /* 1장 고정 화면: 문제 글은 글 열(왼쪽 선), 화면은 그림 칸에 붙여 둡니다 */
+  .pinned {
+    width: var(--wide);
+    margin-inline: 0;
+    grid-template-columns: var(--text) minmax(0, 1fr);
+    column-gap: var(--gap);
+  }
+  .pinned__stage {
+    grid-column: 2;
+    grid-row: 1;
+    top: 2rem;
+  }
+  .pinned__steps {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  /* 4장 권고·결말 숙제: 이름을 왼쪽 단에 따로 두던 2단을 풀고, 이름 아래로 글을 잇습니다 */
+  .scene:not(.scene--split) > .scene__body:has(> .rec) {
+    display: block;
+    max-width: var(--text);
+  }
+  .scene__body:has(> .rec) > .method-head {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    margin: 0 0 1.25rem;
+  }
+  .hw {
+    display: block;
+    width: auto;
+    max-width: var(--text);
+    margin-inline: 0;
+  }
+
+  /* 글 열 안에서 넓게 펼치는 그림(0장 현장 세 단, 1-4 두 결과, 2장 전·후 카드)은
+     왼쪽 선에 붙인 채 오른쪽으로만 넓힙니다. 예전에는 가운데 기준으로 양쪽으로 넓혔습니다. */
+  .sitegroups,
+  .pair,
+  .fixrow-wrap {
+    margin-left: 0;
+    margin-right: calc(100% - var(--wide));
+  }
+  .kpart:has(> .kpart__body > .fixrow-wrap) > .kpart__name {
+    margin-left: 0;
+  }
+  .pair .finding {
+    padding: 0;
+  }
+  .pinned__step {
+    padding-inline: 0;
+  }
+  .fix {
+    padding: 0;
   }
 }
