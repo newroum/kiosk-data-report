@@ -2755,20 +2755,47 @@ article[id] {
   scroll-margin-top: calc(var(--bar) + 1rem);
 }
 @media (min-width: 56rem) {
-  /* 0장: 세 묶음을 넓은 칸에 세 단으로 */
+  /* 0장: 세 묶음을 위에서 아래로 한 줄씩 (12/17 Rom: 세 단이 조잡해 보임 → 한 단 가로 배치).
+     줄마다 왼쪽 글 열에 묶음 제목·현장 이름 버튼·관찰 내용, 오른쪽 그림 칸에 사진 두 장 */
   .sitegroups {
     width: var(--wide);
-    margin-inline: calc((100% - var(--wide)) / 2);
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
-    align-items: start;
+    gap: 0;
   }
   .sitegroups .sitegroup {
+    display: grid;
+    grid-template-columns: var(--text) minmax(0, 1fr);
+    column-gap: var(--gap, 3rem);
+    align-items: start;
     margin: 0;
+    padding: 2rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .sitegroups .sitegroup:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  .sitegroups .sitegroup > *,
+  .sitegroups .sitepanel > * {
+    grid-column: 1;
+  }
+  .sitegroups .sitepanel {
+    display: contents;
+  }
+  .sitegroups .sitepanel h5 {
+    margin-top: 1.5rem;
+  }
+  .sitegroups .site__photos {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    overflow: visible;
+    animation: panel-in 0.3s ease both;
   }
   .sitegroups .site__photos img {
-    width: calc(50% - 0.25rem);
+    width: 100%;
   }
 
   /* 1-4: 고궁·카페 결과를 나란히 */
