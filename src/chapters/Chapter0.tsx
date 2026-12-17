@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Bars, FlipCard, Grid100, Reveal, Timeline, WhoImg } from '../components/charts'
-import { ChapterBand, IllustrationSlot, Scene } from '../components/parts'
+import { ChapterBand, Scene } from '../components/parts'
 import { SharedNeeds } from '../components/SharedNeeds'
 import { ch0 } from '../data/numbers'
 import { sites, fields } from '../data/fieldwork'
@@ -104,7 +104,6 @@ export function Chapter0() {
       <section className="cover">
         <p className="cover__lead">이 질문에서 '모두의 키오스크'가 시작됐어요.</p>
         <div className="cover__title">
-          <p className="cover__part">제1편 · 공공 문화예술 공간의 시니어</p>
           <h1>모두의 키오스크</h1>
           <p className="cover__sub">포용적 관점의 키오스크 UXUI</p>
         </div>
@@ -115,7 +114,6 @@ export function Chapter0() {
           width={1150}
           height={572}
         />
-        <p className="cover__by">코드포코리아 · 2026년 12월</p>
       </section>
 
       <ChapterBand num="0" title="배경" />
@@ -124,33 +122,25 @@ export function Chapter0() {
       <section className="beats">
         <Reveal className="beat">
           <p>불편을 겪는 분들을 부르는 말은 이미 여럿 있어요.</p>
-          <ul className="hashtags" aria-label="이미 있는 말들">
-            <li>#교통약자</li>
-            <li>#이동약자</li>
-            <li>#시각약자</li>
-            <li>#디지털취약계층</li>
-          </ul>
-        </Reveal>
-        <Reveal className="beat">
-          <p className="chart-title">이미 있는 말들의 정의</p>
-          <dl className="termdefs">
+          {/* 12/17 Rom: 해시태그 줄과 정의 목록을 말 하나에 카드 한 장으로 합침 */}
+          <ul className="termcards" aria-label="이미 있는 말들의 정의">
             {termDefs.map((t) => (
-              <div key={t.term}>
-                <dt>{t.term}</dt>
-                <dd>{t.def}</dd>
-                <dd className="termdefs__src">
+              <li key={t.term} className="termcard">
+                <p className="termcard__name">#{t.term.replace(/\s/g, '')}</p>
+                <p className="termcard__def">{t.def}</p>
+                <p className="termcard__src">
                   {t.kind} · {t.src}
-                </dd>
-              </div>
+                </p>
+              </li>
             ))}
-          </dl>
+          </ul>
         </Reveal>
         <Reveal className="beat beat--pair">
           <p>그런데 이 말들에는 문화예술 공간에서 관람할 때 겪는 어려움이 담기지 않았어요.</p>
           <p className="keyword keyword--big">
             그래서 저희는 <strong>'관람약자'</strong>라는 말을 만들었어요.
           </p>
-          <p className="beat__def">문화예술 공간에서 관람할 때 키오스크, QR코드, 미디어 월 같은 디지털 기기를 사용하기 어려운 분들이에요.</p>
+          <p className="beat__def">관람약자는 문화예술 공간에서 관람할 때 키오스크, QR코드, 미디어 월 같은 디지털 기기를 사용하기 어려운 분들이에요.</p>
         </Reveal>
       </section>
 
@@ -169,15 +159,11 @@ export function Chapter0() {
           <FlipCard who="시각약자">손으로 만져 볼 수 있는 전시물이 너무 적어요.</FlipCard>
           <FlipCard who="휠체어 사용자">휠체어가 들어갈 공간이 넉넉하지 않아요.</FlipCard>
         </div>
-        <div className="journey">
-          <p className="linked">입장권을 살 때도, 길을 찾을 때도, 작품을 볼 때도, 카페에서 쉴 때도 장벽을 만나요.</p>
-          <IllustrationSlot>관람 여정 네 칸: 입장권 사기 → 길 찾기 → 전시 보기 → 카페</IllustrationSlot>
-        </div>
       </Scene>
 
       {/* 5. 현장은 그대로 */}
       <Scene>
-        <p className="linked">그사이 키오스크 의무 규정이 하나씩 생겼어요.</p>
+        <p className="linked">키오스크를 누구나 편리하게 사용할 수 있도록 제도적인 노력도 꾸준히 이어지고 있어요.</p>
         <Timeline
           items={[
             { when: '2025년 3월', what: '키오스크 운영자 편의 제공 의무' },
@@ -189,9 +175,10 @@ export function Chapter0() {
           배리어프리(barrier-free)는 '장벽이 없다'는 뜻이에요. 화면 높이를 낮추거나 글자를 키울 수 있는 키오스크처럼,
           나이가 많거나 장애가 있어도 누구나 사용할 수 있게 만든 것을 말해요.
         </p>
+        <p className="linked">그런데 제도적인 변화와 달리, 실제 현장은 어떨까요?</p>
         <div className="finding finding--stacked">
           <p>
-            그런데 키오스크 83만 대 가운데 글자를 키울 수 있는 기기는 <strong className="big">6.4%</strong>뿐이에요.
+            키오스크 83만 대 가운데 글자를 키울 수 있는 기기는 <strong className="big">6.4%</strong>뿐이에요.
           </p>
           <Grid100
             value={ch0.textResizable}

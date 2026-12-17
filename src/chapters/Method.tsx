@@ -67,6 +67,10 @@ export function Method() {
       <List rows={SURVEYS} />
       <h2>만든 사람들</h2>
       <List rows={CREDITS} />
+      {/* 12/17 Rom: 표지 아래에 있던 '코드포코리아 · 2026년 12월'을 맨 아래 카피라이트로 옮김 */}
+      <footer className="sitefoot">
+        <p>© 코드포코리아 · 2026년 12월</p>
+      </footer>
     </article>
   )
 }
