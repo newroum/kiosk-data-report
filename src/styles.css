@@ -3391,6 +3391,9 @@ article[id] {
   .darkstat__num {
     font-size: 4rem;
   }
+  .darkstat__line span {
+    display: block;
+  }
   .scene--dark .grid100 {
     margin: 0;
   }
