@@ -3414,3 +3414,107 @@ article[id] {
   border-radius: 50%;
   background: linear-gradient(90deg, var(--g-on) var(--shown, 0%), var(--g-off) var(--shown, 0%));
 }
+
+/* ── 0장 현장 12대: 큰 기사와 단신 (12/17 Rom) ─────────────
+   이름 버튼 없이 모두 펼침. 사진 있는 곳 = 큰 기사(글 + 사진), 사진 없는 곳 = 단신(글만, 조금 작게).
+   상자 대신 굵은 선(묶음)과 가는 선(곳)으로 나눕니다. */
+.field__group {
+  margin-top: 3rem;
+}
+.field__title {
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--ink);
+  font-size: var(--fs-lead);
+  font-weight: 800;
+  line-height: 1.4;
+}
+.field__title span {
+  color: var(--ink-soft);
+}
+.field__name {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 800;
+  line-height: 1.4;
+}
+.field__meta {
+  margin-top: 0.1rem;
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+.field__label {
+  margin-top: 0.75rem;
+  font-size: var(--fs-small);
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+.field__part ul {
+  margin: 0.15rem 0 0;
+  padding-left: 1.1rem;
+}
+.field__part li {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+.field__feat {
+  padding: 1.25rem 0 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.field__photos {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+.field__photos img {
+  flex: none;
+  width: 8.5rem;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: var(--line);
+  border-radius: 0.5rem;
+}
+.field__brief {
+  padding: 1.1rem 0 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+.field__brief .field__name {
+  margin: 0;
+  font-size: var(--fs-body);
+}
+.field__brief .field__part li {
+  font-size: 1rem;
+}
+@media (min-width: 56rem) {
+  .field {
+    width: var(--wide);
+  }
+  .field__feat {
+    display: grid;
+    grid-template-columns: var(--text) minmax(0, 1fr);
+    column-gap: var(--gap, 3rem);
+    align-items: start;
+  }
+  .field__photos {
+    margin-top: 0;
+    overflow: visible;
+  }
+  .field__photos img {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+  }
+  .field__briefs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+  .field__brief {
+    border-bottom: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .field__briefs .field__brief:nth-child(-n + 3) {
+    border-top: 0;
+  }
+}
