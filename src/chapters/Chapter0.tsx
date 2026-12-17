@@ -183,9 +183,9 @@ export function Chapter0() {
         <div className="darkstat">
           <div className="darkstat__text">
             <p className="darkstat__num">{ch0.textResizable}%</p>
-            {/* 넓은 화면에서만 세 줄로 끊어 읽힘(12/17 Rom). 휴대폰은 자연스럽게 줄바꿈 */}
+            {/* 넓은 화면에서만 두 줄로 끊어 읽힘(12/17 Rom). 휴대폰은 자연스럽게 줄바꿈 */}
             <p className="darkstat__line">
-              <span>그런데 키오스크 83만 대 가운데</span> <span>글자를 키울 수 있는 기기는</span> <span>6.4%뿐이에요.</span>
+              <span>그런데 키오스크 83만 대 가운데</span> <span>글자를 키울 수 있는 기기는 6.4%뿐이에요.</span>
             </p>
             <p className="note">출처: 과학기술정보통신부, 2025년 키오스크 정보접근성 현황 조사</p>
           </div>
