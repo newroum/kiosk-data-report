@@ -81,19 +81,34 @@ export function ScreenThumb({ src, alt }: { src: string; alt: string }) {
 
 // 2·3장 방법 안에서 고궁과 카페를 나누는 묶음(12/16 Rom, 안 1). 순서는 늘 고궁 → 카페(1장과 같음).
 // thumb를 주면 그 키오스크의 고친 화면을 묶음 끝에(넓은 화면에서는 옆에) 둡니다.
+// source: 이 묶음 숫자의 출처. 출처가 바뀌는 곳에서 한 번만 밝힙니다(12/17 Rom 결정).
 export function KioskPart({
   kind,
   thumb,
+  source,
+  prototype,
   children,
 }: {
   kind: 'palace' | 'cafe' | 'both'
   thumb?: { src: string; alt: string }
+  source?: Survey
+  prototype?: boolean
   children: ReactNode
 }) {
   const name = kind === 'palace' ? '고궁 키오스크' : kind === 'cafe' ? '카페 키오스크' : '두 키오스크 모두'
+  const src = source ? surveys[source] : undefined
   return (
     <div className={`kpart kpart--${kind}${thumb ? ' kpart--split' : ''}`}>
-      <p className="kpart__name">{name}</p>
+      <p className="kpart__name">
+        {name}
+        {src && (
+          <span className="kpart__src">
+            {src.label}
+            {src.total > 0 && ` · ${src.total}명`}
+            {prototype && ' · 시제품 화면'}
+          </span>
+        )}
+      </p>
       <div className="kpart__body">{children}</div>
       {thumb && (
         <div className="kpart__aside">
@@ -137,19 +152,29 @@ export const CHAPTERS = [
   { id: 'method', num: '', title: '조사 안내 · 만든 사람들' },
 ]
 
-// 장 머리 띠: 상자 없이 굵은 윗선 아래 장 번호와 큰 제목을 둡니다(12/17, LG화학 react-to-zero 참고).
-export function ChapterBand({ num, title, children }: { num: string; title: string; children?: ReactNode }) {
+// 장 표지(12/17 Rom 결정): 화면 끝까지 연한 회색 면을 깔아 장의 입구를 만듭니다. 상자에 가두지 않습니다.
+// 장 번호는 제목과 같은 크기로 제목 앞에 붙입니다. note: 이 장의 출처를 한 번만 밝히는 문장(합니다체).
+export function ChapterBand({
+  num,
+  title,
+  note,
+  children,
+}: {
+  num: string
+  title: string
+  note?: string
+  children?: ReactNode
+}) {
   return (
     <header className="band">
-      <div className="band__top">
-        {num && (
-          <span className="band__num" aria-hidden="true">
-            #{num}
-          </span>
-        )}
-        {children}
+      <div className="band__in">
+        <h2>
+          {num && <span className="band__num">#{num}</span>}
+          {title}
+        </h2>
+        {note && <p className="band__note">{note}</p>}
+        {children && <div className="band__top">{children}</div>}
       </div>
-      <h2>{title}</h2>
     </header>
   )
 }

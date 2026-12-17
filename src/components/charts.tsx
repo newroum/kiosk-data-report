@@ -62,6 +62,22 @@ export function Timeline({ items }: { items: { when: string; what: string }[] })
   )
 }
 
+// 관람약자 인물 그림(12/17 Rom이 준 일러스트에서 한 사람씩 잘라 냄)
+export const WHO_IMG: Record<string, { src: string; alt: string }> = {
+  중장년: { src: 'who-senior.webp', alt: '팔짱을 낀 할머니와 지팡이를 든 할아버지' },
+  외국인: { src: 'who-foreigner.webp', alt: '배낭을 메고 지도를 펼친 여행객' },
+  '청각 장애': { src: 'who-deaf.webp', alt: '보청기를 끼고 수어를 하는 사람' },
+  어린이: { src: 'who-child.webp', alt: '모자를 쓰고 손을 흔드는 어린이' },
+  시각약자: { src: 'who-blind.webp', alt: '선글라스를 쓰고 흰 지팡이를 짚은 사람' },
+  '휠체어 사용자': { src: 'who-wheelchair.webp', alt: '휠체어에 앉은 사람' },
+}
+
+export function WhoImg({ who, className = '' }: { who: string; className?: string }) {
+  const img = WHO_IMG[who]
+  if (!img) return <IllustrationSlot small>{who}</IllustrationSlot>
+  return <img className={`who ${className}`} src={`${import.meta.env.BASE_URL}img/${img.src}`} alt="" loading="lazy" />
+}
+
 // 뒤집는 카드: 앞면은 누구, 누르면 카드가 돌아가며 뒷면에 그분의 어려움이 나옵니다.
 export function FlipCard({ who, children }: { who: string; children: ReactNode }) {
   const [open, setOpen] = useState(false)
@@ -69,7 +85,7 @@ export function FlipCard({ who, children }: { who: string; children: ReactNode }
     <button type="button" className={`flip ${open ? 'is-open' : ''}`} aria-pressed={open} onClick={() => setOpen((v) => !v)}>
       <span className="flip__inner">
         <span className="flip__front" aria-hidden={open}>
-          <IllustrationSlot small>{who}</IllustrationSlot>
+          <WhoImg who={who} className="flip__img" />
           <strong>{who}</strong>
           <span className="flip__hint">눌러서 뒤집기</span>
         </span>

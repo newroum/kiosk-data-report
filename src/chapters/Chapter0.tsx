@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Bars, FlipCard, Grid100, Reveal, Timeline } from '../components/charts'
+import { Bars, FlipCard, Grid100, Reveal, Timeline, WhoImg } from '../components/charts'
 import { ChapterBand, IllustrationSlot, Scene } from '../components/parts'
 import { SharedNeeds } from '../components/SharedNeeds'
 import { ch0 } from '../data/numbers'
@@ -108,7 +108,13 @@ export function Chapter0() {
           <h1>모두의 키오스크</h1>
           <p className="cover__sub">포용적 관점의 키오스크 UXUI</p>
         </div>
-        <IllustrationSlot>표지 그림: 관람약자 인물들이 함께 서 있는 모습 (시니어 인물 포함)</IllustrationSlot>
+        <img
+          className="cover__art"
+          src={`${import.meta.env.BASE_URL}img/crowd-all.webp`}
+          alt="할머니와 할아버지, 휠체어 사용자, 어린이, 여행객, 청각 장애가 있는 사람, 시각 장애가 있는 사람이 나란히 서 있다."
+          width={1156}
+          height={565}
+        />
         <p className="cover__by">코드포코리아 · 2026년 12월</p>
       </section>
 
@@ -226,11 +232,11 @@ export function Chapter0() {
         <div className="lineup" aria-hidden="true">
           {['중장년', '외국인', '청각 장애', '어린이', '시각약자', '휠체어 사용자'].map((who, i) => (
             <span key={who} className={`lineup__one ${i === 0 ? 'is-front' : ''}`}>
-              {who}
+              <WhoImg who={who} />
+              <span className="lineup__name">{who}</span>
             </span>
           ))}
         </div>
-        <p className="lineup__note">Rom이 그릴 그림: 여섯 인물 가운데 시니어 인물만 앞으로 나오고 나머지는 흐려짐</p>
         </div>
 
         <div className="s6-group s6-group--why">
