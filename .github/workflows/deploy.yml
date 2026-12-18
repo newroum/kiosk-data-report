@@ -1,22 +1,37 @@
 name: GitHub Pages에 배포
 
+# 배포 주소 두 개를 한 번에 만듭니다.
+# - main 브랜치  → https://newroum.github.io/kiosk-data-report/      (공개 배포본)
+# - v2 브랜치    → https://newroum.github.io/kiosk-data-report/v2/   (새 구성 미리보기)
+# v2에 올리면 아래 'v2에서 배포 요청' 작업이 main의 이 워크플로를 다시 돌립니다.
+# (GitHub Pages 배포는 main에서만 하도록 두기 위해서입니다.)
+
 on:
   push:
-    branches: [main]
+    branches: [main, v2]
   workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build:
+  request-from-v2:
+    name: v2에서 배포 요청
+    if: github.ref == 'refs/heads/v2'
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run deploy.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,6 +40,26 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+
+      # v2 브랜치가 있으면 /v2/ 아래에 함께 올립니다. 없으면 건너뜁니다.
+      - name: v2 브랜치가 있는지 확인
+        id: v2
+        run: |
+          if git ls-remote --exit-code --heads origin v2 >/dev/null; then echo "exists=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.v2.outputs.exists == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: v2
+          path: v2src
+      - if: steps.v2.outputs.exists == 'true'
+        name: v2 미리보기 빌드
+        working-directory: v2src
+        run: |
+          npm ci
+          BASE_PATH=/kiosk-data-report/v2/ npm run build
+          mkdir -p ../dist/v2
+          cp -r dist/. ../dist/v2/
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -32,6 +67,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
