@@ -59,7 +59,9 @@ export const ch1 = {
   // 1-2 고궁
   palaceNight: { count: 16, total: 18 }, // '(야간관람 제외)'의 뜻을 맞히지 못함
   palaceSteps: { count: 1, total: 18 }, // 단계 표시의 뜻을 맞힘
-  palaceFree: { count: 13, total: 18 }, // 무료 관람 대상을 가려내지 못함
+  // 무료 관람 대상을 가려내지 못함. 함께투어 Q7에서 오답 없이 고른 사람 5명(G01·G02·G04·G09·G15) → 18 - 5 = 13.
+  // 다섯 명 모두 '수요일 외국인' 보기를 고르지 않아, 그 보기의 정답 여부와 상관없이 같은 숫자 (확인한 날: 2026-12-21)
+  palaceFree: { count: 13, total: 18 },
   palaceBolder: { count: 7, total: 18 }, // 글씨가 더 굵었으면
   palaceQty: { count: 2, total: 18 }, // 3장을 사는 네 가지 방법을 모두 찾음
   palaceGroupSure: { count: 7, total: 18 }, // 요금을 확실히 이해했다 (고궁 전·후 설문, 5점)
