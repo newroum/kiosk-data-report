@@ -1,4 +1,3 @@
-import { Crowd } from '../components/Crowd'
 import { DotGrid } from '../components/DotGrid'
 import { Deck } from '../components/Deck'
 import { MethodTag } from '../components/Fix'
@@ -14,6 +13,7 @@ import { ch1, ch3 } from '../data/numbers'
 //  - 무료 대상: 함께투어 13/18은 12/21에 원자료로 다시 셈. 오답 없이 고른 5명은 모두 '심하지 않은 장애인의 동행 보호자'만 골랐고
 //    '수요일 외국인'을 고른 사람은 없어서, 수요일 무료 규정이 어느 쪽이든 숫자가 같습니다.
 //  - '쉬웠다고 답한 12명 중 11명' 장면은 야간관람 카드와 같은 문항이라 겹쳐서 뺐고, 그 카드에 한 문장으로 넣었습니다.
+//  - 결과 칸(12/22 Rom): 빈 점 그림 장면과 말풍선을 뺐고, '좋아진 점' 13명·9명을 한 장면으로 합쳤습니다. 숫자 그림은 점 그림 하나로 통일.
 //  - 단체 요금은 개선 후 17명만 둡니다(12/22 Rom). 개선 전 '확실히 이해 7명'은 다른 질문이라 뺐습니다.
 export function Palace() {
   return (
@@ -195,30 +195,42 @@ export function Palace() {
         <Footnote>
           2026년 10~11월, 동작구 자원봉사센터에서 만난 12명과 온라인 참여자 6명이 응답했습니다. 현장 참여자는 화면에 대한 설명을 들은 뒤 답했습니다.
         </Footnote>
-        <Crowd
-          survey="palace"
-          total={18}
-          steps={[
-            { text: '고궁 키오스크를 사용해 본 18명', groups: [{ label: '고궁 키오스크', count: 18, tone: 'off' }] },
-            {
-              text: '18명 중 14명이 개선 전보다 편해졌다고 답했습니다.',
-              groups: [
-                { label: '편해졌다', count: ch3.palaceEasier.count, tone: 'on' },
-                { label: '그 밖', count: 18 - ch3.palaceEasier.count, tone: 'off' },
-              ],
-            },
-            {
-              text: "좋아진 점으로는 '화면 구성이 명확해짐'을 고른 사람이 18명 중 13명으로 가장 많았습니다.",
-              groups: [
-                { label: '화면 구성이 명확해짐', count: ch3.palaceClearerLayout.count, tone: 'on' },
-                { label: '고르지 않음', count: 18 - ch3.palaceClearerLayout.count, tone: 'off' },
-              ],
-            },
-          ]}
-        />
-        <Speaker kind="reader" side="right" who="시니어 인물 (편안한 표정)">
-          이번엔 어디에 뭐가 있는지 한눈에 보여.
-        </Speaker>
+      </Scene>
+
+      <Scene>
+        <Finding>
+          <p>18명 중 14명이 개선 전보다 편해졌다고 답했습니다.</p>
+          <DotGrid
+            survey="palace"
+            total={18}
+            on={ch3.palaceEasier.count}
+            label="18명 중 14명이 개선 전보다 편해졌다고 답했습니다."
+          />
+        </Finding>
+      </Scene>
+
+      {/* 결과 주제는 문제·개선 카드와 같은 순서: 무료 입장 → 야간관람 → 단체 요금 → 글자 (12/22 Rom) */}
+      <Scene>
+        <h4 className="result-topic">좋아진 점</h4>
+        <Finding>
+          <p>
+            좋아진 점으로는 '화면 구성이 명확해짐'을 고른 사람이 18명 중 13명으로 가장 많았습니다. '무료 입장 조건을 명확히 이해함'을 고른 사람은 9명이었습니다.
+          </p>
+          <DotGrid
+            survey="palace"
+            total={18}
+            on={ch3.palaceClearerLayout.count}
+            caption="화면 구성이 명확해짐"
+            label="좋아진 점으로 '화면 구성이 명확해짐'을 고른 사람은 18명 중 13명이었습니다."
+          />
+          <DotGrid
+            survey="palace"
+            total={18}
+            on={ch3.palaceFreeClear.count}
+            caption="무료 입장 조건을 명확히 이해함"
+            label="좋아진 점으로 '무료 입장 조건을 명확히 이해함'을 고른 사람은 18명 중 9명이었습니다."
+          />
+        </Finding>
       </Scene>
 
       <Scene id="s3-2">
@@ -234,21 +246,6 @@ export function Palace() {
         </Finding>
       </Scene>
 
-      <Scene>
-        <h4 className="result-topic">무료 입장 대상 안내</h4>
-        <Finding>
-          <p>
-            좋아진 점으로 '무료 입장 조건을 명확히 이해함'을 고른 사람은 18명 중 9명이었습니다.
-          </p>
-          <DotGrid
-            survey="palace"
-            total={18}
-            on={ch3.palaceFreeClear.count}
-            label="좋아진 점으로 '무료 입장 조건을 명확히 이해함'을 고른 사람은 18명 중 9명이었습니다."
-          />
-        </Finding>
-      </Scene>
-
       <Scene id="s3-4">
         <h4 className="result-topic">단체 요금</h4>
         <Finding>
@@ -259,13 +256,9 @@ export function Palace() {
             survey="palace"
             total={18}
             on={ch3.palaceGroupFrom10.count}
-            caption="개선 후 화면 사용 후"
             label="개선 후 화면에서는 18명 중 17명이 단체 요금이 10명부터 적용된다는 것을 맞혔습니다."
           />
         </Finding>
-        <Speaker kind="reader" who="시니어 인물 (고개를 끄덕이는 표정)">
-          결제하기 전에 할인된 걸 먼저 보여 주니까 좋다.
-        </Speaker>
       </Scene>
 
       <Scene id="s3-5">
