@@ -21,6 +21,8 @@ export const ch3 = {
   cafeLargestToday: { survey: 'cafe', count: 7, total: 11 }, // Q18 '특대'
   cafeLargestUsual: { survey: 'cafe', count: 5, total: 11 }, // Q33 '벤티'
   palaceNight: { survey: 'palace', count: 11, total: 18 }, // 개선 후 Q7
+  // 개선 후 Q4 '무료 입장 조건을 명확히 이해함'을 좋아진 점으로 고름. 동작구 9 + 온라인 0 (확인한 날: 2026-12-21)
+  palaceFreeClear: { survey: 'palace', count: 9, total: 18 },
   // 3-3
   cafeAddMore: { survey: 'cafe', count: 7, total: 11 }, // Q20
   cafeLowScreen: { survey: 'cafe', count: 7, total: 11 }, // Q16 (정답만 고른 사람)

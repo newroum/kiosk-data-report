@@ -1,0 +1,338 @@
+import { Compare } from '../components/Compare'
+import { Crowd } from '../components/Crowd'
+import { DotGrid } from '../components/DotGrid'
+import { Fix, FixRow } from '../components/Fix'
+import { Pinned } from '../components/Pinned'
+import { ChapterBand, Closing, Finding, Footnote, NewCopy, Scene, Speaker, StageHead } from '../components/parts'
+import { ch1, ch3 } from '../data/numbers'
+
+// 고궁 키오스크 (v2 새 구성, 12/21 Rom)
+// 세 칸: 문제(함께투어) → 고친 화면 → 결과(고궁 전·후 설문).
+// 문장은 v1의 1·2·3장에서 그대로 옮겼습니다. 새로 쓴 문장에는 <NewCopy>를 붙여 Rom 확인을 기다립니다.
+// 문제 칸의 멈출 자리 네 곳: 야간관람 안내 / 무료 대상 / 글자 / 수량 버튼과 단체 요금. 단계 표시는 뺐습니다.
+// 숫자 규칙: 같은 주제에 숫자를 두 번 붙이지 않습니다.
+//  - 글자: 문제 칸에는 숫자 없음(결과 칸의 13명 → 3명만).
+//  - 무료 대상: 함께투어 숫자(13/18)는 2026년 8~9월 규정을 확인할 때까지 쓰지 않습니다.
+//  - 단체 요금 '확실히 이해 7명'(고궁 전·후 설문)은 결과 칸으로 옮겼습니다.
+export function Palace() {
+  return (
+    <article className="chapter chapter--palace" id="palace">
+      <ChapterBand num="2" title="고궁 키오스크">
+        <p className="band__lead">
+          <NewCopy>입장권 한 장을 사는 길을 따라가며, 어디서 막혔고 어떻게 고쳤고 무엇이 달라졌는지 봐요.</NewCopy>
+        </p>
+      </ChapterBand>
+
+      {/* ── 문제 ── */}
+      <StageHead current={1} title="입장권을 사는 길에서 막힌 곳" id="palace-problem" />
+      <Scene>
+        <p>50~70대 18명과 함께 고궁 발권기와 박물관 카페 키오스크를 직접 사용해 봤어요.</p>
+        <Footnote>
+          <NewCopy>2026년 8월, 51~73세 18명이 두 키오스크를 직접 사용한 뒤 답했습니다.</NewCopy>
+        </Footnote>
+        <img className="scene-photo" src={`${import.meta.env.BASE_URL}img/field-palace-kiosk.webp`} alt="고궁 키오스크. 입장권 수량을 고르는 화면이 켜져 있고, 옆에 한복 무료 입장 안내문이 붙어 있다." loading="lazy" />
+      </Scene>
+
+      <Scene id="ch1-palace">
+        <Speaker kind="reader" who="시니어 인물 (기대하는 표정)">
+          입장권 한 장 사는 건 금방이겠지?
+        </Speaker>
+        <p className="scene-lead">
+          먼저 관람의 첫 관문, 고궁 키오스크예요. 입장권을 사는 순서대로 따라가 볼게요.
+        </p>
+        <Pinned
+          image="palace-before-full.webp"
+          alt="고궁 키오스크의 관람권 선택 화면을 다시 만든 그림. 위쪽에 결제 안내문이 있고, 가운데에 단계 표시와 입장권 종류별 수량 버튼이 있다."
+          problems={[
+            {
+              title: '야간관람 안내',
+              rect: [4, 12.5, 90, 9],
+              says: [{ kind: 'reader', text: '야간관람 제외? 밤에는 사용할 수 없다는 건가?' }],
+              children: (
+                <>
+                  <p>18명 중 16명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요.</p>
+                  <p className="sub">
+                    밤에 오는 관람객은 미리 예매한 입장권만 뽑을 수 있고, 발권기에서 새로 살 수는 없다는 뜻이에요.
+                  </p>
+                  <DotGrid survey="tour" total={18} on={ch1.palaceNight.count} label="18명 중 16명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요." />
+                </>
+              ),
+            },
+            {
+              title: '무료 대상 안내',
+              rect: [4, 23, 86, 4.5],
+              says: [{ kind: 'reader', text: '경로우대는 첫 화면에서 미리 알려 주면 좋을 텐데.' }],
+              children: (
+                <>
+                  <p>무료 입장권은 발권기에서 뽑을 수 없어요. 그런데 고르고 나서야 매표소로 가라는 알림 창이 떠요.</p>
+                </>
+              ),
+            },
+            {
+              title: '글자',
+              rect: [7.5, 52.5, 47, 6],
+              says: [{ kind: 'reader', text: '글자가 작아서 읽기가 힘들어…' }],
+              children: (
+                <>
+                  <p>입장권 이름과 가격, 설명이 한 줄에 작게 붙어 있어요.</p>
+                </>
+              ),
+            },
+            {
+              title: '수량 버튼과 단체 요금',
+              rect: [54, 52.5, 38.5, 6],
+              says: [{ kind: 'reader', text: '단체로 오면 할인된다고 처음부터 알려 줘야지.' }],
+              children: (
+                <>
+                  <p>입장권 3장을 사는 네 가지 방법을 모두 찾은 사람은 18명 중 2명이었어요.</p>
+                  <p className="sub">
+                    +5를 누른 뒤 −1을 두 번 누르는 방법은 3명만 찾았어요. '0' 버튼은 수량을 지우는 버튼인데,
+                    화면에는 숫자만 적혀 있어요.
+                  </p>
+                  <p className="sub">입장권은 10명부터 단체 요금으로 할인되는데, 화면에는 이 안내가 없어요.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.palaceQty.count} label="입장권 3장을 사는 네 가지 방법을 모두 찾은 사람은 18명 중 2명이었어요." />
+                </>
+              ),
+            },
+          ]}
+        />
+      </Scene>
+
+      <Scene>
+        <p>키오스크를 사용해 본 분들에게 "얼마나 어려웠나요?"라고도 물었어요.</p>
+        <p className="keyword">쉬웠다고 답한 분들도, 화면 속 문구의 뜻을 물으면 많이 헤맸어요.</p>
+        <div className="finding">
+          <p>발권이 쉬웠다고 답한 12명 중 11명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요.</p>
+          <DotGrid
+            survey="tour"
+            total={18}
+            on={ch1.easyButMissedPalace.count}
+            faint={18 - ch1.easyButMissedPalace.of}
+            caption="쉬웠다고 답한 12명 가운데"
+            label="발권이 쉬웠다고 답한 12명 중 11명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요."
+          />
+        </div>
+        <Speaker kind="reader" who="시니어 인물 (고개를 갸웃하는 모습)">
+          그럼 화면을 어떻게 바꾸면 될까?
+        </Speaker>
+      </Scene>
+
+      {/* ── 고친 화면 ── */}
+      <StageHead current={2} title="막힌 곳을 이렇게 고쳤어요" id="palace-fix" />
+      <Scene>
+        <p className="scene-lead">
+          <NewCopy>같은 길을 다시 걸어 볼게요. 막혔던 네 곳이 어떻게 바뀌었는지 차례로 보여 드려요.</NewCopy>
+        </p>
+        <p className="aside-note">고친 화면은 저희 팀이 직접 만든 시제품이에요.</p>
+
+        {/* 야간관람 안내: 전·후 비교 '버튼 판' 시험 자리 (v1의 밀기와 견줘 보기) */}
+        <Compare
+          tag="야간관람 안내 · 쉬운 우리말로"
+          prototype
+          before={{
+            text: '결제 안내 문장 끝에 붙은 파란 글씨 "무인발권기에서는 신용카드 결제만 가능합니다. (야간관람 제외)"',
+            img: 'p1-before.webp',
+            alt: '고치기 전 화면 위쪽의 결제 안내문. 문장 끝에 파란 글씨로 (야간관람 제외)가 붙어 있다.',
+          }}
+          after={{
+            text: "'현장 구매'와 '사전 예매' 버튼 아래 \"현장 09:00~18:00 카드결제 가능 / 예매 18:00~23:00 예매한 티켓 가능\"",
+            img: 'p1-after.webp',
+            alt: '고친 화면. 현장은 09:00~18:00에 카드결제 가능, 예매는 18:00~23:00에 예매한 티켓 가능이라고 두 줄로 적혀 있다.',
+          }}
+        >
+          결제 안내에 붙어 있던 괄호를 떼어 내고, 언제 무엇을 할 수 있는지 문장으로 적었어요.
+        </Compare>
+
+        <FixRow>
+          <Fix
+            tag="무료 대상 안내 · 알아야 할 것은 먼저"
+            prototype
+            before={{ text: '무료 입장권을 고르면 마지막에 "매표소로 가세요" 알림 창', img: 'p3-before.webp', alt: "고치기 전 고궁 키오스크의 알림 창을 다시 만든 그림. '무인발권기는 무료티켓만 구입이 불가능합니다. 유인 매표소를 이용 하시기 바랍니다.'라고 적혀 있다." }}
+            after={{
+              text: "첫 화면의 '무료 입장 대상자인지 궁금하신가요?' 버튼",
+              img: 'p3-after.webp',
+              alt: "고친 첫 화면의 '무료 입장 대상자인지 궁금하신가요?' 버튼.",
+            }}
+          >
+            입장권을 고르기 전에, 첫 화면에서 무료 입장 대상인지 알아볼 수 있어요.
+          </Fix>
+          <Fix
+            tag="글자 · 막히면 바로 도움 기능을"
+            prototype
+            before={{
+              text: '입장권 이름과 가격, 설명이 한 줄에 작게',
+              img: 'p4-before.webp',
+              alt: '고치기 전 화면의 입장권 줄. 대인, 3,000원, 설명이 작은 글씨로 한 줄에 붙어 있다.',
+            }}
+            after={{
+              text: "글자를 키운 입장권 줄 + '큰글자' 버튼",
+              img: 'p4-after.webp',
+              alt: '고친 화면의 입장권 줄. 개인 관람표, 인당 3,000원이 큰 글씨로 적혀 있다.',
+            }}
+          >
+            처음부터 글자를 키우고, 더 크게 보고 싶으면 '큰글자'를 누르면 돼요.
+          </Fix>
+          <Fix
+            tag="수량 버튼 · 버튼에 이름과 할 일을"
+            prototype
+            before={{
+              text: "+1 · +2 · +5 · −1, 그리고 숫자만 적힌 '0'(수량 지우기)",
+              img: 'p5-before.webp',
+              alt: '고치기 전 화면의 수량 버튼. 0, 0, +1, +2, +5, -1이 한 줄로 있다.',
+            }}
+            after={{ text: '− · + 버튼', img: 'p5-after.webp', alt: '고친 화면의 수량 버튼. 빼기와 더하기 두 개만 있다.' }}
+          >
+            뜻을 짐작해야 하는 버튼을 없애고, 하나 빼기와 하나 더하기만 남겼어요.
+          </Fix>
+          <Fix
+            tag="단체 요금 · 알아야 할 것은 먼저"
+            prototype
+            before={{
+              text: '10명부터 단체 요금으로 할인된다는 안내가 없음',
+              img: 'p6-before.webp',
+              alt: '고치기 전 화면의 대인 입장권 줄. 3,000원이라고만 적혀 있다.',
+            }}
+            after={{
+              text: '개인/단체 탭, 10명이 되면 단체 요금으로 바꿀지 묻는 알림',
+              img: 'p6-after.webp',
+              alt: '고친 화면. 개인 관람표와 단체 관람표 탭이 있고, 10명을 고르자 단체 관람표로 바뀌었다.',
+            }}
+          >
+            요금이 바뀌는 순간에, 바꿀지 물어봐요.
+          </Fix>
+        </FixRow>
+        <Speaker kind="reader" who="시니어 인물 (궁금해하는 표정)">
+          정말 더 쉬워졌을까?
+        </Speaker>
+      </Scene>
+
+      {/* ── 결과 ── */}
+      <StageHead current={3} title="정말 더 쉬워졌을까?" id="palace-result" />
+      <Scene>
+        <p className="lead">
+          <NewCopy>시니어 18명에게 고치기 전 화면과 고친 화면을 모두 보여 드리고 물었어요.</NewCopy>
+        </p>
+        <Footnote>
+          <NewCopy>
+            2026년 10~11월, 동작구 자원봉사센터에서 만난 12명과 온라인으로 참여한 6명이 답했습니다. 동작구
+            응답자는 설명을 들은 뒤 답했습니다.
+          </NewCopy>
+        </Footnote>
+        <Crowd
+          survey="palace"
+          total={18}
+          steps={[
+            { text: '고궁 키오스크를 사용해 본 18명', groups: [{ label: '고궁 키오스크', count: 18, tone: 'off' }] },
+            {
+              text: '고궁 키오스크를 사용해 본 18명 중 14명이 전보다 편해졌다고 답했어요.',
+              groups: [
+                { label: '편해졌다', count: ch3.palaceEasier.count, tone: 'on' },
+                { label: '그 밖', count: 18 - ch3.palaceEasier.count, tone: 'off' },
+              ],
+            },
+            {
+              text: "좋아진 점으로는 '화면 구성이 더 명확해졌다'를 가장 많이(18명 중 13명) 골랐어요.",
+              groups: [
+                { label: '화면 구성이 더 명확해졌다', count: ch3.palaceClearerLayout.count, tone: 'on' },
+                { label: '고르지 않음', count: 18 - ch3.palaceClearerLayout.count, tone: 'off' },
+              ],
+            },
+          ]}
+        />
+        <Speaker kind="reader" side="right" who="시니어 인물 (편안한 표정)">
+          이번엔 어디에 뭐가 있는지 한눈에 보여.
+        </Speaker>
+      </Scene>
+
+      <Scene id="s3-2">
+        <h4 className="result-topic">야간관람 안내</h4>
+        <Finding>
+          <p>괄호를 빼고 시간을 문장으로 적은 화면을 본 18명 중 11명이 야간관람 이용 방법을 맞혔어요.</p>
+          <DotGrid
+            survey="palace"
+            total={18}
+            on={ch3.palaceNight.count}
+            label="고궁 키오스크 18명 중 11명이 야간관람 이용 방법을 맞혔어요."
+          />
+        </Finding>
+      </Scene>
+
+      <Scene>
+        <h4 className="result-topic">무료 대상 안내</h4>
+        <Finding>
+          <p>
+            <NewCopy>
+              고친 화면에서 좋아진 점으로 무료 입장 조건을 알기 쉬워진 것을 고른 분은 18명 중 9명이었어요.
+            </NewCopy>
+          </p>
+          <DotGrid
+            survey="palace"
+            total={18}
+            on={ch3.palaceFreeClear.count}
+            label="고친 화면에서 좋아진 점으로 무료 입장 조건을 알기 쉬워진 것을 고른 분은 18명 중 9명이었어요."
+          />
+        </Finding>
+      </Scene>
+
+      <Scene id="s3-4">
+        <h4 className="result-topic">단체 요금</h4>
+        <Finding>
+          <p>
+            <NewCopy>고치기 전에는 입장권 요금을 확실히 이해했다고 답한 사람이 18명 중 7명이었어요.</NewCopy>
+          </p>
+          <DotGrid
+            survey="palace"
+            total={18}
+            on={ch1.palaceGroupSure.count}
+            caption="고치기 전 화면을 사용한 뒤"
+            label="고치기 전에는 입장권 요금을 확실히 이해했다고 답한 사람이 18명 중 7명이었어요."
+          />
+          <p>
+            10명이 되면 단체 요금으로 바꿀지 묻는 화면을 사용해 본 18명 중 17명이, 단체 요금은 10명부터라는 걸
+            맞혔어요.
+          </p>
+          <DotGrid
+            survey="palace"
+            total={18}
+            on={ch3.palaceGroupFrom10.count}
+            caption="고친 화면을 사용한 뒤"
+            label="고궁 키오스크 18명 중 17명이 단체 요금은 10명부터라는 걸 맞혔어요."
+          />
+        </Finding>
+        <Speaker kind="reader" who="시니어 인물 (고개를 끄덕이는 표정)">
+          결제하기 전에 할인된 걸 먼저 보여 주니까 좋다.
+        </Speaker>
+      </Scene>
+
+      <Scene id="s3-5">
+        <h4 className="result-topic">글자</h4>
+        <Finding>
+          <p>
+            고치기 전에는 18명 중 13명이 글자를 키워 달라고 했어요. 글자를 키우고 '큰글자' 버튼을 단 뒤에는, 아직 글자가
+            작다고 답한 사람이 18명 중 3명이었어요.
+          </p>
+          <DotGrid
+            survey="palace"
+            total={18}
+            on={ch3.palaceTextBefore.count}
+            none={ch3.palaceTextBefore.noAnswer}
+            caption="고치기 전 화면을 사용한 뒤"
+            label="고치기 전 화면을 사용한 뒤 18명 중 13명이 글자를 키워 달라고 했어요. 1명은 답하지 않았어요."
+          />
+          <DotGrid
+            survey="palace"
+            total={18}
+            on={ch3.palaceTextAfter.count}
+            none={ch3.palaceTextAfter.noAnswer}
+            caption="고친 화면을 사용한 뒤"
+            label="글자를 키우고 '큰글자' 버튼을 단 뒤 아직 글자가 작다고 답한 사람은 18명 중 3명이었어요. 1명은 답하지 않았어요."
+          />
+          <p className="note">회색으로 칠한 사람은 답하지 않은 분이에요.</p>
+        </Finding>
+        <Closing>
+          <NewCopy>고궁 키오스크에서는 글자와 단체 요금 안내가 눈에 띄게 달라졌어요.</NewCopy>
+        </Closing>
+      </Scene>
+    </article>
+  )
+}

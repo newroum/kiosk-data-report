@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { DotGrid } from '../components/DotGrid'
-import { ChapterBand, Placeholder, Scene, SourceTag, Speaker } from '../components/parts'
+import { ChapterBand, NewCopy, Placeholder, Scene, SourceTag, Speaker } from '../components/parts'
 import type { Survey } from '../data/numbers'
 import { ending as n } from '../data/numbers'
 
@@ -46,7 +46,11 @@ function Homework({
 export function Ending() {
   return (
     <article className="chapter" id="homework">
-      <ChapterBand num="" title="남은 숙제" />
+      <ChapterBand num="5" title="다음에 고칠 것">
+        <p className="band__lead">
+          <NewCopy>고친 뒤에도 남은 숙제와, 앞으로 더 고칠 계획이에요.</NewCopy>
+        </p>
+      </ChapterBand>
 
       {/* 결말-1 들어가기 */}
       <Scene>
@@ -91,11 +95,11 @@ export function Ending() {
           </Speaker>
         </Homework>
 
-        <Homework title="무료 입장권도 키오스크에서 받을 수 있어야 해요." evidence={{ label: '1장 고궁 ②', href: '#ch1-palace' }}>
+        <Homework title="무료 입장권도 키오스크에서 받을 수 있어야 해요." evidence={{ label: '고궁 키오스크 · 무료 대상 안내', href: '#ch1-palace' }}>
           <p>지금은 무료 입장권을 고른 뒤에야 매표소로 가라는 알림이 떠요.</p>
         </Homework>
 
-        <Homework title="도움 기능이 실제로 작동하는지 살펴야 해요." evidence={{ label: '1장 카페 ①', href: '#ch1-cafe' }}>
+        <Homework title="도움 기능이 실제로 작동하는지 살펴야 해요." evidence={{ label: '카페 키오스크 · 휠체어 버튼', href: '#ch1-cafe' }}>
           <p>
             현장에서는 화면 높이 조절 버튼을 눌러도 화면이 내려오지 않았어요. 도움 기능은 달아 두는 것만큼 꾸준히
             점검하는 일도 중요하죠.
@@ -156,7 +160,9 @@ export function Ending() {
 
       {/* 결말-4 맺기: Rom이 고민 중 */}
       <Scene id="hw-closing">
-        <Placeholder>맺음말 쓰는 중</Placeholder>
+        <h3>앞으로 더 고칠 계획</h3>
+        <Placeholder>전문가 자문 요약과 자문 파일 내려받기가 들어갈 자리예요.</Placeholder>
+        <Placeholder>GA4로 무엇을 모을지 적을 자리예요.</Placeholder>
       </Scene>
     </article>
   )

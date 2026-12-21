@@ -143,12 +143,12 @@ export function Finding({ children, stacked }: { children: ReactNode; stacked?: 
 
 // 리포트의 장 목록. 목차판이 씁니다.
 export const CHAPTERS = [
-  { id: 'ch0', num: '0', title: '배경' },
-  { id: 'ch1', num: '1', title: '시니어 사용자 문제 발견' },
-  { id: 'ch2', num: '2', title: '시니어 사용자를 위한 개선' },
-  { id: 'ch3', num: '3', title: '시니어 사용자가 확인한 개선 효과' },
-  { id: 'ch4', num: '4', title: '시니어 사용자를 위한 권고안' },
-  { id: 'homework', num: '', title: '남은 숙제' },
+  { id: 'opening', num: '', title: '시작' },
+  { id: 'quiz', num: '1', title: '있는 도움 기능도 몰라요' },
+  { id: 'palace', num: '2', title: '고궁 키오스크' },
+  { id: 'cafe', num: '3', title: '카페 키오스크' },
+  { id: 'gather', num: '4', title: '고친 방법은 네 가지' },
+  { id: 'homework', num: '5', title: '다음에 고칠 것' },
   { id: 'method', num: '', title: '조사 안내 · 만든 사람들' },
 ]
 
@@ -373,4 +373,43 @@ export function Speaker({
       </figure>
     </div>
   )
+}
+
+// ── v2 새 구성(12/21 Rom): 장소로 묶고, 고궁·카페는 같은 세 칸(문제 → 고친 화면 → 결과) ──
+
+// 세 칸 표시: 고궁·카페 덩어리 안에서 지금 어느 칸인지 늘 같은 자리에 보여 줍니다.
+const STAGES = ['문제', '고친 화면', '결과']
+export function StageHead({ current, title, id }: { current: 1 | 2 | 3; title: string; id?: string }) {
+  return (
+    <header className="stage" id={id}>
+      <ol className="stage__steps" aria-label={`세 칸 중 ${current}번째: ${STAGES[current - 1]}`}>
+        {STAGES.map((name, i) => (
+          <li key={name} className={i + 1 === current ? 'is-current' : ''} aria-current={i + 1 === current ? 'step' : undefined}>
+            {name}
+          </li>
+        ))}
+      </ol>
+      <h3 className="stage__title">{title}</h3>
+    </header>
+  )
+}
+
+// 새 구성에서 새로 쓴 문장 표시. Rom이 확인하면 이 표시를 뗍니다.
+export function NewCopy({ children }: { children: ReactNode }) {
+  return (
+    <span className="newcopy">
+      {children}
+      <i className="newcopy__mark">새 문장</i>
+    </span>
+  )
+}
+
+// 각주: 조사가 처음 나오는 자리에 붙이는 작은 회색 글(합니다체). 결론만 씁니다.
+export function Footnote({ children }: { children: ReactNode }) {
+  return <p className="footnote">{children}</p>
+}
+
+// 장 끝을 닫는 한 문장
+export function Closing({ children }: { children: ReactNode }) {
+  return <p className="closing">{children}</p>
 }
