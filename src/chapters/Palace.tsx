@@ -64,10 +64,14 @@ export function Palace() {
               children: (
                 <>
                   <p>18명 중 16명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요.</p>
+                </>
+              ),
+              detail: (
+                <>
+                  <DotGrid survey="tour" total={18} on={ch1.palaceNight.count} label="18명 중 16명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요." />
                   <p className="sub">
                     밤에 오는 관람객은 미리 예매한 입장권만 뽑을 수 있고, 발권기에서 새로 살 수는 없다는 뜻이에요.
                   </p>
-                  <DotGrid survey="tour" total={18} on={ch1.palaceNight.count} label="18명 중 16명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요." />
                 </>
               ),
             },
@@ -80,11 +84,15 @@ export function Palace() {
               children: (
                 <>
                   <p>입장권 3장을 사는 네 가지 방법을 모두 찾은 사람은 18명 중 2명이었어요.</p>
+                </>
+              ),
+              detail: (
+                <>
+                  <DotGrid survey="tour" total={18} on={ch1.palaceQty.count} label="입장권 3장을 사는 네 가지 방법을 모두 찾은 사람은 18명 중 2명이었어요." />
                   <p className="sub">
                     '0' 버튼은 수량을 지우는 버튼인데, 화면에는 숫자만 적혀 있어요. 입장권은 10명부터 단체 요금으로
                     할인되는데, 화면에는 이 안내가 없어요.
                   </p>
-                  <DotGrid survey="tour" total={18} on={ch1.palaceQty.count} label="입장권 3장을 사는 네 가지 방법을 모두 찾은 사람은 18명 중 2명이었어요." />
                 </>
               ),
             },
@@ -168,9 +176,9 @@ export function Palace() {
                 <>
                   <MethodTag>버튼에 이름과 할 일을</MethodTag>
                   <p>뜻을 짐작해야 하는 버튼을 없애고, 하나 빼기와 하나 더하기만 남겼어요.</p>
-                  <p className="sub">요금이 바뀌는 순간에, 바꿀지 물어봐요.</p>
                 </>
               ),
+              detail: <p className="sub">요금이 바뀌는 순간에, 바꿀지 물어봐요.</p>,
             },
             {
               where: '어느 화면에서나',
