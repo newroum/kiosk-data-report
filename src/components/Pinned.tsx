@@ -44,7 +44,10 @@ export function Pinned({
   alt,
   placeholder,
   problems,
+  tone = 'problem',
 }: {
+  // tone: 'problem' = 막힌 자리(빨간 테두리), 'fixed' = 고친 자리(짙은 테두리 + 키오스크 색). 같은 길을 두 번 걷되 색으로 구분합니다.
+  tone?: 'problem' | 'fixed'
   image?: string
   alt: string
   placeholder?: string
@@ -81,7 +84,7 @@ export function Pinned({
       : ((stage - ratio) / (2 * ratio)) * 100
 
   return (
-    <div className="pinned">
+    <div className={`pinned pinned--${tone}`}>
       <div className="pinned__stage">
         <div className="pinned__window">
           {shot ? (

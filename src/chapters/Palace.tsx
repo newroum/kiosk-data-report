@@ -1,7 +1,6 @@
-import { Compare } from '../components/Compare'
 import { Crowd } from '../components/Crowd'
 import { DotGrid } from '../components/DotGrid'
-import { Fix, FixRow } from '../components/Fix'
+import { BeforeInset, MethodTag } from '../components/Fix'
 import { Pinned } from '../components/Pinned'
 import { ChapterBand, Closing, Finding, Footnote, NewCopy, Scene, Speaker, StageHead } from '../components/parts'
 import { ch1, ch3 } from '../data/numbers'
@@ -121,86 +120,81 @@ export function Palace() {
       <StageHead current={2} title="막힌 곳을 이렇게 고쳤어요" id="palace-fix" />
       <Scene>
         <p className="scene-lead">
-          <NewCopy>같은 길을 다시 걸어 볼게요. 막혔던 네 곳이 어떻게 바뀌었는지 차례로 보여 드려요.</NewCopy>
+          <NewCopy>같은 길을 고친 화면으로 다시 걸어 볼게요. 첫 화면부터 차례로 따라가요.</NewCopy>
         </p>
         <p className="aside-note">고친 화면은 저희 팀이 직접 만든 시제품이에요.</p>
 
-        {/* 야간관람 안내: 전·후 비교 '버튼 판' 시험 자리 (v1의 밀기와 견줘 보기) */}
-        <Compare
-          tag="야간관람 안내 · 쉬운 우리말로"
-          prototype
-          before={{
-            text: '결제 안내 문장 끝에 붙은 파란 글씨 "무인발권기에서는 신용카드 결제만 가능합니다. (야간관람 제외)"',
-            img: 'p1-before.webp',
-            alt: '고치기 전 화면 위쪽의 결제 안내문. 문장 끝에 파란 글씨로 (야간관람 제외)가 붙어 있다.',
-          }}
-          after={{
-            text: "'현장 구매'와 '사전 예매' 버튼 아래 \"현장 09:00~18:00 카드결제 가능 / 예매 18:00~23:00 예매한 티켓 가능\"",
-            img: 'p1-after.webp',
-            alt: '고친 화면. 현장은 09:00~18:00에 카드결제 가능, 예매는 18:00~23:00에 예매한 티켓 가능이라고 두 줄로 적혀 있다.',
-          }}
-        >
-          결제 안내에 붙어 있던 괄호를 떼어 내고, 언제 무엇을 할 수 있는지 문장으로 적었어요.
-        </Compare>
-
-        <FixRow>
-          <Fix
-            tag="무료 대상 안내 · 알아야 할 것은 먼저"
-            prototype
-            before={{ text: '무료 입장권을 고르면 마지막에 "매표소로 가세요" 알림 창', img: 'p3-before.webp', alt: "고치기 전 고궁 키오스크의 알림 창을 다시 만든 그림. '무인발권기는 무료티켓만 구입이 불가능합니다. 유인 매표소를 이용 하시기 바랍니다.'라고 적혀 있다." }}
-            after={{
-              text: "첫 화면의 '무료 입장 대상자인지 궁금하신가요?' 버튼",
-              img: 'p3-after.webp',
-              alt: "고친 첫 화면의 '무료 입장 대상자인지 궁금하신가요?' 버튼.",
-            }}
-          >
-            입장권을 고르기 전에, 첫 화면에서 무료 입장 대상인지 알아볼 수 있어요.
-          </Fix>
-          <Fix
-            tag="글자 · 막히면 바로 도움 기능을"
-            prototype
-            before={{
-              text: '입장권 이름과 가격, 설명이 한 줄에 작게',
-              img: 'p4-before.webp',
-              alt: '고치기 전 화면의 입장권 줄. 대인, 3,000원, 설명이 작은 글씨로 한 줄에 붙어 있다.',
-            }}
-            after={{
-              text: "글자를 키운 입장권 줄 + '큰글자' 버튼",
-              img: 'p4-after.webp',
-              alt: '고친 화면의 입장권 줄. 개인 관람표, 인당 3,000원이 큰 글씨로 적혀 있다.',
-            }}
-          >
-            처음부터 글자를 키우고, 더 크게 보고 싶으면 '큰글자'를 누르면 돼요.
-          </Fix>
-          <Fix
-            tag="수량 버튼 · 버튼에 이름과 할 일을"
-            prototype
-            before={{
-              text: "+1 · +2 · +5 · −1, 그리고 숫자만 적힌 '0'(수량 지우기)",
-              img: 'p5-before.webp',
-              alt: '고치기 전 화면의 수량 버튼. 0, 0, +1, +2, +5, -1이 한 줄로 있다.',
-            }}
-            after={{ text: '− · + 버튼', img: 'p5-after.webp', alt: '고친 화면의 수량 버튼. 빼기와 더하기 두 개만 있다.' }}
-          >
-            뜻을 짐작해야 하는 버튼을 없애고, 하나 빼기와 하나 더하기만 남겼어요.
-          </Fix>
-          <Fix
-            tag="단체 요금 · 알아야 할 것은 먼저"
-            prototype
-            before={{
-              text: '10명부터 단체 요금으로 할인된다는 안내가 없음',
-              img: 'p6-before.webp',
-              alt: '고치기 전 화면의 대인 입장권 줄. 3,000원이라고만 적혀 있다.',
-            }}
-            after={{
-              text: '개인/단체 탭, 10명이 되면 단체 요금으로 바꿀지 묻는 알림',
-              img: 'p6-after.webp',
-              alt: '고친 화면. 개인 관람표와 단체 관람표 탭이 있고, 10명을 고르자 단체 관람표로 바뀌었다.',
-            }}
-          >
-            요금이 바뀌는 순간에, 바꿀지 물어봐요.
-          </Fix>
-        </FixRow>
+        <Pinned
+          tone="fixed"
+          alt="고궁 키오스크 시제품 화면"
+          problems={[
+            {
+              title: '첫 화면: 무료 대상 안내',
+              rect: [20, 70.5, 60, 4.8],
+              shot: { src: 'palace-after-home.webp', ratio: 960 / 540, alt: "고궁 키오스크 시제품의 첫 화면. '시작하기' 버튼 아래에 '무료 입장 대상자인지 궁금하신가요?' 버튼이 있다." },
+              children: (
+                <>
+                  <MethodTag>알아야 할 것은 먼저</MethodTag>
+                  <p>입장권을 고르기 전에, 첫 화면에서 무료 입장 대상인지 알아볼 수 있어요.</p>
+                  <BeforeInset
+                    text={'무료 입장권을 고르면 마지막에 "매표소로 가세요" 알림 창'}
+                    img="p3-before.webp"
+                    alt="고치기 전 고궁 키오스크의 알림 창을 다시 만든 그림. '무인발권기는 무료티켓만 구입이 불가능합니다. 유인 매표소를 이용 하시기 바랍니다.'라고 적혀 있다."
+                  />
+                </>
+              ),
+            },
+            {
+              title: '입장권 고르기: 야간관람 안내',
+              rect: [6, 63, 88, 9],
+              shot: { src: 'palace-after-ticket-type.webp', ratio: 960 / 540, alt: "고궁 키오스크 시제품의 입장권 종류 화면. 현장 구매와 사전 예매 버튼 아래에 '현장 09:00~18:00에 카드결제 가능', '예매 18:00~23:00에 예매한 티켓 가능'이 적혀 있다." },
+              children: (
+                <>
+                  <MethodTag>쉬운 우리말로</MethodTag>
+                  <p>결제 안내에 붙어 있던 괄호를 떼어 내고, 언제 무엇을 할 수 있는지 문장으로 적었어요.</p>
+                  <BeforeInset
+                    text={'결제 안내 문장 끝에 붙은 파란 글씨 "무인발권기에서는 신용카드 결제만 가능합니다. (야간관람 제외)"'}
+                    img="p1-before.webp"
+                    alt="고치기 전 화면 위쪽의 결제 안내문. 문장 끝에 파란 글씨로 (야간관람 제외)가 붙어 있다."
+                  />
+                </>
+              ),
+            },
+            {
+              title: '수량 고르기: 수량 버튼과 단체 요금',
+              rect: [9.5, 25.5, 86, 22],
+              shot: { src: 'palace-after-group.webp', ratio: 960 / 540, alt: '고궁 키오스크 시제품의 수량 선택 화면. 개인 관람표와 단체 관람표 탭이 있고, 10명을 고르자 단체 관람표로 바뀌었다.' },
+              children: (
+                <>
+                  <MethodTag>버튼에 이름과 할 일을 · 알아야 할 것은 먼저</MethodTag>
+                  <p>뜻을 짐작해야 하는 버튼을 없애고, 하나 빼기와 하나 더하기만 남겼어요.</p>
+                  <p className="sub">요금이 바뀌는 순간에, 바꿀지 물어봐요.</p>
+                  <BeforeInset
+                    text={"+1 · +2 · +5 · −1, 그리고 숫자만 적힌 '0'(수량 지우기). 10명부터 단체 요금으로 할인된다는 안내가 없음"}
+                    img="p5-before.webp"
+                    alt="고치기 전 화면의 수량 버튼. 0, 0, +1, +2, +5, -1이 한 줄로 있다."
+                  />
+                </>
+              ),
+            },
+            {
+              title: '어느 화면에서나: 큰 글자',
+              rect: [49.5, 92.5, 24, 7],
+              shot: { src: 'palace-after-bigtext.webp', ratio: 960 / 540, alt: "고궁 키오스크 시제품의 수량 선택 화면. 아래 도움 버튼 줄에서 '큰글자'가 켜져 있다." },
+              children: (
+                <>
+                  <MethodTag>막히면 바로 도움 기능을</MethodTag>
+                  <p>처음부터 글자를 키우고, 더 크게 보고 싶으면 '큰글자'를 누르면 돼요.</p>
+                  <BeforeInset
+                    text="입장권 이름과 가격, 설명이 한 줄에 작게"
+                    img="p4-before.webp"
+                    alt="고치기 전 화면의 입장권 줄. 대인, 3,000원, 설명이 작은 글씨로 한 줄에 붙어 있다."
+                  />
+                </>
+              ),
+            },
+          ]}
+        />
         <Speaker kind="reader" who="시니어 인물 (궁금해하는 표정)">
           정말 더 쉬워졌을까?
         </Speaker>

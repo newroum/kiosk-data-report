@@ -3885,3 +3885,67 @@ html[data-high-contrast] .chapter--cafe > .band {
   color: var(--ink);
   font-weight: 700;
 }
+
+/* ── 고친 화면 칸: 전체 화면을 순서대로 걷습니다(12/21 Rom). 문제 칸은 빨강, 고친 화면 칸은 짙은 테두리 + 키오스크 색 ── */
+.pinned--fixed .pinned__mark {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--palace) 35%, transparent);
+}
+.chapter--cafe .pinned--fixed .pinned__mark {
+  background: color-mix(in srgb, var(--cafe) 35%, transparent);
+}
+.pinned--fixed .pinned__mark b {
+  background: var(--ink);
+  color: #fff;
+}
+.pinned--fixed .pinned__dots li.is-on,
+.pinned--fixed .pinned__step h4 b {
+  color: var(--ink);
+}
+.method-tag {
+  display: inline-block;
+  margin: 0 0 0.6rem;
+  padding: 0.05rem 0.7rem;
+  border-radius: 999px;
+  background: var(--palace);
+  color: #1f1b18;
+  font-size: var(--fs-small) !important;
+  font-weight: 800 !important;
+  line-height: 1.6 !important;
+}
+.chapter--cafe .method-tag {
+  background: var(--cafe);
+}
+.before-inset {
+  margin: 1.25rem 0 0;
+  padding: 0.9rem 1rem 1rem;
+  border-radius: var(--radius);
+  background: #f2f2f0;
+}
+.before-inset figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.before-inset .fix__label {
+  background: var(--none);
+  color: #fff;
+}
+.before-inset img {
+  display: block;
+  max-width: 100%;
+  max-height: 9rem;
+  height: auto;
+  margin-top: 0.7rem;
+  border: 1.5px solid var(--none);
+  border-radius: 0.5rem;
+  filter: grayscale(1);
+}
+html[data-high-contrast] .before-inset {
+  background: #000;
+  border: 1.5px solid #fff;
+}

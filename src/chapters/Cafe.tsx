@@ -1,6 +1,6 @@
 import { Crowd } from '../components/Crowd'
 import { DotGrid } from '../components/DotGrid'
-import { Fix, FixRow } from '../components/Fix'
+import { BeforeInset, MethodTag } from '../components/Fix'
 import { Pinned } from '../components/Pinned'
 import { ChapterBand, Closing, Finding, Footnote, NewCopy, Scene, Speaker, StageHead } from '../components/parts'
 import { ch1, ch3 } from '../data/numbers'
@@ -100,47 +100,80 @@ export function Cafe() {
       <StageHead current={2} title="막힌 곳을 이렇게 고쳤어요" id="cafe-fix" />
       <Scene>
         <p className="scene-lead">
-          <NewCopy>같은 길을 다시 걸어 볼게요. 막혔던 세 곳이 어떻게 바뀌었는지 차례로 보여 드려요.</NewCopy>
+          <NewCopy>같은 길을 고친 화면으로 다시 걸어 볼게요. 메뉴 화면부터 차례로 따라가요.</NewCopy>
         </p>
-        <FixRow swipe>
-          <Fix
-            tag="휠체어 버튼 · 버튼에 이름과 할 일을"
-            before={{ text: '휠체어 그림만 있는 버튼', img: 'c1-before.webp', alt: '고치기 전 카페 키오스크 화면 구석의 도움 버튼 세 개. 고대비, 휠체어, 돋보기 그림만 있고 글자는 없다.' }}
-            after={{ text: "기능 줄의 '낮은 화면' 버튼", img: 'c1-after.webp', alt: "고친 화면 아래의 기능 줄. 큰 글씨, 고대비, 낮은 화면, 음성 안내, 직원 부르기, 처음으로 버튼이 이름과 함께 있다." }}
-          >
-            휠체어 사용자 전용으로 여겨지던 버튼에, 하는 일을 이름으로 붙였어요.
-          </Fix>
-          <Fix
-            tag="옵션 낱말 · 쉬운 우리말로"
-            before={{ text: "장바구니에 '변경 안함 · 보통'", img: 'c3-before.webp', alt: "고치기 전 카페 키오스크 장바구니. 아이스 아메리카노 아래에 '얼음 보통,변경안함,보통'이라고 적혀 있다." }}
-            after={{ text: "장바구니에 '따뜻하게 · 크기-특대 · 카페인 있음'", img: 'c3-after-cart.webp', alt: "고친 장바구니의 한 줄. 아메리카노 아래에 '따뜻하게 · 크기-특대 · 카페인 있음'이라고 적혀 있다." }}
-          >
-            무엇을 골랐는지 그대로 읽히게 적었어요. 가장 큰 컵 이름도 '벤티' 대신 '특대'로 바꿨어요.
-          </Fix>
-          <Fix
-            tag="옵션 고르기 · 고를 것은 하나씩"
-            before={{ text: '크기와 옵션이 한 화면에 글자로만 늘어서 있음', img: 'c3b-before.webp', alt: '고치기 전 카페 키오스크의 옵션 화면. 온도, 크기, 디카페인을 고르는 칸이 그림 없이 글자로만 늘어서 있다.', quote: '그림이라도 있으면' }}
-            after={{
-              text: '온도 → 크기 → 카페인 → 얼음 순서로 한 화면에 한 가지씩, 보기마다 그림',
-              img: 'c3b-after.webp',
-              alt: '고친 옵션 화면. 온도를 골라 주세요라는 질문 아래 따뜻하게와 차갑게가 그림과 함께 있다.',
-            }}
-          >
-            한 화면에서는 한 가지만 물어요.
-          </Fix>
-          <Fix
-            tag="옵션 버튼 · 버튼에 이름과 할 일을"
-            before={{ text: 'X 버튼 바로 옆, 글자 없는 연필 그림', img: 'c4-before.webp', alt: '고치기 전 카페 키오스크 장바구니의 한 줄. 가격 옆에 글자 없는 연필 그림과 X 버튼이 붙어 있다.' }}
-            after={{ text: "'선택 바꾸기 ›'", img: 'c4-after.webp', alt: "고친 장바구니 화면의 '선택 바꾸기' 버튼." }}
-          />
-          <Fix
-            tag="닫기 버튼 · 버튼에 이름과 할 일을"
-            before={{ text: "'닫기'", img: 'c5-before.webp', alt: "고치기 전 카페 키오스크 장바구니 아래의 '닫기' 버튼과 결제하기 버튼." }}
-            after={{ text: "'메뉴 더 고르기'", img: 'c5-after.webp', alt: "고친 장바구니 화면 아래의 '메뉴 더 고르기' 버튼과 결제 방법 고르기 버튼." }}
-          >
-            케이크를 더 담으려는 사람이 찾는 말을 그대로 버튼 이름으로 적었어요.
-          </Fix>
-        </FixRow>
+        <Pinned
+          tone="fixed"
+          alt="카페 키오스크 시제품 화면"
+          problems={[
+            {
+              title: '메뉴 화면: 휠체어 버튼',
+              rect: [27.5, 86, 18, 8.8],
+              shot: { src: 'cafe-after-low.webp', ratio: 960 / 540, alt: "카페 키오스크 시제품의 메뉴 화면. 아래 기능 줄에서 '낮은 화면'이 켜져 있고, 화면이 아래로 내려와 있다." },
+              children: (
+                <>
+                  <MethodTag>버튼에 이름과 할 일을</MethodTag>
+                  <p>휠체어 사용자 전용으로 여겨지던 버튼에, 하는 일을 이름으로 붙였어요.</p>
+                  <BeforeInset
+                    text="휠체어 그림만 있는 버튼"
+                    img="c1-before.webp"
+                    alt="고치기 전 카페 키오스크 화면 구석의 도움 버튼 세 개. 고대비, 휠체어, 돋보기 그림만 있고 글자는 없다."
+                  />
+                </>
+              ),
+            },
+            {
+              title: '추가 선택: 옵션 고르기',
+              rect: [4.5, 24.5, 92, 27],
+              shot: { src: 'cafe-after-size.webp', ratio: 960 / 540, alt: '카페 키오스크 시제품의 크기 고르기 화면. 기본, 대, 특대 가운데 특대가 골라져 있다.' },
+              children: (
+                <>
+                  <MethodTag>고를 것은 하나씩 · 쉬운 우리말로</MethodTag>
+                  <p>한 화면에서는 한 가지만 물어요.</p>
+                  <p className="sub">가장 큰 컵 이름도 '벤티' 대신 '특대'로 바꿨어요.</p>
+                  <BeforeInset
+                    text="크기와 옵션이 한 화면에 글자로만 늘어서 있음"
+                    img="c3b-before.webp"
+                    alt="고치기 전 카페 키오스크의 옵션 화면. 온도, 크기, 디카페인을 고르는 칸이 그림 없이 글자로만 늘어서 있다."
+                  />
+                </>
+              ),
+            },
+            {
+              title: '장바구니: 옵션 낱말과 버튼',
+              rect: [8.5, 38.5, 83, 10],
+              shot: { src: 'cafe-after-cart.webp', ratio: 960 / 540, alt: "카페 키오스크 시제품의 장바구니 화면. 아메리카노 아래에 '따뜻하게 · 크기-특대 · 카페인 있음'이 적혀 있고, 그 아래에 '선택 바꾸기' 버튼이 있다." },
+              children: (
+                <>
+                  <MethodTag>쉬운 우리말로 · 버튼에 이름과 할 일을</MethodTag>
+                  <p>무엇을 골랐는지 그대로 읽히게 적었어요.</p>
+                  <p className="sub">글자 없는 연필 그림은 '선택 바꾸기' 버튼으로 바꿨어요.</p>
+                  <BeforeInset
+                    text="장바구니에 '변경 안함 · 보통', X 버튼 바로 옆에 글자 없는 연필 그림"
+                    img="c4-before.webp"
+                    alt="고치기 전 카페 키오스크 장바구니의 한 줄. 가격 옆에 글자 없는 연필 그림과 X 버튼이 붙어 있다."
+                  />
+                </>
+              ),
+            },
+            {
+              title: '장바구니: 닫기 버튼',
+              rect: [5.5, 74, 28, 7.8],
+              shot: { src: 'cafe-after-cart.webp', ratio: 960 / 540, alt: "카페 키오스크 시제품의 장바구니 화면. 아래 왼쪽에 '메뉴 더 고르기' 버튼이 있다." },
+              children: (
+                <>
+                  <MethodTag>버튼에 이름과 할 일을</MethodTag>
+                  <p>케이크를 더 담으려는 사람이 찾는 말을 그대로 버튼 이름으로 적었어요.</p>
+                  <BeforeInset
+                    text="'닫기'"
+                    img="c5-before.webp"
+                    alt="고치기 전 카페 키오스크 장바구니 아래의 '닫기' 버튼과 결제하기 버튼."
+                  />
+                </>
+              ),
+            },
+          ]}
+        />
         <Speaker kind="reader" who="시니어 인물 (궁금해하는 표정)">
           정말 더 쉬워졌을까?
         </Speaker>
