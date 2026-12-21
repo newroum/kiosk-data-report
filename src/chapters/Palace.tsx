@@ -1,7 +1,7 @@
 import { Crowd } from '../components/Crowd'
 import { DotGrid } from '../components/DotGrid'
-import { BeforeInset, MethodTag } from '../components/Fix'
-import { Pinned } from '../components/Pinned'
+import { Deck } from '../components/Deck'
+import { MethodTag } from '../components/Fix'
 import { ChapterBand, Closing, Finding, Footnote, NewCopy, Scene, Speaker, StageHead } from '../components/parts'
 import { ch1, ch3 } from '../data/numbers'
 
@@ -37,15 +37,28 @@ export function Palace() {
           입장권 한 장 사는 건 금방이겠지?
         </Speaker>
         <p className="scene-lead">
-          먼저 관람의 첫 관문, 고궁 키오스크예요. 입장권을 사는 순서대로 따라가 볼게요.
+          먼저 관람의 첫 관문, 고궁 키오스크예요. 막힌 곳을 한 장씩 넘겨 볼게요.
         </p>
-        <Pinned
-          image="palace-before-full.webp"
-          alt="고궁 키오스크의 관람권 선택 화면을 다시 만든 그림. 위쪽에 결제 안내문이 있고, 가운데에 단계 표시와 입장권 종류별 수량 버튼이 있다."
-          problems={[
+        <Deck
+          tone="problem"
+          label="고궁 키오스크에서 막힌 곳 네 장"
+          cards={[
             {
+              where: '입장권을 고른 뒤',
+              title: '무료 대상 안내',
+              shot: { src: 'p3-before.webp', ratio: 384 / 520, alt: "고치기 전 고궁 키오스크의 알림 창을 다시 만든 그림. '무인발권기는 무료티켓만 구입이 불가능합니다. 유인 매표소를 이용 하시기 바랍니다.'라고 적혀 있다." },
+              says: [{ kind: 'reader', text: '경로우대는 첫 화면에서 미리 알려 주면 좋을 텐데.' }],
+              children: (
+                <>
+                  <p>무료 입장권은 발권기에서 뽑을 수 없어요. 그런데 고르고 나서야 매표소로 가라는 알림 창이 떠요.</p>
+                </>
+              ),
+            },
+            {
+              where: '화면 맨 위 안내문',
               title: '야간관람 안내',
               rect: [4, 12.5, 90, 9],
+              shot: { src: 'palace-before-full.webp', ratio: 1280 / 720, alt: '고궁 키오스크의 관람권 선택 화면을 다시 만든 그림. 위쪽에 결제 안내문이 있고, 가운데에 단계 표시와 입장권 종류별 수량 버튼이 있다.' },
               says: [{ kind: 'reader', text: '야간관람 제외? 밤에는 사용할 수 없다는 건가?' }],
               children: (
                 <>
@@ -58,38 +71,31 @@ export function Palace() {
               ),
             },
             {
-              title: '무료 대상 안내',
-              rect: [4, 23, 86, 4.5],
-              says: [{ kind: 'reader', text: '경로우대는 첫 화면에서 미리 알려 주면 좋을 텐데.' }],
-              children: (
-                <>
-                  <p>무료 입장권은 발권기에서 뽑을 수 없어요. 그런데 고르고 나서야 매표소로 가라는 알림 창이 떠요.</p>
-                </>
-              ),
-            },
-            {
-              title: '글자',
-              rect: [7.5, 52.5, 47, 6],
-              says: [{ kind: 'reader', text: '글자가 작아서 읽기가 힘들어…' }],
-              children: (
-                <>
-                  <p>입장권 이름과 가격, 설명이 한 줄에 작게 붙어 있어요.</p>
-                </>
-              ),
-            },
-            {
+              where: '수량 고르기',
               title: '수량 버튼과 단체 요금',
               rect: [54, 52.5, 38.5, 6],
+              shot: { src: 'palace-before-full.webp', ratio: 1280 / 720, alt: '고궁 키오스크의 관람권 선택 화면을 다시 만든 그림. 위쪽에 결제 안내문이 있고, 가운데에 단계 표시와 입장권 종류별 수량 버튼이 있다.' },
               says: [{ kind: 'reader', text: '단체로 오면 할인된다고 처음부터 알려 줘야지.' }],
               children: (
                 <>
                   <p>입장권 3장을 사는 네 가지 방법을 모두 찾은 사람은 18명 중 2명이었어요.</p>
                   <p className="sub">
-                    +5를 누른 뒤 −1을 두 번 누르는 방법은 3명만 찾았어요. '0' 버튼은 수량을 지우는 버튼인데,
-                    화면에는 숫자만 적혀 있어요.
+                    '0' 버튼은 수량을 지우는 버튼인데, 화면에는 숫자만 적혀 있어요. 입장권은 10명부터 단체 요금으로
+                    할인되는데, 화면에는 이 안내가 없어요.
                   </p>
-                  <p className="sub">입장권은 10명부터 단체 요금으로 할인되는데, 화면에는 이 안내가 없어요.</p>
                   <DotGrid survey="tour" total={18} on={ch1.palaceQty.count} label="입장권 3장을 사는 네 가지 방법을 모두 찾은 사람은 18명 중 2명이었어요." />
+                </>
+              ),
+            },
+            {
+              where: '입장권 줄',
+              title: '글자',
+              rect: [7.5, 52.5, 47, 6],
+              shot: { src: 'palace-before-full.webp', ratio: 1280 / 720, alt: '고궁 키오스크의 관람권 선택 화면을 다시 만든 그림. 위쪽에 결제 안내문이 있고, 가운데에 단계 표시와 입장권 종류별 수량 버튼이 있다.' },
+              says: [{ kind: 'reader', text: '글자가 작아서 읽기가 힘들어…' }],
+              children: (
+                <>
+                  <p>입장권 이름과 가격, 설명이 한 줄에 작게 붙어 있어요.</p>
                 </>
               ),
             },
@@ -120,76 +126,60 @@ export function Palace() {
       <StageHead current={2} title="막힌 곳을 이렇게 고쳤어요" id="palace-fix" />
       <Scene>
         <p className="scene-lead">
-          <NewCopy>같은 길을 고친 화면으로 다시 걸어 볼게요. 첫 화면부터 차례로 따라가요.</NewCopy>
+          <NewCopy>같은 네 곳을 고친 화면으로 다시 넘겨 볼게요.</NewCopy>
         </p>
         <p className="aside-note">고친 화면은 저희 팀이 직접 만든 시제품이에요.</p>
 
-        <Pinned
+        <Deck
           tone="fixed"
-          alt="고궁 키오스크 시제품 화면"
-          problems={[
+          label="고궁 키오스크의 고친 화면 네 장"
+          cards={[
             {
-              title: '첫 화면: 무료 대상 안내',
+              where: '첫 화면',
+              title: '무료 대상 안내',
               rect: [20, 70.5, 60, 4.8],
               shot: { src: 'palace-after-home.webp', ratio: 960 / 540, alt: "고궁 키오스크 시제품의 첫 화면. '시작하기' 버튼 아래에 '무료 입장 대상자인지 궁금하신가요?' 버튼이 있다." },
               children: (
                 <>
                   <MethodTag>알아야 할 것은 먼저</MethodTag>
                   <p>입장권을 고르기 전에, 첫 화면에서 무료 입장 대상인지 알아볼 수 있어요.</p>
-                  <BeforeInset
-                    text={'무료 입장권을 고르면 마지막에 "매표소로 가세요" 알림 창'}
-                    img="p3-before.webp"
-                    alt="고치기 전 고궁 키오스크의 알림 창을 다시 만든 그림. '무인발권기는 무료티켓만 구입이 불가능합니다. 유인 매표소를 이용 하시기 바랍니다.'라고 적혀 있다."
-                  />
                 </>
               ),
             },
             {
-              title: '입장권 고르기: 야간관람 안내',
+              where: '입장권 고르기',
+              title: '야간관람 안내',
               rect: [6, 63, 88, 9],
               shot: { src: 'palace-after-ticket-type.webp', ratio: 960 / 540, alt: "고궁 키오스크 시제품의 입장권 종류 화면. 현장 구매와 사전 예매 버튼 아래에 '현장 09:00~18:00에 카드결제 가능', '예매 18:00~23:00에 예매한 티켓 가능'이 적혀 있다." },
               children: (
                 <>
                   <MethodTag>쉬운 우리말로</MethodTag>
                   <p>결제 안내에 붙어 있던 괄호를 떼어 내고, 언제 무엇을 할 수 있는지 문장으로 적었어요.</p>
-                  <BeforeInset
-                    text={'결제 안내 문장 끝에 붙은 파란 글씨 "무인발권기에서는 신용카드 결제만 가능합니다. (야간관람 제외)"'}
-                    img="p1-before.webp"
-                    alt="고치기 전 화면 위쪽의 결제 안내문. 문장 끝에 파란 글씨로 (야간관람 제외)가 붙어 있다."
-                  />
                 </>
               ),
             },
             {
-              title: '수량 고르기: 수량 버튼과 단체 요금',
+              where: '수량 고르기',
+              title: '수량 버튼과 단체 요금',
               rect: [9.5, 25.5, 86, 22],
               shot: { src: 'palace-after-group.webp', ratio: 960 / 540, alt: '고궁 키오스크 시제품의 수량 선택 화면. 개인 관람표와 단체 관람표 탭이 있고, 10명을 고르자 단체 관람표로 바뀌었다.' },
               children: (
                 <>
-                  <MethodTag>버튼에 이름과 할 일을 · 알아야 할 것은 먼저</MethodTag>
+                  <MethodTag>버튼에 이름과 할 일을</MethodTag>
                   <p>뜻을 짐작해야 하는 버튼을 없애고, 하나 빼기와 하나 더하기만 남겼어요.</p>
                   <p className="sub">요금이 바뀌는 순간에, 바꿀지 물어봐요.</p>
-                  <BeforeInset
-                    text={"+1 · +2 · +5 · −1, 그리고 숫자만 적힌 '0'(수량 지우기). 10명부터 단체 요금으로 할인된다는 안내가 없음"}
-                    img="p5-before.webp"
-                    alt="고치기 전 화면의 수량 버튼. 0, 0, +1, +2, +5, -1이 한 줄로 있다."
-                  />
                 </>
               ),
             },
             {
-              title: '어느 화면에서나: 큰 글자',
+              where: '어느 화면에서나',
+              title: '글자',
               rect: [49.5, 92.5, 24, 7],
               shot: { src: 'palace-after-bigtext.webp', ratio: 960 / 540, alt: "고궁 키오스크 시제품의 수량 선택 화면. 아래 도움 버튼 줄에서 '큰글자'가 켜져 있다." },
               children: (
                 <>
                   <MethodTag>막히면 바로 도움 기능을</MethodTag>
                   <p>처음부터 글자를 키우고, 더 크게 보고 싶으면 '큰글자'를 누르면 돼요.</p>
-                  <BeforeInset
-                    text="입장권 이름과 가격, 설명이 한 줄에 작게"
-                    img="p4-before.webp"
-                    alt="고치기 전 화면의 입장권 줄. 대인, 3,000원, 설명이 작은 글씨로 한 줄에 붙어 있다."
-                  />
                 </>
               ),
             },
