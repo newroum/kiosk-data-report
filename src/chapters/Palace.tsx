@@ -11,7 +11,9 @@ import { ch1, ch3 } from '../data/numbers'
 // 문제 칸의 멈출 자리 네 곳: 야간관람 안내 / 무료 대상 / 글자 / 수량 버튼과 단체 요금. 단계 표시는 뺐습니다.
 // 숫자 규칙: 같은 주제에 숫자를 두 번 붙이지 않습니다.
 //  - 글자: 문제 칸에는 숫자 없음(결과 칸의 13명 → 3명만).
-//  - 무료 대상: 함께투어 숫자(13/18)는 2026년 8~9월 규정을 확인할 때까지 쓰지 않습니다.
+//  - 무료 대상: 함께투어 13/18은 12/21에 원자료로 다시 셈. 오답 없이 고른 5명은 모두 '심하지 않은 장애인의 동행 보호자'만 골랐고
+//    '수요일 외국인'을 고른 사람은 없어서, 수요일 무료 규정이 어느 쪽이든 숫자가 같습니다.
+//  - '쉬웠다고 답한 12명 중 11명' 장면은 야간관람 카드와 같은 문항이라 겹쳐서 뺐고, 그 카드에 한 문장으로 넣었습니다.
 //  - 단체 요금 '확실히 이해 7명'(고궁 전·후 설문)은 결과 칸으로 옮겼습니다.
 export function Palace() {
   return (
@@ -51,7 +53,11 @@ export function Palace() {
               says: [{ kind: 'reader', text: '경로우대는 첫 화면에서 미리 알려 주면 좋을 텐데.' }],
               children: (
                 <>
-                  <p>무료 입장권은 발권기에서 뽑을 수 없어요. 그런데 고르고 나서야 매표소로 가라는 알림 창이 떠요.</p>
+                  <p>18명 중 13명이 무료 관람 대상을 제대로 가려내지 못했어요.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.palaceFree.count} label="18명 중 13명이 무료 관람 대상을 제대로 가려내지 못했어요." />
+                  <p className="sub">
+                    무료 입장권은 발권기에서 뽑을 수 없어요. 그런데 고르고 나서야 매표소로 가라는 알림 창이 떠요.
+                  </p>
                 </>
               ),
             },
@@ -64,13 +70,12 @@ export function Palace() {
               children: (
                 <>
                   <p>18명 중 16명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요.</p>
-                </>
-              ),
-              detail: (
-                <>
                   <DotGrid survey="tour" total={18} on={ch1.palaceNight.count} label="18명 중 16명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요." />
                   <p className="sub">
                     밤에 오는 관람객은 미리 예매한 입장권만 뽑을 수 있고, 발권기에서 새로 살 수는 없다는 뜻이에요.
+                  </p>
+                  <p className="sub">
+                    <NewCopy>발권이 쉬웠다고 답한 12명 가운데서도 11명이 맞히지 못했어요.</NewCopy>
                   </p>
                 </>
               ),
@@ -84,10 +89,6 @@ export function Palace() {
               children: (
                 <>
                   <p>입장권 3장을 사는 네 가지 방법을 모두 찾은 사람은 18명 중 2명이었어요.</p>
-                </>
-              ),
-              detail: (
-                <>
                   <DotGrid survey="tour" total={18} on={ch1.palaceQty.count} label="입장권 3장을 사는 네 가지 방법을 모두 찾은 사람은 18명 중 2명이었어요." />
                   <p className="sub">
                     '0' 버튼은 수량을 지우는 버튼인데, 화면에는 숫자만 적혀 있어요. 입장권은 10명부터 단체 요금으로
@@ -113,19 +114,6 @@ export function Palace() {
       </Scene>
 
       <Scene>
-        <p>키오스크를 사용해 본 분들에게 "얼마나 어려웠나요?"라고도 물었어요.</p>
-        <p className="keyword">쉬웠다고 답한 분들도, 화면 속 문구의 뜻을 물으면 많이 헤맸어요.</p>
-        <div className="finding">
-          <p>발권이 쉬웠다고 답한 12명 중 11명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요.</p>
-          <DotGrid
-            survey="tour"
-            total={18}
-            on={ch1.easyButMissedPalace.count}
-            faint={18 - ch1.easyButMissedPalace.of}
-            caption="쉬웠다고 답한 12명 가운데"
-            label="발권이 쉬웠다고 답한 12명 중 11명이 '(야간관람 제외)'의 뜻을 맞히지 못했어요."
-          />
-        </div>
         <Speaker kind="reader" who="시니어 인물 (고개를 갸웃하는 모습)">
           그럼 화면을 어떻게 바꾸면 될까?
         </Speaker>
@@ -176,9 +164,9 @@ export function Palace() {
                 <>
                   <MethodTag>버튼에 이름과 할 일을</MethodTag>
                   <p>뜻을 짐작해야 하는 버튼을 없애고, 하나 빼기와 하나 더하기만 남겼어요.</p>
+                  <p className="sub">요금이 바뀌는 순간에, 바꿀지 물어봐요.</p>
                 </>
               ),
-              detail: <p className="sub">요금이 바뀌는 순간에, 바꿀지 물어봐요.</p>,
             },
             {
               where: '어느 화면에서나',

@@ -4265,3 +4265,11 @@ html[data-high-contrast] .before-inset {
     max-width: 24rem;
   }
 }
+
+/* 카드 안의 사람 그림: 그 숫자를 말하는 문장 바로 아래에, 원래 크기로(12/21 Rom) */
+.deck__text .dots {
+  margin: 0.75rem 0 0;
+}
+.deck__text p.sub {
+  margin-top: 0.75rem;
+}
