@@ -4234,3 +4234,32 @@ html[data-high-contrast] .before-inset {
   background: var(--ink);
   color: #fff;
 }
+
+/* ── 디자인 규칙 네 가지(12/21 Rom): ① 테두리는 화면과 버튼에만 ② 카드에는 화면 한 장과 한두 문장만, 숫자는 카드 밖 ③ 점 표시는 아래 가운데 ④ 글자 역할 셋·굵기 둘 ── */
+.deck__nav {
+  padding: 0.5rem 7% 0;
+}
+.deck__detail {
+  padding: 1rem 7% 0;
+  min-height: 7.5rem;
+}
+.deck__detail .dots__count {
+  display: none;
+}
+.deck__detail .dots {
+  margin: 0;
+}
+.deck__detail p.sub {
+  margin-top: 0.75rem;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+@media (min-width: 56rem) {
+  .deck__nav,
+  .deck__detail {
+    padding-left: 0;
+    padding-right: 0;
+    max-width: 24rem;
+  }
+}
