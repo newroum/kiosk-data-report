@@ -4150,3 +4150,87 @@ html[data-high-contrast] .before-inset {
     padding-right: 0;
   }
 }
+
+/* ── 카드 묶음 정리(12/21 Rom): 상자 안에 상자를 두지 않고, 글자 크기 둘·굵기 둘만 ── */
+/* 테두리는 키오스크 화면에만. 카드와 말에는 테두리·바탕이 없습니다. */
+.deck__card {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+.deck__screen {
+  margin: 0;
+}
+.deck__text {
+  padding: 1rem 0.25rem 0.5rem;
+}
+/* 글자: 본문 크기(--fs-body)와 작은 글(--fs-small) 둘, 굵기는 400과 700 둘 */
+.deck__text h4 {
+  align-items: baseline;
+  margin: 0 0 0.4rem;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.deck__text h4 b {
+  font-size: 1em;
+  font-weight: 700;
+  line-height: inherit;
+}
+.deck__text h4 small {
+  display: inline;
+  margin: 0;
+  font-size: var(--fs-small);
+  font-weight: 400;
+}
+.deck__text h4 small::after {
+  content: ' · ';
+}
+.deck__say {
+  margin-bottom: 0.75rem;
+}
+.deck__text p.deck__quote {
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.deck__text p {
+  font-size: var(--fs-body);
+  font-weight: 400;
+}
+.deck__text p.sub {
+  font-size: var(--fs-small);
+}
+.deck__text .method-tag {
+  padding: 0;
+  background: none;
+  font-size: var(--fs-small) !important;
+  font-weight: 700 !important;
+  color: var(--ink-soft);
+}
+.chapter--cafe .deck__text .method-tag {
+  background: none;
+}
+/* 사람 그림 아래의 큰 숫자는 문장과 겹쳐서 카드에서는 뺍니다. */
+.deck__text .dots__count {
+  display: none;
+}
+.deck__text .dots {
+  margin-top: 0.9rem;
+}
+/* 이전·다음: 상자를 줄이고 글자 굵기를 맞춥니다. */
+.deck__nav button {
+  min-width: 0;
+  padding: 0.5rem 0.25rem;
+  border: 0;
+  background: none;
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.deck__nav .deck__next {
+  padding: 0.5rem 1.1rem;
+  background: var(--ink);
+  color: #fff;
+}

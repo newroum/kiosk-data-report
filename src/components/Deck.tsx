@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { StepActive } from './Pinned'
-import { bubbleCaption, type BubbleKind } from './parts'
+import { type BubbleKind } from './parts'
 
 // 넘겨 보는 카드 묶음(12/21 Rom): 앱 온보딩처럼 화면 전체가 한 장씩 나오고, 옆으로 넘깁니다.
 // 문제 칸과 고친 화면 칸이 각각 한 묶음이고, 두 묶음의 카드 순서가 같습니다(문제 2번 ↔ 고친 화면 2번).
 // - 화면은 자르지 않고 전체를 보여 주고, 해당 자리에만 테두리를 칩니다.
-// - 카드 한 장에 한 가지: 화면 → 말풍선 → 제목 → 한두 문장.
+// - 카드 한 장에 한 가지: 화면 → 말 → 제목 → 한두 문장.
+// - 상자 안에 상자를 두지 않습니다(12/21 Rom): 테두리는 키오스크 화면에만. 카드·말풍선에는 테두리가 없습니다.
+// - 글자는 크기 둘(본문·작은 글), 굵기 둘(보통·굵게)만 씁니다.
 // - 넘길 때만 움직입니다. '이전·다음' 버튼과 점 표시는 카드 위에 둡니다(카드가 길어도 늘 보이게). 다음 카드가 옆에 살짝 보입니다.
 type Voice = { kind: BubbleKind; text: string; tag?: string }
 export type DeckCard = {
@@ -95,15 +97,11 @@ export function Deck({ tone, label, cards }: { tone: 'problem' | 'fixed'; label:
             <div className="deck__text">
               {c.says && (
                 <div className="deck__say">
-                  {c.says.map((v) => {
-                    const cap = bubbleCaption(v.kind, v.tag)
-                    return (
-                      <figure key={v.text} className={`bubble bubble--${v.kind}`}>
-                        <blockquote>{v.text}</blockquote>
-                        {cap && <figcaption>{cap}</figcaption>}
-                      </figure>
-                    )
-                  })}
+                  {c.says.map((v) => (
+                    <p key={v.text} className="deck__quote">
+                      “{v.text}”
+                    </p>
+                  ))}
                 </div>
               )}
               <h4>
