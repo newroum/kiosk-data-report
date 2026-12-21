@@ -1,4 +1,4 @@
-import { ChapterBand, NewCopy, Placeholder, Scene } from '../components/parts'
+import { ChapterBand, Placeholder, Scene } from '../components/parts'
 
 // 청주 박람회 UX/UI 키오스크 퀴즈 (v2 새 구성, 12/21 Rom): v1에 없던 장이라 새로 써야 합니다.
 // 재료: claude/원자료_퀴즈_청주박람회.md, claude/원자료_퀴즈_교육내용.md
@@ -9,7 +9,7 @@ export function Quiz() {
     <article className="chapter" id="quiz">
       <ChapterBand num="1" title="있는 도움 기능도 몰라요">
         <p className="band__lead">
-          <NewCopy>키오스크에 이미 있는 도움 기능을 시니어가 얼마나 알고 있는지, 퀴즈로 물어봤어요.</NewCopy>
+          키오스크에 이미 있는 도움 기능을 시니어가 얼마나 알고 있는지 퀴즈로 확인했습니다.
         </p>
       </ChapterBand>
       <Scene>
