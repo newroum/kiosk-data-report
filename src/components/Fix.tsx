@@ -17,7 +17,7 @@ type Side = {
 function Half({ kind, side }: { kind: 'before' | 'after'; side: Side }) {
   return (
     <div className={`fix__half fix__half--${kind}`}>
-      <span className="fix__label">{kind === 'before' ? '고치기 전' : '고친 뒤'}</span>
+      <span className="fix__label">{kind === 'before' ? '개선 전' : '개선 후'}</span>
       <p>{side.text}</p>
       {side.small && <p className="fix__small">{side.small}</p>}
       {side.img ? (
@@ -84,7 +84,7 @@ export function BeforeInset({ text, img, alt }: { text: string; img?: string; al
   return (
     <figure className="before-inset">
       <figcaption>
-        <span className="fix__label">고치기 전</span>
+        <span className="fix__label">개선 전</span>
         {text}
       </figcaption>
       {img && <img src={`${import.meta.env.BASE_URL}img/${img}`} alt={alt ?? ''} loading="lazy" />}

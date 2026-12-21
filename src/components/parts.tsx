@@ -6,7 +6,7 @@ import { useInView } from './useInView'
 export function DraftBanner() {
   return (
     <div className="draft" role="note">
-      초안입니다. 문장과 숫자, 디자인이 바뀔 수 있어요.
+      초안입니다. 문장과 숫자, 디자인이 바뀔 수 있습니다.
     </div>
   )
 }
@@ -147,8 +147,8 @@ export const CHAPTERS = [
   { id: 'quiz', num: '1', title: '있는 도움 기능도 몰라요' },
   { id: 'palace', num: '2', title: '고궁 키오스크' },
   { id: 'cafe', num: '3', title: '카페 키오스크' },
-  { id: 'gather', num: '4', title: '고친 방법은 네 가지' },
-  { id: 'homework', num: '5', title: '다음에 고칠 것' },
+  { id: 'gather', num: '4', title: '개선 방법은 네 가지' },
+  { id: 'homework', num: '5', title: '다음에 개선할 것' },
   { id: 'method', num: '', title: '조사 안내 · 만든 사람들' },
 ]
 
@@ -375,10 +375,10 @@ export function Speaker({
   )
 }
 
-// ── v2 새 구성(12/21 Rom): 장소로 묶고, 고궁·카페는 같은 세 칸(문제 → 고친 화면 → 결과) ──
+// ── v2 새 구성(12/21 Rom): 장소로 묶고, 고궁·카페는 같은 세 칸(문제 → 개선 → 결과) ──
 
 // 세 칸 표시: 고궁·카페 덩어리 안에서 지금 어느 칸인지 늘 같은 자리에 보여 줍니다.
-const STAGES = ['문제', '고친 화면', '결과']
+const STAGES = ['문제', '개선', '결과']
 export function StageHead({ current, title, id }: { current: 1 | 2 | 3; title: string; id?: string }) {
   return (
     <header className="stage" id={id}>
