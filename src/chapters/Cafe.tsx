@@ -55,7 +55,7 @@ export function Cafe() {
               shot: { src: 'cafe-before-help.webp', ratio: 348 / 720, alt: '카페 키오스크 첫 화면 구석의 도움 버튼 세 개. 고대비, 휠체어, 돋보기 그림만 있다.' },
               children: (
                 <>
-                  <p>18명 중 12명이 휠체어 그림 버튼이 화면을 낮추는 버튼이라는 것을 맞히지 못했습니다.</p>
+                  <p><strong>18명 중 12명</strong>이 휠체어 그림 버튼이 화면을 낮추는 버튼이라는 것을 맞히지 못했습니다.</p>
                   <DotGrid survey="tour" total={18} on={ch1.cafeWheelchairMissed.count} label="18명 중 12명이 휠체어 그림 버튼이 화면을 낮추는 버튼이라는 것을 맞히지 못했습니다." />
                   <p className="sub">
                     버튼에 휠체어 그림만 있어서 7명은 휠체어 사용자 전용 버튼으로 생각했습니다. 실제로는 화면이 높아 불편한 사람이면 누구나 누를 수 있습니다.
@@ -71,7 +71,7 @@ export function Cafe() {
               shot: CART,
               children: (
                 <>
-                  <p>18명 중 16명이 장바구니 옵션 끝에 적힌 '보통'의 뜻을 맞히지 못했습니다.</p>
+                  <p><strong>18명 중 16명</strong>이 장바구니 옵션 끝에 적힌 '보통'의 뜻을 맞히지 못했습니다.</p>
                   <DotGrid survey="tour" total={18} on={ch1.cafeBotong.count} label="18명 중 16명이 장바구니 옵션 끝에 적힌 '보통'의 뜻을 맞히지 못했습니다." />
                   <p className="sub">
                     '보통'은 커피 진하기(샷 수)가 보통이라는 뜻입니다. 그 앞의 '변경 안함'은 디카페인으로 바꾸지 않았다는 뜻인데, 맞힌 사람이 없었습니다.
@@ -89,7 +89,7 @@ export function Cafe() {
               says: ["더 시키려는데 왜 '닫기'를 눌러야 해?"],
               children: (
                 <>
-                  <p>케이크를 추가하려면 '닫기'를 눌러야 하는데, 18명 중 10명이 이 버튼을 고르지 못했습니다.</p>
+                  <p>케이크를 추가하려면 '닫기'를 눌러야 하는데, <strong>18명 중 10명</strong>이 이 버튼을 고르지 못했습니다.</p>
                   <DotGrid survey="tour" total={18} on={ch1.cafeClose.count} label="케이크를 추가하려면 '닫기'를 눌러야 하는데, 18명 중 10명이 이 버튼을 고르지 못했습니다." />
                 </>
               ),
@@ -104,7 +104,7 @@ export function Cafe() {
               says: ['옵션 변경 어떻게 해야 돼요?'],
               children: (
                 <>
-                  <p>그중 9명은 연필 그림 버튼을 골랐습니다.</p>
+                  <p>그중 <strong>9명</strong>은 연필 그림 버튼을 골랐습니다.</p>
                   <p className="sub">옵션을 바꾸는 버튼은 글자 없이 연필 그림만 있고, 삭제하는 X 버튼 바로 옆에 있습니다.</p>
                 </>
               ),
