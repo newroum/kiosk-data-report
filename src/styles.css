@@ -4556,6 +4556,119 @@ html[data-high-contrast] .before-inset {
   background: var(--tint);
 }
 
+/* ── 넓은 화면: 오른쪽 빈 곳 쓰기 (12/22) ──────────────────
+   12/17에 정한 두 선(글 열 + 그림 칸)을 v2에서 새로 생긴 조각에도 씁니다. 1280px(80rem) 이상에서만 바뀝니다.
+   - 고정 화면: 글은 글 열, 키오스크 화면은 그림 칸에 붙여 둡니다. FocusScroll.tsx의 WIDE와 폭을 맞춥니다.
+   - 결과 칸: 문장은 글 열, 점 그림은 그림 칸
+   - 목록(개선 방법, 남은 숙제): 이름은 글 열, 설명은 그림 칸 */
+@media (min-width: 80rem) {
+  main {
+    max-width: 72rem;
+    --wide: 100cqi;
+  }
+  .band__in,
+  .scene:not(.scene--split) > .scene__body {
+    max-width: var(--wide);
+  }
+  /* 넓힌 장면 안에서도 글 한 줄의 길이는 글 열을 넘지 않습니다(따로 정한 폭이 있으면 그 폭을 따릅니다). */
+  :where(.scene__body > :not(.focus, .finding, .methods, .hwlist)) {
+    max-width: var(--text);
+  }
+
+  .focus,
+  .finding,
+  .scene__body:has(> .scene-photo),
+  .methods > li,
+  .hwlist li {
+    display: grid;
+    grid-template-columns: var(--text) minmax(0, 1fr);
+    column-gap: var(--gap);
+    align-items: start;
+  }
+
+  /* 고정 화면 */
+  .focus__stage {
+    grid-column: 2;
+    grid-row: 1;
+    top: 2rem;
+    margin: 2rem 0;
+    padding: 0;
+    border-bottom: 0;
+  }
+  .focus__steps {
+    grid-column: 1;
+    grid-row: 1;
+    padding-top: 0.5rem;
+  }
+  .focus__window {
+    height: min(68vh, 30rem);
+  }
+
+  /* 현장 사진: 글 옆 그림 칸에 */
+  .scene__body:has(> .scene-photo) > * {
+    grid-column: 1;
+  }
+  .scene__body > .scene-photo {
+    grid-column: 2;
+    grid-row: 1 / span 9;
+    margin: 0;
+  }
+
+  /* 결과 칸: 점 그림이 둘이면 그림 칸에 위아래로 섭니다. */
+  .finding {
+    grid-auto-flow: row dense;
+  }
+  .finding > * {
+    grid-column: 1;
+  }
+  .scene .finding > .dots {
+    grid-column: 2;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0.2rem 0 1.25rem;
+  }
+  .finding .dots__count strong {
+    min-width: 0;
+    text-align: left;
+  }
+  .finding .dots--wide .dots__row {
+    --cols: var(--half);
+  }
+
+  /* 목록 */
+  .methods > li > * {
+    grid-column: 1;
+  }
+  .methods > li > .method__result {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .methods .chips {
+    margin-bottom: 0;
+  }
+  .hwlist h4 {
+    margin-bottom: 0;
+  }
+
+  /* 맨 아래: 조사 안내는 글 열, 만든 사람들은 그림 칸 */
+  .colophon {
+    display: grid;
+    grid-template-columns: var(--text) minmax(0, 1fr);
+    column-gap: var(--gap);
+    max-width: var(--wide);
+  }
+  .colophon > h2:nth-of-type(2),
+  .colophon > dl:nth-of-type(2) {
+    grid-column: 2;
+  }
+  .colophon > h2 {
+    grid-row: 1;
+  }
+  .colophon > dl {
+    grid-row: 2;
+  }
+}
+
 /* 문제 칸(12/22 Rom): 문장은 '제대로 파악한 사람'을 세고 점은 '파악하지 못한 사람'을 칠합니다.
    둘이 어긋나 보이지 않게 점 아래에 점의 이름만 작게 붙입니다. 큰 숫자는 그대로 숨깁니다. */
 .focus__step.deck__text .dots--named .dots__count {

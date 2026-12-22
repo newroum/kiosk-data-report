@@ -18,6 +18,7 @@ export type FocusStep = {
 }
 
 const NUM = '①②③④⑤⑥⑦⑧⑨'
+const WIDE = '(min-width: 80rem)' // 글과 화면이 나란히 서는 폭. styles.css의 '오른쪽 빈 곳 쓰기'와 맞춥니다.
 
 // tone: 'before' = 개선 전(문제 칸), 'after' = 개선 후(개선 칸). 누가 봐도 다르게 보이도록 세 가지를 함께 바꿉니다(12/22 Rom):
 //   ① 화면 위에 늘 붙어 있는 띠 이름표(개선 전 = 검은 띠, 개선 후 = 키오스크 색 띠)
@@ -52,17 +53,27 @@ export function FocusScroll({
 
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return
-    // 붙어 있는 화면 바로 아래를 지나는 칸이 지금 칸입니다.
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.step))
-        })
-      },
-      { rootMargin: '-62% 0px -34% 0px' },
-    )
-    refs.current.forEach((el) => el && io.observe(el))
-    return () => io.disconnect()
+    const mq = window.matchMedia(WIDE)
+    let io: IntersectionObserver | undefined
+    const watch = () => {
+      io?.disconnect()
+      // 붙어 있는 화면 바로 아래를 지나는 칸이 지금 칸입니다. 넓은 화면에서는 화면이 글 옆에 있으므로 창 가운데를 지나는 칸입니다.
+      io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.step))
+          })
+        },
+        { rootMargin: mq.matches ? '-46% 0px -50% 0px' : '-62% 0px -34% 0px' },
+      )
+      refs.current.forEach((el) => el && io?.observe(el))
+    }
+    watch()
+    mq.addEventListener('change', watch)
+    return () => {
+      mq.removeEventListener('change', watch)
+      io?.disconnect()
+    }
   }, [])
 
   const step = steps[active]
