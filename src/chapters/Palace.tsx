@@ -10,7 +10,7 @@ import { ch1, ch3 } from '../data/numbers'
 // 문제 칸과 개선 칸은 고정 화면(FocusScroll)입니다(12/22 Rom): 세로로 읽으면 화면이 그 자리로 움직여 크게 보입니다.
 // 문제 칸 = 연한 회색 바탕·흑백 화면·검은 띠 '개선 전 화면', 개선 칸 = 라임 바탕·원래 색 화면·라임 띠 '개선 후 화면'.
 // 문제 칸의 멈출 자리 다섯 곳(12/22 Rom, 화면 위에서 아래): 야간관람 안내 / 무료 입장 대상 안내 / 글자 / 수량 버튼 / 단체 요금. 단계 표시는 뺐습니다.
-// 점의 뜻(12/22 Rom): 검은 점은 막히거나 불편을 말한 사람, 색 점은 해낸 사람. 문제 칸 문장은 '막힌 사람' 쪽으로 씁니다.
+// 점의 뜻(12/22 Rom): 검은 점은 막히거나 불편을 말한 사람, 색 점은 해낸 사람. 문제 칸 문장은 '제대로 파악한 사람은 18명 중 N명에 그쳤습니다'로 쓰고, 점 그림에는 '파악하지 못한 사람'이라고 이름을 붙입니다(12/22 Rom). '막힌 곳'은 '멈춘 곳'으로 씁니다.
 // 단체 요금 문제 카드에는 점 그림이 없습니다: 3명은 빈칸에 스스로 적은 사람이라, 나머지 15명이 불편하지 않았다는 뜻이 아니기 때문입니다.
 // 숫자 규칙: 같은 주제에 숫자를 두 번 붙이지 않습니다.
 //  - 글자: 문제 칸은 함께투어 11/18(글자가 더 크거나 굵었으면), 결과 칸은 고궁 전·후 설문 13명 → 3명. 응답자가 다른 설문이라 잇지 않습니다(12/21 Rom).
@@ -28,12 +28,12 @@ export function Palace() {
     <article className="chapter chapter--palace" id="palace">
       <ChapterBand num="2" title="고궁 키오스크">
         <p className="band__lead">
-          입장권 한 장을 사는 동안 어디서 막혔고, 어떻게 바꿨고, 무엇이 달라졌는지 살펴봅니다.
+          입장권 한 장을 사는 동안 멈춘 곳과 바꾼 화면, 달라진 점입니다.
         </p>
       </ChapterBand>
 
       {/* ── 문제 ── */}
-      <StageHead current={1} title="입장권을 사다가 막힌 곳" id="palace-problem" />
+      <StageHead current={1} title="입장권을 사다가 멈춘 곳" id="palace-problem" />
       <Scene>
         <p>시니어 18명과 함께 고궁 키오스크를 직접 사용해 봤습니다.</p>
         <Footnote>
@@ -47,12 +47,12 @@ export function Palace() {
           입장권 한 장 사는 건 금방이겠지?
         </Speaker>
         <p className="scene-lead">
-          고궁 키오스크는 관람의 첫 관문입니다. 시니어 참여자가 막힌 곳 가운데 다섯 곳을 살펴봅니다.
+          고궁 키오스크는 관람의 첫 관문입니다. 시니어 참여자가 멈춘 다섯 곳입니다.
         </p>
         <FocusScroll
           tone="before"
           tint
-          label="고궁 키오스크에서 막힌 곳 다섯 곳"
+          label="고궁 키오스크에서 멈춘 곳 다섯 곳"
           steps={[
             {
               where: '화면 맨 위 안내문',
@@ -63,13 +63,13 @@ export function Palace() {
               says: ['야간관람 제외? 밤에는 사용할 수 없다는 건가?'],
               children: (
                 <>
-                  <p><strong>18명 중 16명</strong>이 '(야간관람 제외)'의 뜻을 맞히지 못했습니다.</p>
-                  <DotGrid survey="tour" total={18} on={ch1.palaceNight.count} label="18명 중 16명이 '(야간관람 제외)'의 뜻을 맞히지 못했습니다." />
+                  <p>'(야간관람 제외)'의 의미를 제대로 파악한 사람은 <strong>18명 중 2명</strong>에 그쳤습니다.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.palaceNight.count} caption={`파악하지 못한 ${ch1.palaceNight.count}명`} label="'(야간관람 제외)'의 의미를 제대로 파악한 사람은 18명 중 2명에 그쳤습니다. 검은 점 16개는 파악하지 못한 사람입니다." />
                   <p className="sub">
                     야간관람 입장권은 키오스크에서 살 수 없고, 미리 예매한 입장권만 발권할 수 있다는 뜻입니다.
                   </p>
                   <p className="sub">
-                    발권이 쉬웠다고 답한 12명 중에서도 11명이 뜻을 맞히지 못했습니다.
+                    발권이 쉬웠다고 답한 12명 중에서도 의미를 제대로 파악한 사람은 1명에 그쳤습니다.
                   </p>
                 </>
               ),
@@ -83,8 +83,8 @@ export function Palace() {
               says: ['경로우대는 첫 화면에서 미리 알려 주면 좋을 텐데.'],
               children: (
                 <>
-                  <p><strong>18명 중 13명</strong>이 무료 입장 대상을 정확히 고르지 못했습니다.</p>
-                  <DotGrid survey="tour" total={18} on={ch1.palaceFree.count} label="18명 중 13명이 무료 입장 대상을 정확히 고르지 못했습니다." />
+                  <p>무료 입장 대상을 정확히 고른 사람은 <strong>18명 중 5명</strong>에 그쳤습니다.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.palaceFree.count} caption={`정확히 고르지 못한 ${ch1.palaceFree.count}명`} label="무료 입장 대상을 정확히 고른 사람은 18명 중 5명에 그쳤습니다. 검은 점 13개는 정확히 고르지 못한 사람입니다." />
                   <p className="sub">
                     무료 입장권은 키오스크에서 발권할 수 없습니다. 그런데 이 사실은 입장권을 고른 뒤에야 알림 창으로 알려 줍니다.
                   </p>
@@ -268,7 +268,7 @@ export function Palace() {
         <h4 className="result-topic">야간관람 안내</h4>
         <Finding>
           <p>
-            개선 후 화면에서는 18명 중 11명이 야간관람 이용 방법을 맞혔습니다. 설명을 들은 12명 중에서는 10명, 설명 없이 답한 6명 중에서는 1명이 맞혔습니다.
+            야간관람 이용 방법을 맞힌 사람은 대부분 설명을 함께 들은 사람이었습니다. 설명을 들은 12명 중에서는 10명이, 설명 없이 답한 6명 중에서는 1명이 맞혔습니다.
           </p>
           <DotGrid
             survey="palace"
@@ -290,12 +290,12 @@ export function Palace() {
       <Scene>
         <h4 className="result-topic">무료 입장 대상 안내</h4>
         <Finding>
-          <p>좋아진 점으로 '무료 입장 조건을 명확히 이해함'을 고른 사람은 18명 중 9명이었습니다.</p>
+          <p>18명 중 9명이 무료 입장 조건을 명확히 이해하게 됐다고 답했습니다.</p>
           <DotGrid
             survey="palace"
             total={18}
             on={ch3.palaceFreeClear.count}
-            label="좋아진 점으로 '무료 입장 조건을 명확히 이해함'을 고른 사람은 18명 중 9명이었습니다."
+            label="18명 중 9명이 무료 입장 조건을 명확히 이해하게 됐다고 답했습니다."
           />
         </Finding>
       </Scene>
