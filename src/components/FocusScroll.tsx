@@ -4,6 +4,7 @@ import { StepActive } from './Pinned'
 // 고정 화면(12/22 Rom, 카페 문제 칸에서 시험): 화면을 위에 붙여 두고 아래 글을 세로로 읽어 내려갑니다.
 // 글이 한 칸 올라올 때마다 화면이 그 자리로 움직여 크게 보입니다. 옆으로 넘기지 않아도 모든 문제가 차례로 나옵니다.
 // 왼쪽 작은 그림은 화면 전체에서 지금 어디를 보고 있는지 알려 줍니다(전체 화면이 보여야 흐름이 느껴진다는 Rom의 뜻).
+// 글이 주인공입니다(12/22 Rom: 화면 아래 글이 잘 안 읽힘): 화면 창은 낮게, 글은 흐리게 하지 않고, 설명도 본문 크기의 검은 글자로 씁니다.
 type Rect = [number, number, number, number] // 왼쪽, 위, 너비, 높이 (화면 전체에 대한 %, 0~100)
 export type FocusStep = {
   where: string // 어느 화면인지 (작은 그림 아래에 적힘)
@@ -43,7 +44,7 @@ export function FocusScroll({ steps, label }: { steps: FocusStep[]; label: strin
           if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.step))
         })
       },
-      { rootMargin: '-58% 0px -38% 0px' },
+      { rootMargin: '-62% 0px -34% 0px' },
     )
     refs.current.forEach((el) => el && io.observe(el))
     return () => io.disconnect()
@@ -72,7 +73,9 @@ export function FocusScroll({ steps, label }: { steps: FocusStep[]; label: strin
             <img src={`${import.meta.env.BASE_URL}img/${step.shot.src}`} alt="" />
             <span className="focus__mapmark" style={mark} />
           </div>
-          <figcaption>{step.where}</figcaption>
+          <figcaption>
+            <b>{NUM[nums[active]]}</b> {step.where}
+          </figcaption>
         </figure>
         <div className="focus__window" ref={win}>
           <div className="focus__screen" style={{ width: dw, height: dh, transform: `translate(${tx}px, ${ty}px)` }}>
