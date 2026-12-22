@@ -1,0 +1,37 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:720px;height:1286px;background:#f6f5f4;font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;color:#262626;position:relative;overflow:hidden}
+.head{position:absolute;left:0;top:0;width:720px;height:84px;background:linear-gradient(90deg,#c9532c 0%,#c24326 35%,#a9311f 70%,#8e2a1c 100%);color:#fff;font-size:23px;font-weight:700;padding:26px 0 0 14px;letter-spacing:-.3px}
+.clear{position:absolute;left:38px;top:113px;display:flex;align-items:center;gap:8px;font-size:17px;font-weight:500;color:#333}
+.row{position:absolute;left:0;top:150px;width:720px;height:76px}
+.thumb{position:absolute;left:50px;top:6px}
+.name{position:absolute;left:106px;top:20px;font-size:22px;font-weight:700;letter-spacing:-.4px}
+.qty{position:absolute;top:22px;width:32px;height:32px;border:1.5px solid #d0cfcd;border-radius:4px;display:grid;place-items:center;background:#fafafa}
+.qty i{display:block;width:13px;height:2px;background:#555;position:relative}
+.qty.plus i:after{content:"";position:absolute;left:5.5px;top:-5.5px;width:2px;height:13px;background:#555}
+.n{position:absolute;left:433px;top:22px;font-size:21px;color:#444;line-height:32px}
+.price{position:absolute;left:512px;top:20px;font-size:22px;font-weight:500;color:#b3262c;white-space:nowrap}
+.ico{position:absolute;top:22px}
+.opt{position:absolute;left:106px;top:234px;font-size:15.5px;color:#8b8b8b;letter-spacing:-.2px}
+.line{position:absolute;left:26px;top:272px;width:694px;height:1px;background:#dedddb}
+.close{position:absolute;left:12px;top:893px;width:176px;height:62px;border:2.5px solid #5d1b1b;border-radius:31px;background:#fff;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:14px;padding-right:6px;color:#2b2b2b}
+.pay{position:absolute;left:204px;top:893px;width:504px;height:62px;border-radius:31px;background:linear-gradient(90deg,#cf2f3b 0%,#b9242c 55%,#d2433b 100%);color:#fff;font-weight:700;font-size:28px;display:flex;align-items:center;padding:0 22px 0 78px;justify-content:space-between}
+.pay span:nth-child(2){margin-left:auto;margin-right:38px}
+.ad{position:absolute;left:0;top:968px;width:720px;height:318px;background:#e4e8ea}
+</style></head><body>
+<div class="head">주문내역 상세보기</div>
+<div class="clear"><svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="#444" stroke-width="1.6"><path d="M3 7h12l-1 13H4z"/><path d="M6 7V5a3 3 0 0 1 6 0v2"/><path d="M14.5 2.5l4 4M18.5 2.5l-4 4" stroke-width="1.5"/></svg>모두비우기</div>
+<div class="row">
+  <svg class="thumb" width="40" height="62" viewBox="0 0 40 62"><path d="M8 6h24l-3 52H11z" fill="#3b2318"/><path d="M8 6h24l-.6 10H8.6z" fill="#6a4630"/><rect x="12" y="18" width="7" height="7" rx="1.5" fill="#8a6a55" opacity=".7"/><rect x="21" y="27" width="7" height="7" rx="1.5" fill="#8a6a55" opacity=".6"/><path d="M8 6h24" stroke="#cfc7c0" stroke-width="2"/></svg>
+  <div class="name">(R)아이스 아메리카노</div>
+  <div class="qty" style="left:386px"><i></i></div><div class="n">1</div><div class="qty plus" style="left:462px"><i></i></div>
+  <div class="price">₩ 4,700</div>
+  <svg class="ico" style="left:618px" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H6a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-7"/><path d="M21.5 4.5l4 4L15 19l-5 1 1-5z"/></svg>
+  <svg class="ico" style="left:668px" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l16 16M23 7L7 23"/></svg>
+</div>
+<div class="opt">얼음 보통,변경안함,보통</div>
+<div class="line"></div>
+<div class="close"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="#2b2b2b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10l8 8"/></svg>닫기</div>
+<div class="pay"><span>₩ 4,700</span><span>결제하기</span><svg width="14" height="24" viewBox="0 0 14 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10L2 22"/></svg></div>
+<div class="ad"></div>
+</body></html>

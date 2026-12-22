@@ -1,5 +1,6 @@
 import { DotGrid } from '../components/DotGrid'
 import { Deck } from '../components/Deck'
+import { FocusScroll } from '../components/FocusScroll'
 import { MethodTag } from '../components/Fix'
 import { ChapterBand, Finding, Footnote, Scene, Speaker, StageHead } from '../components/parts'
 import { ch1, ch3 } from '../data/numbers'
@@ -10,6 +11,7 @@ import { ch1, ch3 } from '../data/numbers'
 // 문제·개선 칸은 고궁과 같은 카드 묶음(Deck) 세 장씩이고, 두 묶음의 순서가 같습니다(12/22 Rom).
 //  ① 휠체어 버튼 ② 옵션 낱말('보통' → 한 가지씩 묻기·'특대') ③ 장바구니 버튼(연필 그림·'닫기' → '선택 바꾸기'·'메뉴 더 고르기')
 //  - '쉬웠다고 답한 7명 중 6명'은 '보통'과 같은 문항이라 옵션 낱말 카드 안 한 문장으로 넣었습니다.
+//  - 문제 칸은 고정 화면(FocusScroll)을 시험하는 중입니다(12/22 Rom): 세로로 읽으면 화면이 그 자리로 움직여 크게 보입니다. 개선 칸은 아직 카드 묶음.
 //  - 짝 맞추기(12/22 Rom): 검은 점은 막힌 사람, 색 점은 해낸 사람. 휠체어 버튼 문제는 '12명이 맞히지 못함'으로 씁니다.
 //    옵션 낱말 결과는 문제('보통')와 같은 자리·같은 질문인 '크기-기본' 8명을 먼저 두고, '특대'·'벤티'를 그 아래에 둡니다.
 //    '11명 모두 다음에 고를 것을 앎'은 문제 카드에 짝이 없고 스스로 답한 것이라 점 그림 없이 한 줄로만 남겼습니다. 장 끝 맺음 문장은 쓰지 않습니다.
@@ -17,6 +19,13 @@ import { ch1, ch3 } from '../data/numbers'
 //  - 휠체어 버튼·옵션 낱말의 개선 전 사진은 전체 화면 원본이 없어 해당 자리 사진을 그대로 씁니다.
 //  - 결과 칸: 빈 점 그림 장면과 말풍선을 뺐고, 숫자 그림은 점 그림 하나로 통일했습니다.
 // 메뉴 분류는 뺐고, 직원 부르기는 맺음말(남은 숙제)에만 둡니다.
+// 다시 그린 장바구니 화면(12/22 Rom): 옵션 낱말과 장바구니 버튼이 같은 화면을 씁니다. 원본은 docs/redraw에 있습니다.
+const CART = {
+  src: 'cafe-before-cart-redraw.webp',
+  ratio: 1286 / 720,
+  alt: "카페 키오스크의 장바구니 화면을 다시 만든 그림. 아이스 아메리카노 아래에 '얼음 보통,변경안함,보통'이 적혀 있고, 줄 끝에 연필 그림과 X 버튼이, 아래에 닫기 버튼과 결제하기 버튼이 있다.",
+}
+
 export function Cafe() {
   return (
     <article className="chapter chapter--cafe" id="cafe">
@@ -35,14 +44,14 @@ export function Cafe() {
         <p className="scene-lead">
           카페 키오스크는 관람을 마치고 쉬어 가는 곳에 있습니다. 음료를 고르고 케이크를 추가하는 순서로, 막힌 곳 세 곳을 살펴봅니다.
         </p>
-        <Deck
-          tone="problem"
-          label="카페 키오스크에서 막힌 곳 세 장"
-          cards={[
+        <FocusScroll
+          label="카페 키오스크에서 막힌 곳 세 곳"
+          steps={[
             {
               where: '첫 화면',
               title: '휠체어 버튼',
               rect: [57, 66, 15, 30],
+              focus: [36, 58, 58, 42],
               shot: { src: 'cafe-before-help.webp', ratio: 348 / 720, alt: '카페 키오스크 첫 화면 구석의 도움 버튼 세 개. 고대비, 휠체어, 돋보기 그림만 있다.' },
               children: (
                 <>
@@ -57,8 +66,9 @@ export function Cafe() {
             {
               where: '장바구니',
               title: '옵션 낱말',
-              rect: [17, 18.5, 28, 11],
-              shot: { src: 'cafe-before-option.webp', ratio: 393 / 720, alt: "카페 키오스크 장바구니의 한 줄. 아이스 아메리카노 아래에 '얼음 보통,변경안함,보통'이라고 적혀 있다." },
+              rect: [13.5, 17.2, 29, 3.2],
+              focus: [11, 14.5, 36, 8],
+              shot: CART,
               children: (
                 <>
                   <p>18명 중 16명이 장바구니 옵션 끝에 적힌 '보통'의 뜻을 맞히지 못했습니다.</p>
@@ -73,20 +83,28 @@ export function Cafe() {
             {
               where: '장바구니',
               title: '장바구니 버튼',
-              rects: [
-                [84.5, 12.3, 7, 4.4],
-                [1, 68.9, 26, 6],
-              ],
-              shot: { src: 'cafe-before-cart.webp', ratio: 1286 / 720, alt: '카페 키오스크의 장바구니 화면. 아메리카노 줄 끝에 연필 그림과 X 버튼이 있고, 아래에 닫기 버튼과 결제하기 버튼이 있다.' },
-              says: [
-                { kind: 'observed', text: '옵션 변경 어떻게 해야 돼요?' },
-                { kind: 'reader', text: "더 시키려는데 왜 '닫기'를 눌러야 해?" },
-              ],
+              rect: [1.2, 69, 25.5, 5.7],
+              focus: [0, 67.5, 44, 8.5],
+              shot: CART,
+              says: ["더 시키려는데 왜 '닫기'를 눌러야 해?"],
               children: (
                 <>
                   <p>케이크를 추가하려면 '닫기'를 눌러야 하는데, 18명 중 10명이 이 버튼을 고르지 못했습니다.</p>
                   <DotGrid survey="tour" total={18} on={ch1.cafeClose.count} label="케이크를 추가하려면 '닫기'를 눌러야 하는데, 18명 중 10명이 이 버튼을 고르지 못했습니다." />
-                  <p className="sub">그중 9명은 연필 그림 버튼을 골랐습니다.</p>
+                </>
+              ),
+            },
+            {
+              where: '장바구니',
+              title: '장바구니 버튼',
+              cont: true,
+              rect: [84.6, 12.8, 6.6, 3.5],
+              focus: [60, 10.5, 40, 8],
+              shot: CART,
+              says: ['옵션 변경 어떻게 해야 돼요?'],
+              children: (
+                <>
+                  <p>그중 9명은 연필 그림 버튼을 골랐습니다.</p>
                   <p className="sub">옵션을 바꾸는 버튼은 글자 없이 연필 그림만 있고, 삭제하는 X 버튼 바로 옆에 있습니다.</p>
                 </>
               ),
