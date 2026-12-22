@@ -55,7 +55,7 @@ export function DotGrid({ survey, total, on, mid = 0, none = 0, faint = 0, label
   return (
     <div
       ref={ref}
-      className={`dots dots--${survey} ${stuck ? 'dots--stuck' : ''} ${total > 11 ? 'dots--wide' : ''} ${seen ? 'is-seen' : ''}`}
+      className={`dots dots--${survey} ${stuck ? 'dots--stuck' : ''} ${caption ? 'dots--named' : ''} ${total > 11 ? 'dots--wide' : ''} ${seen ? 'is-seen' : ''}`}
       style={{ '--n': total, '--half': Math.ceil(total / 2) } as CSSProperties}
       role="img"
       aria-label={label}

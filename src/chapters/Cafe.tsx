@@ -12,7 +12,7 @@ import { ch1, ch3 } from '../data/numbers'
 //  - '쉬웠다고 답한 7명 중 6명'은 '보통'과 같은 문항이라 옵션 낱말 카드 안 한 문장으로 넣었습니다.
 //  - 문제 칸과 개선 칸은 고정 화면(FocusScroll)입니다(12/22 Rom): 세로로 읽으면 화면이 그 자리로 움직여 크게 보입니다.
 //    개선 칸은 문제 칸과 같은 순서로 걷습니다(휠체어 버튼 → 옵션 낱말 → 장바구니의 풀어 쓴 옵션 → '메뉴 더 고르기' → '선택 바꾸기').
-//  - 짝 맞추기(12/22 Rom): 검은 점은 막힌 사람, 색 점은 해낸 사람. 휠체어 버튼 문제는 '12명이 맞히지 못함'으로 씁니다.
+//  - 짝 맞추기(12/22 Rom): 검은 점은 막힌 사람, 색 점은 해낸 사람. 문제 칸 문장은 '제대로 파악한 사람은 18명 중 N명에 그쳤습니다'로 쓰고, 점 그림에는 '파악하지 못한 사람'이라고 이름을 붙입니다.
 //    옵션 낱말 결과는 문제('보통')와 같은 자리·같은 질문인 '크기-기본' 8명을 먼저 두고, '특대'·'벤티'를 그 아래에 둡니다.
 //    '11명 모두 다음에 고를 것을 앎'은 문제 카드에 짝이 없고 스스로 답한 것이라 점 그림 없이 한 줄로만 남겼습니다. 장 끝 맺음 문장은 쓰지 않습니다.
 //  - "현장 기기에서는 버튼을 눌러도 화면이 내려오지 않았습니다"는 숙제 장에만 둡니다.
@@ -39,23 +39,23 @@ export function Cafe() {
     <article className="chapter chapter--cafe" id="cafe">
       <ChapterBand num="3" title="카페 키오스크">
         <p className="band__lead">
-          이번에는 커피 한 잔을 주문하는 과정입니다.
+          커피 한 잔을 주문하는 동안 멈춘 곳과 바꾼 화면, 달라진 점입니다.
         </p>
       </ChapterBand>
 
       {/* ── 문제 ── */}
-      <StageHead current={1} title="커피를 주문하다가 막힌 곳" id="cafe-problem" />
+      <StageHead current={1} title="커피를 주문하다가 멈춘 곳" id="cafe-problem" />
       <Scene id="ch1-cafe">
         <Speaker kind="reader" who="시니어 인물 (기대하는 표정)">
           커피 한 잔 시키는 건 좀 쉽겠지?
         </Speaker>
         <p className="scene-lead">
-          카페 키오스크는 관람을 마치고 쉬어 가는 곳에 있습니다. 음료를 고르고 케이크를 추가하는 순서로, 막힌 곳 세 곳을 살펴봅니다.
+          카페 키오스크는 관람을 마치고 쉬어 가는 곳에 있습니다. 음료를 고르고 케이크를 추가하는 동안 시니어 참여자가 멈춘 세 곳입니다.
         </p>
         <FocusScroll
           tone="before"
           tint={TINT}
-          label="카페 키오스크에서 막힌 곳 세 곳"
+          label="카페 키오스크에서 멈춘 곳 세 곳"
           steps={[
             {
               where: '첫 화면',
@@ -65,8 +65,8 @@ export function Cafe() {
               shot: { src: 'cafe-before-help.webp', ratio: 348 / 720, alt: '카페 키오스크 첫 화면 구석의 도움 버튼 세 개. 고대비, 휠체어, 돋보기 그림만 있다.' },
               children: (
                 <>
-                  <p><strong>18명 중 12명</strong>이 휠체어 그림 버튼이 화면을 낮추는 버튼이라는 것을 맞히지 못했습니다.</p>
-                  <DotGrid survey="tour" total={18} on={ch1.cafeWheelchairMissed.count} label="18명 중 12명이 휠체어 그림 버튼이 화면을 낮추는 버튼이라는 것을 맞히지 못했습니다." />
+                  <p>휠체어 그림 버튼이 화면을 낮추는 버튼이라는 것을 제대로 파악한 사람은 <strong>18명 중 6명</strong>에 그쳤습니다.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.cafeWheelchairMissed.count} caption={`파악하지 못한 ${ch1.cafeWheelchairMissed.count}명`} label="휠체어 그림 버튼이 화면을 낮추는 버튼이라는 것을 제대로 파악한 사람은 18명 중 6명에 그쳤습니다. 검은 점 12개는 파악하지 못한 사람입니다." />
                   <p className="sub">
                     버튼에 휠체어 그림만 있어서 7명은 휠체어 사용자 전용 버튼으로 생각했습니다. 실제로는 화면이 높아 불편한 사람이면 누구나 누를 수 있습니다.
                   </p>
@@ -81,12 +81,12 @@ export function Cafe() {
               shot: CART,
               children: (
                 <>
-                  <p><strong>18명 중 16명</strong>이 장바구니 옵션 끝에 적힌 '보통'의 뜻을 맞히지 못했습니다.</p>
-                  <DotGrid survey="tour" total={18} on={ch1.cafeBotong.count} label="18명 중 16명이 장바구니 옵션 끝에 적힌 '보통'의 뜻을 맞히지 못했습니다." />
+                  <p>장바구니 옵션 끝에 적힌 '보통'의 의미를 제대로 파악한 사람은 <strong>18명 중 2명</strong>에 그쳤습니다.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.cafeBotong.count} caption={`파악하지 못한 ${ch1.cafeBotong.count}명`} label="장바구니 옵션 끝에 적힌 '보통'의 의미를 제대로 파악한 사람은 18명 중 2명에 그쳤습니다. 검은 점 16개는 파악하지 못한 사람입니다." />
                   <p className="sub">
                     '보통'은 커피 진하기(샷 수)가 보통이라는 뜻입니다. 그 앞의 '변경 안함'은 디카페인으로 바꾸지 않았다는 뜻인데, 맞힌 사람이 없었습니다.
                   </p>
-                  <p className="sub">주문이 쉬웠다고 답한 7명 중에서도 6명이 뜻을 맞히지 못했습니다.</p>
+                  <p className="sub">주문이 쉬웠다고 답한 7명 중에서도 의미를 제대로 파악한 사람은 1명에 그쳤습니다.</p>
                 </>
               ),
             },
@@ -124,7 +124,7 @@ export function Cafe() {
       </Scene>
 
       {/* ── 개선 ── */}
-      <StageHead current={2} title="문제가 발견된 곳을 이렇게 바꿨습니다" id="cafe-fix" />
+      <StageHead current={2} title="문제가 발견된 세 곳을 이렇게 바꿨습니다" id="cafe-fix" />
       <Scene>
         <FocusScroll
           tone="after"
@@ -223,13 +223,13 @@ export function Cafe() {
         <h4 className="result-topic">휠체어 버튼</h4>
         <Finding>
           <p>
-            '낮은 화면' 버튼이 어떤 기능인지 맞힌 사람은 11명 중 7명이었습니다.
+            11명 중 7명이 '낮은 화면' 버튼이 어떤 기능인지 맞혔습니다.
           </p>
           <DotGrid
             survey="cafe"
             total={11}
             on={ch3.cafeLowScreen.count}
-            label="'낮은 화면' 버튼이 어떤 기능인지 맞힌 사람은 11명 중 7명이었습니다."
+            label="11명 중 7명이 '낮은 화면' 버튼이 어떤 기능인지 맞혔습니다."
           />
         </Finding>
       </Scene>
@@ -270,7 +270,7 @@ export function Cafe() {
         <h4 className="result-topic">장바구니 버튼</h4>
         <Finding>
           <p>
-            '메뉴 더 고르기'라고 적은 화면에서는 케이크를 추가하려는 상황에서 11명 중 7명이 이 버튼을 골랐습니다.
+            케이크를 추가하려는 상황에서 11명 중 7명이 '메뉴 더 고르기' 버튼을 골랐습니다.
           </p>
           <DotGrid
             survey="cafe"
