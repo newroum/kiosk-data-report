@@ -7,7 +7,9 @@ import { ch1, ch3 } from '../data/numbers'
 // 고궁 키오스크 (v2 새 구성, 12/21 Rom)
 // 세 칸: 문제(함께투어) → 개선 → 결과(고궁 전·후 설문).
 // 문장은 12/22 문장 편집안(Rom 확정)대로입니다. 본문·각주 합니다체, 말풍선만 말하는 그대로.
-// 문제 칸의 멈출 자리 네 곳: 야간관람 안내 / 무료 대상 / 글자 / 수량 버튼과 단체 요금. 단계 표시는 뺐습니다.
+// 문제 칸의 멈출 자리 다섯 곳(12/22 Rom, 화면 위에서 아래): 야간관람 안내 / 무료 입장 대상 안내 / 글자 / 수량 버튼 / 단체 요금. 단계 표시는 뺐습니다.
+// 점의 뜻(12/22 Rom): 검은 점은 막히거나 불편을 말한 사람, 색 점은 해낸 사람. 문제 칸 문장은 '막힌 사람' 쪽으로 씁니다.
+// 단체 요금 문제 카드에는 점 그림이 없습니다: 3명은 빈칸에 스스로 적은 사람이라, 나머지 15명이 불편하지 않았다는 뜻이 아니기 때문입니다.
 // 숫자 규칙: 같은 주제에 숫자를 두 번 붙이지 않습니다.
 //  - 글자: 문제 칸은 함께투어 11/18(글자가 더 크거나 굵었으면), 결과 칸은 고궁 전·후 설문 13명 → 3명. 응답자가 다른 설문이라 잇지 않습니다(12/21 Rom).
 //  - 무료 대상: 함께투어 13/18은 12/21에 원자료로 다시 셈. 오답 없이 고른 5명은 모두 '심하지 않은 장애인의 동행 보호자'만 골랐고
@@ -42,28 +44,12 @@ export function Palace() {
           입장권 한 장 사는 건 금방이겠지?
         </Speaker>
         <p className="scene-lead">
-          고궁 키오스크는 관람의 첫 관문입니다. 시니어 참여자가 막힌 곳 가운데 네 곳을 살펴봅니다.
+          고궁 키오스크는 관람의 첫 관문입니다. 시니어 참여자가 막힌 곳 가운데 다섯 곳을 살펴봅니다.
         </p>
         <Deck
           tone="problem"
-          label="고궁 키오스크에서 막힌 곳 네 장"
+          label="고궁 키오스크에서 막힌 곳 다섯 장"
           cards={[
-            {
-              where: '입장권을 고른 뒤',
-              title: '무료 입장 대상 안내',
-              rect: [10, 35.5, 80, 33.5],
-              shot: { src: 'palace-before-free.webp', ratio: 1280 / 720, alt: "개선 전 고궁 키오스크 화면 위에 알림 창이 뜬 모습을 다시 만든 그림. 알림 창에 '무인발권기는 무료티켓만 구입이 불가능합니다. 유인 매표소를 이용 하시기 바랍니다.'라고 적혀 있다." },
-              says: [{ kind: 'reader', text: '경로우대는 첫 화면에서 미리 알려 주면 좋을 텐데.' }],
-              children: (
-                <>
-                  <p>18명 중 13명이 무료 입장 대상을 정확히 고르지 못했습니다.</p>
-                  <DotGrid survey="tour" total={18} on={ch1.palaceFree.count} label="18명 중 13명이 무료 입장 대상을 정확히 고르지 못했습니다." />
-                  <p className="sub">
-                    무료 입장권은 키오스크에서 발권할 수 없습니다. 그런데 이 사실은 입장권을 고른 뒤에야 알림 창으로 알려 줍니다.
-                  </p>
-                </>
-              ),
-            },
             {
               where: '화면 맨 위 안내문',
               title: '야간관람 안내',
@@ -84,17 +70,17 @@ export function Palace() {
               ),
             },
             {
-              where: '수량 고르기',
-              title: '수량 버튼과 단체 요금',
-              rect: [54, 52.5, 38.5, 6],
-              shot: { src: 'palace-before-full.webp', ratio: 1280 / 720, alt: '고궁 키오스크의 관람권 선택 화면을 다시 만든 그림. 위쪽에 결제 안내문이 있고, 가운데에 단계 표시와 입장권 종류별 수량 버튼이 있다.' },
-              says: [{ kind: 'reader', text: '단체로 오면 할인된다고 처음부터 알려 줘야지.' }],
+              where: '입장권을 고른 뒤',
+              title: '무료 입장 대상 안내',
+              rect: [10, 35.5, 80, 33.5],
+              shot: { src: 'palace-before-free.webp', ratio: 1280 / 720, alt: "개선 전 고궁 키오스크 화면 위에 알림 창이 뜬 모습을 다시 만든 그림. 알림 창에 '무인발권기는 무료티켓만 구입이 불가능합니다. 유인 매표소를 이용 하시기 바랍니다.'라고 적혀 있다." },
+              says: [{ kind: 'reader', text: '경로우대는 첫 화면에서 미리 알려 주면 좋을 텐데.' }],
               children: (
                 <>
-                  <p>입장권 3장을 고르는 버튼 순서 네 가지를 모두 맞힌 사람은 18명 중 2명이었습니다.</p>
-                  <DotGrid survey="tour" total={18} on={ch1.palaceQty.count} label="입장권 3장을 고르는 버튼 순서 네 가지를 모두 맞힌 사람은 18명 중 2명이었습니다." />
+                  <p>18명 중 13명이 무료 입장 대상을 정확히 고르지 못했습니다.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.palaceFree.count} label="18명 중 13명이 무료 입장 대상을 정확히 고르지 못했습니다." />
                   <p className="sub">
-                    '0' 버튼은 수량을 지우는 버튼이지만 버튼에는 숫자만 적혀 있습니다. 10명부터 단체 요금으로 할인된다는 안내도 화면에 없습니다.
+                    무료 입장권은 키오스크에서 발권할 수 없습니다. 그런데 이 사실은 입장권을 고른 뒤에야 알림 창으로 알려 줍니다.
                   </p>
                 </>
               ),
@@ -115,6 +101,36 @@ export function Palace() {
                 </>
               ),
             },
+            {
+              where: '수량 고르기',
+              title: '수량 버튼',
+              rect: [54, 52.5, 38.5, 6],
+              shot: { src: 'palace-before-full.webp', ratio: 1280 / 720, alt: '고궁 키오스크의 관람권 선택 화면을 다시 만든 그림. 위쪽에 결제 안내문이 있고, 가운데에 단계 표시와 입장권 종류별 수량 버튼이 있다.' },
+              children: (
+                <>
+                  <p>18명 중 16명이 입장권 3장을 고르는 버튼 순서 네 가지를 다 맞히지 못했습니다.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.palaceQtyMissed.count} label="18명 중 16명이 입장권 3장을 고르는 버튼 순서 네 가지를 다 맞히지 못했습니다." />
+                  <p className="sub">
+                    '0' 버튼은 수량을 지우는 버튼이지만 버튼에는 숫자만 적혀 있습니다.
+                  </p>
+                </>
+              ),
+            },
+            {
+              where: '입장권 목록',
+              title: '단체 요금',
+              rect: [7.5, 52, 84.5, 22.5],
+              shot: { src: 'palace-before-full.webp', ratio: 1280 / 720, alt: '고궁 키오스크의 관람권 선택 화면을 다시 만든 그림. 위쪽에 결제 안내문이 있고, 가운데에 단계 표시와 입장권 종류별 수량 버튼이 있다.' },
+              says: [{ kind: 'reader', text: '단체로 오면 할인된다고 처음부터 알려 줘야지.' }],
+              children: (
+                <>
+                  <p>10명부터 단체 요금으로 할인된다는 안내가 화면 어디에도 없습니다.</p>
+                  <p className="sub">
+                    18명 중 3명이 단체 할인 안내가 없거나 부족하다고 설문에 직접 적었습니다.
+                  </p>
+                </>
+              ),
+            },
           ]}
         />
       </Scene>
@@ -126,25 +142,13 @@ export function Palace() {
       </Scene>
 
       {/* ── 개선 ── */}
-      <StageHead current={2} title="문제가 발견된 네 곳을 이렇게 바꿨습니다" id="palace-fix" />
+      <StageHead current={2} title="문제가 발견된 다섯 곳을 이렇게 바꿨습니다" id="palace-fix" />
       <Scene>
 
         <Deck
           tone="fixed"
-          label="고궁 키오스크의 개선 후 화면 네 장"
+          label="고궁 키오스크의 개선 후 화면 다섯 장"
           cards={[
-            {
-              where: '첫 화면',
-              title: '무료 입장 대상 안내',
-              rect: [20, 70.5, 60, 4.8],
-              shot: { src: 'palace-after-home.webp', ratio: 960 / 540, alt: "고궁 키오스크 시제품의 첫 화면. '시작하기' 버튼 아래에 '무료 입장 대상자인지 궁금하신가요?' 버튼이 있다." },
-              children: (
-                <>
-                  <MethodTag>알아야 할 것은 먼저</MethodTag>
-                  <p>입장권을 고르기 전, 첫 화면에서 무료 입장 대상인지 확인할 수 있습니다.</p>
-                </>
-              ),
-            },
             {
               where: '입장권 고르기',
               title: '야간관람 안내',
@@ -158,15 +162,14 @@ export function Palace() {
               ),
             },
             {
-              where: '수량 고르기',
-              title: '수량 버튼과 단체 요금',
-              rect: [9.5, 25.5, 86, 22],
-              shot: { src: 'palace-after-group.webp', ratio: 960 / 540, alt: '고궁 키오스크 시제품의 수량 선택 화면. 개인 관람표와 단체 관람표 탭이 있고, 10명을 고르자 단체 관람표로 바뀌었다.' },
+              where: '첫 화면',
+              title: '무료 입장 대상 안내',
+              rect: [20, 70.5, 60, 4.8],
+              shot: { src: 'palace-after-home.webp', ratio: 960 / 540, alt: "고궁 키오스크 시제품의 첫 화면. '시작하기' 버튼 아래에 '무료 입장 대상자인지 궁금하신가요?' 버튼이 있다." },
               children: (
                 <>
-                  <MethodTag>버튼에 이름과 할 일을</MethodTag>
-                  <p>뜻을 짐작해야 하는 버튼을 없애고, 하나 빼기와 하나 더하기 버튼만 남겼습니다.</p>
-                  <p className="sub">수량이 10명이 되면 단체 요금으로 바꿀지 묻습니다.</p>
+                  <MethodTag>알아야 할 것은 먼저</MethodTag>
+                  <p>입장권을 고르기 전, 첫 화면에서 무료 입장 대상인지 확인할 수 있습니다.</p>
                 </>
               ),
             },
@@ -179,6 +182,30 @@ export function Palace() {
                 <>
                   <MethodTag>막히면 바로 도움 기능을</MethodTag>
                   <p>기본 글자를 키웠고, 더 크게 보려면 '큰글자' 버튼을 누르면 됩니다.</p>
+                </>
+              ),
+            },
+            {
+              where: '수량 고르기',
+              title: '수량 버튼',
+              rect: [70.5, 42.5, 21, 6],
+              shot: { src: 'palace-after-group.webp', ratio: 960 / 540, alt: '고궁 키오스크 시제품의 수량 선택 화면. 개인 관람표와 단체 관람표 탭이 있고, 10명을 고르자 단체 관람표로 바뀌었다.' },
+              children: (
+                <>
+                  <MethodTag>버튼에 이름과 할 일을</MethodTag>
+                  <p>뜻을 짐작해야 하는 버튼을 없애고, 하나 빼기와 하나 더하기 버튼만 남겼습니다.</p>
+                </>
+              ),
+            },
+            {
+              where: '수량 고르기',
+              title: '단체 요금',
+              rect: [7, 25.5, 87, 28],
+              shot: { src: 'palace-after-group.webp', ratio: 960 / 540, alt: '고궁 키오스크 시제품의 수량 선택 화면. 개인 관람표와 단체 관람표 탭이 있고, 10명을 고르자 단체 관람표로 바뀌었다.' },
+              children: (
+                <>
+                  <MethodTag>알아야 할 것은 먼저</MethodTag>
+                  <p>수량이 10명이 되면 단체 요금으로 바꿀지 묻습니다.</p>
                 </>
               ),
             },
@@ -210,32 +237,18 @@ export function Palace() {
             label="18명 중 14명이 개선 전보다 편해졌다고 답했습니다."
           />
         </Finding>
-      </Scene>
-
-      {/* 결과 주제는 문제·개선 카드와 같은 순서: 무료 입장 → 야간관람 → 단체 요금 → 글자 (12/22 Rom) */}
-      <Scene>
-        <h4 className="result-topic">좋아진 점</h4>
         <Finding>
-          <p>
-            좋아진 점으로는 '화면 구성이 명확해짐'을 고른 사람이 18명 중 13명으로 가장 많았습니다. '무료 입장 조건을 명확히 이해함'을 고른 사람은 9명이었습니다.
-          </p>
+          <p>좋아진 점으로는 '화면 구성이 명확해짐'을 고른 사람이 13명으로 가장 많았습니다.</p>
           <DotGrid
             survey="palace"
             total={18}
             on={ch3.palaceClearerLayout.count}
-            caption="화면 구성이 명확해짐"
             label="좋아진 점으로 '화면 구성이 명확해짐'을 고른 사람은 18명 중 13명이었습니다."
-          />
-          <DotGrid
-            survey="palace"
-            total={18}
-            on={ch3.palaceFreeClear.count}
-            caption="무료 입장 조건을 명확히 이해함"
-            label="좋아진 점으로 '무료 입장 조건을 명확히 이해함'을 고른 사람은 18명 중 9명이었습니다."
           />
         </Finding>
       </Scene>
 
+      {/* 결과 이름표는 문제·개선 카드 이름과 같고, 순서도 같습니다: 야간관람 안내 → 무료 입장 대상 안내 → 글자 → 단체 요금 (12/22 Rom). 수량 버튼은 개선 후 설문에 문항이 없어 결과가 없습니다. */}
       <Scene id="s3-2">
         <h4 className="result-topic">야간관람 안내</h4>
         <Finding>
@@ -259,6 +272,47 @@ export function Palace() {
         </Finding>
       </Scene>
 
+      <Scene>
+        <h4 className="result-topic">무료 입장 대상 안내</h4>
+        <Finding>
+          <p>좋아진 점으로 '무료 입장 조건을 명확히 이해함'을 고른 사람은 18명 중 9명이었습니다.</p>
+          <DotGrid
+            survey="palace"
+            total={18}
+            on={ch3.palaceFreeClear.count}
+            label="좋아진 점으로 '무료 입장 조건을 명확히 이해함'을 고른 사람은 18명 중 9명이었습니다."
+          />
+        </Finding>
+      </Scene>
+
+      <Scene id="s3-5">
+        <h4 className="result-topic">글자</h4>
+        <Finding>
+          <p>
+            개선 전 화면에서는 18명 중 13명이 글자를 키워 달라고 답했습니다. 개선 후 화면에서는 글자가 아직 작다고 답한 사람이 3명으로 줄었습니다.
+          </p>
+          <DotGrid
+            survey="palace"
+            stuck
+            total={18}
+            on={ch3.palaceTextBefore.count}
+            none={ch3.palaceTextBefore.noAnswer}
+            caption="개선 전 화면 사용 후"
+            label="개선 전 화면에서는 18명 중 13명이 글자를 키워 달라고 답했습니다. 1명은 응답하지 않았습니다."
+          />
+          <DotGrid
+            survey="palace"
+            stuck
+            total={18}
+            on={ch3.palaceTextAfter.count}
+            none={ch3.palaceTextAfter.noAnswer}
+            caption="개선 후 화면 사용 후"
+            label="개선 후 화면에서는 글자가 아직 작다고 답한 사람이 18명 중 3명이었습니다. 1명은 응답하지 않았습니다."
+          />
+          <p className="note">검은 점은 글자가 작다고 답한 사람, 회색은 응답하지 않은 사람입니다.</p>
+        </Finding>
+      </Scene>
+
       <Scene id="s3-4">
         <h4 className="result-topic">단체 요금</h4>
         <Finding>
@@ -272,32 +326,6 @@ export function Palace() {
             on={ch3.palaceGroupFrom10.count}
             label="개선 후 화면에서는 18명 중 17명이 단체 요금이 10명부터 적용된다는 것을 맞혔습니다."
           />
-        </Finding>
-      </Scene>
-
-      <Scene id="s3-5">
-        <h4 className="result-topic">글자</h4>
-        <Finding>
-          <p>
-            개선 전 화면에서는 18명 중 13명이 글자를 키워 달라고 답했습니다. 개선 후 화면에서는 글자가 아직 작다고 답한 사람이 3명으로 줄었습니다.
-          </p>
-          <DotGrid
-            survey="palace"
-            total={18}
-            on={ch3.palaceTextBefore.count}
-            none={ch3.palaceTextBefore.noAnswer}
-            caption="개선 전 화면 사용 후"
-            label="개선 전 화면에서는 18명 중 13명이 글자를 키워 달라고 답했습니다. 1명은 응답하지 않았습니다."
-          />
-          <DotGrid
-            survey="palace"
-            total={18}
-            on={ch3.palaceTextAfter.count}
-            none={ch3.palaceTextAfter.noAnswer}
-            caption="개선 후 화면 사용 후"
-            label="개선 후 화면에서는 글자가 아직 작다고 답한 사람이 18명 중 3명이었습니다. 1명은 응답하지 않았습니다."
-          />
-          <p className="note">회색은 응답하지 않은 사람입니다.</p>
         </Finding>
       </Scene>
     </article>

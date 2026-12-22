@@ -4324,3 +4324,8 @@ html[data-high-contrast] .before-inset {
   font-weight: 400;
   color: var(--ink-soft);
 }
+
+/* 점의 뜻(12/22 Rom): 검은 점 = 막히거나 불편을 말한 사람, 색 점 = 해낸 사람. 결과 칸에서 불편을 말한 사람을 셀 때 씁니다. */
+.dots.dots--stuck.is-seen .person--on * {
+  fill: var(--ink);
+}

@@ -33,6 +33,7 @@ export const ch3 = {
   palaceGroupFrom10: { survey: 'palace', count: 17, total: 18 }, // 개선 후 Q6. 동작구 11 + 온라인 6(6명 모두 맞힘) (확인한 날: 2026-12-22)
   palaceGroupPrice: { survey: 'palace', count: 12, total: 18 }, // 개선 후 Q5 (화면에 적힌 2,300원)
   cafeNextStep: { survey: 'cafe', count: 11, rightAway: 7, total: 11 }, // Q26
+  cafeSizeBasic: { survey: 'cafe', count: 8, total: 11 }, // Q17 장바구니 '크기-기본'의 뜻을 맞힘('컵 크기가 기본이다'). 나머지 3명은 '가장 흔하게 팔리는 원두로 만든 커피다' (확인한 날: 2026-12-22)
   // 3-5
   palaceTextBefore: { survey: 'palace', count: 13, noAnswer: 1, total: 18 }, // 개선 전 Q8
   palaceTextAfter: { survey: 'palace', count: 3, noAnswer: 1, total: 18 }, // 개선 후 Q8
@@ -70,9 +71,11 @@ export const ch1 = {
   palaceFree: { count: 13, total: 18 },
   palaceBolder: { count: 7, total: 18 }, // 글씨가 더 굵었으면
   palaceQty: { count: 2, total: 18 }, // 3장을 사는 네 가지 방법을 모두 찾음
+  palaceQtyMissed: { count: 16, total: 18 }, // 네 가지를 다 고르지 못함 (18 - 2, 무응답 없음. 확인한 날: 2026-12-22)
   palaceGroupSure: { count: 7, total: 18 }, // 요금을 확실히 이해했다 (고궁 전·후 설문, 5점)
   // 1-3 카페
   cafeWheelchair: { count: 6, total: 18 }, // 휠체어 버튼의 뜻을 맞힘 (정답만 고른 사람)
+  cafeWheelchairMissed: { count: 12, total: 18 }, // 맞히지 못함 (18 - 6, 무응답 없음. 확인한 날: 2026-12-22)
   cafeBotong: { count: 16, total: 18 }, // '보통'의 뜻을 맞히지 못함
   cafeClose: { count: 10, total: 18 }, // '닫기'를 고르지 못함
   cafeStaff: { count: 14, total: 18 }, // 직원을 부르고 싶었던 적이 있음
