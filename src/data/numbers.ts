@@ -30,6 +30,7 @@ export const ch3 = {
   cafeAddMore: { survey: 'cafe', count: 7, total: 11 }, // Q20
   cafeLowScreen: { survey: 'cafe', count: 7, total: 11 }, // Q16 (정답만 고른 사람)
   // 3-4
+  palaceGroupBefore: { survey: 'palace', count: 7, total: 18 }, // 개선 전 Q4 5점(명확히 이해). 동작구 5 + 온라인 2. 4점 2 · 3점 1 · 2점 3 · 1점 5 (확인한 날: 2026-12-22)
   palaceGroupFrom10: { survey: 'palace', count: 17, total: 18 }, // 개선 후 Q6. 동작구 11 + 온라인 6(6명 모두 맞힘) (확인한 날: 2026-12-22)
   palaceGroupPrice: { survey: 'palace', count: 12, total: 18 }, // 개선 후 Q5 (화면에 적힌 2,300원)
   cafeNextStep: { survey: 'cafe', count: 11, rightAway: 7, total: 11 }, // Q26
