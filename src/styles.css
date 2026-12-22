@@ -4703,6 +4703,18 @@ html[data-high-contrast] .before-inset {
     margin-top: 2rem;
     padding-top: 2rem;
   }
+  .scene__body > .finding + .closing {
+    margin-top: 2rem;
+  }
+  /* 첫 화면은 표지가 자기 여백을 가집니다. */
+  .chapter--first {
+    padding-top: 0;
+  }
+  /* 검은 칸은 배경이 있어 안쪽 여백을 위아래 같게 둡니다. */
+  .scene--dark {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
 }
 
 /* ── 위계 정리 (12/22) ──
