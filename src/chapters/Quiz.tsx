@@ -4,7 +4,7 @@ import { ChapterBand, Closing, Finding, Footnote, Scene, Speaker } from '../comp
 import { quiz, surveys } from '../data/numbers'
 
 // 청주 박람회 UX/UI 키오스크 퀴즈 (v2 새 구성, 12/21 Rom): v1에 없던 장이라 새로 썼습니다.
-// 문장은 12/22 Rom이 보낸 문구안에서 %만 뺀 것입니다(12/22 Rom). 말풍선은 문구안에 없어 처음 쓴 것을 그대로 두었습니다.
+// 문장은 12/22 Rom이 보낸 문구안입니다. %를 뺐고, 해설 세 개와 끝 문장은 응답 자료로 확인되는 내용으로 바꿨습니다(12/22 Rom). 말풍선은 문구안에 없어 처음 쓴 것을 그대로 두었습니다.
 // 재료: claude/원자료_퀴즈_청주박람회.md, claude/원자료_퀴즈_교육내용.md (저장소에는 없음)
 // 문항은 많이 틀린 순서입니다. 숫자는 src/data/numbers.ts의 quiz에서 옵니다.
 // 점의 뜻은 다른 장과 같습니다: 검은 점 = 맞히지 못한 사람.
@@ -46,7 +46,7 @@ export function Quiz() {
       <Scene id="quiz-help">
         <h3>도움 기능을 물은 문항</h3>
         <Missed topic="화면 높이 조절" count={quiz.height} headline="높이 조절 방식이 다른 키오스크를 고르지 못했습니다.">
-          화면만 내려오는 기기와 기계 전체가 움직이는 기기가 섞여 있어 헷갈렸습니다.
+          화면만 내려오는 기기도 있고, 기계 전체가 움직이는 기기도 있습니다.
         </Missed>
         <Missed topic="직원 호출" count={quiz.staff} headline="'직원 호출' 버튼의 쓰임을 다르게 답했습니다.">
           오답 {quiz.staff}명 모두 음성이나 화상으로 직원과 통화하는 버튼이라고 봤습니다. 퀴즈 기준은 직원이 직접 찾아오는 방식입니다.
@@ -56,12 +56,12 @@ export function Quiz() {
       <Scene id="quiz-words">
         <h3>외래어를 물은 문항</h3>
         <Missed topic="주문 낱말" count={quiz.words} headline="주문 외래어 설명 중 틀린 것을 고르지 못했습니다.">
-          '드라이브 스루'를 배달로 여긴 경우가 있었고, 차에 탄 채 주문·수령하는 방식임을 짚었습니다.
+          틀린 {quiz.words}명 중 {quiz.wordsToGo}명은 맞는 설명인 '투고(포장)'를 골랐습니다. 정답인 '드라이브 스루'는 배달이 아니라 차에 탄 채 주문하고 받는 방식입니다.
         </Missed>
         <Missed topic="컵 크기" count={quiz.cup} headline="가장 큰 컵을 고르지 못했습니다.">
-          컵 이름만으로는 크기를 가늠하기 어려워, 가장 큰 사이즈가 '벤티'라는 점을 안내했습니다.
+          틀린 {quiz.cup}명 중 {quiz.cupTall}명이 '톨'을 가장 큰 컵으로 골랐습니다. 가장 큰 컵은 '벤티'입니다.
         </Missed>
-        <Closing>안내 문구만 바꿔도 줄일 수 있는 오해와, 기기·매장마다 다른 기준이 함께 드러났습니다.</Closing>
+        <Closing>버튼의 쓰임을 다르게 아는 경우와, 기기와 매장마다 이름과 방식이 달라 알기 어려운 경우가 함께 드러났습니다.</Closing>
       </Scene>
     </article>
   )
