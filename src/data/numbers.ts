@@ -59,16 +59,13 @@ export const ch0 = {
   ],
 } as const
 
-// 청주 박람회 퀴즈: 문항마다 맞히지 못한 사람 수.
-// count가 null이면 화면에 'OO명'과 빈 자리로 보입니다. 원자료로 센 뒤 숫자를 적고 checked를 true로 바꾸면 표시가 사라집니다.
-type QuizItem = { count: number | null; checked: boolean }
-export const quiz: Record<'height' | 'staff' | 'cup' | 'words', QuizItem> = {
-  // 'Q4 30명이 가장 많음'이라는 메모에서 옮김. Q4가 높이 조절 문항이라는 것은 문항 초안의 번호로 짐작한 것이라 원자료로 확인해야 함
-  height: { count: 30, checked: false },
-  staff: { count: null, checked: false },
-  cup: { count: null, checked: false },
-  words: { count: null, checked: false },
-}
+// 청주 박람회 퀴즈(2026년 8월 27~28일, 66명): 문항마다 맞히지 못한 사람 수. 무응답 없음 (확인한 날: 2026-12-22, 원자료로 셈)
+export const quiz = {
+  height: 30, // Q4 높이조절 방식이 다른 키오스크. 맞힌 사람 36
+  staff: 23, // Q5 직원 호출. 틀린 23명 모두 '음성 혹은 화상으로 직원과 얘기할 수 있다'를 고름. 맞힌 사람 43
+  words: 22, // Q7 뜻이 틀린 외래어(드라이브 스루). 맞힌 사람 44
+  cup: 21, // Q6 가장 큰 용기(벤티). 맞힌 사람 45
+} as const
 
 // 1장: 함께투어 18명(고궁 ⑥만 고궁 전·후 설문 18명).
 // 구성안 문서의 확정 문장에 적힌 숫자를 옮겼습니다. 공개 전에 원자료로 한 번 더 셉니다.

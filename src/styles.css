@@ -3878,9 +3878,6 @@ html[data-high-contrast] .chapter--cafe > .band {
 .dots--quiz.is-seen .person--on * {
   fill: var(--ink);
 }
-.finding p + .placeholder {
-  margin-top: 1rem;
-}
 .opening__home {
   margin-top: 1.25rem;
 }
