@@ -4503,3 +4503,57 @@ html[data-high-contrast] .before-inset {
     transition: none;
   }
 }
+
+/* 고정 화면: 개선 전과 개선 후가 누가 봐도 다르게 (12/22 Rom) */
+.chapter--palace {
+  --kiosk: var(--palace);
+  --kiosk-wash: var(--palace-wash);
+}
+.chapter--cafe {
+  --kiosk: var(--cafe);
+  --kiosk-wash: var(--cafe-wash);
+}
+.focus__band {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.3rem 0.75rem;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.focus--before .focus__band {
+  background: var(--ink);
+  color: var(--bg);
+}
+.focus--after .focus__band {
+  background: var(--kiosk, var(--palace));
+  color: var(--ink);
+}
+.focus--before .focus__screen img,
+.focus--before .focus__mapimg img {
+  filter: grayscale(1);
+}
+.focus--after .focus__mark {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--kiosk, var(--palace));
+}
+.focus--after .focus__mapmark {
+  background: var(--ink);
+}
+.focus--after .deck__text h4 b,
+.focus--after .focus__map figcaption b {
+  color: var(--ink);
+}
+/* 바탕색까지 까는 안 */
+.focus--tint {
+  --tint: var(--cover);
+  background: var(--tint);
+  box-shadow: 0 0 0 100vmax var(--tint);
+  clip-path: inset(0 -100vmax);
+}
+.focus--tint.focus--after {
+  --tint: var(--kiosk-wash, var(--palace-wash));
+}
+.focus--tint .focus__stage {
+  background: var(--tint);
+}

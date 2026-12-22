@@ -19,7 +19,22 @@ export type FocusStep = {
 
 const NUM = '①②③④⑤⑥⑦⑧⑨'
 
-export function FocusScroll({ steps, label }: { steps: FocusStep[]; label: string }) {
+// tone: 'before' = 개선 전(문제 칸), 'after' = 개선 후(개선 칸). 누가 봐도 다르게 보이도록 세 가지를 함께 바꿉니다(12/22 Rom):
+//   ① 화면 위에 늘 붙어 있는 띠 이름표(개선 전 = 검은 띠, 개선 후 = 키오스크 색 띠)
+//   ② 개선 전 화면은 흑백, 개선 후 화면은 원래 색
+//   ③ 표시 색(개선 전 = 빨강, 개선 후 = 검정 + 키오스크 색)
+// tint를 켜면 칸 전체에 바탕색도 깝니다(개선 전 = 연한 회색, 개선 후 = 키오스크 색의 연한 면).
+export function FocusScroll({
+  steps,
+  label,
+  tone = 'before',
+  tint = false,
+}: {
+  steps: FocusStep[]
+  label: string
+  tone?: 'before' | 'after'
+  tint?: boolean
+}) {
   const [active, setActive] = useState(0)
   const [box, setBox] = useState({ w: 260, h: 280 })
   const win = useRef<HTMLDivElement>(null)
@@ -66,8 +81,9 @@ export function FocusScroll({ steps, label }: { steps: FocusStep[]; label: strin
   const nums = steps.map((_, i) => steps.slice(0, i + 1).filter((s) => !s.cont).length - 1)
 
   return (
-    <section className="focus" aria-label={label}>
+    <section className={`focus focus--${tone} ${tint ? 'focus--tint' : ''}`} aria-label={label}>
       <div className="focus__stage">
+        <p className="focus__band">{tone === 'before' ? '개선 전 화면' : '개선 후 화면'}</p>
         <figure className="focus__map">
           <div className="focus__mapimg" style={{ '--ratio': ratio } as CSSProperties}>
             <img src={`${import.meta.env.BASE_URL}img/${step.shot.src}`} alt="" />
