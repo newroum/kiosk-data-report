@@ -15,11 +15,12 @@ type Props = {
   faint?: number // 이 숫자에서 빼고 보는 사람(예: '쉬웠다'고 답하지 않은 사람). 흐리게 그립니다
   label: string // 화면 낭독기가 읽을 문장
   caption?: string // 점 옆에 붙는 짧은 이름
+  stuck?: boolean // 결과 칸에서도 '막히거나 불편을 말한 사람'을 셀 때: 색 점 대신 검은 점
 }
 
 const STEP = 70 // 한 명이 칠해지는 간격(ms)
 
-export function DotGrid({ survey, total, on, mid = 0, none = 0, faint = 0, label, caption }: Props) {
+export function DotGrid({ survey, total, on, mid = 0, none = 0, faint = 0, label, caption, stuck = false }: Props) {
   const { ref, seen: inView } = useInView<HTMLDivElement>()
   // 고정 화면의 설명 카드 안에서는 카드가 자기 차례일 때 채웁니다.
   const stepActive = useContext(StepActive)
@@ -54,7 +55,7 @@ export function DotGrid({ survey, total, on, mid = 0, none = 0, faint = 0, label
   return (
     <div
       ref={ref}
-      className={`dots dots--${survey} ${total > 11 ? 'dots--wide' : ''} ${seen ? 'is-seen' : ''}`}
+      className={`dots dots--${survey} ${stuck ? 'dots--stuck' : ''} ${total > 11 ? 'dots--wide' : ''} ${seen ? 'is-seen' : ''}`}
       style={{ '--n': total, '--half': Math.ceil(total / 2) } as CSSProperties}
       role="img"
       aria-label={label}
