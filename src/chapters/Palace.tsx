@@ -1,7 +1,7 @@
 import { DotGrid } from '../components/DotGrid'
 import { Deck } from '../components/Deck'
 import { MethodTag } from '../components/Fix'
-import { ChapterBand, Closing, Finding, Footnote, Scene, Speaker, StageHead } from '../components/parts'
+import { ChapterBand, Finding, Footnote, Scene, Speaker, StageHead } from '../components/parts'
 import { ch1, ch3 } from '../data/numbers'
 
 // 고궁 키오스크 (v2 새 구성, 12/21 Rom)
@@ -15,6 +15,9 @@ import { ch1, ch3 } from '../data/numbers'
 //  - '쉬웠다고 답한 12명 중 11명' 장면은 야간관람 카드와 같은 문항이라 겹쳐서 뺐고, 그 카드에 한 문장으로 넣었습니다.
 //  - 결과 칸(12/22 Rom): 빈 점 그림 장면과 말풍선을 뺐고, '좋아진 점' 13명·9명을 한 장면으로 합쳤습니다. 숫자 그림은 점 그림 하나로 통일.
 //  - 단체 요금은 개선 후 17명만 둡니다(12/22 Rom). 개선 전 '확실히 이해 7명'은 다른 질문이라 뺐습니다.
+//  - 결과 칸은 데이터가 말하는 만큼만 씁니다(12/22 Rom). 동작구 12명은 진행자에게 단체 요금·야간관람 설명을 듣고 답했고, 온라인 6명은 설명 없이 답했습니다.
+//    야간관람 11명은 설명을 들은 12명 중 10명 + 설명 없이 답한 6명 중 1명으로 나눠 보여 줍니다. 단체 요금 17명에는 온라인 6명이 모두 맞혔다는 한 줄을 붙입니다.
+//    맺음 문장은 뺐습니다(Rom이 더 생각하기로 함).
 export function Palace() {
   return (
     <article className="chapter chapter--palace" id="palace">
@@ -190,10 +193,10 @@ export function Palace() {
       <StageHead current={3} title="개선 후 달라진 점" id="palace-result" />
       <Scene>
         <p className="lead">
-          시니어 18명이 개선 전 화면과 개선 후 화면을 모두 사용한 뒤 응답했습니다.
+          개선 효과는 설문을 따로 열어 확인했습니다. 시니어 18명이 개선 전 화면과 개선 후 화면을 모두 사용한 뒤 응답했습니다.
         </p>
         <Footnote>
-          2026년 10~11월, 동작구 자원봉사센터에서 만난 12명과 온라인 참여자 6명이 응답했습니다. 현장 참여자는 화면에 대한 설명을 들은 뒤 답했습니다.
+          2026년 10~11월, 동작구 자원봉사센터에서 만난 12명과 온라인 참여자 6명이 응답했습니다. 동작구 참여자는 진행자에게 단체 요금과 야간관람 설명을 들은 뒤 답했습니다.
         </Footnote>
       </Scene>
 
@@ -236,12 +239,22 @@ export function Palace() {
       <Scene id="s3-2">
         <h4 className="result-topic">야간관람 안내</h4>
         <Finding>
-          <p>개선 후 화면에서는 18명 중 11명이 야간관람 이용 방법을 맞혔습니다.</p>
+          <p>
+            개선 후 화면에서는 18명 중 11명이 야간관람 이용 방법을 맞혔습니다. 설명을 들은 12명 중에서는 10명, 설명 없이 답한 6명 중에서는 1명이 맞혔습니다.
+          </p>
           <DotGrid
             survey="palace"
-            total={18}
-            on={ch3.palaceNight.count}
-            label="개선 후 화면에서는 18명 중 11명이 야간관람 이용 방법을 맞혔습니다."
+            total={ch3.palaceNightTold.total}
+            on={ch3.palaceNightTold.count}
+            caption="설명을 들은 12명"
+            label="야간관람 설명을 들은 12명 중에서는 10명이 맞혔습니다."
+          />
+          <DotGrid
+            survey="palace"
+            total={ch3.palaceNightUntold.total}
+            on={ch3.palaceNightUntold.count}
+            caption="설명 없이 답한 6명"
+            label="설명 없이 답한 6명 중에서는 1명이 맞혔습니다."
           />
         </Finding>
       </Scene>
@@ -252,6 +265,7 @@ export function Palace() {
           <p>
             개선 후 화면에서는 18명 중 17명이 단체 요금이 10명부터 적용된다는 것을 맞혔습니다.
           </p>
+          <p className="sub">설명을 듣지 않은 온라인 참여자 6명도 모두 맞혔습니다.</p>
           <DotGrid
             survey="palace"
             total={18}
@@ -285,9 +299,6 @@ export function Palace() {
           />
           <p className="note">회색은 응답하지 않은 사람입니다.</p>
         </Finding>
-        <Closing>
-          고궁 키오스크에서 가장 크게 달라진 것은 글자와 단체 요금 안내였습니다.
-        </Closing>
       </Scene>
     </article>
   )
