@@ -4302,3 +4302,25 @@ html[data-high-contrast] .before-inset {
 .deck__mark--multi {
   box-shadow: none;
 }
+
+/* ── 점 그림·꼬리표 정리(12/22 Rom) ── */
+/* 점 그림: 사람 모양 대신 동그란 점. 가운데 답(mid)은 옅게 칠합니다. */
+.dots .unit {
+  transform: none;
+}
+.dots.is-seen .unit:has(.person--on) {
+  animation: none;
+}
+.dots--palace.is-seen .person--dot.person--mid circle {
+  fill: color-mix(in srgb, var(--palace) 45%, var(--card));
+}
+.dots--cafe.is-seen .person--dot.person--mid circle {
+  fill: color-mix(in srgb, var(--cafe) 45%, var(--card));
+}
+/* 모아 보기의 '방법 N': 알약 대신 작은 글자 */
+.basket__num {
+  margin-bottom: 0.15rem;
+  font-size: var(--fs-small);
+  font-weight: 400;
+  color: var(--ink-soft);
+}

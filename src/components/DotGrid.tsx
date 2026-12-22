@@ -1,10 +1,10 @@
 import { useContext, useEffect, useState, type CSSProperties } from 'react'
 import { StepActive } from './Pinned'
 import { useInView } from './useInView'
-import { Person, type Tone } from './Crowd'
+import type { Tone } from './Crowd'
 import type { Survey } from '../data/numbers'
 
-// 사람 하나가 응답자 한 명입니다. %는 쓰지 않고 'OO명 중 OO명'을 점으로 보여 줍니다.
+// 점 하나가 응답자 한 명입니다(12/22 Rom: 사람 모양 대신 동그란 점). %는 쓰지 않고 'OO명 중 OO명'을 점으로 보여 줍니다.
 // on: 해당하는 사람 / mid: 가운데 답(예: '비슷했다') / none: 답하지 않은 사람(회색) / 나머지: 빈 점
 type Props = {
   survey: Survey
@@ -62,7 +62,9 @@ export function DotGrid({ survey, total, on, mid = 0, none = 0, faint = 0, label
       <div className="dots__row" aria-hidden="true">
         {dots.map((tone, i) => (
           <span key={i} className="unit" style={{ '--d': `${i * STEP}ms` } as CSSProperties}>
-            <Person tone={tone as Tone} />
+            <svg className={`person person--${tone as Tone} person--dot`} viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="8.6" />
+            </svg>
           </span>
         ))}
       </div>

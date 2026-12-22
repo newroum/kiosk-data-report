@@ -29,7 +29,7 @@ export function Gather() {
           {BASKETS.map((b, i) => (
             <li key={b}>
               <h4>
-                <span className="method">방법 {i + 1}</span>
+                <span className="basket__num">방법 {i + 1}</span>
                 {b}
               </h4>
               <ul className="chips">
