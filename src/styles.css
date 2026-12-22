@@ -4582,3 +4582,51 @@ html[data-high-contrast] .before-inset {
 .focus__step.deck__text .dots--named .dots__count {
   flex-basis: 100%;
 }
+
+/* ── 여백 리듬 (12/22 Rom: 제목 아래와 장면 사이가 지나치게 넓음) ──
+   휴대폰 배치에서만 줄입니다. 넓은 화면은 넓은 화면 확인 때 따로 봅니다.
+   단계: 제목 → 내용 1.5rem / 장면 사이 3rem / 칸(문제·개선·결과) 사이 4rem / 장 사이 4.5rem */
+@media (max-width: 55.99rem) {
+  .chapter {
+    padding: 4.5rem 0 0;
+  }
+  .scene {
+    padding-top: 3rem;
+    padding-bottom: 0;
+  }
+  /* 칸 제목, 장 표지 바로 아래 */
+  .stage + .scene {
+    margin-top: 0;
+    padding-top: 1.5rem;
+  }
+  .band + .scene {
+    padding-top: 2rem;
+  }
+  .band + .stage {
+    margin-top: 2.5rem;
+  }
+  .stage {
+    margin-top: 4rem;
+  }
+  /* 장면의 첫 조각과 끝 조각은 자기 여백을 더하지 않습니다(장면 여백과 겹쳐 두 배가 되던 곳). */
+  .scene__body > :first-child {
+    margin-top: 0;
+  }
+  /* .keyword는 여백에 !important가 붙어 있어 따로 풉니다. */
+  .scene__body > .keyword:first-child {
+    margin-top: 0 !important;
+  }
+  .scene__body > :last-child {
+    margin-bottom: 0;
+  }
+  .speaker {
+    margin: 0 0 1.5rem;
+  }
+  .finding {
+    margin-bottom: 0;
+  }
+  .finding + .finding {
+    margin-top: 2rem;
+    padding-top: 2rem;
+  }
+}
