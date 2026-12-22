@@ -43,7 +43,7 @@ export function Palace() {
       </Scene>
 
       <Scene id="ch1-palace">
-        <Speaker kind="reader" who="시니어 인물 (기대하는 표정)">
+        <Speaker kind="reader" who="할머니 (기대하는 표정)" senior={{ person: 'grandma', mood: 'hopeful' }}>
           입장권 한 장 사는 건 금방이겠지?
         </Speaker>
         <p className="scene-lead">
@@ -145,7 +145,7 @@ export function Palace() {
       </Scene>
 
       <Scene>
-        <Speaker kind="reader" who="시니어 인물 (고개를 갸웃하는 모습)">
+        <Speaker kind="reader" who="할머니 (고개를 갸웃하는 모습)" senior={{ person: 'grandma', mood: 'puzzled' }}>
           그럼 화면을 어떻게 바꾸면 될까?
         </Speaker>
       </Scene>
@@ -226,7 +226,7 @@ export function Palace() {
             },
           ]}
         />
-        <Speaker kind="reader" who="시니어 인물 (궁금해하는 표정)">
+        <Speaker kind="reader" who="할머니 (궁금해하는 표정)" senior={{ person: 'grandma', mood: 'curious' }}>
           정말 더 쉬워졌을까?
         </Speaker>
       </Scene>

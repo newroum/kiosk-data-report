@@ -601,6 +601,37 @@ p {
   width: 5.5rem;
   min-height: 7.5rem;
 }
+/* 시니어 인물(12/22): 일러스트와 같은 검은 선과 면. 색은 변수라 고대비에서도 함께 바뀝니다. */
+.senior {
+  flex: none;
+  width: 6.5rem;
+  height: auto;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.senior__ink,
+.senior__dot {
+  fill: var(--ink);
+}
+.senior__dot {
+  stroke: none;
+}
+.senior__paper {
+  fill: var(--card);
+}
+.senior__fill {
+  stroke: none;
+}
+.senior__strap {
+  stroke: var(--card);
+  stroke-width: 24;
+}
+.senior__thin {
+  stroke-width: 11;
+}
 .speaker .bubble {
   margin: 0 0 2rem;
   opacity: 0;
@@ -4297,6 +4328,18 @@ html[data-high-contrast] .before-inset {
   font-size: var(--fs-small);
   line-height: 1.6;
   color: var(--ink-soft);
+}
+/* 맺음: 앞으로의 개선 계획 두 묶음 */
+.plan {
+  margin-top: 2.5rem;
+}
+.plan > h4 {
+  margin: 0 0 0.75rem;
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.plan > .placeholder {
+  margin-top: 1.5rem;
 }
 /* 한 화면에 표시가 둘이면 바깥을 흐리는 그림자가 겹치지 않게 그림자를 뺍니다. */
 .deck__mark--multi {
