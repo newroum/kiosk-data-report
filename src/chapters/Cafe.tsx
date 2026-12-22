@@ -1,5 +1,4 @@
 import { DotGrid } from '../components/DotGrid'
-import { Deck } from '../components/Deck'
 import { FocusScroll } from '../components/FocusScroll'
 import { MethodTag } from '../components/Fix'
 import { ChapterBand, Finding, Footnote, Scene, Speaker, StageHead } from '../components/parts'
@@ -11,7 +10,8 @@ import { ch1, ch3 } from '../data/numbers'
 // 문제·개선 칸은 고궁과 같은 카드 묶음(Deck) 세 장씩이고, 두 묶음의 순서가 같습니다(12/22 Rom).
 //  ① 휠체어 버튼 ② 옵션 낱말('보통' → 한 가지씩 묻기·'특대') ③ 장바구니 버튼(연필 그림·'닫기' → '선택 바꾸기'·'메뉴 더 고르기')
 //  - '쉬웠다고 답한 7명 중 6명'은 '보통'과 같은 문항이라 옵션 낱말 카드 안 한 문장으로 넣었습니다.
-//  - 문제 칸은 고정 화면(FocusScroll)을 시험하는 중입니다(12/22 Rom): 세로로 읽으면 화면이 그 자리로 움직여 크게 보입니다. 개선 칸은 아직 카드 묶음.
+//  - 문제 칸과 개선 칸은 고정 화면(FocusScroll)입니다(12/22 Rom): 세로로 읽으면 화면이 그 자리로 움직여 크게 보입니다.
+//    개선 칸은 문제 칸과 같은 순서로 걷습니다(휠체어 버튼 → 옵션 낱말 → 장바구니의 풀어 쓴 옵션 → '메뉴 더 고르기' → '선택 바꾸기').
 //  - 짝 맞추기(12/22 Rom): 검은 점은 막힌 사람, 색 점은 해낸 사람. 휠체어 버튼 문제는 '12명이 맞히지 못함'으로 씁니다.
 //    옵션 낱말 결과는 문제('보통')와 같은 자리·같은 질문인 '크기-기본' 8명을 먼저 두고, '특대'·'벤티'를 그 아래에 둡니다.
 //    '11명 모두 다음에 고를 것을 앎'은 문제 카드에 짝이 없고 스스로 답한 것이라 점 그림 없이 한 줄로만 남겼습니다. 장 끝 맺음 문장은 쓰지 않습니다.
@@ -25,6 +25,14 @@ const CART = {
   ratio: 1286 / 720,
   alt: "카페 키오스크의 장바구니 화면을 다시 만든 그림. 아이스 아메리카노 아래에 '얼음 보통,변경안함,보통'이 적혀 있고, 줄 끝에 연필 그림과 X 버튼이, 아래에 닫기 버튼과 결제하기 버튼이 있다.",
 }
+
+const CART_AFTER = {
+  src: 'cafe-after-cart.webp',
+  ratio: 960 / 540,
+  alt: "카페 키오스크 시제품의 장바구니 화면. 아메리카노 아래에 '따뜻하게 · 크기-특대 · 카페인 있음'이 적혀 있고, 그 아래에 '선택 바꾸기' 버튼이, 맨 아래에 '메뉴 더 고르기' 버튼이 있다.",
+}
+// 칸 전체에 바탕색을 깔지 여부(안 2). Rom이 정하면 고정합니다.
+const TINT = false
 
 export function Cafe() {
   return (
@@ -45,6 +53,8 @@ export function Cafe() {
           카페 키오스크는 관람을 마치고 쉬어 가는 곳에 있습니다. 음료를 고르고 케이크를 추가하는 순서로, 막힌 곳 세 곳을 살펴봅니다.
         </p>
         <FocusScroll
+          tone="before"
+          tint={TINT}
           label="카페 키오스크에서 막힌 곳 세 곳"
           steps={[
             {
@@ -116,14 +126,16 @@ export function Cafe() {
       {/* ── 개선 ── */}
       <StageHead current={2} title="문제가 발견된 곳을 이렇게 바꿨습니다" id="cafe-fix" />
       <Scene>
-        <Deck
-          tone="fixed"
-          label="카페 키오스크의 개선 후 화면 세 장"
-          cards={[
+        <FocusScroll
+          tone="after"
+          tint={TINT}
+          label="카페 키오스크의 개선 후 화면 세 곳"
+          steps={[
             {
               where: '메뉴 화면',
               title: '휠체어 버튼',
               rect: [27.5, 86, 18, 8.8],
+              focus: [4, 84, 66, 12],
               shot: { src: 'cafe-after-low.webp', ratio: 960 / 540, alt: "카페 키오스크 시제품의 메뉴 화면. 아래 기능 줄에서 '낮은 화면'이 켜져 있고, 화면이 아래로 내려와 있다." },
               children: (
                 <>
@@ -135,32 +147,47 @@ export function Cafe() {
             {
               where: '추가 선택',
               title: '옵션 낱말',
-              rect: [4.5, 24.5, 92, 27],
+              rect: [9, 24.5, 83, 26.5],
+              focus: [16, 29.5, 78, 23],
               shot: { src: 'cafe-after-size.webp', ratio: 960 / 540, alt: '카페 키오스크 시제품의 크기 고르기 화면. 기본, 대, 특대 가운데 특대가 골라져 있다.' },
               children: (
                 <>
                   <MethodTag>고를 것은 하나씩 · 쉬운 우리말로</MethodTag>
                   <p>한 화면에서 한 가지만 묻습니다.</p>
                   <p className="sub">가장 큰 컵의 이름은 '벤티'에서 '특대'로 바꿨습니다.</p>
-                  <p className="sub">장바구니에는 고른 옵션을 '따뜻하게 · 크기-특대 · 카페인 있음'처럼 풀어서 적었습니다.</p>
+                </>
+              ),
+            },
+            {
+              where: '장바구니',
+              title: '옵션 낱말',
+              cont: true,
+              rect: [8.5, 39.2, 49, 3.4],
+              focus: [5, 36.5, 56, 9],
+              shot: CART_AFTER,
+              children: <p>장바구니에는 고른 옵션을 '따뜻하게 · 크기-특대 · 카페인 있음'처럼 풀어서 적었습니다.</p>,
+            },
+            {
+              where: '장바구니',
+              title: '장바구니 버튼',
+              rect: [5.5, 74.2, 28, 7.6],
+              focus: [2, 72.5, 52, 11],
+              shot: CART_AFTER,
+              children: (
+                <>
+                  <MethodTag>버튼에 이름과 할 일을</MethodTag>
+                  <p>'닫기' 버튼의 이름은 '메뉴 더 고르기'로 바꿨습니다.</p>
                 </>
               ),
             },
             {
               where: '장바구니',
               title: '장바구니 버튼',
-              rects: [
-                [8.5, 43, 83, 5.5],
-                [5.5, 74, 28, 7.8],
-              ],
-              shot: { src: 'cafe-after-cart.webp', ratio: 960 / 540, alt: "카페 키오스크 시제품의 장바구니 화면. 아메리카노 아래에 '따뜻하게 · 크기-특대 · 카페인 있음'이 적혀 있고, 그 아래에 '선택 바꾸기' 버튼이, 아래 왼쪽에 '메뉴 더 고르기' 버튼이 있다." },
-              children: (
-                <>
-                  <MethodTag>버튼에 이름과 할 일을</MethodTag>
-                  <p>연필 그림 버튼은 '선택 바꾸기'라고 적은 버튼으로 바꿨습니다.</p>
-                  <p className="sub">'닫기' 버튼의 이름은 '메뉴 더 고르기'로 바꿨습니다.</p>
-                </>
-              ),
+              cont: true,
+              rect: [8.5, 43.4, 83, 5],
+              focus: [22, 42, 56, 8],
+              shot: CART_AFTER,
+              children: <p>연필 그림 버튼은 '선택 바꾸기'라고 적은 버튼으로 바꿨습니다.</p>,
             },
           ]}
         />
