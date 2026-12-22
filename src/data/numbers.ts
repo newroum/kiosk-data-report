@@ -21,13 +21,16 @@ export const ch3 = {
   cafeLargestToday: { survey: 'cafe', count: 7, total: 11 }, // Q18 '특대'
   cafeLargestUsual: { survey: 'cafe', count: 5, total: 11 }, // Q33 '벤티'
   palaceNight: { survey: 'palace', count: 11, total: 18 }, // 개선 후 Q7
+  // 개선 후 Q7을 설명 여부로 나눔. 동작구 12명은 진행자에게 야간관람 설명을 듣고 답함, 온라인 6명은 설명 없이 답함 (확인한 날: 2026-12-22)
+  palaceNightTold: { survey: 'palace', count: 10, total: 12 },
+  palaceNightUntold: { survey: 'palace', count: 1, total: 6 },
   // 개선 후 Q4 '무료 입장 조건을 명확히 이해함'을 좋아진 점으로 고름. 동작구 9 + 온라인 0 (확인한 날: 2026-12-21)
   palaceFreeClear: { survey: 'palace', count: 9, total: 18 },
   // 3-3
   cafeAddMore: { survey: 'cafe', count: 7, total: 11 }, // Q20
   cafeLowScreen: { survey: 'cafe', count: 7, total: 11 }, // Q16 (정답만 고른 사람)
   // 3-4
-  palaceGroupFrom10: { survey: 'palace', count: 17, total: 18 }, // 개선 후 Q6
+  palaceGroupFrom10: { survey: 'palace', count: 17, total: 18 }, // 개선 후 Q6. 동작구 11 + 온라인 6(6명 모두 맞힘) (확인한 날: 2026-12-22)
   palaceGroupPrice: { survey: 'palace', count: 12, total: 18 }, // 개선 후 Q5 (화면에 적힌 2,300원)
   cafeNextStep: { survey: 'cafe', count: 11, rightAway: 7, total: 11 }, // Q26
   // 3-5
