@@ -2,12 +2,13 @@
 // 집계한 값만 적습니다. 응답자 한 사람 한 사람의 답(원자료)은 이 저장소에 올리지 않습니다.
 // 숫자를 바꿀 때는 원자료로 다시 센 뒤 '확인한 날'을 함께 고칩니다.
 
-export type Survey = 'palace' | 'cafe' | 'tour' | 'observe'
+export type Survey = 'palace' | 'cafe' | 'tour' | 'observe' | 'quiz'
 
 export const surveys = {
   palace: { label: '고궁 개선 전·후 설문', total: 18 },
   cafe: { label: '카페 개선 후 설문', total: 11 },
   tour: { label: '함께투어', total: 18 }, // 1장: 고궁 발권기와 박물관 카페 키오스크를 직접 사용해 본 18명
+  quiz: { label: '청주 박람회 퀴즈', total: 66 }, // 2026년 8월, 50~70대
   observe: { label: '관찰', total: 0 }, // 현장 관찰에서 나온 내용. 사람 수를 세지 않습니다.
 } as const
 
@@ -57,6 +58,17 @@ export const ch0 = {
     { name: '도움 요청 수단 없음', value: 32.3 },
   ],
 } as const
+
+// 청주 박람회 퀴즈: 문항마다 맞히지 못한 사람 수.
+// count가 null이면 화면에 'OO명'과 빈 자리로 보입니다. 원자료로 센 뒤 숫자를 적고 checked를 true로 바꾸면 표시가 사라집니다.
+type QuizItem = { count: number | null; checked: boolean }
+export const quiz: Record<'height' | 'staff' | 'cup' | 'words', QuizItem> = {
+  // 'Q4 30명이 가장 많음'이라는 메모에서 옮김. Q4가 높이 조절 문항이라는 것은 문항 초안의 번호로 짐작한 것이라 원자료로 확인해야 함
+  height: { count: 30, checked: false },
+  staff: { count: null, checked: false },
+  cup: { count: null, checked: false },
+  words: { count: null, checked: false },
+}
 
 // 1장: 함께투어 18명(고궁 ⑥만 고궁 전·후 설문 18명).
 // 구성안 문서의 확정 문장에 적힌 숫자를 옮겼습니다. 공개 전에 원자료로 한 번 더 셉니다.
