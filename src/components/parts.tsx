@@ -147,7 +147,7 @@ export const CHAPTERS = [
   { id: 'quiz', num: '1', title: '키오스크 교육과 퀴즈' },
   { id: 'palace', num: '2', title: '고궁 키오스크' },
   { id: 'cafe', num: '3', title: '카페 키오스크' },
-  { id: 'gather', num: '4', title: '개선 방법은 다섯 가지' },
+  { id: 'gather', num: '4', title: '개선 방법 다섯 가지' },
   { id: 'homework', num: '5', title: '다음에 개선할 것' },
   { id: 'method', num: '', title: '조사 안내 · 만든 사람들' },
 ]

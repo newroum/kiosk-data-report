@@ -4330,11 +4330,42 @@ html[data-high-contrast] .before-inset {
   fill: var(--ink);
 }
 
-/* 모아 보기: 방법마다 확인한 결과 한 줄 (12/22 Rom) */
-.basket__result {
-  margin: 0 0 0.75rem;
+/* 모아 보기(12/22 Rom): 점선 상자 대신 가는 줄로 나눈 목록. 방법 이름 → 쓴 곳(칩) → 확인한 결과 한 줄 */
+.methods {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border-top: var(--line);
+}
+.methods > li {
+  padding: 1.25rem 0 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.methods h4 {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.method__num {
+  margin-bottom: 0.15rem;
   font-size: var(--fs-small);
+  font-weight: 400;
   color: var(--ink-soft);
+}
+.methods .chips {
+  margin: 0.75rem 0;
+}
+.method__result {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+.method__result strong {
+  font-weight: 700;
 }
 
 /* 칩(12/22 Rom): 알약 안에 알약을 넣지 않습니다. 바깥은 연한 회색 면, 선 없음. 고궁·카페는 색 점과 작은 글자로만 알립니다. */
@@ -4365,4 +4396,9 @@ html[data-high-contrast] .before-inset {
 }
 .chip--cafe small::before {
   background: var(--cafe);
+}
+
+/* 낱말 가운데에서 줄이 바뀌지 않게 */
+.nowrap {
+  white-space: nowrap;
 }
