@@ -4708,6 +4708,16 @@ html[data-high-contrast] .before-inset {
   .finding .dots--wide .dots__row {
     --cols: var(--half);
   }
+  /* 퀴즈: 66명은 11개씩 여섯 줄. 이름표가 묶음 안에 있으므로 점 그림은 이름표 다음 줄(문장 옆)에서 시작합니다. */
+  .finding .dots--many .dots__row {
+    --cols: 11;
+  }
+  .finding:has(> .result-topic) {
+    grid-template-rows: auto auto auto 1fr;
+  }
+  .scene .finding:has(> .result-topic) > .dots {
+    grid-row: 2 / 5;
+  }
 
   /* 목록 */
   .methods > li > * {
