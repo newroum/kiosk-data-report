@@ -4444,7 +4444,7 @@ html[data-high-contrast] .before-inset {
   border-radius: 2px;
 }
 .focus__map figcaption {
-  white-space: nowrap;
+  word-break: keep-all;
   margin-top: 0.4rem;
   font-size: var(--fs-small);
   color: var(--ink-soft);
