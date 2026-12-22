@@ -4630,3 +4630,70 @@ html[data-high-contrast] .before-inset {
     padding-top: 2rem;
   }
 }
+
+/* ── 위계 정리 (12/22) ──
+   알약 모양은 누르는 것에만 씁니다. 세 칸 표시와 결과 이름표는 누를 수 없으므로 글자로 바꿉니다. */
+/* 세 칸 표시: 글자 한 줄. 지금 칸만 검고 굵게, 키오스크 색으로 밑칠합니다. */
+.stage__steps {
+  gap: 0;
+  margin-bottom: 0.6rem;
+}
+.stage__steps li,
+.stage__steps li.is-current {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.stage__steps li {
+  position: relative;
+}
+.stage__steps li + li {
+  margin-left: 1.5rem;
+}
+/* 가운뎃점은 글자 상자 밖에 둡니다(밑칠이 점까지 번지지 않게). */
+.stage__steps li + li::before {
+  content: '·';
+  position: absolute;
+  left: -0.95rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.chapter--palace .stage__steps li.is-current,
+.chapter--cafe .stage__steps li.is-current {
+  background: none;
+}
+.stage__steps li.is-current {
+  background-image: linear-gradient(var(--kiosk, var(--rule)), var(--kiosk, var(--rule)));
+  background-repeat: no-repeat;
+  background-size: 100% 0.5em;
+  background-position: 0 88%;
+}
+.chapter--palace .stage__steps li.is-current,
+.chapter--cafe .stage__steps li.is-current {
+  background-image: linear-gradient(var(--kiosk), var(--kiosk));
+  background-repeat: no-repeat;
+  background-size: 100% 0.5em;
+  background-position: 0 88%;
+}
+/* 결과 이름표: 문제·개선 칸의 항목 제목과 같은 모양(본문 크기, 굵게) */
+.result-topic {
+  display: block;
+  margin: 0 0 0.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+/* 결과 문장: 문제 칸과 같이 보통 굵기로 쓰고 숫자만 굵게 */
+.finding p {
+  font-weight: 400;
+}
+.finding p strong {
+  font-weight: 700;
+}
+/* 점 옆 숫자: 큰 숫자 대신 본문 크기 */
+.dots__count strong {
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}

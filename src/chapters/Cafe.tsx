@@ -209,7 +209,7 @@ export function Cafe() {
 
       <Scene>
         <Finding>
-          <p>11명 중 6명이 평소 사용하던 키오스크보다 쉬웠다고 답했습니다. 더 어려웠다고 답한 사람은 없었습니다.</p>
+          <p><strong>11명 중 6명</strong>이 평소 사용하던 키오스크보다 쉬웠다고 답했습니다. 더 어려웠다고 답한 사람은 없었습니다.</p>
           <DotGrid
             survey="cafe"
             total={11}
@@ -223,7 +223,7 @@ export function Cafe() {
         <h4 className="result-topic">휠체어 버튼</h4>
         <Finding>
           <p>
-            11명 중 7명이 '낮은 화면' 버튼이 어떤 기능인지 맞혔습니다.
+            <strong>11명 중 7명</strong>이 '낮은 화면' 버튼이 어떤 기능인지 맞혔습니다.
           </p>
           <DotGrid
             survey="cafe"
@@ -237,7 +237,7 @@ export function Cafe() {
       <Scene id="s3-2c">
         <h4 className="result-topic">옵션 낱말</h4>
         <Finding>
-          <p>옵션을 풀어서 적은 장바구니에서는 11명 중 8명이 '크기-기본'의 뜻을 맞혔습니다.</p>
+          <p>옵션을 풀어서 적은 장바구니에서는 <strong>11명 중 8명</strong>이 '크기-기본'의 뜻을 맞혔습니다.</p>
           <DotGrid
             survey="cafe"
             total={11}
@@ -246,7 +246,7 @@ export function Cafe() {
           />
         </Finding>
         <Finding>
-          <p>'특대'라고 적은 화면에서는 11명 중 7명이 가장 큰 컵을 맞혔습니다.</p>
+          <p>'특대'라고 적은 화면에서는 <strong>11명 중 7명</strong>이 가장 큰 컵을 맞혔습니다.</p>
           <p className="sub">같은 11명 중 평소 사용하던 키오스크의 가장 큰 컵 '벤티'를 맞힌 사람은 5명이었습니다.</p>
           <DotGrid
             survey="cafe"
@@ -270,7 +270,7 @@ export function Cafe() {
         <h4 className="result-topic">장바구니 버튼</h4>
         <Finding>
           <p>
-            케이크를 추가하려는 상황에서 11명 중 7명이 '메뉴 더 고르기' 버튼을 골랐습니다.
+            케이크를 추가하려는 상황에서 <strong>11명 중 7명</strong>이 '메뉴 더 고르기' 버튼을 골랐습니다.
           </p>
           <DotGrid
             survey="cafe"
