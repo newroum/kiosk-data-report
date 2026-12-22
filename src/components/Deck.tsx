@@ -18,6 +18,8 @@ export type DeckCard = {
   shot: { src: string; ratio: number; alt: string }
   // 화면에서 표시할 자리 (왼쪽, 위, 너비, 높이. 0~100, 화면 전체에 대한 비율)
   rect?: [number, number, number, number]
+  // 한 화면에서 두 자리를 함께 표시할 때 (예: 카페 장바구니의 버튼 두 개)
+  rects?: [number, number, number, number][]
   says?: Voice[]
   children: ReactNode
   // 카드 밖(점 표시 아래) 세로 영역에 나오는 근거: 숫자 그림과 덧붙이는 설명. 지금 카드의 것만 보입니다.
@@ -77,12 +79,13 @@ export function Deck({ tone, label, cards }: { tone: 'problem' | 'fixed'; label:
           >
             <div className="deck__screen" style={{ '--ratio': c.shot.ratio } as CSSProperties}>
               <img src={`${import.meta.env.BASE_URL}img/${c.shot.src}`} alt={c.shot.alt} loading="lazy" draggable={false} />
-              {c.rect && (
+              {(c.rects ?? (c.rect ? [c.rect] : [])).map((r, k, all) => (
                 <span
-                  className="deck__mark"
-                  style={{ left: `${c.rect[0]}%`, top: `${c.rect[1]}%`, width: `${c.rect[2]}%`, height: `${c.rect[3]}%` }}
+                  key={k}
+                  className={`deck__mark ${all.length > 1 ? 'deck__mark--multi' : ''}`}
+                  style={{ left: `${r[0]}%`, top: `${r[1]}%`, width: `${r[2]}%`, height: `${r[3]}%` }}
                 />
-              )}
+              ))}
             </div>
             <div className="deck__text">
               {c.says && (

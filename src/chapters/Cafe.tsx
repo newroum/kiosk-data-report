@@ -1,14 +1,18 @@
-import { Crowd } from '../components/Crowd'
 import { DotGrid } from '../components/DotGrid'
-import { BeforeInset, MethodTag } from '../components/Fix'
-import { Pinned } from '../components/Pinned'
+import { Deck } from '../components/Deck'
+import { MethodTag } from '../components/Fix'
 import { ChapterBand, Closing, Finding, Footnote, Scene, Speaker, StageHead } from '../components/parts'
 import { ch1, ch3 } from '../data/numbers'
 
 // 카페 키오스크 (v2 새 구성, 12/21 Rom)
 // 세 칸: 문제(함께투어) → 개선 → 결과(카페 개선 후 설문).
 // 문장은 12/22 문장 편집안(Rom 확정)대로입니다. 본문·각주 합니다체, 말풍선만 말하는 그대로.
-// 문제 칸의 멈출 자리 세 곳: 휠체어 버튼(주문 전 첫 장면) / 옵션 낱말과 버튼 / 닫기 버튼.
+// 문제·개선 칸은 고궁과 같은 카드 묶음(Deck) 세 장씩이고, 두 묶음의 순서가 같습니다(12/22 Rom).
+//  ① 휠체어 버튼 ② 옵션 낱말('보통' → 한 가지씩 묻기·'특대') ③ 장바구니 버튼(연필 그림·'닫기' → '선택 바꾸기'·'메뉴 더 고르기')
+//  - '쉬웠다고 답한 7명 중 6명'은 '보통'과 같은 문항이라 옵션 낱말 카드 안 한 문장으로 넣었습니다.
+//  - "현장 기기에서는 버튼을 눌러도 화면이 내려오지 않았습니다"는 숙제 장에만 둡니다.
+//  - 휠체어 버튼·옵션 낱말의 개선 전 사진은 전체 화면 원본이 없어 해당 자리 사진을 그대로 씁니다.
+//  - 결과 칸: 빈 점 그림 장면과 말풍선을 뺐고, 숫자 그림은 점 그림 하나로 통일했습니다.
 // 메뉴 분류는 뺐고, 직원 부르기는 맺음말(남은 숙제)에만 둡니다.
 export function Cafe() {
   return (
@@ -28,49 +32,59 @@ export function Cafe() {
         <p className="scene-lead">
           카페 키오스크는 관람을 마치고 쉬어 가는 곳에 있습니다. 음료를 고르고 케이크를 추가하는 순서로, 막힌 곳 세 곳을 살펴봅니다.
         </p>
-        <Pinned
-          alt="카페 키오스크의 개선 전 화면"
-          problems={[
+        <Deck
+          tone="problem"
+          label="카페 키오스크에서 막힌 곳 세 장"
+          cards={[
             {
+              where: '첫 화면',
               title: '휠체어 버튼',
               rect: [57, 66, 15, 30],
               shot: { src: 'cafe-before-help.webp', ratio: 348 / 720, alt: '카페 키오스크 첫 화면 구석의 도움 버튼 세 개. 고대비, 휠체어, 돋보기 그림만 있다.' },
               children: (
                 <>
                   <p>휠체어 그림 버튼이 화면을 낮추는 버튼이라는 것을 맞힌 사람은 18명 중 6명이었습니다.</p>
-                  <p className="sub">
-                    버튼에 휠체어 그림만 있어서 7명은 휠체어 사용자 전용 버튼으로 생각했습니다. 실제로는 화면이 높아 불편한 사람이면 누구나 누를 수 있습니다. 다만 현장 기기에서는 버튼을 눌러도 화면이 내려오지 않았습니다.
-                  </p>
                   <DotGrid survey="tour" total={18} on={ch1.cafeWheelchair.count} label="휠체어 그림 버튼이 화면을 낮추는 버튼이라는 것을 맞힌 사람은 18명 중 6명이었습니다." />
+                  <p className="sub">
+                    버튼에 휠체어 그림만 있어서 7명은 휠체어 사용자 전용 버튼으로 생각했습니다. 실제로는 화면이 높아 불편한 사람이면 누구나 누를 수 있습니다.
+                  </p>
                 </>
               ),
             },
             {
-              title: '옵션 낱말과 버튼',
+              where: '장바구니',
+              title: '옵션 낱말',
               rect: [17, 18.5, 28, 11],
               shot: { src: 'cafe-before-option.webp', ratio: 393 / 720, alt: "카페 키오스크 장바구니의 한 줄. 아이스 아메리카노 아래에 '얼음 보통,변경안함,보통'이라고 적혀 있다." },
-              says: '옵션 변경 어떻게 해야 돼요?',
               children: (
                 <>
                   <p>18명 중 16명이 장바구니 옵션 끝에 적힌 '보통'의 뜻을 맞히지 못했습니다.</p>
+                  <DotGrid survey="tour" total={18} on={ch1.cafeBotong.count} label="18명 중 16명이 장바구니 옵션 끝에 적힌 '보통'의 뜻을 맞히지 못했습니다." />
                   <p className="sub">
                     '보통'은 커피 진하기(샷 수)가 보통이라는 뜻입니다. 그 앞의 '변경 안함'은 디카페인으로 바꾸지 않았다는 뜻인데, 맞힌 사람이 없었습니다.
                   </p>
-                  <p className="sub">옵션을 바꾸는 버튼은 글자 없이 연필 그림만 있고, 삭제하는 X 버튼 바로 옆에 있습니다.</p>
-                  <DotGrid survey="tour" total={18} on={ch1.cafeBotong.count} label="18명 중 16명이 장바구니 옵션 끝에 적힌 '보통'의 뜻을 맞히지 못했습니다." />
+                  <p className="sub">주문이 쉬웠다고 답한 7명 중에서도 6명이 뜻을 맞히지 못했습니다.</p>
                 </>
               ),
             },
             {
-              title: '닫기 버튼',
-              rect: [1, 68.9, 26, 6],
-              says: [{ kind: 'reader', text: "더 시키려는데 왜 '닫기'를 눌러야 해?" }],
+              where: '장바구니',
+              title: '장바구니 버튼',
+              rects: [
+                [84.5, 12.3, 7, 4.4],
+                [1, 68.9, 26, 6],
+              ],
               shot: { src: 'cafe-before-cart.webp', ratio: 1286 / 720, alt: '카페 키오스크의 장바구니 화면. 아메리카노 줄 끝에 연필 그림과 X 버튼이 있고, 아래에 닫기 버튼과 결제하기 버튼이 있다.' },
+              says: [
+                { kind: 'observed', text: '옵션 변경 어떻게 해야 돼요?' },
+                { kind: 'reader', text: "더 시키려는데 왜 '닫기'를 눌러야 해?" },
+              ],
               children: (
                 <>
                   <p>케이크를 추가하려면 '닫기'를 눌러야 하는데, 18명 중 10명이 이 버튼을 고르지 못했습니다.</p>
-                  <p className="sub">그중 9명은 연필 그림 버튼을 골랐습니다.</p>
                   <DotGrid survey="tour" total={18} on={ch1.cafeClose.count} label="케이크를 추가하려면 '닫기'를 눌러야 하는데, 18명 중 10명이 이 버튼을 고르지 못했습니다." />
+                  <p className="sub">그중 9명은 연필 그림 버튼을 골랐습니다.</p>
+                  <p className="sub">옵션을 바꾸는 버튼은 글자 없이 연필 그림만 있고, 삭제하는 X 버튼 바로 옆에 있습니다.</p>
                 </>
               ),
             },
@@ -78,46 +92,28 @@ export function Cafe() {
         />
       </Scene>
 
-      <Scene>
-        <p className="keyword">쉬웠다고 답한 사람들도 화면 속 문구의 뜻을 물으면 많이 헤맸습니다.</p>
-        <div className="finding">
-          <p>주문이 쉬웠다고 답한 7명 중에서도 6명이 '보통'의 뜻을 맞히지 못했습니다.</p>
-          <DotGrid
-            survey="tour"
-            total={18}
-            on={ch1.easyButMissedCafe.count}
-            faint={18 - ch1.easyButMissedCafe.of}
-            caption="쉬웠다고 답한 7명 가운데"
-            label="주문이 쉬웠다고 답한 7명 중에서도 6명이 '보통'의 뜻을 맞히지 못했습니다."
-          />
-        </div>
-      </Scene>
-
       {/* ── 개선 ── */}
       <StageHead current={2} title="문제가 발견된 곳을 이렇게 바꿨습니다" id="cafe-fix" />
       <Scene>
-        <Pinned
+        <Deck
           tone="fixed"
-          alt="카페 키오스크 시제품 화면"
-          problems={[
+          label="카페 키오스크의 개선 후 화면 세 장"
+          cards={[
             {
-              title: '메뉴 화면: 휠체어 버튼',
+              where: '메뉴 화면',
+              title: '휠체어 버튼',
               rect: [27.5, 86, 18, 8.8],
               shot: { src: 'cafe-after-low.webp', ratio: 960 / 540, alt: "카페 키오스크 시제품의 메뉴 화면. 아래 기능 줄에서 '낮은 화면'이 켜져 있고, 화면이 아래로 내려와 있다." },
               children: (
                 <>
                   <MethodTag>버튼에 이름과 할 일을</MethodTag>
                   <p>휠체어 그림만 있던 버튼에 '낮은 화면'이라는 이름을 붙였습니다.</p>
-                  <BeforeInset
-                    text="휠체어 그림만 있는 버튼"
-                    img="c1-before.webp"
-                    alt="개선 전 카페 키오스크 화면 구석의 도움 버튼 세 개. 고대비, 휠체어, 돋보기 그림만 있고 글자는 없다."
-                  />
                 </>
               ),
             },
             {
-              title: '추가 선택: 옵션 고르기',
+              where: '추가 선택',
+              title: '옵션 낱말',
               rect: [4.5, 24.5, 92, 27],
               shot: { src: 'cafe-after-size.webp', ratio: 960 / 540, alt: '카페 키오스크 시제품의 크기 고르기 화면. 기본, 대, 특대 가운데 특대가 골라져 있다.' },
               children: (
@@ -125,44 +121,23 @@ export function Cafe() {
                   <MethodTag>고를 것은 하나씩 · 쉬운 우리말로</MethodTag>
                   <p>한 화면에서 한 가지만 묻습니다.</p>
                   <p className="sub">가장 큰 컵의 이름은 '벤티'에서 '특대'로 바꿨습니다.</p>
-                  <BeforeInset
-                    text="크기와 옵션이 한 화면에 글자로만 늘어서 있음"
-                    img="c3b-before.webp"
-                    alt="개선 전 카페 키오스크의 옵션 화면. 온도, 크기, 디카페인을 고르는 칸이 그림 없이 글자로만 늘어서 있다."
-                  />
+                  <p className="sub">장바구니에는 고른 옵션을 '따뜻하게 · 크기-특대 · 카페인 있음'처럼 풀어서 적었습니다.</p>
                 </>
               ),
             },
             {
-              title: '장바구니: 옵션 낱말과 버튼',
-              rect: [8.5, 38.5, 83, 10],
-              shot: { src: 'cafe-after-cart.webp', ratio: 960 / 540, alt: "카페 키오스크 시제품의 장바구니 화면. 아메리카노 아래에 '따뜻하게 · 크기-특대 · 카페인 있음'이 적혀 있고, 그 아래에 '선택 바꾸기' 버튼이 있다." },
-              children: (
-                <>
-                  <MethodTag>쉬운 우리말로 · 버튼에 이름과 할 일을</MethodTag>
-                  <p>고른 옵션을 '따뜻하게 · 크기-특대 · 카페인 있음'처럼 풀어서 적었습니다.</p>
-                  <p className="sub">연필 그림 버튼은 '선택 바꾸기'라고 적은 버튼으로 바꿨습니다.</p>
-                  <BeforeInset
-                    text="장바구니에 '변경 안함 · 보통', X 버튼 바로 옆에 글자 없는 연필 그림"
-                    img="c4-before.webp"
-                    alt="개선 전 카페 키오스크 장바구니의 한 줄. 가격 옆에 글자 없는 연필 그림과 X 버튼이 붙어 있다."
-                  />
-                </>
-              ),
-            },
-            {
-              title: '장바구니: 닫기 버튼',
-              rect: [5.5, 74, 28, 7.8],
-              shot: { src: 'cafe-after-cart.webp', ratio: 960 / 540, alt: "카페 키오스크 시제품의 장바구니 화면. 아래 왼쪽에 '메뉴 더 고르기' 버튼이 있다." },
+              where: '장바구니',
+              title: '장바구니 버튼',
+              rects: [
+                [8.5, 43, 83, 5.5],
+                [5.5, 74, 28, 7.8],
+              ],
+              shot: { src: 'cafe-after-cart.webp', ratio: 960 / 540, alt: "카페 키오스크 시제품의 장바구니 화면. 아메리카노 아래에 '따뜻하게 · 크기-특대 · 카페인 있음'이 적혀 있고, 그 아래에 '선택 바꾸기' 버튼이, 아래 왼쪽에 '메뉴 더 고르기' 버튼이 있다." },
               children: (
                 <>
                   <MethodTag>버튼에 이름과 할 일을</MethodTag>
-                  <p>'닫기' 버튼의 이름을 '메뉴 더 고르기'로 바꿨습니다.</p>
-                  <BeforeInset
-                    text="'닫기'"
-                    img="c5-before.webp"
-                    alt="개선 전 카페 키오스크 장바구니 아래의 '닫기' 버튼과 결제하기 버튼."
-                  />
+                  <p>연필 그림 버튼은 '선택 바꾸기'라고 적은 버튼으로 바꿨습니다.</p>
+                  <p className="sub">'닫기' 버튼의 이름은 '메뉴 더 고르기'로 바꿨습니다.</p>
                 </>
               ),
             },
@@ -182,24 +157,18 @@ export function Cafe() {
         <Footnote>
           2026년 11월, 50~70대 11명이 휴대폰이나 컴퓨터로 개선 후 화면을 사용한 뒤 응답했습니다.
         </Footnote>
-        <Crowd
-          survey="cafe"
-          total={11}
-          steps={[
-            { text: '카페 키오스크를 사용해 본 11명', groups: [{ label: '카페 키오스크', count: 11, tone: 'off' }] },
-            {
-              text: '11명 중 6명이 평소 사용하던 키오스크보다 쉬웠다고 답했습니다. 더 어려웠다고 답한 사람은 없었습니다.',
-              groups: [
-                { label: '쉬웠다', count: ch3.cafeEasier.count, tone: 'on' },
-                { label: '비슷했다', count: ch3.cafeEasier.same, tone: 'mid' },
-                { label: '어려웠다', count: ch3.cafeEasier.harder, tone: 'off' },
-              ],
-            },
-          ]}
-        />
-        <Speaker kind="reader" who="시니어 인물 (아직 어려워하는 표정)">
-          그래도 아직은 처음부터 끝까지 다 어려워.
-        </Speaker>
+      </Scene>
+
+      <Scene>
+        <Finding>
+          <p>11명 중 6명이 평소 사용하던 키오스크보다 쉬웠다고 답했습니다. 더 어려웠다고 답한 사람은 없었습니다.</p>
+          <DotGrid
+            survey="cafe"
+            total={11}
+            on={ch3.cafeEasier.count}
+            label="11명 중 6명이 평소 사용하던 키오스크보다 쉬웠다고 답했습니다. 더 어려웠다고 답한 사람은 없었습니다."
+          />
+        </Finding>
       </Scene>
 
       <Scene>
@@ -218,7 +187,7 @@ export function Cafe() {
       </Scene>
 
       <Scene id="s3-2c">
-        <h4 className="result-topic">옵션 낱말과 버튼</h4>
+        <h4 className="result-topic">옵션 낱말</h4>
         <Finding>
           <p>'특대'라고 적은 화면에서는 11명 중 7명이 가장 큰 컵을 맞혔습니다.</p>
           <p className="sub">같은 11명 중 평소 사용하던 키오스크의 가장 큰 컵 '벤티'를 맞힌 사람은 5명이었습니다.</p>
@@ -247,13 +216,10 @@ export function Cafe() {
             label="11명 모두 다음에 무엇을 고를지 알 수 있었다고 답했습니다."
           />
         </Finding>
-        <Speaker kind="reader" side="right" who="시니어 인물 (편안한 표정)">
-          하나씩 물어봐 주니까 누르기가 편하더라.
-        </Speaker>
       </Scene>
 
       <Scene id="s3-3">
-        <h4 className="result-topic">닫기 버튼</h4>
+        <h4 className="result-topic">장바구니 버튼</h4>
         <Finding>
           <p>
             '메뉴 더 고르기'라고 적은 화면에서는 케이크를 추가하려는 상황에서 11명 중 7명이 이 버튼을 골랐습니다.

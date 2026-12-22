@@ -4273,3 +4273,32 @@ html[data-high-contrast] .before-inset {
 .deck__text p.sub {
   margin-top: 0.75rem;
 }
+
+/* ── 덜어내기(12/22 Rom) ── */
+/* 숙제: 제목 + 숫자 한 줄 목록 */
+.hwlist {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border-top: var(--line);
+}
+.hwlist li {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.hwlist h4 {
+  margin: 0 0 0.3rem;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.hwlist p {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+/* 한 화면에 표시가 둘이면 바깥을 흐리는 그림자가 겹치지 않게 그림자를 뺍니다. */
+.deck__mark--multi {
+  box-shadow: none;
+}

@@ -8,11 +8,10 @@ const CHIPS: { name: string; where: '고궁' | '카페'; basket: number }[] = [
   { name: '옵션 낱말', where: '카페', basket: 0 },
   { name: '수량 버튼', where: '고궁', basket: 1 },
   { name: '휠체어 버튼', where: '카페', basket: 1 },
-  { name: '옵션 버튼', where: '카페', basket: 1 },
-  { name: '닫기 버튼', where: '카페', basket: 1 },
+  { name: '장바구니 버튼', where: '카페', basket: 1 },
   { name: '무료 입장 대상 안내', where: '고궁', basket: 2 },
   { name: '단체 요금', where: '고궁', basket: 2 },
-  { name: '옵션 고르기', where: '카페', basket: 2 },
+  { name: '옵션 낱말', where: '카페', basket: 2 },
   { name: '글자', where: '고궁', basket: 3 },
 ]
 const BASKETS = ['쉬운 우리말로', '버튼에 이름과 할 일을', '알아야 할 것은 먼저, 고를 것은 하나씩', '막히면 바로 도움 기능을']
@@ -35,7 +34,7 @@ export function Gather() {
               </h4>
               <ul className="chips">
                 {CHIPS.filter((c) => c.basket === i).map((c) => (
-                  <li key={c.name} className={`chip chip--${c.where === '고궁' ? 'palace' : 'cafe'}`}>
+                  <li key={c.name + c.basket} className={`chip chip--${c.where === '고궁' ? 'palace' : 'cafe'}`}>
                     <small>{c.where}</small>
                     {c.name}
                   </li>
