@@ -4336,3 +4336,33 @@ html[data-high-contrast] .before-inset {
   font-size: var(--fs-small);
   color: var(--ink-soft);
 }
+
+/* 칩(12/22 Rom): 알약 안에 알약을 넣지 않습니다. 바깥은 연한 회색 면, 선 없음. 고궁·카페는 색 점과 작은 글자로만 알립니다. */
+.chip {
+  padding: 0.3rem 0.8rem;
+  border: 0;
+  background: var(--cover);
+}
+.chip small,
+.chip--cafe small {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink-soft);
+  font-size: var(--fs-small);
+  font-weight: 400;
+}
+.chip small::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--palace);
+}
+.chip--cafe small::before {
+  background: var(--cafe);
+}
