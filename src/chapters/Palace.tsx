@@ -244,7 +244,7 @@ export function Palace() {
 
       <Scene>
         <Finding>
-          <p>18명 중 14명이 개선 전보다 편해졌다고 답했습니다.</p>
+          <p><strong>18명 중 14명</strong>이 개선 전보다 편해졌다고 답했습니다.</p>
           <DotGrid
             survey="palace"
             total={18}
@@ -253,7 +253,7 @@ export function Palace() {
           />
         </Finding>
         <Finding>
-          <p>좋아진 점으로는 '화면 구성이 명확해짐'을 고른 사람이 13명으로 가장 많았습니다.</p>
+          <p>좋아진 점으로는 '화면 구성이 명확해짐'을 고른 사람이 <strong>13명</strong>으로 가장 많았습니다.</p>
           <DotGrid
             survey="palace"
             total={18}
@@ -268,7 +268,7 @@ export function Palace() {
         <h4 className="result-topic">야간관람 안내</h4>
         <Finding>
           <p>
-            야간관람 이용 방법을 맞힌 사람은 대부분 설명을 함께 들은 사람이었습니다. 설명을 들은 12명 중에서는 10명이, 설명 없이 답한 6명 중에서는 1명이 맞혔습니다.
+            야간관람 이용 방법을 맞힌 사람은 대부분 설명을 함께 들은 사람이었습니다. 설명을 들은 <strong>12명 중에서는 10명</strong>이, 설명 없이 답한 <strong>6명 중에서는 1명</strong>이 맞혔습니다.
           </p>
           <DotGrid
             survey="palace"
@@ -290,7 +290,7 @@ export function Palace() {
       <Scene>
         <h4 className="result-topic">무료 입장 대상 안내</h4>
         <Finding>
-          <p>18명 중 9명이 무료 입장 조건을 명확히 이해하게 됐다고 답했습니다.</p>
+          <p><strong>18명 중 9명</strong>이 무료 입장 조건을 명확히 이해하게 됐다고 답했습니다.</p>
           <DotGrid
             survey="palace"
             total={18}
@@ -304,7 +304,7 @@ export function Palace() {
         <h4 className="result-topic">글자</h4>
         <Finding>
           <p>
-            개선 전 화면에서는 18명 중 13명이 글자를 키워 달라고 답했습니다. 개선 후 화면에서는 글자가 아직 작다고 답한 사람이 3명으로 줄었습니다.
+            개선 전 화면에서는 <strong>18명 중 13명</strong>이 글자를 키워 달라고 답했습니다. 개선 후 화면에서는 글자가 아직 작다고 답한 사람이 <strong>3명</strong>으로 줄었습니다.
           </p>
           <DotGrid
             survey="palace"
@@ -332,7 +332,7 @@ export function Palace() {
         <h4 className="result-topic">단체 요금</h4>
         <Finding>
           <p>
-            개선 전 화면을 사용한 뒤 단체 요금을 명확히 이해했다고 답한 사람은 18명 중 7명이었습니다. 개선 후 화면에서는 18명 중 17명이 단체 요금이 10명부터 적용된다는 것을 맞혔습니다.
+            개선 전 화면을 사용한 뒤 단체 요금을 명확히 이해했다고 답한 사람은 <strong>18명 중 7명</strong>이었습니다. 개선 후 화면에서는 <strong>18명 중 17명</strong>이 단체 요금이 10명부터 적용된다는 것을 맞혔습니다.
           </p>
           <DotGrid
             survey="palace"
