@@ -4,17 +4,16 @@ import { ChapterBand, Closing, Finding, Footnote, Scene, Speaker } from '../comp
 import { quiz, surveys } from '../data/numbers'
 
 // 청주 박람회 UX/UI 키오스크 퀴즈 (v2 새 구성, 12/21 Rom): v1에 없던 장이라 새로 썼습니다.
-// 문장은 12/22 Rom이 보낸 문구안 그대로입니다. 말풍선은 문구안에 없어 처음 쓴 것을 그대로 두었습니다.
-// 이 장의 네 숫자에는 문구안대로 %를 함께 적습니다(다른 장의 우리 설문 숫자에는 쓰지 않음).
+// 문장은 12/22 Rom이 보낸 문구안에서 %만 뺀 것입니다(12/22 Rom). 말풍선은 문구안에 없어 처음 쓴 것을 그대로 두었습니다.
 // 재료: claude/원자료_퀴즈_청주박람회.md, claude/원자료_퀴즈_교육내용.md (저장소에는 없음)
 // 문항은 많이 틀린 순서입니다. 숫자는 src/data/numbers.ts의 quiz에서 옵니다.
 // 점의 뜻은 다른 장과 같습니다: 검은 점 = 맞히지 못한 사람.
 // 장 제목 '키오스크 교육과 퀴즈'(12/22 Rom). 청주에서는 강사가 따로 강의하지 않았고, 퀴즈 안에 설명(교육 내용)이 들어 있었습니다. '강의를 듣고'라고 쓰지 않습니다.
 const TOTAL = surveys.quiz.total
 
-// headline은 '66명 중 OO명(OO%)이' 뒤에 이어지는 말입니다.
+// headline은 '66명 중 OO명이' 뒤에 이어지는 말입니다.
 function Missed({ topic, count, headline, children }: { topic: string; count: number; headline: string; children: ReactNode }) {
-  const people = `${TOTAL}명 중 ${count}명(${Math.round((count / TOTAL) * 100)}%)`
+  const people = `${TOTAL}명 중 ${count}명`
   return (
     <Finding>
       <h4 className="result-topic">{topic}</h4>
