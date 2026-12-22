@@ -4529,10 +4529,8 @@ html[data-high-contrast] .before-inset {
   background: var(--kiosk, var(--palace));
   color: var(--ink);
 }
-.focus--before .focus__screen img,
-.focus--before .focus__mapimg img {
-  filter: grayscale(1);
-}
+/* 개선 전 화면도 원래 색으로 보여 줍니다(12/22 Rom). 실제 화면의 색이 문제의 일부라서 흑백으로 바꾸지 않습니다.
+   개선 전·후는 띠 이름표, 바탕색, 표시 색으로 구분합니다. */
 .focus--after .focus__mark {
   border-color: var(--ink);
   box-shadow: 0 0 0 3px var(--kiosk, var(--palace));
