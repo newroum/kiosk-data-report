@@ -1,10 +1,10 @@
 import { Bars, Grid100, WhoImg } from '../components/charts'
-import { Footnote, NewCopy, Scene } from '../components/parts'
+import { Footnote, Scene } from '../components/parts'
 import { ch0 } from '../data/numbers'
 
 // 시작 파트 (v2 새 구성): 첫 화면 → 6.4% 장면 → 시니어가 겪는 불편 → 두 곳을 고른 이유.
 // v1 0장의 표지·관람약자·연표·현장 지도는 대문(프로젝트 소개)이 가져가므로, v1 0장의 6.4% 장면부터 이어받습니다.
-// 숫자와 출처는 v1 0장 그대로이고, 문장만 합니다체로 바꿨습니다. v1에 없던 문장에는 '새 문장' 표시를 붙였습니다(Rom이 확인하면 뗍니다).
+// 숫자와 출처는 v1 0장 그대로이고, 문장만 합니다체로 바꿨습니다. v1에 없던 세 문장(첫 화면 소개, 제목 두 개)은 12/22 Rom이 확인했습니다.
 const HOME = 'https://code-for-korea.github.io/barrier-free-kiosk/'
 
 export function Opening() {
@@ -15,9 +15,7 @@ export function Opening() {
           <p className="opening__part">제1편 · 공공 문화예술 공간의 시니어</p>
           <h1 className="opening__title">모두의 키오스크</h1>
           <p className="opening__lead">
-            <NewCopy>
-              시니어가 고궁 키오스크와 카페 키오스크를 사용하다가 어디에서 멈췄는지 살펴보고, 화면을 바꾼 뒤 달라진 점을 확인했습니다.
-            </NewCopy>
+            시니어가 고궁 키오스크와 카페 키오스크를 사용하다가 어디에서 멈췄는지 살펴보고, 화면을 바꾼 뒤 달라진 점을 확인했습니다.
           </p>
           <p className="opening__home">
             <a className="homelink" href={HOME}>
@@ -46,7 +44,7 @@ export function Opening() {
 
       <Scene>
         <h2 className="opening__h">
-          <NewCopy>젊은 성인보다 55세 이상이 키오스크를 훨씬 더 불편해했습니다</NewCopy>
+          젊은 성인보다 55세 이상이 키오스크를 훨씬 더 불편해했습니다
         </h2>
         <p className="chart-title">키오스크가 불편했던 사람</p>
         <Bars
@@ -66,7 +64,7 @@ export function Opening() {
 
       <Scene>
         <h2 className="opening__h">
-          <NewCopy>관람의 시작과 끝에서 만나는 키오스크 두 대를 골랐습니다</NewCopy>
+          관람의 시작과 끝에서 만나는 키오스크 두 대를 골랐습니다
         </h2>
         <ul className="picks">
           <li className="picks__palace">
