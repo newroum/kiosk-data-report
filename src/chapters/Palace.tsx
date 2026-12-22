@@ -1,5 +1,5 @@
 import { DotGrid } from '../components/DotGrid'
-import { Deck } from '../components/Deck'
+import { FocusScroll } from '../components/FocusScroll'
 import { MethodTag } from '../components/Fix'
 import { ChapterBand, Finding, Footnote, Scene, Speaker, StageHead } from '../components/parts'
 import { ch1, ch3 } from '../data/numbers'
@@ -7,6 +7,8 @@ import { ch1, ch3 } from '../data/numbers'
 // 고궁 키오스크 (v2 새 구성, 12/21 Rom)
 // 세 칸: 문제(함께투어) → 개선 → 결과(고궁 전·후 설문).
 // 문장은 12/22 문장 편집안(Rom 확정)대로입니다. 본문·각주 합니다체, 말풍선만 말하는 그대로.
+// 문제 칸과 개선 칸은 고정 화면(FocusScroll)입니다(12/22 Rom): 세로로 읽으면 화면이 그 자리로 움직여 크게 보입니다.
+// 문제 칸 = 연한 회색 바탕·흑백 화면·검은 띠 '개선 전 화면', 개선 칸 = 라임 바탕·원래 색 화면·라임 띠 '개선 후 화면'.
 // 문제 칸의 멈출 자리 다섯 곳(12/22 Rom, 화면 위에서 아래): 야간관람 안내 / 무료 입장 대상 안내 / 글자 / 수량 버튼 / 단체 요금. 단계 표시는 뺐습니다.
 // 점의 뜻(12/22 Rom): 검은 점은 막히거나 불편을 말한 사람, 색 점은 해낸 사람. 문제 칸 문장은 '막힌 사람' 쪽으로 씁니다.
 // 단체 요금 문제 카드에는 점 그림이 없습니다: 3명은 빈칸에 스스로 적은 사람이라, 나머지 15명이 불편하지 않았다는 뜻이 아니기 때문입니다.
@@ -47,19 +49,21 @@ export function Palace() {
         <p className="scene-lead">
           고궁 키오스크는 관람의 첫 관문입니다. 시니어 참여자가 막힌 곳 가운데 다섯 곳을 살펴봅니다.
         </p>
-        <Deck
-          tone="problem"
-          label="고궁 키오스크에서 막힌 곳 다섯 장"
-          cards={[
+        <FocusScroll
+          tone="before"
+          tint
+          label="고궁 키오스크에서 막힌 곳 다섯 곳"
+          steps={[
             {
               where: '화면 맨 위 안내문',
               title: '야간관람 안내',
-              rect: [4, 12.5, 90, 9],
+              rect: [21.5, 17.2, 25.5, 4],
+              focus: [3, 12, 64, 10.5],
               shot: { src: 'palace-before-full.webp', ratio: 1280 / 720, alt: '고궁 키오스크의 관람권 선택 화면을 다시 만든 그림. 위쪽에 결제 안내문이 있고, 가운데에 단계 표시와 입장권 종류별 수량 버튼이 있다.' },
-              says: [{ kind: 'reader', text: '야간관람 제외? 밤에는 사용할 수 없다는 건가?' }],
+              says: ['야간관람 제외? 밤에는 사용할 수 없다는 건가?'],
               children: (
                 <>
-                  <p>18명 중 16명이 '(야간관람 제외)'의 뜻을 맞히지 못했습니다.</p>
+                  <p><strong>18명 중 16명</strong>이 '(야간관람 제외)'의 뜻을 맞히지 못했습니다.</p>
                   <DotGrid survey="tour" total={18} on={ch1.palaceNight.count} label="18명 중 16명이 '(야간관람 제외)'의 뜻을 맞히지 못했습니다." />
                   <p className="sub">
                     야간관람 입장권은 키오스크에서 살 수 없고, 미리 예매한 입장권만 발권할 수 있다는 뜻입니다.
@@ -74,11 +78,12 @@ export function Palace() {
               where: '입장권을 고른 뒤',
               title: '무료 입장 대상 안내',
               rect: [10, 35.5, 80, 33.5],
+              focus: [13, 38.5, 74, 19],
               shot: { src: 'palace-before-free.webp', ratio: 1280 / 720, alt: "개선 전 고궁 키오스크 화면 위에 알림 창이 뜬 모습을 다시 만든 그림. 알림 창에 '무인발권기는 무료티켓만 구입이 불가능합니다. 유인 매표소를 이용 하시기 바랍니다.'라고 적혀 있다." },
-              says: [{ kind: 'reader', text: '경로우대는 첫 화면에서 미리 알려 주면 좋을 텐데.' }],
+              says: ['경로우대는 첫 화면에서 미리 알려 주면 좋을 텐데.'],
               children: (
                 <>
-                  <p>18명 중 13명이 무료 입장 대상을 정확히 고르지 못했습니다.</p>
+                  <p><strong>18명 중 13명</strong>이 무료 입장 대상을 정확히 고르지 못했습니다.</p>
                   <DotGrid survey="tour" total={18} on={ch1.palaceFree.count} label="18명 중 13명이 무료 입장 대상을 정확히 고르지 못했습니다." />
                   <p className="sub">
                     무료 입장권은 키오스크에서 발권할 수 없습니다. 그런데 이 사실은 입장권을 고른 뒤에야 알림 창으로 알려 줍니다.
@@ -90,12 +95,13 @@ export function Palace() {
               where: '입장권 줄',
               title: '글자',
               rect: [7.5, 52.5, 47, 6],
+              focus: [6, 51, 50, 9],
               shot: { src: 'palace-before-full.webp', ratio: 1280 / 720, alt: '고궁 키오스크의 관람권 선택 화면을 다시 만든 그림. 위쪽에 결제 안내문이 있고, 가운데에 단계 표시와 입장권 종류별 수량 버튼이 있다.' },
-              says: [{ kind: 'reader', text: '글자가 작아서 읽기가 힘들어…' }],
+              says: ['글자가 작아서 읽기가 힘들어…'],
               children: (
                 <>
                   <p>
-                    18명 중 11명이 글자가 더 크거나, 더 굵고 읽기 편하면 좋겠다고 답했습니다.
+                    <strong>18명 중 11명</strong>이 글자가 더 크거나, 더 굵고 읽기 편하면 좋겠다고 답했습니다.
                   </p>
                   <DotGrid survey="tour" total={18} on={ch1.palaceTextWish.count} label="18명 중 11명이 글자가 더 크거나, 더 굵고 읽기 편하면 좋겠다고 답했습니다." />
                   <p className="sub">입장권 이름과 가격, 설명이 한 줄에 작은 글자로 붙어 있습니다.</p>
@@ -106,10 +112,11 @@ export function Palace() {
               where: '수량 고르기',
               title: '수량 버튼',
               rect: [54, 52.5, 38.5, 6],
+              focus: [50, 51, 45, 9],
               shot: { src: 'palace-before-full.webp', ratio: 1280 / 720, alt: '고궁 키오스크의 관람권 선택 화면을 다시 만든 그림. 위쪽에 결제 안내문이 있고, 가운데에 단계 표시와 입장권 종류별 수량 버튼이 있다.' },
               children: (
                 <>
-                  <p>18명 중 16명이 입장권 3장을 고르는 버튼 순서 네 가지를 다 맞히지 못했습니다.</p>
+                  <p><strong>18명 중 16명</strong>이 입장권 3장을 고르는 버튼 순서 네 가지를 다 맞히지 못했습니다.</p>
                   <DotGrid survey="tour" total={18} on={ch1.palaceQtyMissed.count} label="18명 중 16명이 입장권 3장을 고르는 버튼 순서 네 가지를 다 맞히지 못했습니다." />
                   <p className="sub">
                     '0' 버튼은 수량을 지우는 버튼이지만 버튼에는 숫자만 적혀 있습니다.
@@ -121,8 +128,9 @@ export function Palace() {
               where: '입장권 목록',
               title: '단체 요금',
               rect: [7.5, 52, 84.5, 22.5],
+              focus: [5, 51, 90, 24.5],
               shot: { src: 'palace-before-full.webp', ratio: 1280 / 720, alt: '고궁 키오스크의 관람권 선택 화면을 다시 만든 그림. 위쪽에 결제 안내문이 있고, 가운데에 단계 표시와 입장권 종류별 수량 버튼이 있다.' },
-              says: [{ kind: 'reader', text: '단체로 오면 할인된다고 처음부터 알려 줘야지.' }],
+              says: ['단체로 오면 할인된다고 처음부터 알려 줘야지.'],
               children: (
                 <>
                   <p>10명부터 단체 요금으로 할인된다는 안내가 화면 어디에도 없습니다.</p>
@@ -146,14 +154,16 @@ export function Palace() {
       <StageHead current={2} title="문제가 발견된 다섯 곳을 이렇게 바꿨습니다" id="palace-fix" />
       <Scene>
 
-        <Deck
-          tone="fixed"
-          label="고궁 키오스크의 개선 후 화면 다섯 장"
-          cards={[
+        <FocusScroll
+          tone="after"
+          tint
+          label="고궁 키오스크의 개선 후 화면 다섯 곳"
+          steps={[
             {
               where: '입장권 고르기',
               title: '야간관람 안내',
               rect: [6, 63, 88, 9],
+              focus: [5, 62, 60, 10.5],
               shot: { src: 'palace-after-ticket-type.webp', ratio: 960 / 540, alt: "고궁 키오스크 시제품의 입장권 종류 화면. 현장 구매와 사전 예매 버튼 아래에 '현장 09:00~18:00에 카드결제 가능', '예매 18:00~23:00에 예매한 티켓 가능'이 적혀 있다." },
               children: (
                 <>
@@ -166,6 +176,7 @@ export function Palace() {
               where: '첫 화면',
               title: '무료 입장 대상 안내',
               rect: [20, 70.5, 60, 4.8],
+              focus: [16, 67, 68, 11],
               shot: { src: 'palace-after-home.webp', ratio: 960 / 540, alt: "고궁 키오스크 시제품의 첫 화면. '시작하기' 버튼 아래에 '무료 입장 대상자인지 궁금하신가요?' 버튼이 있다." },
               children: (
                 <>
@@ -178,6 +189,7 @@ export function Palace() {
               where: '어느 화면에서나',
               title: '글자',
               rect: [49.5, 92.5, 24, 7],
+              focus: [36, 91, 52, 9],
               shot: { src: 'palace-after-bigtext.webp', ratio: 960 / 540, alt: "고궁 키오스크 시제품의 수량 선택 화면. 아래 도움 버튼 줄에서 '큰글자'가 켜져 있다." },
               children: (
                 <>
@@ -190,6 +202,7 @@ export function Palace() {
               where: '수량 고르기',
               title: '수량 버튼',
               rect: [70.5, 42.5, 21, 6],
+              focus: [50, 40, 48, 10],
               shot: { src: 'palace-after-group.webp', ratio: 960 / 540, alt: '고궁 키오스크 시제품의 수량 선택 화면. 개인 관람표와 단체 관람표 탭이 있고, 10명을 고르자 단체 관람표로 바뀌었다.' },
               children: (
                 <>
@@ -202,6 +215,7 @@ export function Palace() {
               where: '수량 고르기',
               title: '단체 요금',
               rect: [7, 25.5, 87, 28],
+              focus: [5, 24.5, 91, 30],
               shot: { src: 'palace-after-group.webp', ratio: 960 / 540, alt: '고궁 키오스크 시제품의 수량 선택 화면. 개인 관람표와 단체 관람표 탭이 있고, 10명을 고르자 단체 관람표로 바뀌었다.' },
               children: (
                 <>
