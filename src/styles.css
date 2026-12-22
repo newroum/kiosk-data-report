@@ -4329,3 +4329,10 @@ html[data-high-contrast] .before-inset {
 .dots.dots--stuck.is-seen .person--on * {
   fill: var(--ink);
 }
+
+/* 모아 보기: 방법마다 확인한 결과 한 줄 (12/22 Rom) */
+.basket__result {
+  margin: 0 0 0.75rem;
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}

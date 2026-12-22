@@ -193,7 +193,7 @@ export function Palace() {
               shot: { src: 'palace-after-group.webp', ratio: 960 / 540, alt: '고궁 키오스크 시제품의 수량 선택 화면. 개인 관람표와 단체 관람표 탭이 있고, 10명을 고르자 단체 관람표로 바뀌었다.' },
               children: (
                 <>
-                  <MethodTag>버튼에 이름과 할 일을</MethodTag>
+                  <MethodTag>고를 것은 하나씩</MethodTag>
                   <p>뜻을 짐작해야 하는 버튼을 없애고, 하나 빼기와 하나 더하기 버튼만 남겼습니다.</p>
                 </>
               ),
