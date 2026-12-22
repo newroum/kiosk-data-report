@@ -144,7 +144,7 @@ export function Finding({ children, stacked }: { children: ReactNode; stacked?: 
 // 리포트의 장 목록. 목차판이 씁니다.
 export const CHAPTERS = [
   { id: 'opening', num: '', title: '시작' },
-  { id: 'quiz', num: '1', title: '있는 도움 기능도 몰라요' },
+  { id: 'quiz', num: '1', title: '키오스크 교육과 퀴즈' },
   { id: 'palace', num: '2', title: '고궁 키오스크' },
   { id: 'cafe', num: '3', title: '카페 키오스크' },
   { id: 'gather', num: '4', title: '개선 방법은 네 가지' },
