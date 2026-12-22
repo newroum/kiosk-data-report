@@ -1,0 +1,118 @@
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { StepActive } from './Pinned'
+
+// 고정 화면(12/22 Rom, 카페 문제 칸에서 시험): 화면을 위에 붙여 두고 아래 글을 세로로 읽어 내려갑니다.
+// 글이 한 칸 올라올 때마다 화면이 그 자리로 움직여 크게 보입니다. 옆으로 넘기지 않아도 모든 문제가 차례로 나옵니다.
+// 왼쪽 작은 그림은 화면 전체에서 지금 어디를 보고 있는지 알려 줍니다(전체 화면이 보여야 흐름이 느껴진다는 Rom의 뜻).
+type Rect = [number, number, number, number] // 왼쪽, 위, 너비, 높이 (화면 전체에 대한 %, 0~100)
+export type FocusStep = {
+  where: string // 어느 화면인지 (작은 그림 아래에 적힘)
+  title: string
+  cont?: boolean // 바로 앞 칸과 같은 문제의 이어지는 칸: 번호와 제목을 다시 적지 않습니다
+  shot: { src: string; ratio: number; alt: string } // ratio는 세로/가로
+  rect: Rect // 표시할 자리
+  focus?: Rect // 크게 볼 자리. 없으면 표시한 자리를 조금 넓혀서 봅니다
+  says?: string[]
+  children: ReactNode
+}
+
+const NUM = '①②③④⑤⑥⑦⑧⑨'
+
+export function FocusScroll({ steps, label }: { steps: FocusStep[]; label: string }) {
+  const [active, setActive] = useState(0)
+  const [box, setBox] = useState({ w: 260, h: 280 })
+  const win = useRef<HTMLDivElement>(null)
+  const refs = useRef<(HTMLDivElement | null)[]>([])
+
+  useEffect(() => {
+    const el = win.current
+    if (!el) return
+    const measure = () => setBox({ w: el.clientWidth, h: el.clientHeight })
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+    // 붙어 있는 화면 바로 아래를 지나는 칸이 지금 칸입니다.
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.step))
+        })
+      },
+      { rootMargin: '-58% 0px -38% 0px' },
+    )
+    refs.current.forEach((el) => el && io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
+  const step = steps[active]
+  const { ratio } = step.shot
+  const [mx, my, mw, mh] = step.rect
+  const [fx, fy, fw, fh] = step.focus ?? [Math.max(mx - 6, 0), Math.max(my - 4, 0), mw + 12, mh + 8]
+  // 크게 볼 자리가 창에 꽉 차도록 그림 크기를 정합니다(창 너비의 1~3배).
+  const fit = Math.min((box.w * 0.92) / (fw / 100), (box.h * 0.8) / ((fh / 100) * ratio))
+  const dw = Math.min(Math.max(fit, box.w), box.w * 3)
+  const dh = dw * ratio
+  const clamp = (v: number, size: number, view: number) => (size > view ? Math.min(0, Math.max(view - size, v)) : (view - size) / 2)
+  const tx = clamp(box.w / 2 - ((fx + fw / 2) / 100) * dw, dw, box.w)
+  const ty = clamp(box.h / 2 - ((fy + fh / 2) / 100) * dh, dh, box.h)
+  const mark = { left: `${mx}%`, top: `${my}%`, width: `${mw}%`, height: `${mh}%` } as CSSProperties
+  // 번호는 이어지는 칸을 빼고 셉니다.
+  const nums = steps.map((_, i) => steps.slice(0, i + 1).filter((s) => !s.cont).length - 1)
+
+  return (
+    <section className="focus" aria-label={label}>
+      <div className="focus__stage">
+        <figure className="focus__map">
+          <div className="focus__mapimg" style={{ '--ratio': ratio } as CSSProperties}>
+            <img src={`${import.meta.env.BASE_URL}img/${step.shot.src}`} alt="" />
+            <span className="focus__mapmark" style={mark} />
+          </div>
+          <figcaption>{step.where}</figcaption>
+        </figure>
+        <div className="focus__window" ref={win}>
+          <div className="focus__screen" style={{ width: dw, height: dh, transform: `translate(${tx}px, ${ty}px)` }}>
+            <img key={step.shot.src} src={`${import.meta.env.BASE_URL}img/${step.shot.src}`} alt={step.shot.alt} draggable={false} />
+            <span className="focus__mark" style={mark} />
+          </div>
+        </div>
+      </div>
+      <div className="focus__steps">
+        {steps.map((s, i) => (
+          <div
+            key={i}
+            ref={(el) => {
+              refs.current[i] = el
+            }}
+            data-step={i}
+            className={`focus__step deck__text ${i === active ? 'is-active' : ''}`}
+          >
+            {s.says && (
+              <div className="deck__say">
+                {s.says.map((t) => (
+                  <p key={t} className="deck__quote">
+                    “{t}”
+                  </p>
+                ))}
+              </div>
+            )}
+            {!s.cont && (
+              <h4>
+                <b>{NUM[nums[i]]}</b>
+                <span>
+                  <small>{s.where}</small>
+                  {s.title}
+                </span>
+              </h4>
+            )}
+            <StepActive.Provider value={i === active}>{s.children}</StepActive.Provider>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
