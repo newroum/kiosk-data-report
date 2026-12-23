@@ -16,19 +16,25 @@ export type Pair = {
   title: string
   head: ReactNode
   hero?: boolean
-  wide?: boolean // 짝이 없는 작은 카드. 숫자와 글을 왼쪽, 화면을 오른쪽에 두고 한 줄을 다 씁니다
   before: Side
   after?: Side // 없으면 '개선 후 설문에서 묻지 않음'
   lines: ReactNode[]
   note?: string
-  was: Cut
-  now: Cut[]
+  was?: Cut
+  now?: Cut[]
   // 연출(12/23 Rom이 보낸 이미지 참고). pop: 바뀐 부분을 화면 앞으로 띄움, link: 버튼과 다음 화면(next)을 점선으로 이음
   stage?: 'pop' | 'link'
   next?: Cut
-  // 한 화면에서 바뀐 여러 곳을 선으로 짚음
-  calls?: { src: string; alt: string; items: { title: string; rect: Rect; under?: boolean; was: Cut; shape: 'text' | 'pill' | 'box'; text: string }[] }
+  // 화면에서 바뀐 곳을 선으로 짚어 옆에 크게 띄움. 카페 카드는 모두 이 틀입니다(12/23 Rom: 카드끼리 너무 다름)
+  screens?: Screen[]
 }
+export type Screen = {
+  src: string
+  alt: string
+  view: [number, number] // 화면에서 보여 줄 높이: 위에서 몇 %부터, 몇 %만큼
+  items: Call[]
+}
+export type Call = { title: string; rect: Rect; under?: boolean; was?: Cut | string; shape: 'text' | 'ask' | 'cup' | 'pill' | 'box' | 'dark'; text: string }
 export type Total = { count: number; total: number; what: string; line?: string }
 export type Compare = { good: string; pairs: Pair[]; totals: Total[] }
 
@@ -115,10 +121,22 @@ export const cafeCompare: Compare = {
         `가장 큰 컵의 이름은 '벤티'에서 '특대'로 바꿨습니다. 개선 후 설문에 답한 ${ch3.cafeLargestToday.total}명 중 가장 큰 컵을 맞힌 사람은 '벤티'에서 ${ch3.cafeLargestUsual.count}명, '특대'에서 ${ch3.cafeLargestToday.count}명이었습니다.`,
       ],
       note: OTHERS,
-      was: { src: CART, ratio: CART_RATIO, rect: [3, 10.5, 60, 12], alt: "개선 전 장바구니. 아이스 아메리카노 아래에 '얼음 보통,변경안함,보통'이 적혀 있다." },
-      now: [
-        { src: 'cafe-after-cart.webp', ratio: NEW, rect: [5, 30, 60, 13], cap: '장바구니', alt: "개선 후 장바구니. 아메리카노 아래에 '따뜻하게 · 크기-특대 · 카페인 있음'이 적혀 있다." },
-        { src: 'cafe-after-size.webp', ratio: NEW, rect: [4, 24.5, 92, 27.5], cap: '크기 고르기', alt: '개선 후 크기 고르기 화면. 기본, 대, 특대 가운데 특대가 골라져 있다.' },
+      screens: [
+        {
+          src: 'cafe-after-cart.webp',
+          alt: '카페 키오스크 시제품의 장바구니 화면',
+          view: [0, 57],
+          items: [{ title: '고른 옵션을 풀어서 적었습니다', rect: [7.5, 38.9, 51, 4], shape: 'text', text: '따뜻하게 · 크기-특대 · 카페인 있음', was: { src: CART, ratio: CART_RATIO, rect: [12.9, 17.2, 26.5, 3.6], alt: "'얼음 보통,변경안함,보통'이라고 적힌 옵션" } }],
+        },
+        {
+          src: 'cafe-after-size.webp',
+          alt: '카페 키오스크 시제품의 크기 고르기 화면',
+          view: [0, 60],
+          items: [
+            { title: '한 화면에서 한 가지만 묻습니다', rect: [4.5, 24.7, 51, 5.2], shape: 'ask', text: '어떤 크기로 드릴까요?' },
+            { title: '가장 큰 컵을 우리말로 적었습니다', rect: [69.6, 31.1, 24.6, 19.5], shape: 'cup', text: '특대', was: '벤티' },
+          ],
+        },
       ],
     },
     {
@@ -128,17 +146,17 @@ export const cafeCompare: Compare = {
       after: { count: ch3.cafeAddMore.count, total: ch3.cafeAddMore.total, what: "케이크를 추가할 때 '메뉴 더 고르기'를 고른 사람" },
       lines: ["개선 전에 '닫기'를 고르지 못한 사람은 대부분 연필 그림 버튼을 골랐습니다."],
       note: OTHERS,
-      was: { src: CART, ratio: CART_RATIO, rect: [0, 66, 66, 12], alt: "개선 전 장바구니의 아래쪽. '닫기' 버튼과 결제하기 버튼이 있다." },
-      now: [],
-      calls: {
-        src: 'cafe-after-cart.webp',
-        alt: '카페 키오스크 시제품의 장바구니 화면',
-        items: [
-          { title: '고른 옵션을 풀어서 적었습니다', rect: [7.5, 38.9, 51, 4], shape: 'text', text: '따뜻하게 · 크기-특대 · 카페인 있음', was: { src: CART, ratio: CART_RATIO, rect: [12.9, 17.2, 26.5, 3.6], alt: "'얼음 보통,변경안함,보통'이라고 적힌 옵션" } },
-          { title: '연필 그림을 글자 버튼으로 바꿨습니다', rect: [9.5, 43.8, 81.2, 4.2], shape: 'pill', text: '선택 바꾸기', was: { src: CART, ratio: CART_RATIO, rect: [83.6, 12.6, 14.8, 3.8], alt: '연필 그림 버튼과 삭제하는 X 버튼' } },
-          { title: "'닫기' 대신 할 일을 적었습니다", rect: [5.8, 74.3, 26.4, 7.2], under: true, shape: 'box', text: '메뉴 더 고르기', was: { src: CART, ratio: CART_RATIO, rect: [0.3, 68.9, 27, 5.8], alt: "'닫기' 버튼" } },
-        ],
-      },
+      screens: [
+        {
+          src: 'cafe-after-cart.webp',
+          alt: '카페 키오스크 시제품의 장바구니 화면',
+          view: [25, 75],
+          items: [
+            { title: '연필 그림을 글자 버튼으로 바꿨습니다', rect: [9.5, 43.8, 81.2, 4.2], shape: 'pill', text: '선택 바꾸기', was: { src: CART, ratio: CART_RATIO, rect: [83.6, 12.6, 14.8, 3.8], alt: '연필 그림 버튼과 삭제하는 X 버튼' } },
+            { title: "'닫기' 대신 할 일을 적었습니다", rect: [5.8, 74.3, 26.4, 7.2], under: true, shape: 'box', text: '메뉴 더 고르기', was: { src: CART, ratio: CART_RATIO, rect: [0.3, 68.9, 27, 5.8], alt: "'닫기' 버튼" } },
+          ],
+        },
+      ],
     },
     {
       title: '휠체어 버튼',
@@ -147,10 +165,15 @@ export const cafeCompare: Compare = {
       after: { count: ch3.cafeLowScreen.count, total: ch3.cafeLowScreen.total, what: "'낮은 화면' 버튼의 기능을 맞힌 사람" },
       lines: ['개선 전에는 휠체어 사용자 전용 버튼으로 생각한 사람도 있었습니다.'],
       note: OTHERS,
-      // 사진(cafe-before-help.webp)이 흐려서 회색 상자로 둡니다(12/23 Rom 규칙 4). 선명한 사진을 받으면 src를 넣습니다.
-      wide: true,
-      was: { ratio: NEW, rect: [2, 85.8, 66, 12], alt: '휠체어 그림 버튼 사진 자리' },
-      now: [{ src: 'cafe-after-low.webp', ratio: NEW, rect: [2, 85.8, 66, 8.6], alt: "개선 후 화면의 아래 기능 줄. '낮은 화면' 버튼이 켜져 있다." }],
+      // 개선 전 사진(cafe-before-help.webp)은 크게 늘리면 흐려서 원본보다 작게만 씁니다.
+      screens: [
+        {
+          src: 'cafe-after-low.webp',
+          alt: "카페 키오스크 시제품의 메뉴 화면. 아래 기능 줄에서 '낮은 화면'이 켜져 있다.",
+          view: [52, 48],
+          items: [{ title: '그림만 있던 버튼에 이름을 붙였습니다', rect: [27.6, 86.2, 17.6, 8.4], under: true, shape: 'dark', text: '낮은 화면', was: { src: 'cafe-before-help.webp', ratio: 348 / 720, rect: [57.6, 66, 14.6, 30], alt: '휠체어 그림만 있는 버튼' } }],
+        },
+      ],
     },
   ],
   totals: [{ count: ch3.cafeEasier.count, total: 11, what: '평소 사용하던 키오스크보다 쉬웠다고 답한 사람', line: '더 어려웠다고 답한 사람은 없었습니다.' }],

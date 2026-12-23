@@ -233,7 +233,7 @@ export const cafeStory: Story = {
         {
           kind: 'before',
           rect: [13.5, 17.2, 29, 3.2],
-          focus: [11, 14.5, 36, 8],
+          focus: [2, 14.5, 44, 8],
           shot: CART,
           line: <>장바구니 옵션 끝에 적힌 '보통'의 의미를 제대로 파악한 사람은 <strong>18명 중 2명</strong>에 그쳤습니다.</>,
           dots: tour(ch1.cafeBotongKnown.count, "장바구니 옵션 끝에 적힌 '보통'의 의미를 제대로 파악한 사람은 18명 중 2명에 그쳤습니다."),
@@ -245,7 +245,7 @@ export const cafeStory: Story = {
         {
           kind: 'after',
           rect: [9, 24.5, 83, 26.5],
-          focus: [16, 29.5, 78, 23],
+          focus: [6, 26.5, 89, 23],
           shot: { src: 'cafe-after-size.webp', ratio: 960 / 540, alt: '카페 키오스크 시제품의 크기 고르기 화면. 기본, 대, 특대 가운데 특대가 골라져 있다.' },
           method: '고를 것은 하나씩 · 쉬운 우리말로',
           line: '한 화면에서 한 가지만 묻습니다.',
@@ -274,7 +274,7 @@ export const cafeStory: Story = {
         {
           kind: 'before',
           rect: [1.2, 69, 25.5, 5.7],
-          focus: [0, 67.5, 44, 8.5],
+          focus: [0, 60, 44, 12],
           shot: CART,
           says: "더 시키려는데 왜 '닫기'를 눌러야 해?",
           line: <>케이크를 추가하려면 '닫기'를 눌러야 하는데, 이 버튼을 고른 사람은 <strong>18명 중 8명</strong>에 그쳤습니다.</>,
@@ -297,7 +297,7 @@ export const cafeStory: Story = {
           method: '버튼에 이름과 할 일을',
           line: "'닫기' 버튼의 이름은 '메뉴 더 고르기'로 바꿨습니다.",
         },
-        { kind: 'after', rect: [8.5, 43.4, 83, 5], focus: [22, 42, 56, 8], shot: CART_AFTER, line: "연필 그림 버튼은 '선택 바꾸기'라고 적은 버튼으로 바꿨습니다." },
+        { kind: 'after', rect: [9.8, 44.4, 80.6, 3.4], focus: [6, 42, 88, 8], shot: CART_AFTER, line: "연필 그림 버튼은 '선택 바꾸기'라고 적은 버튼으로 바꿨습니다." },
         {
           kind: 'result',
           line: <>케이크를 추가하려는 상황에서 <strong>11명 중 7명</strong>이 '메뉴 더 고르기' 버튼을 골랐습니다.</>,

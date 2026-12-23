@@ -138,7 +138,7 @@
   .ccard { --num: 7rem; --arrow: 2.5rem; --of: 1.25rem; --map: 17%; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 2.25rem; padding: 2.5rem; border: 1px solid var(--stroke); border-radius: 20px; background: var(--panel); }
   .ccard__label { font-weight: 500; }
   .ccard h4 { margin: .25rem 0 0; font-size: 1.75rem; font-weight: 500; line-height: 1.35; letter-spacing: -.03em; text-wrap: balance; }
-  .ccard__text > h4 ~ p { margin-top: .75rem; text-wrap: pretty; }
+  .ccard__text > div > p { margin-top: .75rem; text-wrap: pretty; }
   .ccard__shots { display: grid; gap: 1.25rem; align-content: start; }
   .ccard mark { color: inherit; background: linear-gradient(transparent 58%, var(--kiosk) 58%, var(--kiosk) 94%, transparent 94%); }
 
@@ -170,7 +170,7 @@
   .ccard--hero { --num: 13rem; --arrow: 5.5rem; --of: 2.25rem; --dots: 27.5rem; --map: 13%; grid-column: 1 / -1; grid-row: auto; grid-template: auto auto / minmax(0, 1fr) 64.5%; gap: 3.5rem 2.5rem; padding: 3rem; }
   .ccard--hero .cpair { grid-column: 1 / -1; column-gap: 3.5rem; }
   .ccard--hero .cnum__dots { gap: .5rem; margin: .75rem 0 1rem; }
-  .ccard--hero :is(.cnum__what, .ccard__text > p:not(.ccard__note, .ccard__label)) { font-size: 1.125rem; }
+  .ccard--hero :is(.cnum__what, .ccard__text > div > p:not(.ccard__note)) { font-size: 1.125rem; }
   .ccard--hero h4 { margin-top: .5rem; font-size: 2.25rem; line-height: 1.3; }
 
   /* 연출: 키오스크 화면 */
@@ -187,12 +187,23 @@
   .cstage__line { z-index: 1; position: absolute; left: 47%; right: calc((100% - var(--gap)) / 2 * .86); top: 18.3rem; border-top: 3px dashed var(--ink); }
   .cstage__line i { position: absolute; right: -7px; top: -9px; width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 50%; background: var(--kiosk); }
 
-  /* 연출: 선으로 짚기. 전후 숫자는 분모가 달라 줄어든 것처럼 보일 수 있어 작게 둡니다 */
-  .ccard--calls { --num: 4rem; --arrow: 2.5rem; --of: 1.25rem; --dots: 15rem; grid-column: 1 / -1; grid-row: auto; grid-template: auto auto / minmax(0, 1fr) minmax(0, 1fr); gap: 3rem 3.5rem; padding: 3rem; }
-  .ccard--calls .ccard__text { order: -1; }
-  .ccard--calls h4 { font-size: 2.25rem; line-height: 1.3; margin-top: .5rem; }
-  .ccard--calls .cnum__what { font-size: .9375rem; }
-  .ccalls { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: 20.625rem minmax(0, 1fr); column-gap: 7.5rem; align-items: center; }
+  /* 연출: 선으로 짚기. 카페 카드는 모두 숫자 → 글 → 화면과 확대 조각의 순서와 폭이 같습니다 */
+  .ccard--calls { --dots: 27.5rem; --of: 2.25rem; grid-column: 1 / -1; grid-row: auto; grid-template: auto / minmax(0, 1fr); gap: 3rem; padding: 3rem; }
+  .ccard--calls:not(.ccard--hero) { --arrow: 4rem; }
+  .ccard--calls .cpair { column-gap: 3.5rem; grid-template-columns: minmax(0, 1fr) 5.5rem minmax(0, 1fr); }
+  .ccard--calls .cpair__arrow { justify-self: center; }
+  .ccard--calls .cnum__dots { gap: .5rem; margin: .75rem 0 1rem; }
+  .ccard--calls .cnum__what { font-size: 1.125rem; }
+  .ccard--calls .ccard__text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12.5rem; }
+  .ccard--calls .ccard__label { grid-column: 1 / -1; }
+  .ccard--calls h4 { margin-top: .5rem; font-size: 2.25rem; line-height: 1.3; }
+  .ccard--calls .ccard__text > div > p:not(.ccard__note) { font-size: 1.125rem; }
+  .ccard__screens { display: grid; gap: 3rem; }
+  .ccalls { position: relative; display: grid; grid-template-columns: 20.625rem minmax(0, 1fr); column-gap: 7.5rem; align-items: center; }
+  .ckiosk--view { box-sizing: content-box; width: calc(100% - 16px); min-height: 0; aspect-ratio: 9 / calc(16 * var(--show)); overflow-x: visible; overflow-y: clip; }
+  .ckiosk--view.is-cut-top { border-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+  .ckiosk--view.is-cut-end { border-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .ckiosk__screen { position: relative; transform: translateY(calc(-100% * var(--top))); }
   .cspot { position: absolute; border: 2px solid var(--ink); border-radius: 8px; box-shadow: 0 0 0 4px var(--kiosk); }
   .cno { display: grid; place-items: center; flex: none; width: 1.625rem; height: 1.625rem; border-radius: 50%; background: var(--ink); color: var(--g50); font-size: .875rem; font-weight: 600; line-height: 1; }
   .cspot .cno { position: absolute; left: -27px; top: 50%; width: 22px; height: 22px; font-size: .8125rem; box-shadow: 0 0 0 2px var(--card); transform: translateY(-50%); }
@@ -203,7 +214,12 @@
   .ccall__was .cshot__crop { border-radius: 8px; }
   .ccall__pop { grid-column: 1 / -1; display: grid; place-items: center; min-height: 6.5rem; padding: 1.125rem 1rem; border: 2px solid var(--ink); border-radius: 16px; background: #fff; box-shadow: 0 14px 30px rgb(25 38 25 / .16); }
   .cdraw { display: flex; align-items: center; justify-content: center; gap: .6rem; color: #111; font-size: 1.625rem; font-weight: 600; line-height: 1.2; }
-  .cdraw--text { font-size: 1.875rem; }
+  .cdraw--text, .cdraw--ask { font-size: 1.875rem; }
+  .cdraw--ask b { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 2px solid #d9000f; border-radius: 50%; color: #d9000f; font-size: 1.25rem; }
+  .cdraw--cup { gap: 1.25rem; height: 5rem; padding: 0 2.5rem; border: 2px solid #6b5428; border-radius: 12px; background: #fff3e0; }
+  .cdraw--cup svg { color: #6b5428; }
+  .cdraw--dark { height: 4.375rem; padding: 0 2.5rem; border-radius: 4px; background: #000; color: #fff; }
+  .ccall__word { padding: .3rem .9rem; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--card); line-height: 1.85rem; }
   .cdraw--pill { width: 100%; height: 3.75rem; border: 1.5px solid #c9c9c9; border-radius: 999px; }
   .cdraw--box { height: 4.375rem; padding: 0 2.5rem; border: 1.5px solid #c9c9c9; border-radius: 12px; }
   .ccalls__lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -213,8 +229,6 @@
   /* 전체 평가 */
   .ccard--total { --num: 5.5rem; grid-column: 1 / -1; grid-row: auto; grid-template: auto / repeat(3, minmax(0, 1fr)); column-gap: 2.5rem; }
   .ccard--total .cnum__what { margin-top: .5rem; font-size: 1.125rem; }
-  .ccard--wide { grid-column: 1 / -1; grid-row: auto; grid-template: auto 1fr / repeat(2, minmax(0, 1fr)); column-gap: 3.5rem; }
-  .ccard--wide .ccard__shots { grid-area: 1 / 2 / -1 / 3; align-content: center; }
 }
 /* 결과 카드는 장의 색을 바탕에 깔므로 칠한 점을 흰색으로 바꿔 구분합니다 */
 .card--result .dots.is-seen:not(.dots--stuck, .dots--quiz) .person--on circle:first-child { fill: var(--card); }
