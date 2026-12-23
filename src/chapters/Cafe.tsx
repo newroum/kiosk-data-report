@@ -198,6 +198,7 @@ export function Cafe() {
         </Footnote>
       </Scene>
 
+      <div className="results">
       <Scene>
         <Finding>
           <p><strong>11명 중 6명</strong>이 평소 사용하던 키오스크보다 쉬웠다고 답했습니다. 더 어려웠다고 답한 사람은 없었습니다.</p>
@@ -273,6 +274,7 @@ export function Cafe() {
           />
         </Finding>
       </Scene>
+      </div>
 
       <Bridge>고궁과 카페에서 손본 곳을 모아 보면 크게 <span className="nowrap">다섯 가지로</span> 정리됩니다.</Bridge>
     </article>

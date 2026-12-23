@@ -234,6 +234,7 @@ export function Palace() {
         </Footnote>
       </Scene>
 
+      <div className="results">
       <Scene>
         <Finding>
           <p><strong>18명 중 14명</strong>이 개선 전보다 편해졌다고 답했습니다.</p>
@@ -349,6 +350,7 @@ export function Palace() {
           <p className="sub">개선 후 화면에서는 설명을 듣지 않은 온라인 참여자 6명도 모두 맞혔습니다.</p>
         </Finding>
       </Scene>
+      </div>
 
       <Bridge>고궁을 둘러본 뒤, 쉬어 가려고 카페에 들렀습니다.</Bridge>
     </article>
