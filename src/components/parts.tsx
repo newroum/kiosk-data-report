@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { surveys, type Survey } from '../data/numbers'
+import { Senior, type SeniorMood, type SeniorPerson } from './Senior'
 import { useInView } from './useInView'
 
 // 초안 띠: 공개 전까지 맨 위에 붙여 둡니다.
@@ -48,7 +49,7 @@ export function SourceTag({ survey, prototype, extra }: { survey: Survey; protot
 
 // 말풍선 네 종류. 모양과 꼬리표로 구분합니다.
 // observed = 관찰에서 실제로 나온 말(검은 풍선, 꼬리표 없음 — 12/16 Rom)
-// reader = 지어낸 시니어 인물의 목소리(점선 풍선)
+// reader = 지어낸 시니어 인물의 목소리(인물 옆에서는 장의 색을 깐 풍선)
 // written = 참여자가 설문 빈칸에 직접 쓴 글(실선 풍선 + '설문에 쓴 글'). 원문 그대로, 띄어쓰기도 고치지 않습니다.
 // answer = 설문에서 고른 보기 원문(생각 풍선 + 'OO명 중 OO명이 고른 답'). 본문에 이미 있는 숫자에만 붙입니다.
 export type BubbleKind = 'observed' | 'reader' | 'written' | 'answer'
@@ -350,15 +351,18 @@ export function HelpBar() {
 
 // 사람이 말하는 장면: 인물 그림 옆에서 말풍선이 떠오릅니다.
 // 말풍선 종류는 Bubble 설명을 봅니다. 관찰·설문 말풍선의 인물은 누구인지 알 수 없는 그림으로 그리고, 이름이나 나이를 붙이지 않습니다.
+// senior: 지어낸 시니어 목소리(reader)에 붙이는 인물과 표정. 주지 않으면 예전처럼 그림 자리가 보입니다.
 export function Speaker({
   kind,
   who,
+  senior,
   tag,
   side = 'left',
   children,
 }: {
   kind: BubbleKind
   who: string
+  senior?: { person: SeniorPerson; mood: SeniorMood }
   tag?: string
   side?: 'left' | 'right'
   children: ReactNode
@@ -366,7 +370,7 @@ export function Speaker({
   const { ref, seen } = useInView<HTMLDivElement>(0.6)
   return (
     <div ref={ref} className={`speaker speaker--${side} ${seen ? 'is-seen' : ''}`}>
-      <IllustrationSlot small>{who}</IllustrationSlot>
+      {senior ? <Senior {...senior} label={who} /> : <IllustrationSlot small>{who}</IllustrationSlot>}
       <figure className={`bubble bubble--${kind} bubble--tail`}>
         <blockquote>{children}</blockquote>
         {bubbleCaption(kind, tag) && <figcaption>{bubbleCaption(kind, tag)}</figcaption>}

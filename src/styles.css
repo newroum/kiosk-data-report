@@ -601,6 +601,37 @@ p {
   width: 5.5rem;
   min-height: 7.5rem;
 }
+/* 시니어 인물(12/22): 일러스트와 같은 검은 선과 면. 색은 변수라 고대비에서도 함께 바뀝니다. */
+.senior {
+  flex: none;
+  width: 6.5rem;
+  height: auto;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.senior__ink,
+.senior__dot {
+  fill: var(--ink);
+}
+.senior__dot {
+  stroke: none;
+}
+.senior__paper {
+  fill: var(--card);
+}
+.senior__fill {
+  stroke: none;
+}
+.senior__strap {
+  stroke: var(--card);
+  stroke-width: 24;
+}
+.senior__thin {
+  stroke-width: 11;
+}
 .speaker .bubble {
   margin: 0 0 2rem;
   opacity: 0;
@@ -616,6 +647,36 @@ p {
 .speaker.is-seen .bubble {
   opacity: 1;
   transform: none;
+}
+/* 시니어 인물의 말풍선(12/23 Rom, B안): 선 없이 색 면을 깔고, 왼쪽 아래 꼬리가 인물 쪽으로 비스듬히 뻗습니다.
+   색은 장의 색(고궁 라임, 카페 하늘색)을 따르고, 색이 없는 장(퀴즈)은 연한 회색입니다. */
+.speaker:has(> .bubble--reader) {
+  gap: 1.6rem;
+}
+.speaker > .bubble--reader blockquote {
+  position: relative;
+  border: 0;
+  border-radius: 1rem 1rem 1rem 0;
+  background: var(--kiosk, var(--cover));
+  color: #1f1b18; /* 고대비에서도 밝은 면 위라서 늘 검은 글자 */
+}
+.speaker > .bubble--reader blockquote::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(1px - 1.25rem);
+  width: 1.25rem;
+  height: 1.5rem;
+  background: inherit;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.speaker--right > .bubble--reader blockquote {
+  border-radius: 1rem 1rem 0 1rem;
+}
+.speaker--right > .bubble--reader blockquote::before {
+  right: calc(1px - 1.25rem);
+  left: auto;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
 }
 @media (prefers-reduced-motion: reduce) {
   .speaker .bubble {
@@ -4372,6 +4433,76 @@ html[data-high-contrast] .before-inset {
   line-height: 1.6;
   color: var(--ink-soft);
 }
+/* 맺음: 앞으로의 개선 계획 두 묶음 */
+.plan {
+  margin-top: 2.5rem;
+}
+.plan > h4 {
+  margin: 0 0 0.75rem;
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.plan > p + p,
+.plan > .hwlist + p {
+  margin-top: 1rem;
+}
+.plan__good b {
+  margin-right: 0.4rem;
+}
+.advisors {
+  margin: 0;
+}
+.advisors > div + div {
+  margin-top: 1.25rem;
+}
+.advisors dt {
+  font-weight: 700;
+}
+.advisors dd {
+  margin: 0.25rem 0 0;
+}
+.files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.files a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  border: var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+}
+.files a:hover {
+  background: var(--cover);
+  color: #1f1b18;
+}
+.files a:focus-visible {
+  outline: 3px solid var(--alert);
+  outline-offset: 2px;
+}
+.files b,
+.files small {
+  display: block;
+}
+.files small {
+  font-size: var(--fs-small);
+}
+.files__go {
+  flex: none;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.plan > .placeholder {
+  margin-top: 1.5rem;
+}
 /* 한 화면에 표시가 둘이면 바깥을 흐리는 그림자가 겹치지 않게 그림자를 뺍니다. */
 .deck__mark--multi {
   box-shadow: none;
@@ -4645,7 +4776,7 @@ html[data-high-contrast] .before-inset {
     max-width: var(--wide);
   }
   /* 넓힌 장면 안에서도 글 한 줄의 길이는 글 열을 넘지 않습니다(따로 정한 폭이 있으면 그 폭을 따릅니다). */
-  :where(.scene__body > :not(.focus, .finding, .methods, .hwlist)) {
+  :where(.scene__body > :not(.focus, .finding, .methods, .hwlist, .plan), .plan > :not(.hwlist)) {
     max-width: var(--text);
   }
 

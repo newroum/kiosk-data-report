@@ -46,7 +46,7 @@ export function Cafe() {
       {/* ── 문제 ── */}
       <StageHead current={1} title="커피를 주문하다가 멈춘 곳" id="cafe-problem" />
       <Scene id="ch1-cafe">
-        <Speaker kind="reader" who="시니어 인물 (기대하는 표정)">
+        <Speaker kind="reader" who="할아버지 (기대하는 표정)" senior={{ person: 'grandpa', mood: 'hopeful' }}>
           커피 한 잔 시키는 건 좀 쉽겠지?
         </Speaker>
         <p className="scene-lead">
@@ -191,7 +191,7 @@ export function Cafe() {
             },
           ]}
         />
-        <Speaker kind="reader" who="시니어 인물 (궁금해하는 표정)">
+        <Speaker kind="reader" who="할아버지 (궁금해하는 표정)" senior={{ person: 'grandpa', mood: 'curious' }}>
           정말 더 쉬워졌을까?
         </Speaker>
       </Scene>
