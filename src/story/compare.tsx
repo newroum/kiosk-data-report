@@ -16,7 +16,7 @@ export type Pair = {
   title: string
   head: ReactNode
   before: Side
-  after?: Side // 없으면 '개선 후 설문에서 묻지 않음'
+  after: Side
   lines: ReactNode[]
   note?: string
   was?: Cut
@@ -69,14 +69,6 @@ export const palaceCompare: Compare = {
       now: [{ src: 'palace-after-ticket-type.webp', ratio: NEW, rect: [5, 62, 64, 11], alt: "개선 후 화면의 안내. '현장 09:00~18:00에 카드결제 가능', '예매 18:00~23:00에 예매한 티켓 가능'이 적혀 있다." }],
     },
     {
-      title: '수량 버튼',
-      head: <>뜻을 짐작해야 하는 버튼을 없애고, <mark>하나 빼기와 하나 더하기</mark> 버튼만 남겼습니다</>,
-      before: { count: ch1.palaceQty.count, total: ch1.palaceQty.total, what: '입장권 3장을 고르는 버튼 순서 네 가지를 모두 맞힌 사람' },
-      lines: ["개선 전의 '0'은 수량을 지우는 버튼이지만 숫자만 적혀 있었습니다."],
-      was: { src: 'palace-before-full.webp', ratio: FULL, rect: [50, 51.5, 45, 12], alt: "개선 전 화면의 수량 버튼. '0, +1, +2, +5, -1'이 나란히 있다." },
-      now: [{ src: 'palace-after-group.webp', ratio: NEW, rect: [50, 38, 45, 12], alt: '개선 후 화면의 수량 버튼. 빼기와 더하기 버튼만 있다.' }],
-    },
-    {
       title: '무료 입장 대상 안내',
       head: <>입장권을 고르기 전, <mark>첫 화면에서</mark> 무료 입장 대상인지 확인할 수 있습니다</>,
       before: { count: ch1.palaceFreeKnown.count, total: ch1.palaceFreeKnown.total, what: '무료 입장 대상을 정확히 고른 사람' },
@@ -97,7 +89,7 @@ export const palaceCompare: Compare = {
       note: '개선 전과 후의 질문이 서로 다릅니다.',
       was: { src: 'palace-before-full.webp', ratio: FULL, rect: [5, 51.5, 90, 23.5], cap: '할인 안내가 없음', alt: '개선 전 화면의 입장권 목록. 단체 할인 안내가 없다.' },
       stage: 'pop',
-      now: [{ src: 'palace-after-group-modal.webp', ratio: NEW, rect: [11.8, 36.9, 76.4, 26.2], cap: '10명이 되면 물어봄', alt: '10명 이상은 단체 관람표로 할인된다고 알리고 단체 관람표로 발권할지 묻는 알림 창.' }],
+      now: [{ src: 'palace-after-group-modal.webp', ratio: NEW, rect: [12.7, 37.4, 74.6, 25.2], cap: '10명이 되면 물어봄', alt: '10명 이상은 단체 관람표로 할인된다고 알리고 단체 관람표로 발권할지 묻는 알림 창.' }],
     },
   ],
   totals: [

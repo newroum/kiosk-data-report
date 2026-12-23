@@ -17,7 +17,7 @@ const split = (c: Card): Page[] =>
       ]
     : [c]
 
-function Face({ card, title, noResult }: { card: Page; title: string; noResult?: string }) {
+function Face({ card, title }: { card: Page; title: string }) {
   const head = (
     <header className="card__head">
       <span className="card__stage">{card.kind === 'count' ? card.label : labelOf(card)}</span>
@@ -55,7 +55,6 @@ function Face({ card, title, noResult }: { card: Page; title: string; noResult?:
         {card.method && <p className="smethod">{card.method}</p>}
         {card.line && <p className="sline">{card.line}</p>}
         <Subs items={card.sub} />
-        {card.kind === 'after' && noResult && <p className="snote">{noResult}</p>}
       </div>
     </>
   )
@@ -64,7 +63,7 @@ function Face({ card, title, noResult }: { card: Page; title: string; noResult?:
 // 휴대폰과 태블릿. 카드 더미에서 맨 위 카드를 옆으로 밀면 아래 카드가 나옵니다.
 // 다음 카드들은 sticky로 지금 카드 밑에 붙어 있어서, 손가락으로 밀 때 떨리지 않습니다.
 export function CardView({ story }: { story: Story }) {
-  const cards = story.topics.flatMap((t, topic) => t.cards.flatMap(split).map((card) => ({ card, topic, title: t.title, noResult: t.noResult })))
+  const cards = story.topics.flatMap((t, topic) => t.cards.flatMap(split).map((card) => ({ card, topic, title: t.title })))
   const n = cards.length
   const view = useRef<HTMLDivElement>(null)
   const faces = useRef<(HTMLDivElement | null)[]>([])
@@ -168,7 +167,7 @@ export function CardView({ story }: { story: Story }) {
       </div>
       <div className="cards__view" ref={view} tabIndex={0} onKeyDown={onKey} role="group" aria-label="좌우 화살표 키로 넘길 수 있습니다">
         <div className="cards__track" style={{ width: `${n * 100}%` }}>
-          {cards.map(({ card, title, noResult }, i) => (
+          {cards.map(({ card, title }, i) => (
             <div key={i} className="cards__slot" style={{ zIndex: n - i, width: `${100 / n}%` }}>
               <div
                 ref={(el) => {
@@ -177,7 +176,7 @@ export function CardView({ story }: { story: Story }) {
                 className={`card card--${card.kind}`}
               >
                 <StepActive.Provider value={i === now}>
-                  <Face card={card} title={title} noResult={noResult} />
+                  <Face card={card} title={title} />
                 </StepActive.Provider>
               </div>
             </div>

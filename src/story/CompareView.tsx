@@ -6,7 +6,7 @@ import type { Call, Compare, Cut, Pair, Screen, Side, Total } from './compare'
 // 휴대폰과 태블릿은 넘기는 카드(CardView)를 씁니다.
 const url = (src: string) => `${import.meta.env.BASE_URL}img/${src}`
 
-function Num({ side, kind, showTotal, dots }: { side: Side; kind: 'before' | 'after'; showTotal: boolean; dots: boolean }) {
+function Num({ side, kind, showTotal }: { side: Side; kind: 'before' | 'after'; showTotal: boolean }) {
   const { count, total, none = 0, what } = side
   return (
     <div className={`cnum cnum--${kind}`}>
@@ -15,13 +15,11 @@ function Num({ side, kind, showTotal, dots }: { side: Side; kind: 'before' | 'af
         <strong>{count}</strong>
         <small>명</small>
       </p>
-      {dots && (
-        <div className="cnum__dots" role="img" aria-label={`${total}명 중 ${count}명${none ? `, 무응답 ${none}명` : ''}`}>
-          {Array.from({ length: total }, (_, i) => (
-            <i key={i} className={i < count ? 'is-on' : i >= total - none ? 'is-none' : undefined} />
-          ))}
-        </div>
-      )}
+      <div className="cnum__dots" role="img" aria-label={`${total}명 중 ${count}명${none ? `, 무응답 ${none}명` : ''}`}>
+        {Array.from({ length: total }, (_, i) => (
+          <i key={i} className={i < count ? 'is-on' : i >= total - none ? 'is-none' : undefined} />
+        ))}
+      </div>
       <p className="cnum__what">{what}</p>
     </div>
   )
@@ -213,7 +211,7 @@ function After({ pair: { now = [], stage, next } }: { pair: Pair }) {
 
 function CompareCard({ pair }: { pair: Pair }) {
   const { before, after, screens } = pair
-  const differ = !after || before.total !== after.total
+  const differ = before.total !== after.total
   const starts = screens?.map((_, i) => screens.slice(0, i).reduce((n, [s]) => n + s.items.length, 1))
   return (
     <article className="ccard">
@@ -232,7 +230,7 @@ function CompareCard({ pair }: { pair: Pair }) {
       <div className="ccols" style={{ '--rows': 2 + (screens?.length ?? 1) } as CSSProperties}>
         <section className="ccol ccol--before">
           <h5 className="ccol__tag">개선 전</h5>
-          <Num side={before} kind="before" showTotal={differ} dots={!!after} />
+          <Num side={before} kind="before" showTotal={differ} />
           {screens ? screens.map(([s], i) => <CallStage key={i} screen={s} start={starts![i]} />) : pair.was && <Shot cut={pair.was} />}
         </section>
         <span className="ccols__arrow" aria-hidden="true">
@@ -242,7 +240,7 @@ function CompareCard({ pair }: { pair: Pair }) {
         </span>
         <section className="ccol ccol--after">
           <h5 className="ccol__tag">개선 후</h5>
-          {after ? <Num side={after} kind="after" showTotal={differ} dots /> : <p className="cnum__none">개선 후 설문에서 묻지 않음</p>}
+          <Num side={after} kind="after" showTotal={differ} />
           {screens ? screens.map(([, s], i) => <CallStage key={i} screen={s} start={starts![i]} />) : <After pair={pair} />}
         </section>
       </div>
@@ -284,7 +282,7 @@ export function CompareView({ data }: { data: Compare }) {
         <li>
           <i />그 밖의 사람
         </li>
-        {data.pairs.some((p) => p.before.none || p.after?.none) && (
+        {data.pairs.some((p) => p.before.none || p.after.none) && (
           <li>
             <i className="is-none" />
             무응답

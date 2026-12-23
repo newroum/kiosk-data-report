@@ -20,5 +20,5 @@ export type ResultCard = { kind: 'result'; label?: string; line: ReactNode; dots
 export type InsightCard = { kind: 'insight'; title: string; why: string; method: string; line: string }
 export type Card = ScreenCard | ResultCard | InsightCard
 
-export type Topic = { title: string; noResult?: string; cards: Card[] }
+export type Topic = { title: string; cards: Card[] }
 export type Story = { id: string; title: string; unit: string; closing?: string; topics: Topic[] }

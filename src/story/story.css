@@ -122,7 +122,7 @@
   .sdots .dots__count strong { font-size: 4rem; }
 
   /* ── 고궁·카페 전후 비교 카드(12/23 Rom 규칙) ──
-     개선 전 칸은 웜 그레이, 개선 후 칸은 흰 바탕에 짙은 테두리. 간격은 KRDS 토큰(24, 40, 64, 80).
+     개선 전 칸은 웜 그레이, 개선 후 칸은 선 없이 흰 바탕과 그림자. 간격은 KRDS 토큰(24, 40, 64, 80).
      장의 색(--kiosk)은 제목 형광펜, '개선 후' 이름표, 개선 후 채운 점과 연결선 끝에만. 개선 전은 짙은 초록 선과 회색만. */
   .story { --panel: #f5f5ef; --blank: #d3d3c9; }
   .ckey { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin: 0 0 4rem; padding: 0; list-style: none; }
@@ -145,9 +145,9 @@
   .ccard mark { color: inherit; background: linear-gradient(transparent 58%, var(--kiosk) 58%, var(--kiosk) 94%, transparent 94%); }
 
   .ccols { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), auto); gap: 1.5rem; }
-  .ccol { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; align-content: start; align-items: start; padding: 2.5rem; border: 2px solid transparent; border-radius: 20px; }
+  .ccol { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; align-content: start; align-items: start; padding: 2.5rem; border-radius: 20px; }
   .ccol--before { grid-column: 1; background: #ebebe2; }
-  .ccol--after { grid-column: 2; border-color: var(--ink); background: var(--card); }
+  .ccol--after { grid-column: 2; background: #fff; box-shadow: 0 10px 40px rgb(25 38 25 / .14); }
   .ccol__tag { justify-self: start; margin: 0; padding: .35rem 1.25rem; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 1.25rem; font-weight: 600; line-height: 1.5; letter-spacing: -.02em; }
   .ccol--after .ccol__tag { background: var(--kiosk); }
   .ccols__arrow { position: absolute; z-index: 1; left: 50%; top: 9.5rem; display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--ink); color: var(--g50); transform: translateX(-50%); }
@@ -157,7 +157,6 @@
   .cnum__big span { display: block; font-size: 1.75rem; font-weight: 600; line-height: 1.5; }
   .cnum__big strong { font-size: var(--num); font-weight: 600; letter-spacing: -.05em; }
   .cnum__big small { margin-left: .1em; font-size: calc(var(--num) * .36); font-weight: 500; }
-  .cnum__none { font-size: 1.75rem; font-weight: 600; line-height: 1.5; }
   .cnum__dots { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: .5rem; max-width: 26rem; margin: .5rem 0 1rem; }
   .cnum__what { font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
 
@@ -215,6 +214,14 @@
   .ccalls__lines path { fill: none; stroke: var(--ink); stroke-width: 2; }
   .ccalls__lines circle { fill: var(--kiosk); stroke: var(--ink); stroke-width: 2; }
   .ccol--before .ccalls__lines circle { fill: var(--g500); }
+
+  /* 개선 후 칸의 상자에는 선을 두지 않습니다(12/23 Rom). 연한 바탕과 그림자로만 구분하고, 바뀐 자리는 장의 색을 칠해 짚습니다 */
+  .ccol--after :is(.cshot__crop, .cshot__map, .cspot, .ccall__pop, .cdraw--pill, .cdraw--box, .cdraw__cup) { border: 0; }
+  .ccol--after :is(.cshot__crop, .cshot__map):not(.cstage__tile) { box-shadow: 0 4px 18px rgb(25 38 25 / .16); }
+  .ccol--after .cshot__map i { outline: 0; }
+  .ccol--after .ccall__pop { background: #f1f1ea; box-shadow: none; }
+  .ccol--after :is(.cdraw--pill, .cdraw--box) { background: #fff; }
+  .ccol--after .cspot { background: var(--kiosk); mix-blend-mode: multiply; box-shadow: 0 0 0 3px var(--kiosk); }
 
   /* 전체 평가 */
   .ctotal { --num: 5.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.5rem; padding: 2.5rem; border: 1px solid var(--stroke); border-radius: 20px; background: var(--panel); }
