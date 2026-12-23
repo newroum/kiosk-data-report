@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 // 말풍선 옆 시니어 인물. 관람약자 일러스트(crowd-all.webp)의 할머니·할아버지를 어깨까지만 선으로 다시 그렸습니다.
 // 벡터라서 크게 보아도 흐려지지 않고, 표정(mood)만 바꿔 쓸 수 있습니다.
-// 장마다 한 사람이 끝까지 말합니다: 고궁 = 할머니, 카페 = 할아버지.
+// 장마다 한 사람이 끝까지 말합니다: 퀴즈 = 할아버지, 고궁 = 할머니, 카페 = 할아버지.
 export type SeniorPerson = 'grandma' | 'grandpa'
 export type SeniorMood = 'hopeful' | 'puzzled' | 'curious' // 기대 · 갸웃 · 궁금
 

@@ -4412,6 +4412,25 @@ html[data-high-contrast] .before-inset {
   font-size: var(--fs-body);
   font-weight: 700;
 }
+.plan > p + p,
+.plan > .hwlist + p {
+  margin-top: 1rem;
+}
+.plan__good b {
+  margin-right: 0.4rem;
+}
+.advisors {
+  margin: 0;
+}
+.advisors > div + div {
+  margin-top: 1.25rem;
+}
+.advisors dt {
+  font-weight: 700;
+}
+.advisors dd {
+  margin: 0.25rem 0 0;
+}
 .plan > .placeholder {
   margin-top: 1.5rem;
 }
@@ -4688,7 +4707,7 @@ html[data-high-contrast] .before-inset {
     max-width: var(--wide);
   }
   /* 넓힌 장면 안에서도 글 한 줄의 길이는 글 열을 넘지 않습니다(따로 정한 폭이 있으면 그 폭을 따릅니다). */
-  :where(.scene__body > :not(.focus, .finding, .methods, .hwlist)) {
+  :where(.scene__body > :not(.focus, .finding, .methods, .hwlist, .plan), .plan > :not(.hwlist)) {
     max-width: var(--text);
   }
 

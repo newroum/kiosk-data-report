@@ -36,7 +36,7 @@ export function Quiz() {
       </ChapterBand>
 
       <Scene>
-        <Speaker kind="reader" who="시니어 인물 (고개를 갸웃하는 모습)">
+        <Speaker kind="reader" who="할아버지 (고개를 갸웃하는 모습)" senior={{ person: 'grandpa', mood: 'puzzled' }}>
           이 버튼은 누르면 어떻게 되는 거지?
         </Speaker>
         <p className="lead">별도 강의 없이, 퀴즈 안에 도움 기능과 외래어 설명을 넣어 바로 확인했습니다.</p>
