@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { StepActive } from '../components/Pinned'
+import { useInView } from '../components/useInView'
 import { Arrow } from './CardView'
 import { DotSet, labelOf, ResultText } from './pieces'
 import type { Card, Story } from './types'
@@ -38,6 +40,8 @@ export function StepView({ story }: { story: Story }) {
   const frame = useRef(0)
   const [now, setNow] = useState(0)
   const [end, setEnd] = useState(false)
+  // 숫자는 칸마다 따로가 아니라 이 구역이 보일 때 함께 올라갑니다. 오른쪽 끝에 걸친 칸이 0으로 남지 않게 합니다.
+  const { ref: section, seen } = useInView<HTMLElement>(0.3)
   const total = story.topics.filter((t) => t.cards.every((c) => c.kind === 'result')).length
   const firsts = () => Array.from(row.current?.querySelectorAll<HTMLElement>('.step--first') ?? [])
 
@@ -104,7 +108,7 @@ export function StepView({ story }: { story: Story }) {
   }
 
   return (
-    <section className="steps2" aria-label={`${story.title}. 왼쪽에서 오른쪽으로 이어집니다`}>
+    <section ref={section} className="steps2" aria-label={`${story.title}. 왼쪽에서 오른쪽으로 이어집니다`}>
       <div className="steps2__side">
         <h3>{story.title}</h3>
         <ol>
@@ -119,9 +123,11 @@ export function StepView({ story }: { story: Story }) {
         {story.closing && <p className="steps2__note">{story.closing}</p>}
       </div>
       <div className="steps2__row" ref={row} tabIndex={0} onKeyDown={onKey} onWheel={stop} onPointerDown={stop} role="group" aria-label="좌우 화살표 키로 넘길 수 있습니다">
-        {story.topics.flatMap((t, i) =>
-          t.cards.map((c, k) => <Column key={`${i}-${k}`} card={c} first={k === 0} count={i < total ? `${total}${story.unit} 중 ${i + 1}번째 · ${t.title}` : '\u00a0'} />),
-        )}
+        <StepActive.Provider value={seen}>
+          {story.topics.flatMap((t, i) =>
+            t.cards.map((c, k) => <Column key={`${i}-${k}`} card={c} first={k === 0} count={i < total ? `${total}${story.unit} 중 ${i + 1}번째 · ${t.title}` : '\u00a0'} />),
+          )}
+        </StepActive.Provider>
       </div>
       <div className="steps2__nav">
         <button type="button" onClick={() => go(now - 1)} disabled={now === 0} aria-label="앞 문항">

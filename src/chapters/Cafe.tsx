@@ -1,6 +1,7 @@
 import { Bridge, ChapterBand, Footnote, Scene, Speaker } from '../components/parts'
+import { cafeCompare } from '../story/compare'
 import { cafeStory } from '../story/data'
-import { Facts, StoryView } from '../story/StoryView'
+import { CompareStory, Facts } from '../story/StoryView'
 
 // 카페 키오스크 (v2 새 구성, 12/21 Rom)
 // 세 칸: 문제(함께투어) → 개선 → 결과(카페 개선 후 설문).
@@ -17,7 +18,7 @@ import { Facts, StoryView } from '../story/StoryView'
 //  - 휠체어 버튼·옵션 낱말의 개선 전 사진은 전체 화면 원본이 없어 해당 자리 사진을 그대로 씁니다.
 //  - 결과 칸: 빈 점 그림 장면과 말풍선을 뺐고, 숫자 그림은 점 그림 하나로 통일했습니다.
 // 메뉴 분류는 뺐고, 직원 부르기는 맺음말(남은 숙제)에만 둡니다.
-// 12/23 Rom: 문제·개선·결과 세 칸을 주제별로 묶어 보여 줍니다(src/story).
+// 12/23 Rom: 문제·개선·결과 세 칸을 주제별로 묶어 보여 줍니다. 휴대폰은 넘기는 카드(src/story/data.tsx), 컴퓨터는 전후 비교 카드(src/story/compare.tsx).
 // 다시 그린 장바구니 화면(12/22 Rom)의 원본은 docs/redraw에 있습니다.
 export function Cafe() {
   return (
@@ -44,7 +45,7 @@ export function Cafe() {
         <Footnote>개선 후 화면을 사용한 11명은 문제를 확인한 18명과는 다른 사람들입니다.</Footnote>
       </Scene>
 
-      <StoryView story={cafeStory} wide="page" />
+      <CompareStory story={cafeStory} data={cafeCompare} />
 
       <Bridge>고궁과 카페에서 손본 곳을 모아 보면 크게 <span className="nowrap">다섯 가지로</span> 정리됩니다.</Bridge>
     </article>

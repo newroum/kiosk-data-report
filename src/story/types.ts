@@ -20,7 +20,5 @@ export type ResultCard = { kind: 'result'; label?: string; line: ReactNode; dots
 export type InsightCard = { kind: 'insight'; title: string; why: string; method: string; line: string }
 export type Card = ScreenCard | ResultCard | InsightCard
 
-// head: 한 페이지 보기에서 쓰는 큰 제목. 개선 칸의 문장을 줄인 것입니다.
-// more: 큰 제목에 다 담지 못한 개선 내용
-export type Topic = { title: string; head?: ReactNode; more?: ReactNode[]; noResult?: string; cards: Card[] }
+export type Topic = { title: string; noResult?: string; cards: Card[] }
 export type Story = { id: string; title: string; unit: string; closing?: string; topics: Topic[] }

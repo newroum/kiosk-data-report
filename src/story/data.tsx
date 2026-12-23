@@ -1,12 +1,14 @@
 import { ch1, ch3, quiz, surveys } from '../data/numbers'
 import type { Dots, Shot, Story, Topic } from './types'
 
-// 고궁·카페·퀴즈의 내용을 주제별로 묶은 자료. 카드·단계·한 페이지가 같은 자료를 씁니다.
-// 문장과 숫자는 v2의 확정 문장 그대로입니다. 새로 쓴 것은 head(큰 제목)뿐이고, 개선 칸의 문장을 줄인 것입니다.
+// 고궁·카페·퀴즈의 내용을 주제별로 묶은 자료. 휴대폰과 태블릿의 카드, 컴퓨터의 퀴즈 단계가 씁니다. 컴퓨터의 고궁·카페는 compare.tsx에 있습니다.
+// 문장과 숫자는 v2의 확정 문장 그대로입니다. 점은 늘 좋아진 쪽(이해했거나 불편을 고르지 않은 사람)을 채웁니다(12/23 저녁 Rom).
 // 숫자 규칙과 근거는 chapters/Palace.tsx, chapters/Cafe.tsx의 머리말에 있습니다.
 const tour = (on: number, label: string, got = true): Dots => ({ survey: 'tour', total: 18, on, got, label })
 const palace = (on: number, label: string, more: Partial<Dots> = {}): Dots => ({ survey: 'palace', total: 18, on, label, ...more })
 const cafe = (on: number, label: string, caption?: string): Dots => ({ survey: 'cafe', total: 11, on, label, caption })
+// 고칠 점을 고르는 문항이라 '충분하다'는 답이 없습니다. 고르지 않은 사람 = 전체 - 고른 사람 - 무응답
+const calm = (q: { count: number; noAnswer: number; total: number }) => q.total - q.count - q.noAnswer
 
 const FULL: Shot = { src: 'palace-before-full.webp', ratio: 1280 / 720, alt: '고궁 키오스크의 관람권 선택 화면을 다시 만든 그림. 위쪽에 결제 안내문이 있고, 가운데에 단계 표시와 입장권 종류별 수량 버튼이 있다.' }
 
@@ -17,7 +19,6 @@ export const palaceStory: Story = {
   topics: [
     {
       title: '야간관람 안내',
-      head: <>'(야간관람 제외)' 대신 <mark>언제 무엇을 할 수 있는지</mark> 문장으로 적었습니다</>,
       cards: [
         {
           kind: 'before',
@@ -52,7 +53,6 @@ export const palaceStory: Story = {
     },
     {
       title: '무료 입장 대상 안내',
-      head: <>입장권을 고르기 전, <mark>첫 화면에서</mark> 무료 입장 대상인지 확인할 수 있습니다</>,
       cards: [
         {
           kind: 'before',
@@ -81,7 +81,6 @@ export const palaceStory: Story = {
     },
     {
       title: '글자',
-      head: <>기본 글자를 키우고, 더 크게 볼 수 있는 <mark>'큰글자' 버튼</mark>을 두었습니다</>,
       cards: [
         {
           kind: 'before',
@@ -89,9 +88,7 @@ export const palaceStory: Story = {
           focus: [6, 51, 50, 9],
           shot: FULL,
           says: '글자가 작아서 읽기가 힘들어…',
-          line: <><strong>18명 중 11명</strong>이 글자가 더 크거나, 더 굵고 읽기 편하면 좋겠다고 답했습니다.</>,
-          dots: tour(ch1.palaceTextWish.count, '18명 중 11명이 글자가 더 크거나, 더 굵고 읽기 편하면 좋겠다고 답했습니다.', false),
-          sub: ['입장권 이름과 가격, 설명이 한 줄에 작은 글자로 붙어 있습니다.'],
+          line: '입장권 이름과 가격, 설명이 한 줄에 작은 글자로 붙어 있습니다.',
         },
         {
           kind: 'after',
@@ -103,18 +100,17 @@ export const palaceStory: Story = {
         },
         {
           kind: 'result',
-          line: <>개선 전 화면에서는 <strong>18명 중 13명</strong>이 글자를 키워 달라고 답했습니다. 개선 후 화면에서는 글자가 아직 작다고 답한 사람이 <strong>3명</strong>으로 줄었습니다.</>,
+          line: <>개선 전 화면에서 글자를 키워 달라고 고르지 않은 사람은 <strong>18명 중 4명</strong>이었습니다. 개선 후 화면에서 글자가 아직 작다고 고르지 않은 사람은 <strong>14명</strong>으로 늘었습니다.</>,
           dots: [
-            palace(ch3.palaceTextBefore.count, '개선 전 화면에서는 18명 중 13명이 글자를 키워 달라고 답했습니다. 1명은 응답하지 않았습니다.', { stuck: true, none: ch3.palaceTextBefore.noAnswer, caption: '개선 전 화면 사용 후' }),
-            palace(ch3.palaceTextAfter.count, '개선 후 화면에서는 글자가 아직 작다고 답한 사람이 18명 중 3명이었습니다. 1명은 응답하지 않았습니다.', { stuck: true, none: ch3.palaceTextAfter.noAnswer, caption: '개선 후 화면 사용 후' }),
+            palace(calm(ch3.palaceTextBefore), '개선 전 화면에서 글자를 키워 달라고 고르지 않은 사람은 18명 중 4명이었습니다. 1명은 응답하지 않았습니다.', { none: ch3.palaceTextBefore.noAnswer, caption: '개선 전 화면 사용 후' }),
+            palace(calm(ch3.palaceTextAfter), '개선 후 화면에서 글자가 아직 작다고 고르지 않은 사람은 18명 중 14명이었습니다. 1명은 응답하지 않았습니다.', { none: ch3.palaceTextAfter.noAnswer, caption: '개선 후 화면 사용 후' }),
           ],
-          note: '검은 점은 글자가 작다고 답한 사람, 회색은 응답하지 않은 사람입니다.',
+          note: '회색 점은 응답하지 않은 사람입니다.',
         },
       ],
     },
     {
       title: '수량 버튼',
-      head: <>뜻을 짐작해야 하는 버튼을 없애고, <mark>하나 빼기와 하나 더하기</mark> 버튼만 남겼습니다</>,
       noResult: '수량 버튼은 개선 후 설문에서 묻지 않아 결과가 없습니다.',
       cards: [
         {
@@ -139,7 +135,6 @@ export const palaceStory: Story = {
     },
     {
       title: '단체 요금',
-      head: <>수량이 10명이 되면 <mark>단체 요금으로 바꿀지</mark> 묻습니다</>,
       cards: [
         {
           kind: 'before',
@@ -207,7 +202,6 @@ export const cafeStory: Story = {
   topics: [
     {
       title: '휠체어 버튼',
-      head: <>휠체어 그림만 있던 버튼에 <mark>'낮은 화면'이라는 이름</mark>을 붙였습니다</>,
       cards: [
         {
           kind: 'before',
@@ -235,8 +229,6 @@ export const cafeStory: Story = {
     },
     {
       title: '옵션 낱말',
-      head: <><mark>한 화면에서 한 가지만</mark> 묻고, 고른 옵션은 풀어서 적었습니다</>,
-      more: [LARGE, CART_LINE],
       cards: [
         {
           kind: 'before',
@@ -278,7 +270,6 @@ export const cafeStory: Story = {
     },
     {
       title: '장바구니 버튼',
-      head: <>'닫기'는 <mark>'메뉴 더 고르기'</mark>로, 연필 그림은 <mark>'선택 바꾸기'</mark>로 바꿨습니다</>,
       cards: [
         {
           kind: 'before',
