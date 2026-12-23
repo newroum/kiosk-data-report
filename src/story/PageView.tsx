@@ -61,7 +61,7 @@ function Spread({ topic, num, wide }: { topic: Topic; num: number; wide: boolean
           ))}
         </div>
         <div>
-          <h5>개선 후 설문 결과</h5>
+          <h5>설문 결과</h5>
           {results.map((c, i) => (
             <div key={i} className="spread__fact">
               <DotSet dots={c.dots} />
