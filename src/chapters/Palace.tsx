@@ -10,7 +10,7 @@ import { ch1, ch3 } from '../data/numbers'
 // 문제 칸과 개선 칸은 고정 화면(FocusScroll)입니다(12/22 Rom): 세로로 읽으면 화면이 그 자리로 움직여 크게 보입니다.
 // 문제 칸 = 연한 회색 바탕·검은 띠 '개선 전 화면'(화면은 원래 색, 12/22 Rom), 개선 칸 = 라임 바탕·원래 색 화면·라임 띠 '개선 후 화면'.
 // 문제 칸의 멈출 자리 다섯 곳(12/22 Rom, 화면 위에서 아래): 야간관람 안내 / 무료 입장 대상 안내 / 글자 / 수량 버튼 / 단체 요금. 단계 표시는 뺐습니다.
-// 점의 뜻(12/22 Rom): 검은 점은 막히거나 불편을 말한 사람, 색 점은 해낸 사람. 문제 칸 문장은 '제대로 파악한 사람은 18명 중 N명에 그쳤습니다'로 쓰고, 점 그림에는 '파악하지 못한 사람'이라고 이름을 붙입니다(12/22 Rom). '막힌 곳'은 '멈춘 곳'으로 씁니다.
+// 점의 뜻(12/23 Rom): 칠한 점의 수는 늘 바로 위 문장이 말하는 사람 수와 같습니다. 해낸 사람은 색 점(got), 막히거나 불편을 말한 사람은 검은 점.
 // 단체 요금 문제 카드에는 점 그림이 없습니다: 3명은 빈칸에 스스로 적은 사람이라, 나머지 15명이 불편하지 않았다는 뜻이 아니기 때문입니다.
 // 숫자 규칙: 같은 주제에 숫자를 두 번 붙이지 않습니다.
 //  - 글자: 문제 칸은 함께투어 11/18(글자가 더 크거나 굵었으면), 결과 칸은 고궁 전·후 설문 13명 → 3명. 응답자가 다른 설문이라 잇지 않습니다(12/21 Rom).
@@ -55,7 +55,6 @@ export function Palace() {
           label="고궁 키오스크에서 멈춘 곳 다섯 곳"
           steps={[
             {
-              where: '화면 맨 위 안내문',
               title: '야간관람 안내',
               rect: [21.5, 17.2, 25.5, 4],
               focus: [3, 12, 64, 10.5],
@@ -64,7 +63,7 @@ export function Palace() {
               children: (
                 <>
                   <p>'(야간관람 제외)'의 의미를 제대로 파악한 사람은 <strong>18명 중 2명</strong>에 그쳤습니다.</p>
-                  <DotGrid survey="tour" total={18} on={ch1.palaceNight.count} caption={`파악하지 못한 ${ch1.palaceNight.count}명`} label="'(야간관람 제외)'의 의미를 제대로 파악한 사람은 18명 중 2명에 그쳤습니다. 검은 점 16개는 파악하지 못한 사람입니다." />
+                  <DotGrid survey="tour" got total={18} on={ch1.palaceNightKnown.count} label="'(야간관람 제외)'의 의미를 제대로 파악한 사람은 18명 중 2명에 그쳤습니다." />
                   <p className="sub">
                     야간관람 입장권은 키오스크에서 살 수 없고, 미리 예매한 입장권만 발권할 수 있다는 뜻입니다.
                   </p>
@@ -75,16 +74,15 @@ export function Palace() {
               ),
             },
             {
-              where: '입장권을 고른 뒤',
               title: '무료 입장 대상 안내',
-              rect: [10, 35.5, 80, 33.5],
-              focus: [13, 38.5, 74, 19],
+              rect: [18, 40.5, 64, 15.5],
+              focus: [14, 38, 72, 20.5],
               shot: { src: 'palace-before-free.webp', ratio: 1280 / 720, alt: "개선 전 고궁 키오스크 화면 위에 알림 창이 뜬 모습을 다시 만든 그림. 알림 창에 '무인발권기는 무료티켓만 구입이 불가능합니다. 유인 매표소를 이용 하시기 바랍니다.'라고 적혀 있다." },
               says: ['경로우대는 첫 화면에서 미리 알려 주면 좋을 텐데.'],
               children: (
                 <>
                   <p>무료 입장 대상을 정확히 고른 사람은 <strong>18명 중 5명</strong>에 그쳤습니다.</p>
-                  <DotGrid survey="tour" total={18} on={ch1.palaceFree.count} caption={`정확히 고르지 못한 ${ch1.palaceFree.count}명`} label="무료 입장 대상을 정확히 고른 사람은 18명 중 5명에 그쳤습니다. 검은 점 13개는 정확히 고르지 못한 사람입니다." />
+                  <DotGrid survey="tour" got total={18} on={ch1.palaceFreeKnown.count} label="무료 입장 대상을 정확히 고른 사람은 18명 중 5명에 그쳤습니다." />
                   <p className="sub">
                     무료 입장권은 키오스크에서 발권할 수 없습니다. 그런데 이 사실은 입장권을 고른 뒤에야 알림 창으로 알려 줍니다.
                   </p>
@@ -92,7 +90,6 @@ export function Palace() {
               ),
             },
             {
-              where: '입장권 줄',
               title: '글자',
               rect: [7.5, 52.5, 47, 6],
               focus: [6, 51, 50, 9],
@@ -109,15 +106,15 @@ export function Palace() {
               ),
             },
             {
-              where: '수량 고르기',
               title: '수량 버튼',
               rect: [54, 52.5, 38.5, 6],
               focus: [50, 51, 45, 9],
               shot: { src: 'palace-before-full.webp', ratio: 1280 / 720, alt: '고궁 키오스크의 관람권 선택 화면을 다시 만든 그림. 위쪽에 결제 안내문이 있고, 가운데에 단계 표시와 입장권 종류별 수량 버튼이 있다.' },
+              says: ['세 장 사려면 어떤 걸 눌러야 하지?'], // 연출로 넣은 말(12/23 Rom)
               children: (
                 <>
-                  <p><strong>18명 중 16명</strong>이 입장권 3장을 고르는 버튼 순서 네 가지를 다 맞히지 못했습니다.</p>
-                  <DotGrid survey="tour" total={18} on={ch1.palaceQtyMissed.count} label="18명 중 16명이 입장권 3장을 고르는 버튼 순서 네 가지를 다 맞히지 못했습니다." />
+                  <p>입장권 3장을 고르는 버튼 순서 네 가지를 모두 맞힌 사람은 <strong>18명 중 2명</strong>에 그쳤습니다.</p>
+                  <DotGrid survey="tour" got total={18} on={ch1.palaceQty.count} label="입장권 3장을 고르는 버튼 순서 네 가지를 모두 맞힌 사람은 18명 중 2명에 그쳤습니다." />
                   <p className="sub">
                     '0' 버튼은 수량을 지우는 버튼이지만 버튼에는 숫자만 적혀 있습니다.
                   </p>
@@ -125,7 +122,6 @@ export function Palace() {
               ),
             },
             {
-              where: '입장권 목록',
               title: '단체 요금',
               rect: [7.5, 52, 84.5, 22.5],
               focus: [5, 51, 90, 24.5],
@@ -160,7 +156,6 @@ export function Palace() {
           label="고궁 키오스크의 개선 후 화면 다섯 곳"
           steps={[
             {
-              where: '입장권 고르기',
               title: '야간관람 안내',
               rect: [6, 63, 88, 9],
               focus: [5, 62, 60, 10.5],
@@ -173,7 +168,6 @@ export function Palace() {
               ),
             },
             {
-              where: '첫 화면',
               title: '무료 입장 대상 안내',
               rect: [20, 70.5, 60, 4.8],
               focus: [16, 67, 68, 11],
@@ -186,7 +180,6 @@ export function Palace() {
               ),
             },
             {
-              where: '어느 화면에서나',
               title: '글자',
               rect: [49.5, 92.5, 24, 7],
               focus: [36, 91, 52, 9],
@@ -199,7 +192,6 @@ export function Palace() {
               ),
             },
             {
-              where: '수량 고르기',
               title: '수량 버튼',
               rect: [70.5, 42.5, 21, 6],
               focus: [50, 40, 48, 10],
@@ -212,11 +204,11 @@ export function Palace() {
               ),
             },
             {
-              where: '수량 고르기',
               title: '단체 요금',
-              rect: [7, 25.5, 87, 28],
-              focus: [5, 24.5, 91, 30],
-              shot: { src: 'palace-after-group.webp', ratio: 960 / 540, alt: '고궁 키오스크 시제품의 수량 선택 화면. 개인 관람표와 단체 관람표 탭이 있고, 10명을 고르자 단체 관람표로 바뀌었다.' },
+              rect: [12, 37.1, 76, 25.8],
+              focus: [8, 35, 84, 30],
+              // 12/23 Rom: 10명이 되는 순간 뜨는 알림 창. 시제품에서 개인 관람표를 10명까지 올려 그대로 찍음
+              shot: { src: 'palace-after-group-modal.webp', ratio: 1920 / 1080, alt: "고궁 키오스크 시제품의 수량 선택 화면 위에 알림 창이 뜬 모습. '10명이상의 관람객은 단체 관람표로 700원 할인된 가격으로 표를 구매하실 수 있어요. 단체 관람표로 발권하시겠습니까?'라고 묻고, '취소'와 '단체 관람' 버튼이 있다." },
               children: (
                 <>
                   <MethodTag>알아야 할 것은 먼저</MethodTag>
@@ -270,20 +262,22 @@ export function Palace() {
           <p>
             야간관람 이용 방법을 맞힌 사람은 대부분 설명을 함께 들은 사람이었습니다. 설명을 들은 <strong>12명 중에서는 10명</strong>이, 설명 없이 답한 <strong>6명 중에서는 1명</strong>이 맞혔습니다.
           </p>
-          <DotGrid
-            survey="palace"
-            total={ch3.palaceNightTold.total}
-            on={ch3.palaceNightTold.count}
-            caption="설명을 들은 12명"
-            label="야간관람 설명을 들은 12명 중에서는 10명이 맞혔습니다."
-          />
-          <DotGrid
-            survey="palace"
-            total={ch3.palaceNightUntold.total}
-            on={ch3.palaceNightUntold.count}
-            caption="설명 없이 답한 6명"
-            label="설명 없이 답한 6명 중에서는 1명이 맞혔습니다."
-          />
+          <div className="dots-pair">
+            <DotGrid
+              survey="palace"
+              total={ch3.palaceNightTold.total}
+              on={ch3.palaceNightTold.count}
+              caption="설명을 들은 12명"
+              label="야간관람 설명을 들은 12명 중에서는 10명이 맞혔습니다."
+            />
+            <DotGrid
+              survey="palace"
+              total={ch3.palaceNightUntold.total}
+              on={ch3.palaceNightUntold.count}
+              caption="설명 없이 답한 6명"
+              label="설명 없이 답한 6명 중에서는 1명이 맞혔습니다."
+            />
+          </div>
         </Finding>
       </Scene>
 
@@ -306,24 +300,26 @@ export function Palace() {
           <p>
             개선 전 화면에서는 <strong>18명 중 13명</strong>이 글자를 키워 달라고 답했습니다. 개선 후 화면에서는 글자가 아직 작다고 답한 사람이 <strong>3명</strong>으로 줄었습니다.
           </p>
-          <DotGrid
-            survey="palace"
-            stuck
-            total={18}
-            on={ch3.palaceTextBefore.count}
-            none={ch3.palaceTextBefore.noAnswer}
-            caption="개선 전 화면 사용 후"
-            label="개선 전 화면에서는 18명 중 13명이 글자를 키워 달라고 답했습니다. 1명은 응답하지 않았습니다."
-          />
-          <DotGrid
-            survey="palace"
-            stuck
-            total={18}
-            on={ch3.palaceTextAfter.count}
-            none={ch3.palaceTextAfter.noAnswer}
-            caption="개선 후 화면 사용 후"
-            label="개선 후 화면에서는 글자가 아직 작다고 답한 사람이 18명 중 3명이었습니다. 1명은 응답하지 않았습니다."
-          />
+          <div className="dots-pair">
+            <DotGrid
+              survey="palace"
+              stuck
+              total={18}
+              on={ch3.palaceTextBefore.count}
+              none={ch3.palaceTextBefore.noAnswer}
+              caption="개선 전 화면 사용 후"
+              label="개선 전 화면에서는 18명 중 13명이 글자를 키워 달라고 답했습니다. 1명은 응답하지 않았습니다."
+            />
+            <DotGrid
+              survey="palace"
+              stuck
+              total={18}
+              on={ch3.palaceTextAfter.count}
+              none={ch3.palaceTextAfter.noAnswer}
+              caption="개선 후 화면 사용 후"
+              label="개선 후 화면에서는 글자가 아직 작다고 답한 사람이 18명 중 3명이었습니다. 1명은 응답하지 않았습니다."
+            />
+          </div>
           <p className="note">검은 점은 글자가 작다고 답한 사람, 회색은 응답하지 않은 사람입니다.</p>
         </Finding>
       </Scene>
@@ -334,20 +330,22 @@ export function Palace() {
           <p>
             개선 전 화면을 사용한 뒤 단체 요금을 명확히 이해했다고 답한 사람은 <strong>18명 중 7명</strong>이었습니다. 개선 후 화면에서는 <strong>18명 중 17명</strong>이 단체 요금이 10명부터 적용된다는 것을 맞혔습니다.
           </p>
-          <DotGrid
-            survey="palace"
-            total={18}
-            on={ch3.palaceGroupBefore.count}
-            caption="개선 전 화면: 명확히 이해했다고 답함"
-            label="개선 전 화면을 사용한 뒤 단체 요금을 명확히 이해했다고 답한 사람은 18명 중 7명이었습니다."
-          />
-          <DotGrid
-            survey="palace"
-            total={18}
-            on={ch3.palaceGroupFrom10.count}
-            caption="개선 후 화면: 10명부터인 것을 맞힘"
-            label="개선 후 화면에서는 18명 중 17명이 단체 요금이 10명부터 적용된다는 것을 맞혔습니다."
-          />
+          <div className="dots-pair">
+            <DotGrid
+              survey="palace"
+              total={18}
+              on={ch3.palaceGroupBefore.count}
+              caption="개선 전 화면: 명확히 이해했다고 답함"
+              label="개선 전 화면을 사용한 뒤 단체 요금을 명확히 이해했다고 답한 사람은 18명 중 7명이었습니다."
+            />
+            <DotGrid
+              survey="palace"
+              total={18}
+              on={ch3.palaceGroupFrom10.count}
+              caption="개선 후 화면: 10명부터인 것을 맞힘"
+              label="개선 후 화면에서는 18명 중 17명이 단체 요금이 10명부터 적용된다는 것을 맞혔습니다."
+            />
+          </div>
           <p className="sub">개선 후 화면에서는 설명을 듣지 않은 온라인 참여자 6명도 모두 맞혔습니다.</p>
         </Finding>
       </Scene>

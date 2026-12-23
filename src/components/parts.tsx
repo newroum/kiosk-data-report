@@ -169,6 +169,13 @@ export function ChapterBand({
   return (
     <header className="band">
       <div className="band__in">
+        {num && (
+          <ol className="prog" aria-label={`다섯 장 중 ${num}장`}>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <li key={n} className={n <= Number(num) ? 'is-on' : ''} />
+            ))}
+          </ol>
+        )}
         <h2>
           {num && <span className="band__num">#{num}</span>}
           {title}

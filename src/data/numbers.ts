@@ -74,6 +74,7 @@ export const quiz = {
 export const ch1 = {
   // 1-2 고궁
   palaceNight: { count: 16, total: 18 }, // '(야간관람 제외)'의 뜻을 맞히지 못함
+  palaceNightKnown: { count: 2, total: 18 }, // 뜻을 맞힘 (18 - 16)
   palaceSteps: { count: 1, total: 18 }, // 단계 표시의 뜻을 맞힘
   // 함께투어 Q11(글자와 색에서 가장 바라는 것, 2개까지)에서 '글자가 더 컸으면'(6명: G01·G02·G03·G08·G16·G18)이나
   // '글씨체가 더 굵거나 읽기 편했으면'(7명: G06·G08·G09·G11·G14·G16·G17) 가운데 하나라도 고른 사람. 둘 다 고른 2명을 한 번만 세어 11명 (확인한 날: 2026-12-21)
@@ -81,6 +82,7 @@ export const ch1 = {
   // 무료 관람 대상을 가려내지 못함. 함께투어 Q7에서 오답 없이 고른 사람 5명(G01·G02·G04·G09·G15) → 18 - 5 = 13.
   // 다섯 명 모두 '수요일 외국인' 보기를 고르지 않아, 그 보기의 정답 여부와 상관없이 같은 숫자 (확인한 날: 2026-12-21)
   palaceFree: { count: 13, total: 18 },
+  palaceFreeKnown: { count: 5, total: 18 }, // 무료 관람 대상을 오답 없이 고름
   palaceBolder: { count: 7, total: 18 }, // 글씨가 더 굵었으면
   palaceQty: { count: 2, total: 18 }, // 3장을 사는 네 가지 방법을 모두 찾음
   palaceQtyMissed: { count: 16, total: 18 }, // 네 가지를 다 고르지 못함 (18 - 2, 무응답 없음. 확인한 날: 2026-12-22)
@@ -89,6 +91,8 @@ export const ch1 = {
   cafeWheelchair: { count: 6, total: 18 }, // 휠체어 버튼의 뜻을 맞힘 (정답만 고른 사람)
   cafeWheelchairMissed: { count: 12, total: 18 }, // 맞히지 못함 (18 - 6, 무응답 없음. 확인한 날: 2026-12-22)
   cafeBotong: { count: 16, total: 18 }, // '보통'의 뜻을 맞히지 못함
+  cafeBotongKnown: { count: 2, total: 18 }, // '보통'의 뜻을 맞힘 (18 - 16)
+  cafeClosePicked: { count: 8, total: 18 }, // '닫기'를 고름. 나머지 10명은 연필 그림 9, 모두 비우기 1. 필수 문항이라 무응답 없음 (확인한 날: 2026-12-23, 응답 시트)
   cafeClose: { count: 10, total: 18 }, // '닫기'를 고르지 못함
   cafeStaff: { count: 14, total: 18 }, // 직원을 부르고 싶었던 적이 있음
   // 1-4

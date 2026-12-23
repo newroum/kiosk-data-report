@@ -4972,33 +4972,6 @@ html[data-high-contrast] .before-inset {
   }
 }
 
-/* 문제 칸(12/22 Rom): 문장은 '제대로 파악한 사람'을 세고 점은 '파악하지 못한 사람'을 칠합니다.
-   둘이 어긋나 보이지 않게 점 아래에 점의 이름만 작게 붙입니다. 큰 숫자는 그대로 숨깁니다. */
-.focus__step.deck__text .dots--named .dots__count {
-  display: flex;
-  align-items: center;
-  margin-top: 0.375rem;
-}
-.focus__step.deck__text .dots--named .dots__count strong,
-.focus__step.deck__text .dots--named .dots__count span {
-  display: none;
-}
-.focus__step.deck__text .dots--named .dots__count em {
-  margin-left: 0;
-}
-.focus__step.deck__text .dots--named .dots__count em::before {
-  content: '';
-  display: inline-block;
-  width: 0.625rem;
-  height: 0.625rem;
-  margin-right: 0.375rem;
-  border-radius: 50%;
-  background: var(--ink);
-}
-.focus__step.deck__text .dots--named .dots__count {
-  flex-basis: 100%;
-}
-
 /* ── 여백 리듬 (12/22 Rom: 제목 아래와 장면 사이가 지나치게 넓음) ──
    휴대폰 배치에서만 줄입니다. 넓은 화면은 넓은 화면 확인 때 따로 봅니다.
    단계: 제목 → 내용 1.5rem / 장면 사이 3rem / 칸(문제·개선·결과) 사이 4rem / 장 사이 4.5rem */

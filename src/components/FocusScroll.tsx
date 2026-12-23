@@ -8,7 +8,6 @@ import { Bubble } from './parts'
 // 글이 주인공입니다(12/22 Rom: 화면 아래 글이 잘 안 읽힘): 화면 창은 낮게, 글은 흐리게 하지 않고, 설명도 본문 크기의 검은 글자로 씁니다.
 type Rect = [number, number, number, number] // 왼쪽, 위, 너비, 높이 (화면 전체에 대한 %, 0~100)
 export type FocusStep = {
-  where: string // 어느 화면인지 (작은 그림 아래에 적힘)
   title: string
   cont?: boolean // 바로 앞 칸과 같은 문제의 이어지는 칸: 번호와 제목을 다시 적지 않습니다
   shot: { src: string; ratio: number; alt: string } // ratio는 세로/가로
@@ -17,6 +16,8 @@ export type FocusStep = {
   says?: string[] // 시니어의 말. 따옴표 없이 적으면 색 면 말풍선으로 나옵니다
   children: ReactNode
 }
+
+type Box = { x: number; y: number; w: number; h: number }
 
 const NUM = '①②③④⑤⑥⑦⑧⑨'
 const WIDE = '(min-width: 80rem)' // 글과 화면이 나란히 서는 폭. styles.css의 '오른쪽 빈 곳 쓰기'와 맞춥니다.
@@ -41,41 +42,62 @@ export function FocusScroll({
   const [box, setBox] = useState({ w: 260, h: 280 })
   const win = useRef<HTMLDivElement>(null)
   const refs = useRef<(HTMLDivElement | null)[]>([])
+  const stage = useRef<HTMLDivElement>(null)
+  const map = useRef<HTMLDivElement>(null)
+  // 작은 화면(map)과 큰 화면(card)의 자리. 둘을 잇는 선을 그릴 때 씁니다.
+  const [geo, setGeo] = useState<{ map: Box; card: Box } | null>(null)
+  const [near, setNear] = useState(false)
 
   useEffect(() => {
     const el = win.current
     if (!el) return
-    const measure = () => setBox({ w: el.clientWidth, h: el.clientHeight })
+    const measure = () => {
+      setBox({ w: el.clientWidth, h: el.clientHeight })
+      const s = stage.current?.getBoundingClientRect()
+      const m = map.current
+      if (!s || !m) return
+      const a = m.getBoundingClientRect()
+      // 움직임(transform)이 섞이지 않게 큰 화면은 offset으로 잽니다.
+      setGeo({ map: { x: a.left - s.left, y: a.top - s.top, w: a.width, h: a.height }, card: { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight } })
+    }
     measure()
     const ro = new ResizeObserver(measure)
     ro.observe(el)
-    return () => ro.disconnect()
+    if (map.current) ro.observe(map.current)
+    const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { threshold: 0.6 })
+    if (stage.current) io.observe(stage.current)
+    return () => {
+      ro.disconnect()
+      io.disconnect()
+    }
   }, [])
 
+  // 화면은 앞 칸의 마지막 줄이 붙어 있는 화면 뒤로 다 지나간 뒤에 바뀝니다(12/23 Rom: 내용이 끝나기 전에 다음 화면이 나왔음).
+  // 넓은 화면에서는 화면이 글 옆에 있으므로, 앞 칸의 끝이 창 높이의 35%보다 위로 올라가면 바뀝니다.
   useEffect(() => {
-    if (!('IntersectionObserver' in window)) return
     const mq = window.matchMedia(WIDE)
-    let io: IntersectionObserver | undefined
-    const watch = () => {
-      io?.disconnect()
-      // 붙어 있는 화면 바로 아래를 지나는 칸이 지금 칸입니다. 넓은 화면에서는 화면이 글 옆에 있으므로 창 가운데를 지나는 칸입니다.
-      io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.step))
-          })
-        },
-        { rootMargin: mq.matches ? '-46% 0px -50% 0px' : '-62% 0px -34% 0px' },
-      )
-      refs.current.forEach((el) => el && io?.observe(el))
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const s = stage.current
+      if (!s) return
+      const line = mq.matches ? window.innerHeight * 0.35 : s.getBoundingClientRect().bottom + 20 // 20 = 카드 안쪽 아래 여백
+      const cards = refs.current.slice(0, steps.length)
+      const next = cards.findIndex((el) => el && el.firstElementChild!.getBoundingClientRect().bottom > line)
+      setActive(next === -1 ? steps.length - 1 : next)
     }
-    watch()
-    mq.addEventListener('change', watch)
+    const ask = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', ask, { passive: true })
+    window.addEventListener('resize', ask)
     return () => {
-      mq.removeEventListener('change', watch)
-      io?.disconnect()
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', ask)
+      window.removeEventListener('resize', ask)
     }
-  }, [])
+  }, [steps.length])
 
   const step = steps[active]
   const { ratio } = step.shot
@@ -89,22 +111,59 @@ export function FocusScroll({
   const tx = clamp(box.w / 2 - ((fx + fw / 2) / 100) * dw, dw, box.w)
   const ty = clamp(box.h / 2 - ((fy + fh / 2) / 100) * dh, dh, box.h)
   const mark = { left: `${mx}%`, top: `${my}%`, width: `${mw}%`, height: `${mh}%` } as CSSProperties
+  // 지금 크게 보는 범위를 작은 화면 위의 네모로 바꿉니다.
+  const crop = geo && {
+    x: geo.map.x + Math.max(0, -tx / dw) * geo.map.w,
+    y: geo.map.y + Math.max(0, -ty / dh) * geo.map.h,
+    w: Math.min(1, box.w / dw) * geo.map.w,
+    h: Math.min(1, box.h / dh) * geo.map.h,
+  }
+  // 칸이 바뀔 때마다 큰 화면이 작은 네모에서 한 번 커지며 나옵니다.
+  const cropRef = useRef(crop)
+  cropRef.current = crop
+  const cardRef = useRef(geo?.card)
+  cardRef.current = geo?.card
+  useEffect(() => {
+    const el = win.current
+    const a = cropRef.current
+    const b = cardRef.current
+    if (!near || !el || !a || !b) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const from = `translate(${a.x - b.x}px, ${a.y - b.y}px) scale(${a.w / b.w}, ${a.h / b.h})`
+    const anim = el.animate([{ transform: from, opacity: 0.5 }, { opacity: 1, offset: 0.35 }, { transform: 'none', opacity: 1 }], { duration: 650, easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)' })
+    const beam = stage.current?.querySelector('.focus__beam')?.animate([{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }], { duration: 750 })
+    return () => {
+      anim.cancel()
+      beam?.cancel()
+    }
+  }, [active, near])
   // 번호는 이어지는 칸을 빼고 셉니다.
   const nums = steps.map((_, i) => steps.slice(0, i + 1).filter((s) => !s.cont).length - 1)
 
   return (
     <section className={`focus focus--${tone} ${tint ? 'focus--tint' : ''}`} aria-label={label}>
-      <div className="focus__stage">
+      <div className="focus__stage" ref={stage}>
         <p className="focus__band">{tone === 'before' ? '개선 전 화면' : '개선 후 화면'}</p>
         <figure className="focus__map">
-          <div className="focus__mapimg" style={{ '--ratio': ratio } as CSSProperties}>
+          <div className="focus__mapimg" ref={map} style={{ '--ratio': ratio } as CSSProperties}>
             <img src={`${import.meta.env.BASE_URL}img/${step.shot.src}`} alt="" />
             <span className="focus__mapmark" style={mark} />
           </div>
           <figcaption>
-            <b>{NUM[nums[active]]}</b> {step.where}
+            <b>{NUM[nums[active]]}</b>
           </figcaption>
         </figure>
+        {geo && crop && (
+          <svg className="focus__beam" aria-hidden="true">
+            <polygon
+              points={`${crop.x + crop.w},${crop.y} ${geo.card.x + 1},${geo.card.y + 10} ${geo.card.x + 1},${geo.card.y + geo.card.h - 10} ${crop.x + crop.w},${crop.y + crop.h}`}
+            />
+            <path
+              d={`M${crop.x + crop.w} ${crop.y}L${geo.card.x + 1} ${geo.card.y + 10}M${crop.x + crop.w} ${crop.y + crop.h}L${geo.card.x + 1} ${geo.card.y + geo.card.h - 10}`}
+            />
+            <rect x={crop.x} y={crop.y} width={crop.w} height={crop.h} rx="3" />
+          </svg>
+        )}
         <div className="focus__window" ref={win}>
           <div className="focus__screen" style={{ width: dw, height: dh, transform: `translate(${tx}px, ${ty}px)` }}>
             <img key={step.shot.src} src={`${import.meta.env.BASE_URL}img/${step.shot.src}`} alt={step.shot.alt} draggable={false} />
@@ -122,25 +181,26 @@ export function FocusScroll({
             data-step={i}
             className={`focus__step deck__text ${i === active ? 'is-active' : ''}`}
           >
-            {s.says && (
-              <div className="deck__say">
-                {s.says.map((t) => (
-                  <Bubble key={t} kind="reader">
-                    {t}
-                  </Bubble>
-                ))}
-              </div>
-            )}
-            {!s.cont && (
-              <h4>
-                <b>{NUM[nums[i]]}</b>
-                <span>
-                  <small>{s.where}</small>
-                  {s.title}
-                </span>
-              </h4>
-            )}
-            <StepActive.Provider value={i === active}>{s.children}</StepActive.Provider>
+            <div className="focus__card">
+              {s.says && (
+                <div className="deck__say">
+                  {s.says.map((t) => (
+                    <Bubble key={t} kind="reader">
+                      {t}
+                    </Bubble>
+                  ))}
+                </div>
+              )}
+              {!s.cont && (
+                <h4>
+                  <b>{NUM[nums[i]]}</b>
+                  <span>
+                    {s.title}
+                  </span>
+                </h4>
+              )}
+              <StepActive.Provider value={i === active}>{s.children}</StepActive.Provider>
+            </div>
           </div>
         ))}
       </div>
