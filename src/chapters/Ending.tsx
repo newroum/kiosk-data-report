@@ -94,7 +94,7 @@ export function Ending() {
           자문 파일은 이메일과 이름을 지운 것만 올립니다(12/23 Rom). 원본은 저장소에 넣지 않습니다. */}
       <Scene id="hw-closing">
         <h3>앞으로의 개선 계획</h3>
-        <p className="lead">전문가의 의견과 실제 사용 기록을 모아 다음 개선에 반영할 계획입니다.</p>
+        <p className="lead">NIA와 캐어유의 자문으로 놓친 부분을 확인했습니다. 실제 사용 기록도 모아 다음 개선에 반영할 계획입니다.</p>
 
         <section className="plan">
           <h4>자문해 준 두 기관</h4>

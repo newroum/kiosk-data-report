@@ -1,7 +1,7 @@
 import { DotGrid } from '../components/DotGrid'
 import { FocusScroll } from '../components/FocusScroll'
 import { MethodTag } from '../components/Fix'
-import { ChapterBand, Finding, Footnote, Scene, Speaker, StageHead } from '../components/parts'
+import { Bridge, ChapterBand, Finding, Footnote, Scene, Speaker, StageHead } from '../components/parts'
 import { ch1, ch3 } from '../data/numbers'
 
 // 카페 키오스크 (v2 새 구성, 12/21 Rom)
@@ -273,6 +273,8 @@ export function Cafe() {
           />
         </Finding>
       </Scene>
+
+      <Bridge>고궁과 카페에서 손본 곳을 모아 보면 크게 <span className="nowrap">다섯 가지로</span> 정리됩니다.</Bridge>
     </article>
   )
 }

@@ -102,15 +102,6 @@ p {
   margin: 0;
 }
 
-/* 초안 띠 */
-.draft {
-  background: var(--ink);
-  color: var(--bg);
-  font-size: var(--fs-small);
-  text-align: center;
-  padding: 0.5rem 1rem;
-}
-
 /* 표지 */
 .cover {
   padding: 5rem 0 4rem;
@@ -3926,35 +3917,6 @@ html[data-high-contrast] .chapter--cafe > .band {
     width: 14rem;
   }
 }
-/* 고른 키오스크 두 대: 가는 줄 목록, 이름 앞에 장의 색 점 */
-.picks {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: var(--line);
-}
-.picks li {
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-.picks a {
-  color: var(--ink);
-  font-weight: 700;
-  text-underline-offset: 0.25em;
-}
-.picks li::before {
-  content: '';
-  display: inline-block;
-  width: 0.75rem;
-  height: 0.75rem;
-  margin-right: 0.5rem;
-  border-radius: 50%;
-  background: var(--palace);
-}
-.picks .picks__cafe::before {
-  background: var(--cafe);
-}
-
 /* 청주 퀴즈: 66명이라 점을 휴대폰 11개씩 여섯 줄, 넓은 화면 22개씩 세 줄로. 검은 점 = 맞히지 못한 사람 */
 .dots--many .dots__row {
   --cols: 11;
@@ -4893,9 +4855,8 @@ html[data-high-contrast] .before-inset {
     margin-bottom: 0;
   }
 
-  /* 시작: 제목은 한 줄로 길게, 그 아래에 막대그래프 둘과 고른 키오스크 둘을 나란히 */
+  /* 시작: 제목은 한 줄로 길게, 그 아래에 막대그래프 둘을 나란히 */
   .scene__body:has(> .bars),
-  .picks,
   .plan:has(> .plan__good),
   .advisors > div {
     display: grid;
@@ -4903,12 +4864,8 @@ html[data-high-contrast] .before-inset {
     column-gap: var(--gap);
     align-items: start;
   }
-  .scene__body > .opening__h,
-  .scene__body > .picks {
+  .scene__body > .opening__h {
     max-width: none;
-  }
-  .picks {
-    align-items: stretch;
   }
   .scene__body:has(> .bars) > .opening__h,
   .scene__body:has(> .bars) > .footnote {

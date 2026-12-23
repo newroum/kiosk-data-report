@@ -3,15 +3,6 @@ import { surveys, type Survey } from '../data/numbers'
 import { Senior, type SeniorMood, type SeniorPerson } from './Senior'
 import { useInView } from './useInView'
 
-// 초안 띠: 공개 전까지 맨 위에 붙여 둡니다.
-export function DraftBanner() {
-  return (
-    <div className="draft" role="note">
-      초안입니다. 문장과 숫자, 디자인이 바뀔 수 있습니다.
-    </div>
-  )
-}
-
 // 장 시작마다 띄우는 세 칸 진행 표시. 지금 장만 진하게 칠합니다.
 // 4장은 세 단계를 모두 거친 뒤라 세 칸을 모두 칠합니다(current="all").
 const STEPS = ['불편 모으기', '잘게 나누기', '효과 확인']
@@ -421,6 +412,11 @@ export function Footnote({ children }: { children: ReactNode }) {
 }
 
 // 장 끝을 닫는 한 문장
+// 장의 마지막 줄: 다음 장으로 이어 주는 문장(12/23 Rom)
+export function Bridge({ children }: { children: ReactNode }) {
+  return <p className="bridge">{children}</p>
+}
+
 export function Closing({ children }: { children: ReactNode }) {
   return <p className="closing">{children}</p>
 }

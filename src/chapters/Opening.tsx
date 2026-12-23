@@ -2,7 +2,7 @@ import { Bars, Grid100, WhoImg } from '../components/charts'
 import { Footnote, Scene } from '../components/parts'
 import { ch0 } from '../data/numbers'
 
-// 시작 파트 (v2 새 구성): 첫 화면 → 6.4% 장면 → 시니어가 겪는 불편. (두 곳을 고른 이유는 12/23에 1장 퀴즈 끝으로 옮김)
+// 시작 파트 (v2 새 구성): 첫 화면 → 6.4% 장면 → 시니어가 겪는 불편.
 // v1 0장의 표지·관람약자·연표·현장 지도는 대문(프로젝트 소개)이 가져가므로, v1 0장의 6.4% 장면부터 이어받습니다.
 // 숫자와 출처는 v1 0장 그대로이고, 문장만 합니다체로 바꿨습니다. v1에 없던 세 문장(첫 화면 소개, 제목 두 개)은 12/22 Rom이 확인했습니다.
 const HOME = 'https://code-for-korea.github.io/barrier-free-kiosk/'

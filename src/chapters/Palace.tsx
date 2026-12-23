@@ -1,7 +1,7 @@
 import { DotGrid } from '../components/DotGrid'
 import { FocusScroll } from '../components/FocusScroll'
 import { MethodTag } from '../components/Fix'
-import { ChapterBand, Finding, Footnote, Scene, Speaker, StageHead } from '../components/parts'
+import { Bridge, ChapterBand, Finding, Footnote, Scene, Speaker, StageHead } from '../components/parts'
 import { ch1, ch3 } from '../data/numbers'
 
 // 고궁 키오스크 (v2 새 구성, 12/21 Rom)
@@ -349,6 +349,8 @@ export function Palace() {
           <p className="sub">개선 후 화면에서는 설명을 듣지 않은 온라인 참여자 6명도 모두 맞혔습니다.</p>
         </Finding>
       </Scene>
+
+      <Bridge>고궁을 둘러본 뒤, 쉬어 가려고 카페에 들렀습니다.</Bridge>
     </article>
   )
 }

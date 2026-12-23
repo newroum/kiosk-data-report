@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react'
-import { ChapterBand, Footnote, Scene } from '../components/parts'
+import { Bridge, ChapterBand, Footnote, Scene } from '../components/parts'
 
 // 모아 보기 (v2 새 구성, 12/21 Rom): v1 2-1의 칩 장면을 줄여 카페 뒤로 옮겼습니다.
 // 두 키오스크를 다 본 뒤에 "키오스크는 달라도 개선 방법은 다섯 가지"로 모읍니다. 리포트의 결론.
@@ -37,9 +37,6 @@ export function Gather() {
       <ChapterBand num="4" title="개선 방법 다섯 가지">
       </ChapterBand>
       <Scene>
-        <p className="keyword">
-          두 키오스크에서 바꾼 곳을 모으면 다섯 가지 방법으로 정리됩니다.
-        </p>
         <Footnote>결과는 고궁 설문 18명과 카페 설문 11명의 답입니다.</Footnote>
         <ol className="methods">
           {BASKETS.map((b, i) => (
@@ -61,6 +58,8 @@ export function Gather() {
           ))}
         </ol>
       </Scene>
+
+      <Bridge>화면을 바꾼 뒤에도 풀어야 할 숙제가 남았습니다.</Bridge>
     </article>
   )
 }

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { DotGrid } from '../components/DotGrid'
 import { MethodTag } from '../components/Fix'
-import { ChapterBand, Closing, Finding, Footnote, Scene, Speaker } from '../components/parts'
+import { Bridge, ChapterBand, Closing, Finding, Footnote, Scene, Speaker } from '../components/parts'
 import { quiz, surveys } from '../data/numbers'
 
 // 청주 박람회 UX/UI 키오스크 퀴즈 (v2 새 구성, 12/21 Rom): v1에 없던 장이라 새로 썼습니다.
@@ -107,19 +107,7 @@ export function Quiz() {
         </ol>
       </Scene>
 
-      <Scene id="quiz-picks">
-        <h3>관람의 시작과 끝에서 만나는 키오스크 두 대를 골랐습니다</h3>
-        <ul className="picks">
-          <li className="picks__palace">
-            <a href="#palace">고궁 키오스크</a>
-            <p>관람을 시작하며 입장권을 사는 키오스크입니다.</p>
-          </li>
-          <li className="picks__cafe">
-            <a href="#cafe">카페 키오스크</a>
-            <p>관람을 마치고 쉬어 가며 커피를 주문하는 키오스크입니다.</p>
-          </li>
-        </ul>
-      </Scene>
+      <Bridge>실제 키오스크에서는 어디에서 멈췄을까요? 먼저 고궁 키오스크를 살펴봤습니다.</Bridge>
     </article>
   )
 }

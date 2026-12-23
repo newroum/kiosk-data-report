@@ -22,7 +22,7 @@ main { padding-left: 1rem; padding-right: 1rem; }
 
 /* 굵기: 제목은 중간, 굵은 글자는 숫자에만 */
 h1, h2, h3, h4, .opening__title, .opening__h, .band h2, .stage__title, .result-topic, .chart-title,
-.hwlist h4, .methods h4, .plan > h4, .picks a, .homelink, .scene-lead, .closing, .bubble blockquote,
+.hwlist h4, .methods h4, .plan > h4, .homelink, .scene-lead, .closing, .bubble blockquote,
 .deck__text h4, .advisors dt, .opening__part, .files b, .files__go, .chip, .focus__band, .tocbtn, .lead { font-weight: var(--head) !important; }
 .stage__steps li.is-current { font-weight: 700; }
 
@@ -68,8 +68,6 @@ h1, h2, h3, h4, .opening__title, .opening__h, .band h2, .stage__title, .result-t
 .chip { background: var(--bg); }
 
 /* 누르는 곳: 흰 카드 + 노랑 */
-.picks { border: 0; display: grid; gap: .75rem; }
-.picks li { padding: 1.1rem 1.25rem; border: 1px solid var(--stroke); border-radius: var(--r-card); background: var(--card); }
 .files a { background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r-card); }
 .files__go { padding: .45rem .9rem; border: 1px solid var(--btn-line); border-radius: 12px; background: var(--btn); text-decoration: none; }
 .tocbtn { border-radius: var(--radius); }
@@ -114,8 +112,8 @@ h1, h2, h3, h4, .opening__title, .opening__h, .band h2, .stage__title, .result-t
 .stage__steps li.is-current, .method-tag, .steps li.is-current { color: var(--ink) !important; }
 .scene--dark, .tocbtn { color: var(--g50); } .scene--dark .grid100 { --g-on: var(--palace); }
 /* 고궁과 카페의 표시를 색만으로 나누지 않게: 고궁은 동그라미, 카페는 네모 */
-.picks .picks__cafe::before, .chip--cafe small::before { border-radius: 2px; }
-.picks li::before, .chip small::before { box-shadow: 0 0 0 1px var(--ink); }
+.chip--cafe small::before { border-radius: 2px; }
+.chip small::before { box-shadow: 0 0 0 1px var(--ink); }
 /* ── 색각 점검(12/23): 색을 빼도 뜻이 남게 ── */
 /* 칠한 점은 테두리를 굵게 하고 가운데에 심을 넣습니다. 빈 점은 작고 옅게. */
 .dots .person--dot.person--off circle { stroke: #7d7c74; stroke-width: 1.2; r: 6.6px; }
@@ -161,9 +159,9 @@ body { line-height: 1.6; }
 /* 구역 제목 */
 .stage__title, .scene h3, .scene h2.opening__h, #gather .keyword { font-size: var(--fs-section); line-height: 1.3; letter-spacing: -.03em; text-wrap: pretty; }
 /* 카드 제목 */
-.result-topic, .focus__card h4, .methods h4, .insights h4, .picks a, .plan > h4, .colophon h2 { font-size: var(--fs-card) !important; line-height: 1.3 !important; letter-spacing: -.02em; text-wrap: pretty; }
+.result-topic, .focus__card h4, .methods h4, .insights h4, .plan > h4, .colophon h2 { font-size: var(--fs-card) !important; line-height: 1.3 !important; letter-spacing: -.02em; text-wrap: pretty; }
 /* 본문: 카드의 첫 문장(핵심)만 중간 굵기, 나머지는 보통 */
-.lead, .scene-lead, .finding p, .focus__card > p, .focus__card > p.sub, .insights p, .method__result, .band__lead, .plan p, .picks p { line-height: 1.6; }
+.lead, .scene-lead, .finding p, .focus__card > p, .focus__card > p.sub, .insights p, .method__result, .band__lead, .plan p { line-height: 1.6; }
 .lead, .scene-lead { font-weight: 400 !important; }
 .finding > p:not(.sub, .note, .tag), .deck__text .focus__card > p:not(.sub, .method-tag), .method__result { font-weight: 500; }
 .finding > p.sub { color: var(--ink); }
@@ -172,7 +170,7 @@ body { line-height: 1.6; }
 .dots__count { flex: none; }
 
 /* 카드 안 */
-.finding, .scene__body:has(> .result-topic), .focus__card, .methods > li, .insights > li, .picks li, .scene__body > .bars { padding: var(--s3); }
+.finding, .scene__body:has(> .result-topic), .focus__card, .methods > li, .insights > li, .scene__body > .bars { padding: var(--s3); }
 .scene__body > .result-topic ~ .finding { padding: 0; }
 .finding + .finding { margin-top: var(--s2); padding-top: var(--s3); }
 .scene__body > .result-topic ~ .finding + .finding { margin-top: var(--s3); padding-top: var(--s3); }
@@ -194,7 +192,7 @@ body { line-height: 1.6; }
 .focus .focus__card .deck__say { margin-bottom: 2.6rem; }
 .focus__card .method-tag { margin: 0 0 var(--s2); line-height: 1.5; }
 
-/* 개선 방법, 알게 된 점, 고른 키오스크 */
+/* 개선 방법, 알게 된 점 */
 .methods { gap: var(--s2); }
 .methods .chips { margin: var(--s2) 0; }
 .method__num { margin-bottom: .25rem; letter-spacing: 0; }
@@ -203,8 +201,6 @@ body { line-height: 1.6; }
 .insights h4 b { display: block; margin-bottom: .25rem; font-size: var(--fs-body); }
 .insights p { margin-top: var(--s1); }
 .insights__fix { margin-top: var(--s3); padding-top: var(--s3); }
-.picks { gap: var(--s2); }
-.picks p { margin-top: var(--s1); }
 /* 목록 */
 .hwlist { padding: 0 var(--s3); }
 .hwlist li { padding: 1.25rem 0; }
@@ -249,6 +245,10 @@ body { line-height: 1.6; }
 .dots.dots--got.is-seen .person--on .person__core { fill: var(--ink) !important; }
 .dots--got .dots__unit::before, .dots--palace:not(.dots--stuck) .dots__unit::before, .dots--cafe:not(.dots--stuck) .dots__unit::before { background: var(--kiosk); box-shadow: inset 0 0 0 1.5px var(--ink); }
 
+/* 장의 마지막 줄: 다음 장으로 이어 주는 문장 */
+.bridge { max-width: var(--text); margin: var(--s4) auto 0; font-size: var(--fs-card); font-weight: var(--head); line-height: 1.5; letter-spacing: -.02em; word-break: keep-all; text-wrap: pretty; }
+@media (min-width: 56rem) { .bridge { margin-left: 0; max-width: none; } }
+
 /* 점 그림 두 개를 견주는 카드 */
 .finding > .dots-pair + p { margin-top: var(--s3); }
 
@@ -279,7 +279,6 @@ body { line-height: 1.6; }
   .scene__body:has(> .bars) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s2); }
   .scene__body > .bars { width: auto; max-width: none; }
   .bars + .chart-title { margin-top: 0; }
-  .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s2); }
   .insights { max-width: none !important; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .insights > li { display: flex; flex-direction: column; }
   .insights > li > p { margin-bottom: var(--s3); }
