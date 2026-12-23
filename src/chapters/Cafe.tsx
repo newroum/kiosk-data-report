@@ -1,7 +1,7 @@
 import { DotGrid } from '../components/DotGrid'
 import { FocusScroll } from '../components/FocusScroll'
 import { MethodTag } from '../components/Fix'
-import { ChapterBand, Finding, Footnote, Scene, Speaker, StageHead } from '../components/parts'
+import { Bridge, ChapterBand, Finding, Footnote, Scene, Speaker, StageHead } from '../components/parts'
 import { ch1, ch3 } from '../data/numbers'
 
 // 카페 키오스크 (v2 새 구성, 12/21 Rom)
@@ -58,7 +58,6 @@ export function Cafe() {
           label="카페 키오스크에서 멈춘 곳 세 곳"
           steps={[
             {
-              where: '첫 화면',
               title: '휠체어 버튼',
               rect: [57, 66, 15, 30],
               focus: [36, 58, 58, 42],
@@ -66,7 +65,7 @@ export function Cafe() {
               children: (
                 <>
                   <p>휠체어 그림 버튼이 화면을 낮추는 버튼이라는 것을 제대로 파악한 사람은 <strong>18명 중 6명</strong>에 그쳤습니다.</p>
-                  <DotGrid survey="tour" total={18} on={ch1.cafeWheelchairMissed.count} caption={`파악하지 못한 ${ch1.cafeWheelchairMissed.count}명`} label="휠체어 그림 버튼이 화면을 낮추는 버튼이라는 것을 제대로 파악한 사람은 18명 중 6명에 그쳤습니다. 검은 점 12개는 파악하지 못한 사람입니다." />
+                  <DotGrid survey="tour" got total={18} on={ch1.cafeWheelchair.count} label="휠체어 그림 버튼이 화면을 낮추는 버튼이라는 것을 제대로 파악한 사람은 18명 중 6명에 그쳤습니다." />
                   <p className="sub">
                     버튼에 휠체어 그림만 있어서 7명은 휠체어 사용자 전용 버튼으로 생각했습니다. 실제로는 화면이 높아 불편한 사람이면 누구나 누를 수 있습니다.
                   </p>
@@ -74,7 +73,6 @@ export function Cafe() {
               ),
             },
             {
-              where: '장바구니',
               title: '옵션 낱말',
               rect: [13.5, 17.2, 29, 3.2],
               focus: [11, 14.5, 36, 8],
@@ -82,7 +80,7 @@ export function Cafe() {
               children: (
                 <>
                   <p>장바구니 옵션 끝에 적힌 '보통'의 의미를 제대로 파악한 사람은 <strong>18명 중 2명</strong>에 그쳤습니다.</p>
-                  <DotGrid survey="tour" total={18} on={ch1.cafeBotong.count} caption={`파악하지 못한 ${ch1.cafeBotong.count}명`} label="장바구니 옵션 끝에 적힌 '보통'의 의미를 제대로 파악한 사람은 18명 중 2명에 그쳤습니다. 검은 점 16개는 파악하지 못한 사람입니다." />
+                  <DotGrid survey="tour" got total={18} on={ch1.cafeBotongKnown.count} label="장바구니 옵션 끝에 적힌 '보통'의 의미를 제대로 파악한 사람은 18명 중 2명에 그쳤습니다." />
                   <p className="sub">
                     '보통'은 커피 진하기(샷 수)가 보통이라는 뜻입니다. 그 앞의 '변경 안함'은 디카페인으로 바꾸지 않았다는 뜻인데, 맞힌 사람이 없었습니다.
                   </p>
@@ -91,7 +89,6 @@ export function Cafe() {
               ),
             },
             {
-              where: '장바구니',
               title: '장바구니 버튼',
               rect: [1.2, 69, 25.5, 5.7],
               focus: [0, 67.5, 44, 8.5],
@@ -99,13 +96,12 @@ export function Cafe() {
               says: ["더 시키려는데 왜 '닫기'를 눌러야 해?"],
               children: (
                 <>
-                  <p>케이크를 추가하려면 '닫기'를 눌러야 하는데, <strong>18명 중 10명</strong>이 이 버튼을 고르지 못했습니다.</p>
-                  <DotGrid survey="tour" total={18} on={ch1.cafeClose.count} label="케이크를 추가하려면 '닫기'를 눌러야 하는데, 18명 중 10명이 이 버튼을 고르지 못했습니다." />
+                  <p>케이크를 추가하려면 '닫기'를 눌러야 하는데, 이 버튼을 고른 사람은 <strong>18명 중 8명</strong>에 그쳤습니다.</p>
+                  <DotGrid survey="tour" got total={18} on={ch1.cafeClosePicked.count} label="케이크를 추가하려면 '닫기'를 눌러야 하는데, 이 버튼을 고른 사람은 18명 중 8명에 그쳤습니다." />
                 </>
               ),
             },
             {
-              where: '장바구니',
               title: '장바구니 버튼',
               cont: true,
               rect: [84.6, 12.8, 6.6, 3.5],
@@ -114,7 +110,7 @@ export function Cafe() {
               says: ['옵션 변경 어떻게 해야 돼요?'],
               children: (
                 <>
-                  <p>그중 <strong>9명</strong>은 연필 그림 버튼을 골랐습니다.</p>
+                  <p>고르지 못한 <strong>10명 중 9명</strong>은 연필 그림 버튼을 골랐습니다.</p>
                   <p className="sub">옵션을 바꾸는 버튼은 글자 없이 연필 그림만 있고, 삭제하는 X 버튼 바로 옆에 있습니다.</p>
                 </>
               ),
@@ -132,7 +128,6 @@ export function Cafe() {
           label="카페 키오스크의 개선 후 화면 세 곳"
           steps={[
             {
-              where: '메뉴 화면',
               title: '휠체어 버튼',
               rect: [27.5, 86, 18, 8.8],
               focus: [4, 84, 66, 12],
@@ -145,7 +140,6 @@ export function Cafe() {
               ),
             },
             {
-              where: '추가 선택',
               title: '옵션 낱말',
               rect: [9, 24.5, 83, 26.5],
               focus: [16, 29.5, 78, 23],
@@ -159,16 +153,14 @@ export function Cafe() {
               ),
             },
             {
-              where: '장바구니',
               title: '옵션 낱말',
               cont: true,
               rect: [8.5, 39.2, 49, 3.4],
               focus: [5, 36.5, 56, 9],
               shot: CART_AFTER,
-              children: <p>장바구니에는 고른 옵션을 '따뜻하게 · 크기-특대 · 카페인 있음'처럼 풀어서 적었습니다.</p>,
+              children: <p>장바구니에는 고른 옵션을 '따뜻하게 · 크기&#8288;-&#8288;특대 · 카페인 있음'처럼 풀어서 적었습니다.</p>,
             },
             {
-              where: '장바구니',
               title: '장바구니 버튼',
               rect: [5.5, 74.2, 28, 7.6],
               focus: [2, 72.5, 52, 11],
@@ -181,7 +173,6 @@ export function Cafe() {
               ),
             },
             {
-              where: '장바구니',
               title: '장바구니 버튼',
               cont: true,
               rect: [8.5, 43.4, 83, 5],
@@ -247,21 +238,23 @@ export function Cafe() {
         </Finding>
         <Finding>
           <p>'특대'라고 적은 화면에서는 <strong>11명 중 7명</strong>이 가장 큰 컵을 맞혔습니다.</p>
-          <p className="sub">같은 11명 중 평소 사용하던 키오스크의 가장 큰 컵 '벤티'를 맞힌 사람은 5명이었습니다.</p>
-          <DotGrid
-            survey="cafe"
-            total={11}
-            on={ch3.cafeLargestToday.count}
-            caption="개선 후 화면 '특대'"
-            label="개선 후 화면에서 가장 큰 컵 '특대'를 맞힌 사람은 11명 중 7명이었습니다."
-          />
-          <DotGrid
-            survey="cafe"
-            total={11}
-            on={ch3.cafeLargestUsual.count}
-            caption="평소 키오스크 '벤티'"
-            label="같은 11명 중 평소 사용하던 키오스크의 가장 큰 컵 '벤티'를 맞힌 사람은 5명이었습니다."
-          />
+          <p className="sub">같은 11명 중 평소 사용하던 키오스크의 가장 큰 컵 '벤티'를 맞힌 사람은 <strong>5명</strong>이었습니다.</p>
+          <div className="dots-pair">
+            <DotGrid
+              survey="cafe"
+              total={11}
+              on={ch3.cafeLargestToday.count}
+              caption="개선 후 화면 '특대'"
+              label="개선 후 화면에서 가장 큰 컵 '특대'를 맞힌 사람은 11명 중 7명이었습니다."
+            />
+            <DotGrid
+              survey="cafe"
+              total={11}
+              on={ch3.cafeLargestUsual.count}
+              caption="평소 키오스크 '벤티'"
+              label="같은 11명 중 평소 사용하던 키오스크의 가장 큰 컵 '벤티'를 맞힌 사람은 5명이었습니다."
+            />
+          </div>
           <p className="sub">한 화면에서 한 가지씩 묻는 방식에는 11명 모두 다음에 무엇을 고를지 알 수 있었다고 답했습니다.</p>
         </Finding>
       </Scene>
@@ -280,6 +273,8 @@ export function Cafe() {
           />
         </Finding>
       </Scene>
+
+      <Bridge>고궁과 카페에서 손본 곳을 모아 보면 크게 <span className="nowrap">다섯 가지로</span> 정리됩니다.</Bridge>
     </article>
   )
 }

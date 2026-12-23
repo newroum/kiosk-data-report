@@ -2,7 +2,7 @@ import { Bars, Grid100, WhoImg } from '../components/charts'
 import { Footnote, Scene } from '../components/parts'
 import { ch0 } from '../data/numbers'
 
-// 시작 파트 (v2 새 구성): 첫 화면 → 6.4% 장면 → 시니어가 겪는 불편 → 두 곳을 고른 이유.
+// 시작 파트 (v2 새 구성): 첫 화면 → 6.4% 장면 → 시니어가 겪는 불편.
 // v1 0장의 표지·관람약자·연표·현장 지도는 대문(프로젝트 소개)이 가져가므로, v1 0장의 6.4% 장면부터 이어받습니다.
 // 숫자와 출처는 v1 0장 그대로이고, 문장만 합니다체로 바꿨습니다. v1에 없던 세 문장(첫 화면 소개, 제목 두 개)은 12/22 Rom이 확인했습니다.
 const HOME = 'https://code-for-korea.github.io/barrier-free-kiosk/'
@@ -60,22 +60,6 @@ export function Opening() {
           items={ch0.reasons.map((r) => ({ name: r.name, value: r.value, strong: true }))}
         />
         <Footnote>서울시민 5,500명, 2025년 · 출처: 서울AI재단, 2025년 서울시민 디지털역량 실태조사</Footnote>
-      </Scene>
-
-      <Scene>
-        <h2 className="opening__h">
-          관람의 시작과 끝에서 만나는 키오스크 두 대를 골랐습니다
-        </h2>
-        <ul className="picks">
-          <li className="picks__palace">
-            <a href="#palace">고궁 키오스크</a>
-            <p>관람을 시작하며 입장권을 사는 키오스크입니다.</p>
-          </li>
-          <li className="picks__cafe">
-            <a href="#cafe">카페 키오스크</a>
-            <p>관람을 마치고 쉬어 가며 커피를 주문하는 키오스크입니다.</p>
-          </li>
-        </ul>
       </Scene>
     </article>
   )

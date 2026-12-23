@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { DotGrid } from '../components/DotGrid'
-import { ChapterBand, Closing, Finding, Footnote, Scene, Speaker } from '../components/parts'
+import { MethodTag } from '../components/Fix'
+import { Bridge, ChapterBand, Closing, Finding, Footnote, Scene, Speaker } from '../components/parts'
 import { quiz, surveys } from '../data/numbers'
 
 // 청주 박람회 UX/UI 키오스크 퀴즈 (v2 새 구성, 12/21 Rom): v1에 없던 장이라 새로 썼습니다.
@@ -25,6 +26,29 @@ function Missed({ topic, count, headline, children }: { topic: string; count: nu
     </Finding>
   )
 }
+
+// 퀴즈에서 알게 된 점(12/23 Rom): 퀴즈가 화면을 어떻게 바꿀지 알려 준 셈이라, 알게 된 점마다 바꾼 화면을 하나씩 잇습니다.
+// 바꾼 화면은 3장 카페의 개선 칸에 나오는 것만 적습니다. 숫자는 위 문항에 이미 있어 다시 쓰지 않습니다.
+const INSIGHTS = [
+  {
+    title: '버튼만 봐서는 누르면 어떻게 되는지 알기 어렵습니다',
+    why: '화면 높이 조절과 직원 호출은 기기마다 방식이 달랐습니다.',
+    method: '버튼에 이름과 할 일을',
+    fix: "카페 키오스크에서 휠체어 그림만 있던 버튼에 '낮은 화면'이라는 이름을 붙였습니다.",
+  },
+  {
+    title: '외래어 이름으로는 컵 크기를 비교하기 어렵습니다',
+    why: "'톨'과 '벤티' 가운데 어느 쪽이 큰지 이름에 드러나지 않습니다.",
+    method: '쉬운 우리말로',
+    fix: "가장 큰 컵의 이름을 '벤티'에서 '특대'로 바꿨습니다.",
+  },
+  {
+    title: '주문할 때 쓰는 낱말은 뜻을 풀어 적어야 합니다',
+    why: "'투고'나 '드라이브 스루'처럼 매장에서 자주 쓰는 말도 뜻을 헷갈린 사람이 있었습니다.",
+    method: '쉬운 우리말로',
+    fix: "장바구니에 고른 옵션을 '따뜻하게 · 크기\u2060-\u2060특대 · 카페인 있음'처럼 풀어서 적었습니다.",
+  },
+]
 
 export function Quiz() {
   return (
@@ -63,6 +87,27 @@ export function Quiz() {
         </Missed>
         <Closing>버튼의 쓰임을 다르게 아는 경우와, 기기와 매장마다 이름과 방식이 달라 알기 어려운 경우가 함께 드러났습니다.</Closing>
       </Scene>
+
+      <Scene id="quiz-insight">
+        <h3>퀴즈를 풀며 화면을 어떻게 바꿔야 할지 알게 됐습니다</h3>
+        <ol className="insights">
+          {INSIGHTS.map((it, i) => (
+            <li key={it.title}>
+              <h4>
+                <b>{'①②③'[i]}</b>
+                <span>{it.title}</span>
+              </h4>
+              <p>{it.why}</p>
+              <div className="insights__fix">
+                <MethodTag>{it.method}</MethodTag>
+                <p>{it.fix}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Scene>
+
+      <Bridge>실제 키오스크에서는 어디에서 멈췄을까요? 먼저 고궁 키오스크를 살펴봤습니다.</Bridge>
     </article>
   )
 }
