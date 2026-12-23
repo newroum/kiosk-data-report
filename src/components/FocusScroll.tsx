@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { StepActive } from './Pinned'
+import { Bubble } from './parts'
 
 // 고정 화면(12/22 Rom, 카페 문제 칸에서 시험): 화면을 위에 붙여 두고 아래 글을 세로로 읽어 내려갑니다.
 // 글이 한 칸 올라올 때마다 화면이 그 자리로 움직여 크게 보입니다. 옆으로 넘기지 않아도 모든 문제가 차례로 나옵니다.
@@ -13,7 +14,7 @@ export type FocusStep = {
   shot: { src: string; ratio: number; alt: string } // ratio는 세로/가로
   rect: Rect // 표시할 자리
   focus?: Rect // 크게 볼 자리. 없으면 표시한 자리를 조금 넓혀서 봅니다
-  says?: string[]
+  says?: string[] // 시니어의 말. 따옴표 없이 적으면 색 면 말풍선으로 나옵니다
   children: ReactNode
 }
 
@@ -124,9 +125,9 @@ export function FocusScroll({
             {s.says && (
               <div className="deck__say">
                 {s.says.map((t) => (
-                  <p key={t} className="deck__quote">
-                    “{t}”
-                  </p>
+                  <Bubble key={t} kind="reader">
+                    {t}
+                  </Bubble>
                 ))}
               </div>
             )}
