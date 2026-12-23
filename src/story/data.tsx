@@ -262,7 +262,7 @@ export const cafeStory: Story = {
         { kind: 'after', rect: [8.5, 39.2, 49, 3.4], focus: [5, 36.5, 56, 9], shot: CART_AFTER, line: CART_LINE },
         {
           kind: 'result',
-          line: <>옵션을 풀어서 적은 장바구니에서는 <strong>11명 중 8명</strong>이 '크기-기본'의 뜻을 맞혔습니다.</>,
+          line: <>옵션을 풀어서 적은 장바구니에서는 <strong>11명 중 8명</strong>이 '크기{'\u2060'}-{'\u2060'}기본'의 뜻을 맞혔습니다.</>,
           dots: [cafe(ch3.cafeSizeBasic.count, "옵션을 풀어서 적은 장바구니에서는 11명 중 8명이 '크기-기본'의 뜻을 맞혔습니다.")],
         },
         {

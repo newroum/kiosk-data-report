@@ -119,43 +119,54 @@
   .step__fix { display: grid; gap: .25rem; padding: 1rem; border-radius: var(--radius); background: var(--kwash); }
   .steps2__nav { position: absolute; left: calc(25% + 3.4rem); bottom: 1.5rem; z-index: 2; display: flex; gap: .5rem; } /* 오른쪽 아래는 '목차' 버튼 자리 */
 
-  /* 한 페이지: 고궁과 카페 */
-  .page { display: grid; gap: 2.5rem; }
-  .spread { display: grid; grid-template-columns: 5fr 7fr; column-gap: 3.5rem; padding: 3rem; border-radius: 32px; background: var(--g300); overflow: clip; }
-  .spread--three { grid-template-columns: 4fr 8fr; }
+  /* 한 페이지: 고궁과 카페 (12/23 Rom: 회색빛 바탕이 칙칙함)
+     색: 판의 바탕은 장의 색(고궁 라임, 카페 하늘색), 숫자 칸은 흰색, 마지막 전체 평가는 짙은 초록.
+     글자: 큰 제목 44 / 숫자 80 / 문장 20 / 이름표와 작은 글 16. 여백: 판 안쪽 64, 판 사이 48, 덩어리 사이 32, 문장 사이 16 */
+  .page { --fs-body: 1.25rem; --fs-small: 1rem; display: grid; gap: 3rem; }
+  .page :is(.sline, .ssub) { max-width: 34rem; text-wrap: pretty; }
+  .page .snote { color: inherit; }
+  .spread { display: grid; grid-template-columns: 5fr 7fr; column-gap: 4rem; padding: 4rem 4rem 0; border-radius: 32px; background: var(--kiosk); overflow: clip; }
   .spread--flip { grid-template-columns: 7fr 5fr; }
+  .spread--three { grid-template-columns: 4fr 8fr; }
   .spread--flip.spread--three { grid-template-columns: 8fr 4fr; }
   .spread--flip .spread__text { order: 2; }
-  .spread__text { display: flex; flex-direction: column; }
-  .story .spread__chip { width: fit-content; margin-bottom: 1rem; padding: .35rem .8rem; border-radius: 10px; background: var(--ink); color: var(--g50); font-weight: 500; }
-  .spread h4 { margin: 0 0 1.25rem; font-size: 2.75rem; font-weight: 500; line-height: 1.22; letter-spacing: -.045em; text-wrap: pretty; }
-  .spread--three h4 { font-size: 2.25rem; }
-  .spread mark { color: inherit; background: linear-gradient(transparent 58%, var(--kiosk) 58%, var(--kiosk) 94%, transparent 94%); }
-  .spread__why { display: grid; gap: .75rem; margin-top: auto; padding: 2rem 0; }
-  .spread__why .bubble { margin-bottom: .5rem; }
-  .spread__shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4.5rem; padding: 0 2rem; }
+  .spread__text { display: flex; flex-direction: column; padding-bottom: 4rem; }
+  .story .spread__chip { width: fit-content; margin-bottom: 1.5rem; padding: .4rem 1rem; border-radius: 999px; background: var(--ink); color: var(--g50); font-weight: 500; }
+  .spread h4 { margin: 0 0 1.5rem; font-size: 2.75rem; font-weight: 500; line-height: 1.22; letter-spacing: -.045em; text-wrap: pretty; }
+  .spread--three h4 { font-size: 2.5rem; }
+  .spread mark { color: inherit; background: linear-gradient(transparent 56%, var(--g50) 56%, var(--g50) 94%, transparent 94%); }
+  .spread__why { display: grid; gap: 1rem; margin-top: auto; padding-top: 3rem; }
+  .spread__why .bubble { margin-bottom: .75rem; }
+  .spread__why .bubble blockquote { padding: .85rem 1.25rem; }
+  .spread__shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4.5rem; padding: 0 1.75rem; }
   .spread--three .spread__shots { gap: 3.5rem; }
-  .phone { margin: 0; display: grid; grid-template-rows: auto 1fr; }
-  .phone figcaption { width: fit-content; margin: 0 auto .75rem; padding: .25rem .9rem; border-radius: 999px; background: var(--g400); font-weight: 500; font-size: var(--fs-body); }
-  .phone--after figcaption { background: var(--kiosk); }
+  .phone { align-self: end; margin: 0; } /* 화면이 판 아래 끝에 닿게. 높이를 늘리면 화면 양옆이 잘립니다 */
+  .phone figcaption { width: fit-content; margin: 0 auto 1.25rem; padding: .35rem 1.1rem; border: 1.5px solid var(--ink); border-radius: 999px; font-weight: 500; font-size: 1.125rem; }
+  .phone--after figcaption { background: var(--g50); }
   .phone__body { position: relative; }
   .phone__body::before { content: ''; display: block; padding-top: 169%; }
   .phone__win { position: absolute; inset: 0; overflow: hidden; border-radius: 20px 20px 0 0; background: var(--card); box-shadow: 0 0 0 1.5px var(--ink); }
   .phone__tile { position: absolute; overflow: hidden; border-radius: 14px; border: 2px solid var(--ink); background: var(--card); box-shadow: 0 14px 30px rgb(25 38 25 / .3); }
-  .spread__data { position: relative; grid-column: 1 / -1; order: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; margin: 0 -3rem -3rem; padding: 2.5rem 3rem 3rem; border-top: 1.5px solid var(--ink); background: var(--card); }
-  .spread__data h5 { margin: 0 0 1rem; font-size: var(--fs-body); font-weight: 400; color: var(--ink-soft); }
+  .spread__data { position: relative; grid-column: 1 / -1; order: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin: 0 -4rem; padding: 3.5rem 4rem 4rem; border-top: 1.5px solid var(--ink); background: var(--card); }
+  .spread__data h5 { margin: 0 0 2rem; font-size: 1.5rem; font-weight: 500; line-height: 1.3; letter-spacing: -.025em; }
   .spread__fact { display: grid; gap: 1rem; align-content: start; }
-  .spread__fact + .spread__fact { margin-top: var(--s3); }
+  .spread__fact > .sdots { margin-bottom: 1rem; }
+  .spread__fact + .spread__fact { margin-top: 3rem; }
   .sdots .dots__count strong { font-size: 4rem; }
-  .page__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3.5rem; }
-  .stat { display: grid; gap: 1rem; align-content: start; padding: 2.5rem 0; border-top: 1px solid var(--g500); }
-  .stat h4 { margin: 0; font-size: var(--fs-card); font-weight: 500; letter-spacing: -.02em; }
-  .stat > div:last-child { display: grid; gap: .75rem; align-content: start; }
-  .stat .dots__count strong { font-size: 7rem; }
-  .stat .sline { font-size: 1.5rem; line-height: 1.5; letter-spacing: -.015em; }
+  .page .dots__count strong { font-size: 5rem; }
+  .page .sdots .dots__row { max-width: calc(var(--c, 9) * 2.35rem) !important; gap: .4rem !important; }
+  .page__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; padding: 4rem; border-radius: 32px; background: var(--ink); color: var(--g50); }
+  .stat { display: grid; gap: 2rem; align-content: start; }
+  .stat h4 { margin: 0; font-size: 1.5rem; font-weight: 500; letter-spacing: -.025em; }
+  .stat > div:last-child { display: grid; gap: 1rem; align-content: start; }
+  .page .stat .dots__count strong { font-size: 8rem; color: var(--kiosk); }
+  .stat :is(.dots__count, .dots__unit) { color: inherit; }
+  .stat .person--off circle { fill: transparent; stroke: var(--g500) !important; }
+  .page .stat .sline { font-size: 1.5rem; line-height: 1.5; letter-spacing: -.015em; }
   #cafe .page__stats { grid-template-columns: 1fr; }
-  #cafe .stat { grid-template-columns: 5fr 7fr; column-gap: 3.5rem; }
+  #cafe .stat { grid-template-columns: 1fr 1fr; column-gap: 4rem; }
   #cafe .stat h4 { grid-column: 1 / -1; }
+  #cafe .stat > div:last-child { align-self: end; }
 }
 /* 결과 카드는 장의 색을 바탕에 깔므로 칠한 점을 흰색으로 바꿔 구분합니다 */
 .card--result .dots.is-seen:not(.dots--stuck, .dots--quiz) .person--on circle:first-child { fill: var(--card); }
