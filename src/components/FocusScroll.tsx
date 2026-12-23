@@ -103,9 +103,9 @@ export function FocusScroll({
   const { ratio } = step.shot
   const [mx, my, mw, mh] = step.rect
   const [fx, fy, fw, fh] = step.focus ?? [Math.max(mx - 6, 0), Math.max(my - 4, 0), mw + 12, mh + 8]
-  // 크게 볼 자리가 창에 꽉 차도록 그림 크기를 정합니다(창 너비의 1~3배).
+  // 크게 볼 자리가 창에 꽉 차도록 그림 크기를 정합니다(창 너비의 1~3배). 가로로 긴 그림은 창의 위아래가 비지 않게 높이도 채웁니다.
   const fit = Math.min((box.w * 0.92) / (fw / 100), (box.h * 0.8) / ((fh / 100) * ratio))
-  const dw = Math.min(Math.max(fit, box.w), box.w * 3)
+  const dw = Math.min(Math.max(fit, box.w, box.h / ratio), box.w * 3)
   const dh = dw * ratio
   const clamp = (v: number, size: number, view: number) => (size > view ? Math.min(0, Math.max(view - size, v)) : (view - size) / 2)
   const tx = clamp(box.w / 2 - ((fx + fw / 2) / 100) * dw, dw, box.w)

@@ -1,0 +1,130 @@
+/* 컴퓨터 화면 (12/23 Rom이 고른 시안): 1280px 이상에서만 씁니다. 휴대폰과 태블릿은 그대로입니다.
+   design.css 다음에 불러옵니다. 색과 카드 모양은 design.css를 그대로 씁니다.
+   1. 양옆 여백 160 → 48 (1440px 기준), 가장 넓을 때 내용 폭 1504
+   2. 글자(1440px 기준): 표지 112 / 장 제목 80 / 결과 숫자 64 / 구역 제목 44 / 카드 제목 24 / 본문 18 / 작은 글 14
+   3. 칸 사이는 24. 글과 그림이 나란하면 5:7 */
+@media (min-width: 80rem) {
+  :root {
+    --fs-display: clamp(6rem, 7.8vw, 7.5rem); --fs-title: clamp(4.5rem, 5.6vw, 5.5rem); --fs-section: 2.75rem;
+    --fs-card: 1.5rem; --fs-body: 1.125rem; --fs-small: .875rem; --fs-count: 4rem;
+    --s5: 7rem; --s6: 9rem; --g: 1.5rem;
+  }
+  main { max-width: 100rem; padding-left: 3rem; padding-right: 3rem; --text: 42rem; --gap: var(--g); }
+  .lead, .scene-lead { font-size: 1.5rem; line-height: 1.5; letter-spacing: -.015em; }
+  .stage__title, .scene h3, .scene h2.opening__h { letter-spacing: -.04em; line-height: 1.2; }
+
+  /* 첫 화면 */
+  .chapter--first > .opening { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); align-items: end; min-height: 0; padding: 4.5rem 0 3.5rem; }
+  .opening > div { grid-column: 1 / 9; width: auto; }
+  .opening__part { font-size: var(--fs-body); }
+  .opening__title { margin: 1rem 0 2.5rem; line-height: 1.05; letter-spacing: -.055em; white-space: nowrap; }
+  .opening__lead { max-width: 34rem; font-size: 1.5rem; line-height: 1.5; letter-spacing: -.015em; }
+  .opening__home { margin-top: 2rem; }
+  .opening__who { grid-column: 9 / -1; justify-self: center; width: 100%; max-width: 24rem; }
+  .opening::after { right: 0; width: 34rem; height: 30rem; }
+  .homelink { font-size: var(--fs-body); }
+
+  /* 6.4% */
+  .scene--dark { padding: 3.5rem !important; }
+  .darkstat { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); max-width: none; align-items: stretch; }
+  .darkstat__text { grid-column: 1 / 8; display: flex; flex-direction: column; }
+  .darkstat__num { font-size: clamp(10rem, 14vw, 14rem); letter-spacing: -.06em; line-height: .85; }
+  .darkstat__line { margin-top: auto; font-size: 1.75rem; line-height: 1.4; letter-spacing: -.02em; }
+  .darkstat .grid100 { grid-column: 8 / -1; max-width: none; width: 100%; gap: .5rem; }
+
+  /* 장 표지: 색 면을 크게, 제목은 왼쪽 아래, 소개는 오른쪽 아래 */
+  .band, .chapter--palace > .band, .chapter--cafe > .band { padding: 2rem 2.5rem 2.5rem; }
+  .band__in { min-height: 18rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--g); max-width: none; }
+  .prog { grid-column: 1 / -1; margin: 0; }
+  .band h2 { grid-column: 1 / 9; align-self: end; font-size: clamp(4.5rem, 5.6vw, 5.5rem); line-height: 1.05; letter-spacing: -.05em; }
+  .band__num { display: block; margin: 0 0 .5rem; font-size: 2rem; letter-spacing: -.02em; }
+  .band__top { grid-column: 9 / -1; align-self: end; margin: 0; }
+  .band__lead { margin: 0; font-size: 1.25rem; line-height: 1.5; }
+
+  /* 말하는 시니어 */
+  .senior { width: 10rem; }
+  .speaker .bubble { margin-bottom: 3rem; }
+  .speaker .bubble blockquote { font-size: 1.5rem; padding: 1.1rem 1.6rem; }
+  .speaker::before { width: 17rem; height: 17rem; }
+
+  /* 결과 카드: 두 장씩 나란히. 숫자가 제일 크고, 점 그림은 카드 폭을 채웁니다 */
+  .scene__body:has(> h3 + .finding) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g); }
+  .scene__body:has(> h3 + .finding) > h3, .scene__body:has(> h3 + .finding) > .closing { grid-column: 1 / -1; margin-bottom: 0; }
+  .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g); padding-top: var(--s4); }
+  .results > .scene { display: grid; padding: 0 !important; }
+  .results > .scene:not(:has(.result-topic)), .results > .scene:not(:has(.result-topic)) > .scene__body { display: contents; }
+  .results .scene__body { max-width: none; }
+  .finding, .finding + .finding { display: flex; flex-direction: column; margin: 0 !important; padding: 2rem; }
+  .scene__body:has(> .result-topic) { display: flex; flex-direction: column; padding: 2rem; }
+  .scene__body > .result-topic ~ .finding { flex: 1; padding: 0; }
+  .scene__body > .result-topic ~ .finding + .finding { margin-top: 2rem !important; padding-top: 2rem; }
+  .result-topic { margin-bottom: .75rem; }
+  /* 카페: 낱말 카드는 결과가 둘이라 한 줄을 다 쓰고 안에서 둘로 나눕니다. 마지막 카드도 한 줄에 그림과 문장을 나란히 */
+  .chapter--cafe .results > .scene:nth-child(n + 3) { grid-column: 1 / -1; }
+  .chapter--cafe .results > .scene:nth-child(3) > .scene__body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3.5rem; }
+  .chapter--cafe .results > .scene:nth-child(3) .result-topic { grid-column: 1 / -1; }
+  .chapter--cafe .results > .scene:nth-child(3) .finding + .finding { margin-top: 0 !important; padding-top: 0; border-top: 0; }
+  .chapter--cafe .results > .scene:nth-child(4) .finding { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3.5rem; align-items: end; }
+  .chapter--cafe .results > .scene:nth-child(4) .finding > .dots { grid-column: 1; margin: 0; }
+  .chapter--cafe .results > .scene:nth-child(4) .finding > p { grid-column: 2; grid-row: 1; align-self: center; }
+  .finding > .result-topic { order: -3; }
+  .finding > p, .finding > p.sub, .finding > p.note { max-width: 36rem; margin-top: 0; }
+  .finding > p + p.sub, .finding .dots + p.sub, .finding .dots + p.note, .finding > .dots-pair + p { margin-top: .75rem; }
+  .finding > .dots, .finding > .dots-pair { order: -1; }
+  .scene .finding > .dots, .scene .finding > .dots-pair, .scene .finding:has(> .result-topic) > :is(.dots, .dots-pair) { width: 100%; margin: 0 0 2rem; }
+  .finding .dots, .scene .finding > .dots, .finding .dots-pair > .dots { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; align-items: start; gap: .9rem; }
+  .finding .dots__count { align-items: baseline; font-size: 1.25rem; gap: .4rem; flex-wrap: wrap; }
+  .finding .dots__count strong { font-size: var(--fs-count); font-weight: 500; line-height: 1; letter-spacing: -.05em; }
+  .finding .dots__count em { flex: 0 0 100%; font-size: var(--fs-small); }
+  .finding .dots__row, .finding .dots--wide .dots__row, .finding .dots--many .dots__row { --cols: var(--n); --dot: minmax(0, 1fr); gap: .4rem; width: 100%; max-width: none; }
+  .finding .dots--many .dots__row { --cols: 22; }
+  .chapter--cafe .finding > .dots .dots__row { max-width: 26rem; }
+  .finding .unit { width: auto; }
+  .finding .unit svg { display: block; width: 100%; height: auto; }
+  .finding .dots-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g); }
+  .finding .dots-pair > .dots + .dots { margin-top: 0; }
+  .finding .dots-pair .dots--wide .dots__row { --cols: 6; max-width: 15rem; }
+  .finding .dots-pair .dots__row { max-width: 15rem; --cols: 6; }
+
+  /* 막대 카드 */
+  .scene__body:has(> .bars) { column-gap: var(--g); }
+  .scene__body > .bars { padding: 2rem; }
+  .bars__track { height: 1.5rem; }
+
+  /* 현장 사진: 글 옆 7칸 */
+  .scene__body:has(> .scene-photo) { grid-template-columns: 5fr 7fr; align-items: end; }
+  .scene__body > .scene-photo { max-width: none; width: 100%; height: 34rem; object-fit: cover; object-position: 50% 22%; }
+  .scene__body:has(> .scene-photo) > p:first-child { font-size: 1.5rem; line-height: 1.5; letter-spacing: -.015em; align-self: end; }
+
+  /* 고정 화면: 키오스크 화면을 창 높이만큼 키우고, 색 면은 다른 카드와 같은 폭·같은 둥근 모서리로 */
+  .focus.focus--tint { margin: 0; padding: 1.5rem; border-radius: var(--r-card); }
+  .focus.focus--before { padding: 0; } /* 바탕색이 없으므로 카드를 다른 칸과 같은 선에 맞춥니다 */
+  .focus { grid-template-columns: 5fr 7fr; column-gap: var(--g); }
+  .focus__stage { top: 1.5rem; margin: 0; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .75rem 1rem; }
+  .focus__steps { padding: 0; }
+  .focus__band { font-size: var(--fs-body); padding: .55rem 1rem; }
+  .focus__window { height: calc(100vh - 7.5rem); height: calc(100svh - 7.5rem); max-height: 52rem; }
+  .focus__mapimg { max-height: none; }
+  .focus--after .focus__mapmark { background: var(--kiosk); box-shadow: 0 0 0 1.5px var(--ink); }
+  .focus__step, .focus__step:last-child { padding: 0 !important; }
+  .focus__card { padding: 2rem; }
+  .focus__card h4 { margin-bottom: .75rem; }
+  .focus__step .dots__row { --cols: 9 !important; --dot: 1.75rem; gap: .4rem; }
+  .focus .deck__say .bubble blockquote { font-size: 1.25rem; }
+
+  /* 알게 된 점, 개선 방법 */
+  .insights { gap: var(--g); } .insights > li { padding: 2rem; }
+  .methods { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--g); max-width: none; }
+  .methods > li { grid-column: span 2; display: flex; flex-direction: column; min-height: 20rem; padding: 2rem; }
+  .methods > li:nth-child(-n + 2) { grid-column: span 3; }
+  .methods h4 { font-size: 1.75rem !important; }
+  .methods .chips { margin: 1rem 0 2rem; }
+  .methods > li > .method__result { margin-top: auto; }
+
+  /* 목록: 설명을 본문 크기로 */
+  .hwlist { padding: 0 2rem; }
+  .hwlist li { grid-template-columns: 5fr 7fr; padding: 1.5rem 0; }
+  .hwlist p { font-size: 1rem; line-height: 1.6; }
+  .hwlist h4 { font-size: var(--fs-body); }
+  .bridge { font-size: 2rem; line-height: 1.35; letter-spacing: -.03em; margin-top: var(--s5); }
+}

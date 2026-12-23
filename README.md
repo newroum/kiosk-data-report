@@ -19,7 +19,9 @@ npm run build    # dist 폴더에 빌드
 | `src/chapters/` | 장마다 파일 하나. 문장은 구성안 문서에서 확정된 것만 옮깁니다 |
 | `src/components/` | 공통 부품: 점 그림, 진행 표시, 출처 꼬리표, 말풍선, 화면 그림 |
 | `src/data/numbers.ts` | 리포트에 쓰는 숫자. 집계값만 적습니다 |
-| `src/styles.css` | 색과 글자 크기. 맨 위 변수에서 바꿉니다 |
+| `src/styles.css` | 배치 |
+| `src/design.css` | 색, 글자 크기, 카드. `styles.css`를 덮어씁니다 |
+| `src/wide.css` | 컴퓨터 화면(폭 1280px 이상)의 글자 크기와 배치 |
 | `public/img/` | 화면 캡처 |
 
 ## 지킬 것

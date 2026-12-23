@@ -81,6 +81,8 @@ h1, h2, h3, h4, .opening__title, .opening__h, .band h2, .stage__title, .result-t
 .focus__stage { border-bottom: 0; }
 .focus__step { padding: .5rem 0 1rem !important; }
 .focus__card { padding: 1.25rem; }
+/* 멈춘 곳(개선 전)은 페이지와 같은 바탕색 하나만 씁니다(12/23 Rom). 바탕색을 까는 것은 개선 칸뿐입니다. */
+.focus--tint.focus--before { --tint: var(--bg); }
 .focus.focus--tint { clip-path: none; box-shadow: none; margin-left: -1rem; margin-right: -1rem; padding: 0 1rem 1rem; }
 
 /* 그림 뒤에 번지는 색 */
