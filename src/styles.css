@@ -3824,16 +3824,90 @@ html[data-high-contrast] .chapter--cafe > .band {
   white-space: nowrap;
 }
 
-/* 시작 파트(임시) */
-.opening {
-  padding-top: 3rem;
+/* 시작 파트: 첫 화면은 글 왼쪽, 시니어 인물 오른쪽. 휴대폰에서는 인물이 글 아래로 */
+.chapter--first > .opening {
+  min-height: 0;
+  gap: 2rem;
+  padding: 3.5rem 0 3rem;
+}
+.opening__part {
+  font-size: var(--fs-small);
+  font-weight: 700;
 }
 .opening__title {
-  margin: 0 0 1.5rem;
+  margin: 0.5rem 0 1.25rem;
   font-size: var(--fs-display);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.04em;
+}
+.opening__lead {
+  max-width: 34rem;
+}
+.opening__who {
+  width: 11rem;
+  height: auto;
+}
+.opening__h {
+  margin-bottom: 1.5rem;
+  font-size: var(--fs-title);
+  font-weight: 700;
+}
+@media (min-width: 56rem) {
+  .chapter--first > .opening {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--gap);
+    padding: 6rem 0;
+  }
+  .opening > div {
+    width: var(--text);
+  }
+  .opening__who {
+    width: 14rem;
+  }
+}
+/* 고른 키오스크 두 대: 가는 줄 목록, 이름 앞에 장의 색 점 */
+.picks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--line);
+}
+.picks li {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.picks a {
+  color: var(--ink);
+  font-weight: 700;
+  text-underline-offset: 0.25em;
+}
+.picks li::before {
+  content: '';
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--palace);
+}
+.picks .picks__cafe::before {
+  background: var(--cafe);
+}
+
+/* 청주 퀴즈: 66명이라 점을 휴대폰 11개씩 여섯 줄, 넓은 화면 22개씩 세 줄로. 검은 점 = 맞히지 못한 사람 */
+.dots--many .dots__row {
+  --cols: 11;
+}
+@media (min-width: 37.5rem) {
+  .dots--many .dots__row {
+    --cols: 22;
+  }
+}
+.dots--quiz.is-seen .person--on * {
+  fill: var(--ink);
 }
 .opening__home {
   margin-top: 1.25rem;
@@ -4599,6 +4673,129 @@ html[data-high-contrast] .before-inset {
   background: var(--tint);
 }
 
+/* ── 넓은 화면: 오른쪽 빈 곳 쓰기 (12/22) ──────────────────
+   12/17에 정한 두 선(글 열 + 그림 칸)을 v2에서 새로 생긴 조각에도 씁니다. 1280px(80rem) 이상에서만 바뀝니다.
+   - 고정 화면: 글은 글 열, 키오스크 화면은 그림 칸에 붙여 둡니다. FocusScroll.tsx의 WIDE와 폭을 맞춥니다.
+   - 결과 칸: 문장은 글 열, 점 그림은 그림 칸
+   - 목록(개선 방법, 남은 숙제): 이름은 글 열, 설명은 그림 칸 */
+@media (min-width: 80rem) {
+  main {
+    max-width: 72rem;
+    --wide: 100cqi;
+  }
+  .band__in,
+  .scene:not(.scene--split) > .scene__body {
+    max-width: var(--wide);
+  }
+  /* 넓힌 장면 안에서도 글 한 줄의 길이는 글 열을 넘지 않습니다(따로 정한 폭이 있으면 그 폭을 따릅니다). */
+  :where(.scene__body > :not(.focus, .finding, .methods, .hwlist)) {
+    max-width: var(--text);
+  }
+
+  .focus,
+  .finding,
+  .scene__body:has(> .scene-photo),
+  .methods > li,
+  .hwlist li {
+    display: grid;
+    grid-template-columns: var(--text) minmax(0, 1fr);
+    column-gap: var(--gap);
+    align-items: start;
+  }
+
+  /* 고정 화면 */
+  .focus__stage {
+    grid-column: 2;
+    grid-row: 1;
+    top: 2rem;
+    margin: 2rem 0;
+    padding: 0;
+    border-bottom: 0;
+  }
+  .focus__steps {
+    grid-column: 1;
+    grid-row: 1;
+    padding-top: 0.5rem;
+  }
+  .focus__window {
+    height: min(68vh, 30rem);
+  }
+
+  /* 현장 사진: 글 옆 그림 칸에 */
+  .scene__body:has(> .scene-photo) > * {
+    grid-column: 1;
+  }
+  .scene__body > .scene-photo {
+    grid-column: 2;
+    grid-row: 1 / span 9;
+    margin: 0;
+  }
+
+  /* 결과 칸: 점 그림이 둘이면 그림 칸에 위아래로 섭니다. */
+  .finding {
+    grid-auto-flow: row dense;
+  }
+  .finding > * {
+    grid-column: 1;
+  }
+  .scene .finding > .dots {
+    grid-column: 2;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0.2rem 0 1.25rem;
+  }
+  .finding .dots__count strong {
+    min-width: 0;
+    text-align: left;
+  }
+  .finding .dots--wide .dots__row {
+    --cols: var(--half);
+  }
+  /* 퀴즈: 66명은 11개씩 여섯 줄. 이름표가 묶음 안에 있으므로 점 그림은 이름표 다음 줄(문장 옆)에서 시작합니다. */
+  .finding .dots--many .dots__row {
+    --cols: 11;
+  }
+  .finding:has(> .result-topic) {
+    grid-template-rows: auto auto auto 1fr;
+  }
+  .scene .finding:has(> .result-topic) > .dots {
+    grid-row: 2 / 5;
+  }
+
+  /* 목록 */
+  .methods > li > * {
+    grid-column: 1;
+  }
+  .methods > li > .method__result {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .methods .chips {
+    margin-bottom: 0;
+  }
+  .hwlist h4 {
+    margin-bottom: 0;
+  }
+
+  /* 맨 아래: 조사 안내는 글 열, 만든 사람들은 그림 칸 */
+  .colophon {
+    display: grid;
+    grid-template-columns: var(--text) minmax(0, 1fr);
+    column-gap: var(--gap);
+    max-width: var(--wide);
+  }
+  .colophon > h2:nth-of-type(2),
+  .colophon > dl:nth-of-type(2) {
+    grid-column: 2;
+  }
+  .colophon > h2 {
+    grid-row: 1;
+  }
+  .colophon > dl {
+    grid-row: 2;
+  }
+}
+
 /* 문제 칸(12/22 Rom): 문장은 '제대로 파악한 사람'을 세고 점은 '파악하지 못한 사람'을 칠합니다.
    둘이 어긋나 보이지 않게 점 아래에 점의 이름만 작게 붙입니다. 큰 숫자는 그대로 숨깁니다. */
 .focus__step.deck__text .dots--named .dots__count {
@@ -4624,4 +4821,131 @@ html[data-high-contrast] .before-inset {
 }
 .focus__step.deck__text .dots--named .dots__count {
   flex-basis: 100%;
+}
+
+/* ── 여백 리듬 (12/22 Rom: 제목 아래와 장면 사이가 지나치게 넓음) ──
+   휴대폰 배치에서만 줄입니다. 넓은 화면은 넓은 화면 확인 때 따로 봅니다.
+   단계: 제목 → 내용 1.5rem / 장면 사이 3rem / 칸(문제·개선·결과) 사이 4rem / 장 사이 4.5rem */
+@media (max-width: 55.99rem) {
+  .chapter {
+    padding: 4.5rem 0 0;
+  }
+  .scene {
+    padding-top: 3rem;
+    padding-bottom: 0;
+  }
+  /* 칸 제목, 장 표지 바로 아래 */
+  .stage + .scene {
+    margin-top: 0;
+    padding-top: 1.5rem;
+  }
+  .band + .scene {
+    padding-top: 2rem;
+  }
+  .band + .stage {
+    margin-top: 2.5rem;
+  }
+  .stage {
+    margin-top: 4rem;
+  }
+  /* 장면의 첫 조각과 끝 조각은 자기 여백을 더하지 않습니다(장면 여백과 겹쳐 두 배가 되던 곳). */
+  .scene__body > :first-child {
+    margin-top: 0;
+  }
+  /* .keyword는 여백에 !important가 붙어 있어 따로 풉니다. */
+  .scene__body > .keyword:first-child {
+    margin-top: 0 !important;
+  }
+  .scene__body > :last-child {
+    margin-bottom: 0;
+  }
+  .speaker {
+    margin: 0 0 1.5rem;
+  }
+  .finding {
+    margin-bottom: 0;
+  }
+  .finding + .finding {
+    margin-top: 2rem;
+    padding-top: 2rem;
+  }
+  .scene__body > .finding + .closing {
+    margin-top: 2rem;
+  }
+  /* 첫 화면은 표지가 자기 여백을 가집니다. */
+  .chapter--first {
+    padding-top: 0;
+  }
+  /* 검은 칸은 배경이 있어 안쪽 여백을 위아래 같게 둡니다. */
+  .scene--dark {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+}
+
+/* ── 위계 정리 (12/22) ──
+   알약 모양은 누르는 것에만 씁니다. 세 칸 표시와 결과 이름표는 누를 수 없으므로 글자로 바꿉니다. */
+/* 세 칸 표시: 글자 한 줄. 지금 칸만 검고 굵게, 키오스크 색으로 밑칠합니다. */
+.stage__steps {
+  gap: 0;
+  margin-bottom: 0.6rem;
+}
+.stage__steps li,
+.stage__steps li.is-current {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.stage__steps li {
+  position: relative;
+}
+.stage__steps li + li {
+  margin-left: 1.5rem;
+}
+/* 가운뎃점은 글자 상자 밖에 둡니다(밑칠이 점까지 번지지 않게). */
+.stage__steps li + li::before {
+  content: '·';
+  position: absolute;
+  left: -0.95rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.chapter--palace .stage__steps li.is-current,
+.chapter--cafe .stage__steps li.is-current {
+  background: none;
+}
+.stage__steps li.is-current {
+  background-image: linear-gradient(var(--kiosk, var(--rule)), var(--kiosk, var(--rule)));
+  background-repeat: no-repeat;
+  background-size: 100% 0.5em;
+  background-position: 0 88%;
+}
+.chapter--palace .stage__steps li.is-current,
+.chapter--cafe .stage__steps li.is-current {
+  background-image: linear-gradient(var(--kiosk), var(--kiosk));
+  background-repeat: no-repeat;
+  background-size: 100% 0.5em;
+  background-position: 0 88%;
+}
+/* 결과 이름표: 문제·개선 칸의 항목 제목과 같은 모양(본문 크기, 굵게) */
+.result-topic {
+  display: block;
+  margin: 0 0 0.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+/* 결과 문장: 문제 칸과 같이 보통 굵기로 쓰고 숫자만 굵게 */
+.finding p {
+  font-weight: 400;
+}
+.finding p strong {
+  font-weight: 700;
+}
+/* 점 옆 숫자: 큰 숫자 대신 본문 크기 */
+.dots__count strong {
+  font-size: var(--fs-body);
+  line-height: 1.5;
 }

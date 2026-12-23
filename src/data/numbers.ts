@@ -2,12 +2,13 @@
 // 집계한 값만 적습니다. 응답자 한 사람 한 사람의 답(원자료)은 이 저장소에 올리지 않습니다.
 // 숫자를 바꿀 때는 원자료로 다시 센 뒤 '확인한 날'을 함께 고칩니다.
 
-export type Survey = 'palace' | 'cafe' | 'tour' | 'observe'
+export type Survey = 'palace' | 'cafe' | 'tour' | 'observe' | 'quiz'
 
 export const surveys = {
   palace: { label: '고궁 개선 전·후 설문', total: 18 },
   cafe: { label: '카페 개선 후 설문', total: 11 },
   tour: { label: '함께투어', total: 18 }, // 1장: 고궁 발권기와 박물관 카페 키오스크를 직접 사용해 본 18명
+  quiz: { label: '청주 박람회 퀴즈', total: 66 }, // 2026년 8월, 50~70대
   observe: { label: '관찰', total: 0 }, // 현장 관찰에서 나온 내용. 사람 수를 세지 않습니다.
 } as const
 
@@ -56,6 +57,16 @@ export const ch0 = {
     { name: '어려운 용어', value: 38.0 },
     { name: '도움 요청 수단 없음', value: 32.3 },
   ],
+} as const
+
+// 청주 박람회 퀴즈(2026년 8월 27~28일, 66명): 문항마다 맞히지 못한 사람 수. 무응답 없음 (확인한 날: 2026-12-22, 원자료로 셈)
+export const quiz = {
+  height: 30, // Q4 높이조절 방식이 다른 키오스크. 맞힌 사람 36
+  staff: 23, // Q5 직원 호출. 틀린 23명 모두 '음성 혹은 화상으로 직원과 얘기할 수 있다'를 고름. 맞힌 사람 43
+  words: 22, // Q7 뜻이 틀린 외래어(드라이브 스루). 맞힌 사람 44
+  wordsToGo: 16, // 틀린 22명 중 '투고: 포장'을 고름
+  cup: 21, // Q6 가장 큰 용기(벤티). 맞힌 사람 45
+  cupTall: 18, // 틀린 21명 중 '톨'을 고름
 } as const
 
 // 1장: 함께투어 18명(고궁 ⑥만 고궁 전·후 설문 18명).
