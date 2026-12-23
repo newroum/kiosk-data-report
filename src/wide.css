@@ -98,6 +98,7 @@
 
   /* 고정 화면: 키오스크 화면을 창 높이만큼 키우고, 색 면은 다른 카드와 같은 폭·같은 둥근 모서리로 */
   .focus.focus--tint { margin: 0; padding: 1.5rem; border-radius: var(--r-card); }
+  .focus.focus--before { padding: 0; } /* 바탕색이 없으므로 카드를 다른 칸과 같은 선에 맞춥니다 */
   .focus { grid-template-columns: 5fr 7fr; column-gap: var(--g); }
   .focus__stage { top: 1.5rem; margin: 0; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .75rem 1rem; }
   .focus__steps { padding: 0; }
