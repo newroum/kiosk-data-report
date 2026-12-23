@@ -648,6 +648,36 @@ p {
   opacity: 1;
   transform: none;
 }
+/* 시니어 인물의 말풍선(12/23 Rom, B안): 선 없이 색 면을 깔고, 왼쪽 아래 꼬리가 인물 쪽으로 비스듬히 뻗습니다.
+   색은 장의 색(고궁 라임, 카페 하늘색)을 따르고, 색이 없는 장(퀴즈)은 연한 회색입니다. */
+.speaker:has(> .bubble--reader) {
+  gap: 1.6rem;
+}
+.speaker > .bubble--reader blockquote {
+  position: relative;
+  border: 0;
+  border-radius: 1rem 1rem 1rem 0;
+  background: var(--kiosk, var(--cover));
+  color: #1f1b18; /* 고대비에서도 밝은 면 위라서 늘 검은 글자 */
+}
+.speaker > .bubble--reader blockquote::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(1px - 1.25rem);
+  width: 1.25rem;
+  height: 1.5rem;
+  background: inherit;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.speaker--right > .bubble--reader blockquote {
+  border-radius: 1rem 1rem 0 1rem;
+}
+.speaker--right > .bubble--reader blockquote::before {
+  right: calc(1px - 1.25rem);
+  left: auto;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
 @media (prefers-reduced-motion: reduce) {
   .speaker .bubble {
     opacity: 1;
@@ -4430,6 +4460,45 @@ html[data-high-contrast] .before-inset {
 }
 .advisors dd {
   margin: 0.25rem 0 0;
+}
+.files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.files a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  border: var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+}
+.files a:hover {
+  background: var(--cover);
+  color: #1f1b18;
+}
+.files a:focus-visible {
+  outline: 3px solid var(--alert);
+  outline-offset: 2px;
+}
+.files b,
+.files small {
+  display: block;
+}
+.files small {
+  font-size: var(--fs-small);
+}
+.files__go {
+  flex: none;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 .plan > .placeholder {
   margin-top: 1.5rem;

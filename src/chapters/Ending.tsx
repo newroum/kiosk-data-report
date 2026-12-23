@@ -21,6 +21,11 @@ function HomeworkList({ items }: { items: { title: string; line: ReactNode }[] }
   )
 }
 
+const ADVICE_FILES = [
+  { src: 'advice-palace.pdf', saveAs: '고궁-키오스크-자문-결과-NIA.pdf', title: 'NIA 자문 결과', note: '고궁 키오스크 · PDF 2MB' },
+  { src: 'advice-careyou.pdf', saveAs: '고궁-카페-키오스크-자문-결과-캐어유.pdf', title: '캐어유 자문 결과', note: '고궁·카페 키오스크 · PDF 0.2MB' },
+]
+
 export function Ending() {
   return (
     <article className="chapter" id="homework">
@@ -85,7 +90,7 @@ export function Ending() {
 
       {/* 결말-4 맺기 (12/23 Rom): 두 기관 소개 → 고궁·카페 자문 요약 → 자문 파일 → GA4 계획.
           요약은 자문 결과 파일(NIA 2026.11.25, 캐어유 2026.11.24)에서 옮겼습니다. '판단불가'와 '해당없음' 항목은 뺐습니다.
-          자문 파일은 이메일과 이름이 들어 있어, 공개 범위를 정한 뒤에 올립니다. */}
+          자문 파일은 이메일과 이름을 지운 것만 올립니다(12/23 Rom). 원본은 저장소에 넣지 않습니다. */}
       <Scene id="hw-closing">
         <h3>앞으로의 개선 계획</h3>
         <p className="lead">전문가의 의견과 실제 사용 기록을 모아 다음 개선에 반영할 계획입니다.</p>
@@ -149,7 +154,23 @@ export function Ending() {
           <p className="plan__next">
             캐어유는 두 키오스크 모두 실제 기기에 연결해 다시 시험해야 한다고 조언했습니다.
           </p>
-          <Placeholder>자문 파일 내려받기 버튼이 들어갈 자리예요.</Placeholder>
+        </section>
+
+        <section className="plan">
+          <h4>자문 결과 파일</h4>
+          <ul className="files">
+            {ADVICE_FILES.map((f) => (
+              <li key={f.src}>
+                <a href={`${import.meta.env.BASE_URL}files/${f.src}`} download={f.saveAs}>
+                  <span>
+                    <b>{f.title}</b>
+                    <small>{f.note}</small>
+                  </span>
+                  <span className="files__go">내려받기</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="plan">
