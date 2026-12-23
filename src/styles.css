@@ -678,6 +678,34 @@ p {
   left: auto;
   clip-path: polygon(0 0, 100% 100%, 0 100%);
 }
+/* 문제 칸의 말(12/23 Rom): 큰따옴표 대신 같은 색 면 말풍선. 옆에 인물이 없어서 꼬리를 아래로 내립니다. */
+.focus .deck__say {
+  margin-bottom: 2.25rem;
+}
+.focus .deck__say .bubble {
+  width: fit-content;
+  max-width: 100%;
+}
+.focus .deck__say .bubble blockquote {
+  position: relative;
+  padding: 0.8rem 1.1rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--kiosk, var(--cover));
+  color: #1f1b18;
+  font-size: var(--fs-body);
+  text-wrap: balance;
+}
+.focus .deck__say .bubble blockquote::before {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 1.25rem;
+  width: 1.5rem;
+  height: 1.1rem;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
 @media (prefers-reduced-motion: reduce) {
   .speaker .bubble {
     opacity: 1;
