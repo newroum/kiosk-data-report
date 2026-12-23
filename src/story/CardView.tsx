@@ -2,14 +2,25 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Bubble } from '../components/parts'
 import { StepActive } from '../components/Pinned'
 import { Crop, DotSet, labelOf, ResultText, Subs } from './pieces'
-import type { Card, Story } from './types'
+import type { Card, ResultCard, Story } from './types'
 
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-function Face({ card, title, noResult }: { card: Card; title: string; noResult?: string }) {
+// 카드 한 장에는 한 가지만 담습니다(12/23 Rom: 카드가 너무 가득 참).
+// 개선 전 카드는 둘로 나눕니다: 화면과 설명 한 장, 응답한 사람 수 한 장.
+type Page = Card | (Omit<ResultCard, 'kind'> & { kind: 'count' })
+const split = (c: Card): Page[] =>
+  c.kind === 'before' && c.dots
+    ? [
+        { ...c, line: null, dots: undefined, sub: c.sub?.slice(0, 1) },
+        { kind: 'count', label: '개선 전', line: c.line, dots: [c.dots], sub: c.sub?.slice(1) },
+      ]
+    : [c]
+
+function Face({ card, title, noResult }: { card: Page; title: string; noResult?: string }) {
   const head = (
     <header className="card__head">
-      <span className="card__stage">{labelOf(card)}</span>
+      <span className="card__stage">{card.kind === 'count' ? card.label : labelOf(card)}</span>
       <h4>{title}</h4>
     </header>
   )
@@ -25,13 +36,13 @@ function Face({ card, title, noResult }: { card: Card; title: string; noResult?:
         </div>
       </>
     )
-  if (card.kind === 'result')
+  if (card.kind === 'result' || card.kind === 'count')
     return (
       <>
         {head}
         <DotSet dots={card.dots} />
         <div className="card__text">
-          <ResultText card={card} />
+          <ResultText card={{ ...card, kind: 'result' }} />
         </div>
       </>
     )
@@ -42,8 +53,7 @@ function Face({ card, title, noResult }: { card: Card; title: string; noResult?:
       <div className="card__text">
         {card.says && <Bubble kind="reader">{card.says}</Bubble>}
         {card.method && <p className="smethod">{card.method}</p>}
-        <p className="sline">{card.line}</p>
-        {card.dots && <DotSet dots={[card.dots]} />}
+        {card.line && <p className="sline">{card.line}</p>}
         <Subs items={card.sub} />
         {card.kind === 'after' && noResult && <p className="snote">{noResult}</p>}
       </div>
@@ -51,16 +61,20 @@ function Face({ card, title, noResult }: { card: Card; title: string; noResult?:
   )
 }
 
-// 안 1. 카드 더미에서 맨 위 카드를 옆으로 밀면 아래 카드가 나옵니다.
+// 휴대폰과 태블릿. 카드 더미에서 맨 위 카드를 옆으로 밀면 아래 카드가 나옵니다.
 // 다음 카드들은 sticky로 지금 카드 밑에 붙어 있어서, 손가락으로 밀 때 떨리지 않습니다.
 export function CardView({ story }: { story: Story }) {
-  const cards = story.topics.flatMap((t, topic) => t.cards.map((card) => ({ card, topic, title: t.title, noResult: t.noResult })))
+  const cards = story.topics.flatMap((t, topic) => t.cards.flatMap(split).map((card) => ({ card, topic, title: t.title, noResult: t.noResult })))
   const n = cards.length
   const view = useRef<HTMLDivElement>(null)
   const faces = useRef<(HTMLDivElement | null)[]>([])
   const tabs = useRef<HTMLDivElement>(null)
   const [now, setNow] = useState(0)
   const topic = cards[now].topic
+  const start = cards.findIndex((c) => c.topic === topic)
+  const count = cards.filter((c) => c.topic === topic).length
+  const drawNow = useRef(() => {})
+  const moving = useRef<{ anim: Animation; ghost: HTMLElement } | null>(null)
 
   useEffect(() => {
     const el = view.current
@@ -82,11 +96,14 @@ export function CardView({ story }: { story: Story }) {
     const ask = () => {
       if (!frame) frame = requestAnimationFrame(draw)
     }
+    drawNow.current = draw
     draw()
     el.addEventListener('scroll', ask, { passive: true })
     window.addEventListener('resize', ask)
     return () => {
       cancelAnimationFrame(frame)
+      moving.current?.anim.cancel()
+      moving.current?.ghost.remove()
       el.removeEventListener('scroll', ask)
       window.removeEventListener('resize', ask)
     }
@@ -99,9 +116,40 @@ export function CardView({ story }: { story: Story }) {
     if (row && b) row.scrollTo({ left: b.offsetLeft - 16, behavior: still() ? 'auto' : 'smooth' })
   }, [topic])
 
-  const go = (i: number) => {
+  // 버튼으로 넘길 때는 몇 장을 건너뛰든 카드 한 장만 천천히 움직입니다(12/23 Rom: 여러 장이 한꺼번에 넘어가 급해 보임).
+  //  앞으로: 지금 카드의 사본이 옆으로 빠지면서, 밑에 있던 새 카드가 드러납니다.
+  //  뒤로: 돌아갈 카드가 옆에서 들어와 지금 카드 위에 얹힙니다.
+  const go = (to: number) => {
     const el = view.current
-    if (el) el.scrollTo({ left: Math.min(n - 1, Math.max(0, i)) * el.clientWidth, behavior: still() ? 'auto' : 'smooth' })
+    const i = Math.min(n - 1, Math.max(0, to))
+    if (!el || i === now) return
+    moving.current?.anim.finish()
+    const old = faces.current[now]
+    const next = faces.current[i]
+    const ghost = old?.cloneNode(true) as HTMLElement | undefined
+    el.scrollTo({ left: i * el.clientWidth, behavior: 'instant' })
+    drawNow.current()
+    if (still() || !next || !ghost) return
+    const forward = i > now
+    ghost.classList.add('card--ghost')
+    ghost.setAttribute('aria-hidden', 'true')
+    ghost.style.transform = ''
+    ghost.style.visibility = ''
+    if (forward) next.after(ghost)
+    else next.before(ghost)
+    const away = { transform: 'translateX(-112%) rotate(-7deg)' }
+    const rest = { transform: 'none' }
+    const anim = (forward ? ghost : next).animate(forward ? [rest, away] : [away, rest], {
+      duration: 850,
+      easing: 'cubic-bezier(.45, .05, .2, 1)', // 천천히 출발해 천천히 멈춥니다
+    })
+    const clean = () => {
+      ghost.remove()
+      if (moving.current?.anim === anim) moving.current = null
+    }
+    anim.onfinish = clean
+    anim.oncancel = clean
+    moving.current = { anim, ghost }
   }
   const onKey = (e: KeyboardEvent) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
@@ -144,7 +192,7 @@ export function CardView({ story }: { story: Story }) {
           <Arrow back />
         </button>
         <p aria-live="polite">
-          <strong>{now + 1}</strong> / {n}
+          <strong>{now - start + 1}</strong> / {count}
         </p>
         <button type="button" onClick={() => go(now + 1)} disabled={now === n - 1} aria-label="다음 카드">
           <Arrow />

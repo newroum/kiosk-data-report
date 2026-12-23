@@ -28,7 +28,7 @@ export function Quiz() {
         <Footnote>2026년 8월 청주 박람회에서 50~70대 {TOTAL}명이 답했습니다.</Footnote>
       </Scene>
 
-      <StoryView story={quizStory} mix="step" />
+      <StoryView story={quizStory} wide="step" />
 
       <Bridge>실제 키오스크에서는 어디에서 멈췄을까요? 먼저 고궁 키오스크를 살펴봤습니다.</Bridge>
     </article>

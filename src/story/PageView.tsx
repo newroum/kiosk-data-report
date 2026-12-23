@@ -1,11 +1,9 @@
 import { Bubble } from '../components/parts'
-import { Crop, DotSet, Phone, ResultText, Subs } from './pieces'
-import type { InsightCard, ResultCard, ScreenCard, Story, Topic } from './types'
-import { useWide } from './view'
+import { DotSet, Phone, ResultText, Subs } from './pieces'
+import type { ResultCard, ScreenCard, Story, Topic } from './types'
 
 const isScreen = (kind: 'before' | 'after') => (c: Topic['cards'][number]): c is ScreenCard => c.kind === kind
 const isResult = (c: Topic['cards'][number]): c is ResultCard => c.kind === 'result'
-const isInsight = (c: Topic['cards'][number]): c is InsightCard => c.kind === 'insight'
 
 // 같은 화면을 쓰는 카드끼리 묶습니다.
 const byShot = (cards: ScreenCard[]) => {
@@ -14,7 +12,7 @@ const byShot = (cards: ScreenCard[]) => {
   return [...m.values()]
 }
 
-function Spread({ topic, num, wide }: { topic: Topic; num: number; wide: boolean }) {
+function Spread({ topic, num }: { topic: Topic; num: number }) {
   const before = topic.cards.filter(isScreen('before'))
   const after = topic.cards.filter(isScreen('after'))
   const results = topic.cards.filter(isResult)
@@ -39,14 +37,9 @@ function Spread({ topic, num, wide }: { topic: Topic; num: number; wide: boolean
         </div>
       </div>
       <div className="spread__shots">
-        {wide
-          ? shots.map((g) => <Phone key={g[0].kind + g[0].shot.src} cards={g} />)
-          : [...before, ...after].map((c, i) => (
-              <figure key={i} className={`spread__crop spread__crop--${c.kind}`}>
-                <figcaption>{c.kind === 'before' ? '개선 전' : '개선 후'}</figcaption>
-                <Crop card={c} />
-              </figure>
-            ))}
+        {shots.map((g) => (
+          <Phone key={g[0].kind + g[0].shot.src} cards={g} />
+        ))}
       </div>
       <div className="spread__data">
         <div>
@@ -75,16 +68,14 @@ function Spread({ topic, num, wide }: { topic: Topic; num: number; wide: boolean
   )
 }
 
-// 안 3. 한 페이지를 아래로 읽습니다. 주제마다 큰 판 하나를 쓰고, 글과 화면의 자리를 번갈아 바꿉니다.
+// 컴퓨터의 고궁·카페. 한 페이지를 아래로 읽습니다. 주제마다 큰 판 하나를 쓰고, 글과 화면의 자리를 번갈아 바꿉니다.
 export function PageView({ story }: { story: Story }) {
-  const wide = useWide()
   const spreads = story.topics.filter((t) => t.head)
   const stats = story.topics.filter((t) => !t.head && t.cards.some(isResult))
-  const insights = story.topics.flatMap((t) => t.cards.filter(isInsight))
   return (
     <div className="page">
       {spreads.map((t, i) => (
-        <Spread key={t.title} topic={t} num={i + 1} wide={wide} />
+        <Spread key={t.title} topic={t} num={i + 1} />
       ))}
       {stats.length > 0 && (
         <div className="page__stats">
@@ -99,26 +90,6 @@ export function PageView({ story }: { story: Story }) {
               </article>
             )),
           )}
-        </div>
-      )}
-      {insights.length > 0 && (
-        <div className="page__insights">
-          <h3>퀴즈를 풀며 화면을 어떻게 바꿔야 할지 알게 됐습니다</h3>
-          <ol className="insights">
-            {insights.map((c, i) => (
-              <li key={c.title}>
-                <h4>
-                  <b>{'①②③'[i]}</b>
-                  <span>{c.title}</span>
-                </h4>
-                <p>{c.why}</p>
-                <div className="insights__fix">
-                  <p className="method-tag">{c.method}</p>
-                  <p>{c.line}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
         </div>
       )}
     </div>

@@ -1,16 +1,15 @@
-import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { Bubble } from '../components/parts'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Arrow } from './CardView'
-import { Crop, DotSet, labelOf, ResultText, Subs } from './pieces'
+import { DotSet, labelOf, ResultText } from './pieces'
 import type { Card, Story } from './types'
 
-function Column({ card, count, title, first, noResult }: { card: Card; count: string; title: string; first: boolean; noResult?: string }) {
+const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function Column({ card, count, first }: { card: Card; count: string; first: boolean }) {
+  if (card.kind !== 'result' && card.kind !== 'insight') return null
   return (
-    <article className={`step step--${card.kind} ${first ? 'step--first' : ''}`}>
-      <p className="step__count">
-        {count && `${count} · `}
-        {card.kind === 'insight' ? '\u00a0' : title}
-      </p>
+    <article className={`step ${first ? 'step--first' : ''}`}>
+      <p className="step__count">{count}</p>
       <h4>{labelOf(card)}</h4>
       {card.kind === 'insight' ? (
         <>
@@ -21,27 +20,11 @@ function Column({ card, count, title, first, noResult }: { card: Card; count: st
             <p className="sline">{card.line}</p>
           </div>
         </>
-      ) : card.kind === 'result' ? (
+      ) : (
         <>
           <ResultText card={card} />
           <div className="step__pic">
             <DotSet dots={card.dots} />
-          </div>
-        </>
-      ) : (
-        <>
-          {card.says && (
-            <div className="step__say">
-              <Bubble kind="reader">{card.says}</Bubble>
-            </div>
-          )}
-          {card.method && <p className="smethod">{card.method}</p>}
-          <p className="sline">{card.line}</p>
-          <Subs items={card.sub} />
-          {card.kind === 'after' && noResult && <p className="snote">{noResult}</p>}
-          <div className="step__pic">
-            {card.dots && <DotSet dots={[card.dots]} />}
-            <Crop card={card} />
           </div>
         </>
       )}
@@ -49,13 +32,13 @@ function Column({ card, count, title, first, noResult }: { card: Card; count: st
   )
 }
 
-// 안 2. 왼쪽 제목은 그대로 있고, 단계가 가는 세로선으로 나뉘어 왼쪽에서 오른쪽으로 이어집니다.
+// 컴퓨터의 퀴즈. 왼쪽 제목은 그대로 있고, 문항이 가는 세로선으로 나뉘어 왼쪽에서 오른쪽으로 이어집니다.
 export function StepView({ story }: { story: Story }) {
   const row = useRef<HTMLDivElement>(null)
+  const frame = useRef(0)
   const [now, setNow] = useState(0)
   const [end, setEnd] = useState(false)
-  // 번호를 세는 주제: '전체 평가'와 '알게 된 점'은 빼고 셉니다.
-  const total = story.topics.filter((t) => t.title !== '전체 평가' && t.title !== '알게 된 점').length
+  const total = story.topics.filter((t) => t.cards.every((c) => c.kind === 'result')).length
   const firsts = () => Array.from(row.current?.querySelectorAll<HTMLElement>('.step--first') ?? [])
 
   useEffect(() => {
@@ -75,26 +58,50 @@ export function StepView({ story }: { story: Story }) {
     el.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
     return () => {
+      cancelAnimationFrame(frame.current)
       el.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }
   }, [])
 
+  // 천천히 출발해 천천히 멈춥니다. 멀리 갈수록 조금 더 오래 걸립니다.
+  // 움직이는 동안에는 칸에 달라붙는 기능(scroll-snap)을 꺼야 중간에 튀지 않습니다.
+  const glide = (to: number) => {
+    const el = row.current
+    if (!el) return
+    cancelAnimationFrame(frame.current)
+    const from = el.scrollLeft
+    const goal = Math.min(Math.max(to, 0), el.scrollWidth - el.clientWidth)
+    if (still()) {
+      el.scrollLeft = goal
+      return
+    }
+    const time = Math.min(1100, 600 + Math.abs(goal - from) * 0.25)
+    const begin = performance.now()
+    el.style.scrollSnapType = 'none'
+    const tick = (t: number) => {
+      const p = Math.min(1, Math.max(0, (t - begin) / time))
+      el.scrollLeft = from + (goal - from) * (p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2)
+      if (p < 1) frame.current = requestAnimationFrame(tick)
+      else el.style.scrollSnapType = ''
+    }
+    frame.current = requestAnimationFrame(tick)
+  }
+  // 손으로 넘기기 시작하면 움직임을 바로 멈춥니다.
+  const stop = () => {
+    cancelAnimationFrame(frame.current)
+    if (row.current) row.current.style.scrollSnapType = ''
+  }
   const go = (i: number) => {
     const el = row.current
     const f = firsts()[Math.min(Math.max(i, 0), story.topics.length - 1)]
-    if (!el || !f) return
-    el.scrollTo({ left: f.offsetLeft - el.offsetLeft, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    if (el && f) glide(f.offsetLeft - el.offsetLeft)
   }
   const onKey = (e: KeyboardEvent) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
     e.preventDefault()
-    const el = row.current
-    const w = el?.querySelector<HTMLElement>('.step')?.offsetWidth ?? 300
-    el?.scrollBy({ left: e.key === 'ArrowRight' ? w : -w, behavior: 'smooth' })
+    go(now + (e.key === 'ArrowRight' ? 1 : -1))
   }
-  const says = story.topics[now].cards.flatMap((c) => (c.kind === 'before' && c.says ? [c.says] : []))
-  const notes = says.length > 0 ? says : story.closing ? [story.closing] : []
 
   return (
     <section className="steps2" aria-label={`${story.title}. 왼쪽에서 오른쪽으로 이어집니다`}>
@@ -109,28 +116,18 @@ export function StepView({ story }: { story: Story }) {
             </li>
           ))}
         </ol>
-        {notes.length > 0 && (
-          <div className="steps2__note" key={says.length > 0 ? now : 0}>
-            {notes.map((s) => (
-              <p key={s}>{s}</p>
-            ))}
-          </div>
+        {story.closing && <p className="steps2__note">{story.closing}</p>}
+      </div>
+      <div className="steps2__row" ref={row} tabIndex={0} onKeyDown={onKey} onWheel={stop} onPointerDown={stop} role="group" aria-label="좌우 화살표 키로 넘길 수 있습니다">
+        {story.topics.flatMap((t, i) =>
+          t.cards.map((c, k) => <Column key={`${i}-${k}`} card={c} first={k === 0} count={i < total ? `${total}${story.unit} 중 ${i + 1}번째 · ${t.title}` : '\u00a0'} />),
         )}
       </div>
-      <div className="steps2__row" ref={row} tabIndex={0} onKeyDown={onKey} role="group" aria-label="좌우 화살표 키로 넘길 수 있습니다">
-        {story.topics.map((t, i) => (
-          <Fragment key={t.title}>
-            {t.cards.map((c, k) => (
-              <Column key={k} card={c} first={k === 0} title={t.title} noResult={t.noResult} count={i < total ? `${total}${story.unit} 중 ${i + 1}번째` : ''} />
-            ))}
-          </Fragment>
-        ))}
-      </div>
       <div className="steps2__nav">
-        <button type="button" onClick={() => go(now - 1)} disabled={now === 0} aria-label="앞 주제">
+        <button type="button" onClick={() => go(now - 1)} disabled={now === 0} aria-label="앞 문항">
           <Arrow back />
         </button>
-        <button type="button" onClick={() => go(now + 1)} disabled={end} aria-label="다음 주제">
+        <button type="button" onClick={() => go(now + 1)} disabled={end} aria-label="다음 문항">
           <Arrow />
         </button>
       </div>

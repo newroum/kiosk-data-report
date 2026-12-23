@@ -21,7 +21,7 @@ import { Facts, StoryView } from '../story/StoryView'
 //  - 결과 칸은 데이터가 말하는 만큼만 씁니다(12/22 Rom). 동작구 12명은 진행자에게 단체 요금·야간관람 설명을 듣고 답했고, 온라인 6명은 설명 없이 답했습니다.
 //    야간관람 11명은 설명을 들은 12명 중 10명 + 설명 없이 답한 6명 중 1명으로 나눠 보여 줍니다. 단체 요금 17명에는 온라인 6명이 모두 맞혔다는 한 줄을 붙입니다.
 //    맺음 문장은 뺐습니다(Rom이 더 생각하기로 함).
-// 12/23 시안: 문제·개선·결과 세 칸을 주제별로 묶어 세 가지 보기로 보여 줍니다(src/story). 아래 머리말의 숫자 규칙은 그대로 지킵니다.
+// 12/23 Rom: 문제·개선·결과 세 칸을 주제별로 묶어 보여 줍니다(src/story). 아래 머리말의 숫자 규칙은 그대로 지킵니다.
 export function Palace() {
   return (
     <article className="chapter chapter--palace" id="palace">
@@ -54,7 +54,7 @@ export function Palace() {
         </Footnote>
       </Scene>
 
-      <StoryView story={palaceStory} mix="page" />
+      <StoryView story={palaceStory} wide="page" />
 
       <Bridge>고궁을 둘러본 뒤, 쉬어 가려고 카페에 들렀습니다.</Bridge>
     </article>

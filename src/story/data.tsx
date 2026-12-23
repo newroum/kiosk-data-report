@@ -1,7 +1,7 @@
 import { ch1, ch3, quiz, surveys } from '../data/numbers'
 import type { Dots, Shot, Story, Topic } from './types'
 
-// 고궁·카페·퀴즈의 내용을 주제별로 묶은 자료. 세 가지 보기(카드·단계·한 페이지)가 같은 자료를 씁니다.
+// 고궁·카페·퀴즈의 내용을 주제별로 묶은 자료. 카드·단계·한 페이지가 같은 자료를 씁니다.
 // 문장과 숫자는 v2의 확정 문장 그대로입니다. 새로 쓴 것은 head(큰 제목)뿐이고, 개선 칸의 문장을 줄인 것입니다.
 // 숫자 규칙과 근거는 chapters/Palace.tsx, chapters/Cafe.tsx의 머리말에 있습니다.
 const tour = (on: number, label: string, got = true): Dots => ({ survey: 'tour', total: 18, on, got, label })
