@@ -4865,6 +4865,66 @@ html[data-high-contrast] .before-inset {
     margin-bottom: 0;
   }
 
+  /* 시작: 제목은 한 줄로 길게, 그 아래에 막대그래프 둘과 고른 키오스크 둘을 나란히 */
+  .scene__body:has(> .bars),
+  .picks,
+  .plan:has(> .plan__good),
+  .advisors > div {
+    display: grid;
+    grid-template-columns: var(--text) minmax(0, 1fr);
+    column-gap: var(--gap);
+    align-items: start;
+  }
+  .scene__body > .opening__h,
+  .scene__body > .picks {
+    max-width: none;
+  }
+  .picks {
+    align-items: stretch;
+  }
+  .scene__body:has(> .bars) > .opening__h,
+  .scene__body:has(> .bars) > .footnote {
+    grid-column: 1 / -1;
+  }
+  .scene__body > .chart-title {
+    grid-row: 2;
+    margin-top: 0;
+  }
+  /* 막대 길이를 서로 견줄 수 있게 왼쪽 그래프도 그림 칸과 같은 너비로 둡니다. */
+  .scene__body > .bars {
+    grid-row: 3;
+    width: calc(var(--wide) - var(--text) - var(--gap));
+  }
+
+  /* 맺음: 기관 이름과 요약은 글 열, 기관 소개와 잘된 점은 그림 칸, 자문 파일은 세 개를 나란히 */
+  .plan > .advisors {
+    max-width: none;
+    border-top: var(--line);
+  }
+  .advisors > div,
+  .advisors > div + div {
+    margin: 0;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .advisors dd {
+    margin: 0;
+  }
+  .plan:has(> .plan__good) > * {
+    grid-column: 1;
+  }
+  .plan:has(> .plan__good) > .plan__good {
+    grid-column: 2;
+    margin-top: 0;
+  }
+  .plan:has(> .plan__good) > .hwlist {
+    grid-column: 1 / -1;
+  }
+  .plan > .files {
+    max-width: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   /* 맨 아래: 조사 안내는 글 열, 만든 사람들은 그림 칸 */
   .colophon {
     display: grid;
