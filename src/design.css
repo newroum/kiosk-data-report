@@ -285,4 +285,7 @@ body { line-height: 1.6; }
   .insights > li { display: flex; flex-direction: column; }
   .insights > li > p { margin-bottom: var(--s3); }
   .insights__fix { margin-top: auto; }
+
+  /* 고정 화면: 앞 칸이 창 위로 거의 다 지나간 뒤에 화면이 바뀌므로, 다음 칸이 그 전에 올라오지 않게 더 벌립니다(FocusScroll.tsx와 맞춤) */
+  .focus__step + .focus__step { margin-top: 60vh; margin-top: 60svh; }
 }

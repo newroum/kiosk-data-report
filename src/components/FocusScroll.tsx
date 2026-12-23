@@ -73,7 +73,7 @@ export function FocusScroll({
   }, [])
 
   // 화면은 앞 칸의 마지막 줄이 붙어 있는 화면 뒤로 다 지나간 뒤에 바뀝니다(12/23 Rom: 내용이 끝나기 전에 다음 화면이 나왔음).
-  // 넓은 화면에서는 화면이 글 옆에 있으므로, 앞 칸의 끝이 창 높이의 35%보다 위로 올라가면 바뀝니다.
+  // 넓은 화면에서는 화면이 글 옆에 있으므로, 앞 칸의 끝이 창 맨 위(창 높이의 10%)까지 올라가면 바뀝니다. 그때 다음 칸은 창 아래쪽에서 막 올라옵니다(design.css의 칸 사이 60vh).
   useEffect(() => {
     const mq = window.matchMedia(WIDE)
     let frame = 0
@@ -81,7 +81,7 @@ export function FocusScroll({
       frame = 0
       const s = stage.current
       if (!s) return
-      const line = mq.matches ? window.innerHeight * 0.35 : s.getBoundingClientRect().bottom + 20 // 20 = 카드 안쪽 아래 여백
+      const line = mq.matches ? window.innerHeight * 0.1 : s.getBoundingClientRect().bottom + 20 // 20 = 카드 안쪽 아래 여백
       const cards = refs.current.slice(0, steps.length)
       const next = cards.findIndex((el) => el && el.firstElementChild!.getBoundingClientRect().bottom > line)
       setActive(next === -1 ? steps.length - 1 : next)
