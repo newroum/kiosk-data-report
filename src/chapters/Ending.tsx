@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ChapterBand, Placeholder, Scene } from '../components/parts'
+import { ChapterBand, Scene } from '../components/parts'
 
 // 결말 '남은 숙제'
 // 문장은 구성안 문서 '5. 결말 · 조사 방법' 탭의 장면별 전문에서 확정된 것만 옮깁니다.
@@ -190,7 +190,7 @@ export function Ending() {
               { title: '어느 화면에서 직원을 부르는지', line: "'직원 부르기'를 누른 화면을 찾아 혼자 하기 어려운 곳을 확인합니다." },
             ]}
           />
-          <Placeholder>고궁 키오스크에서 모을 기록이 들어갈 자리예요.</Placeholder>
+          {/* 고궁 키오스크에서 모을 기록은 자료를 받으면 여기에 넣습니다(12/24 Rom: 그때까지 빈 자리 문구를 숨김). */}
         </section>
       </Scene>
     </article>
