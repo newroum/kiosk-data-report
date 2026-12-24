@@ -28,7 +28,6 @@ export function Opening() {
             </a>
           </p>
         </div>
-        <WhoImg who="장·노년층" lime className="opening__who" />
       </header>
 
       <section className="scene scene--dark" aria-label="키오스크 가운데 글자를 키울 수 있는 기기의 비율">

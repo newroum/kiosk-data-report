@@ -11,7 +11,8 @@ export type ScreenCard = {
   rect: Rect // 표시할 자리
   focus: Rect // 크게 볼 자리
   draw?: ReactNode // 캡처를 키워도 글자가 작으면 다시 그린 그림을 대신 둡니다
-  says?: string
+  says?: string // 시니어의 속마음
+  aloud?: boolean // 속마음이 아니라 소리 내어 한 말
   method?: string
   line: ReactNode
   dots?: Dots

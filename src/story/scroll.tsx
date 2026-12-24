@@ -5,7 +5,7 @@ import type { Rect, ScreenCard, Shot, Story } from './types'
 
 // 컴퓨터(1280px 이상)의 고궁·카페를 스크롤로 읽는 자료(12/24 Rom): 왼쪽은 우리의 설명, 오른쪽은 시니어가 보고 있는 키오스크 화면.
 // 주제마다 개선 전 → 개선 후 → 결과 순서로 걷습니다. 문장, 숫자, 화면은 data.tsx와 compare.tsx의 것을 그대로 씁니다.
-// 여기에만 있는 것: 말풍선 두 개(카페의 도움 기능 버튼, 옵션 낱말)와 무료 입장의 '버튼을 누른 뒤' 한 칸.
+// 여기에만 있는 것: 말풍선 세 개(카페의 도움 기능 버튼, 옵션 낱말, 고궁의 전체 평가)와 무료 입장의 '버튼을 누른 뒤' 한 칸.
 export type ScreenStep = {
   kind: 'before' | 'after'
   topic: string
@@ -15,11 +15,12 @@ export type ScreenStep = {
   rect: Rect
   focus: Rect
   says?: string
+  aloud?: boolean
   method?: string
   line: ReactNode
   sub?: ReactNode[]
 }
-export type ResultStep = { kind: 'result'; topic: string; first: boolean; sides: { tag?: '개선 전' | '개선 후'; side: Side }[]; head: string; lines: ReactNode[] }
+export type ResultStep = { kind: 'result'; topic: string; first: boolean; sides: { tag?: '개선 전' | '개선 후'; side: Side }[]; says?: string; head: string; lines: ReactNode[] }
 export type ScrollStep = ScreenStep | ResultStep
 
 const shotOf = (story: Story, topic: string, kind: 'before' | 'after') =>
@@ -41,7 +42,7 @@ const result = (pair: Pair, head: string, lines: ReactNode[]): ResultStep => ({
 // found: 결과 문장, lines: 결과 칸의 덧붙임(비우면 compare.tsx의 lines 그대로. 앞 칸에서 이미 말한 문장은 뺍니다)
 type Extra = { found: string; says?: string; pre?: Shot; more?: Omit<ScreenStep, 'topic' | 'first'>; lines?: (all: ReactNode[]) => ReactNode[] }
 
-function build(story: Story, { pairs, totals }: Compare, extra: Record<string, Extra>, overall: string): ScrollStep[] {
+function build(story: Story, { pairs, totals }: Compare, extra: Record<string, Extra>, overall: { head: string; says?: string }): ScrollStep[] {
   return story.topics.flatMap(({ title, cards }): ScrollStep[] => {
     const pair = pairs.find((p) => p.title === title)
     if (!pair) return [total(title, totals, overall)]
@@ -57,6 +58,7 @@ function build(story: Story, { pairs, totals }: Compare, extra: Record<string, E
       rect: c.rect,
       focus: c.focus,
       says: c.says ?? (i === 0 ? says : undefined),
+      aloud: c.aloud,
       method: c.method,
       line: c.kind === 'after' && single ? pair.head : c.line,
       sub: c.sub,
@@ -66,11 +68,12 @@ function build(story: Story, { pairs, totals }: Compare, extra: Record<string, E
   })
 }
 
-const total = (topic: string, totals: Total[], head: string): ResultStep => ({
+const total = (topic: string, totals: Total[], { head, says }: { head: string; says?: string }): ResultStep => ({
   kind: 'result',
   topic,
   first: true,
   sides: totals.map(({ count, total: all, what }) => ({ side: { count, total: all, what } })),
+  says,
   head,
   lines: [],
 })
@@ -96,7 +99,7 @@ export const palaceSteps = build(
     글자: { found: '글자가 작다고 고른 사람이 크게 줄었습니다.', lines: () => [] },
     '단체 요금': { found: '거의 모두 단체 요금이 10명부터인 것을 맞혔습니다.' },
   },
-  '대부분 개선 전보다 편해졌다고 답했습니다.',
+  { head: '대부분 개선 전보다 편해졌다고 답했습니다.', says: '이번엔 어디에 뭐가 있는지 한눈에 보여.' },
 )
 
 export const cafeSteps = build(
@@ -111,5 +114,5 @@ export const cafeSteps = build(
     '옵션 낱말': { found: '풀어서 적은 옵션은 절반이 넘는 사람이 뜻을 맞혔습니다.', says: '뭐가 보통이라는 거지?', lines: (all) => all.slice(1) },
     '장바구니 버튼': { found: "절반이 넘는 사람이 '메뉴 더 고르기'를 골랐습니다.", lines: () => [] },
   },
-  '더 어려웠다고 답한 사람은 없었습니다.',
+  { head: '더 어려웠다고 답한 사람은 없었습니다.' },
 )

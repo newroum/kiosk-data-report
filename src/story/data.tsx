@@ -126,6 +126,7 @@ export const palaceStory: Story = {
           rect: [12, 37.1, 76, 25.8],
           focus: [8, 35, 84, 30],
           shot: { src: 'palace-after-group-modal.webp', ratio: 1920 / 1080, alt: "고궁 키오스크 시제품의 수량 선택 화면 위에 알림 창이 뜬 모습. '10명이상의 관람객은 단체 관람표로 700원 할인된 가격으로 표를 구매하실 수 있어요. 단체 관람표로 발권하시겠습니까?'라고 묻고, '취소'와 '단체 관람' 버튼이 있다." },
+          says: '결제하기 전에 할인된 걸 먼저 보여 주니까 좋다.',
           line: '수량이 10명이 되면 단체 요금으로 바꿀지 묻습니다.',
         },
         {
@@ -224,6 +225,7 @@ export const cafeStory: Story = {
           focus: [2.6, 26.5, 94.8, 23],
           shot: { src: 'cafe-after-size.webp', ratio: 960 / 540, alt: '카페 키오스크 시제품의 크기 고르기 화면. 기본, 대, 특대 가운데 특대가 골라져 있다.' },
           method: '고를 것은 하나씩 · 쉬운 우리말로',
+          says: '하나씩 물어봐 주니까 누르기가 편하더라.',
           line: '한 화면에서 한 가지만 묻습니다.',
           sub: [LARGE],
         },
@@ -262,6 +264,7 @@ export const cafeStory: Story = {
           focus: [60, 10.5, 40, 8],
           shot: CART,
           says: '옵션 변경 어떻게 해야 돼요?',
+          aloud: true,
           line: <>고르지 못한 <strong>10명 중 9명</strong>은 연필 그림 버튼을 골랐습니다.</>,
           sub: ['옵션을 바꾸는 버튼은 글자 없이 연필 그림만 있고, 삭제하는 X 버튼 바로 옆에 있습니다.'],
         },

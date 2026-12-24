@@ -149,7 +149,9 @@ export function ScrollView({ steps, person }: { steps: ScrollStep[]; person: Sen
             </header>
             {s.kind === 'result' ? (
               <>
-                <p className="sc__read">{s.sides.map(readSide).join(' ')}</p>
+                <p className="sc__read">
+                  {s.sides.map(readSide).join(' ')} {s.says && `시니어의 말: ${s.says}`}
+                </p>
                 <p className="sc__line">{s.head}</p>
                 {s.lines.map((l, k) => (
                   <p key={k}>{l}</p>
@@ -188,11 +190,11 @@ export function ScrollView({ steps, person }: { steps: ScrollStep[]; person: Sen
             })}
           </div>
 
-          {!isResult && (
-            <div className={`sc__senior ${step.says && close ? 'is-saying' : ''}`}>
+          {(!isResult || step.says) && (
+            <div className={`sc__senior ${step.says && (close || isResult) ? 'is-saying' : ''}`}>
               <Senior person={person} mood={kind === 'before' ? 'puzzled' : 'hopeful'} label="" />
               {step.says && (
-                <p key={active} className="sc__say">
+                <p key={active} className={`sc__say ${!isResult && step.aloud ? 'sc__say--aloud' : ''}`}>
                   {step.says}
                 </p>
               )}
@@ -200,7 +202,7 @@ export function ScrollView({ steps, person }: { steps: ScrollStep[]; person: Sen
           )}
 
           {isResult && (
-            <div key={active} className="sc__result">
+            <div key={active} className={`sc__result ${step.says ? 'sc__result--says' : ''}`}>
               {step.sides.map((s, i) => (
                 <Count key={i} {...s} wait={i * 700} unit={i === 0 && steps.findIndex((x) => x.kind === 'result') === active} />
               ))}

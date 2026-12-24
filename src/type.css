@@ -35,6 +35,11 @@
 .band__num { font-family: Pretendard Variable, Pretendard, sans-serif; }
 
 /* 글 */
+/* 컴퓨터에서는 제목을 한 줄로 화면 폭에 채웁니다(12/24 Rom: 표지 그림을 지움) */
+@media (min-width: 80rem) {
+  .opening__title { font-size: min(6.9vw, 7rem) !important; }
+  .opening__title span { display: inline; font-size: 1em; }
+}
 .opening__lead { font-size: var(--t-lead) !important; line-height: 1.5 !important; letter-spacing: -.01em !important; }
 .lead, .band__lead { font-size: var(--fs-body) !important; line-height: 1.6 !important; letter-spacing: 0 !important; }
 :is(.card--count, .card--result) .sline { font-size: var(--t-key); line-height: 1.5; }
