@@ -15,10 +15,10 @@ export function Opening() {
     <article className="chapter chapter--first" id="opening">
       <header className="opening">
         <div>
-          <p className="opening__part">제1편 · 공공 문화예술 공간의 시니어</p>
           <h1 className="opening__title">
             <span>데이터로 보는</span> 모두의&nbsp;키오스크
           </h1>
+          <p className="opening__part">제1편 · 공공 문화예술 공간의 시니어</p>
           <p className="opening__lead">
             시니어가 고궁 키오스크와 카페 키오스크를 사용하다가 어디에서 멈췄는지 살펴보고, 화면을 바꾼 뒤 달라진 점을 확인했습니다.
           </p>
