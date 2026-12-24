@@ -40,9 +40,6 @@ h1, h2, h3, h4, .opening__title, .opening__h, .band h2, .stage__title, .result-t
 .band, .chapter--palace > .band, .chapter--cafe > .band { width: auto; margin: 0; padding: 1.5rem 1.5rem 2rem; border-radius: var(--r-card); }
 .chapter--palace > .band { background: var(--palace); }
 .chapter--cafe > .band { background: var(--cafe); }
-.prog { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; list-style: none; margin: 0 0 3.5rem; padding: 0; }
-.prog li { height: 5px; border-radius: 9px; background: color-mix(in srgb, var(--ink) 22%, transparent); }
-.prog li.is-on { background: var(--ink); }
 
 /* 칸 제목: 굵은 가로선을 빼고 여백으로 */
 .stage { border-top: 0; padding-top: 0; }
@@ -108,9 +105,6 @@ h1, h2, h3, h4, .opening__title, .opening__h, .band h2, .stage__title, .result-t
 .files a:hover { background: var(--g100); color: var(--ink); }
 .tocbtn:hover { background: var(--green-hover); }
 .tocbtn:active { background: var(--green-press); }
-.prog li { background: var(--g400); }
-.chapter--palace .prog li:not(.is-on) { background: var(--a1-press); }
-.chapter--cafe .prog li:not(.is-on) { background: var(--cafe-press); }
 .stage__steps li.is-current, .method-tag, .steps li.is-current { color: var(--ink) !important; }
 .scene--dark, .tocbtn { color: var(--g50); } .scene--dark .grid100 { --g-on: var(--palace); }
 /* 고궁과 카페의 표시를 색만으로 나누지 않게: 고궁은 동그라미, 카페는 네모 */
