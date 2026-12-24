@@ -5,14 +5,13 @@
   /* 레퍼런스 색 표 */
   --green: #284129; --green-hover: #355c33; --green-press: #192619;
   --g50: #fffffd; --g100: #fcfcf7; --g200: #f6f5ec; --g300: #dee1d2; --g400: #ccccc1; --g500: #9a9990;
-  --a1: #d1f66a; --a1-hover: #e5fda3; --a1-press: #bcdb5f;
-  --a2: #baf582; --a2-hover: #d2faab; --a2-press: #a2db6a;
   --a3: #f7f081; --a3-hover: #f6f4ac; --a3-press: #d7d270;
   /* 쓰임 */
   --bg: var(--g200); --card: var(--g50); --ink: var(--green); --ink-soft: var(--green-hover); --stroke: var(--g400); --rule: var(--g300);
   --cover: var(--g300); --none: var(--g500);
-  --palace: var(--a1); --palace-wash: var(--a1-hover);
-  --cafe: #b6f0ff; --cafe-wash: #dcf8ff; --cafe-press: #8ed3e6; /* 표에 없음: 노랑·라임과 밝기를 맞춘 하늘색 (12/23 결정) */
+  /* 포인트 색은 노랑 하나(12/24 Rom). 고궁·카페는 색이 아니라 장 번호와 제목, 표시 모양으로 구분합니다. */
+  --palace: var(--a3); --palace-wash: var(--a3-hover);
+  --cafe: var(--a3); --cafe-wash: var(--a3-hover);
   --btn: var(--a3); --btn-hover: var(--a3-hover); --btn-press: var(--a3-press); --btn-line: var(--ink); --btn-ink: var(--green);
   --line: 1.5px solid var(--ink); --radius: 14px; --r-card: 20px; --head: 500;
 }
@@ -36,12 +35,10 @@ h1, h2, h3, h4, .opening__title, .opening__h, .band h2, .stage__title, .result-t
 .scene--dark .note { color: var(--g300); }
 .scene--dark .grid100 { --g-on: var(--palace); --g-off: var(--green-hover); }
 
-/* 장 제목(12/24 Rom 결정): 색 면 없이 가운데에 작게. 장의 색은 번호 동그라미에만 */
+/* 장 제목(12/24 Rom 결정): 색 면 없이 가운데에 작게. 색은 번호 동그라미에만 */
 .band, .chapter--palace > .band, .chapter--cafe > .band { position: relative; z-index: 1; width: auto; margin: 0; padding: 0; border: 0; background: none; text-align: center; }
 .band h2 { font-size: 1.875rem; line-height: 1.3; word-break: keep-all; }
-.band__num { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin: 0 auto .75rem; border-radius: 50%; background: #d3d8c3; font-family: inherit; font-size: 1.125rem; font-weight: 600; line-height: 1; letter-spacing: 0; }
-.chapter--palace > .band .band__num { background: var(--palace); }
-.chapter--cafe > .band .band__num { background: var(--cafe); }
+.band__num { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin: 0 auto .75rem; border-radius: 50%; background: var(--a3); color: #284129; font-family: inherit; font-size: 1.125rem; font-weight: 600; line-height: 1; letter-spacing: 0; }
 .band__top { margin-top: 1rem; }
 .band__lead { margin: 0; text-wrap: balance; }
 html[data-high-contrast] .band__num { box-shadow: 0 0 0 2px var(--ink); }
@@ -238,7 +235,7 @@ body { line-height: 1.6; }
 .dots__unit { order: 1; display: flex; align-items: center; gap: .4rem; flex: 0 0 100%; font-size: var(--fs-small); line-height: 1.5; color: var(--ink-soft); }
 .dots__unit::before { content: ''; width: .625rem; height: .625rem; border-radius: 50%; background: var(--ink); }
 .dots:has(+ .dots) .dots__unit { display: none; }
-/* 문제 칸에서 해낸 사람: 장의 색 점 + 심 */
+/* 문제 칸에서 해낸 사람: 노란 점 + 심 */
 .dots.dots--got.is-seen .person--on circle:first-child { fill: var(--kiosk); stroke-width: 2; }
 .dots.dots--got.is-seen .person--on .person__core { fill: var(--ink) !important; }
 .dots--got .dots__unit::before, .dots--palace:not(.dots--stuck) .dots__unit::before, .dots--cafe:not(.dots--stuck) .dots__unit::before { background: var(--kiosk); box-shadow: inset 0 0 0 1.5px var(--ink); }

@@ -150,7 +150,7 @@
 
   /* ── 고궁·카페 전후 비교 카드(12/23 Rom 규칙) ──
      두 칸 모두 흰 바탕에 아주 연한 회색 선, 그림자 없음(12/24 Rom). 간격은 KRDS 토큰(24, 40, 64, 80).
-     장의 색(--kiosk)은 제목 형광펜, '개선 후' 이름표, 개선 후 채운 점과 연결선 끝에만. 개선 전은 짙은 초록 선과 회색만. */
+     노랑(--kiosk)은 제목 형광펜, '개선 후' 이름표, 개선 후 채운 점과 연결선 끝에만. 개선 전은 짙은 초록 선과 회색만. */
   .story { --panel: #f5f5ef; --blank: #d3d3c9; }
   .cnum__dots i { display: block; aspect-ratio: 1; border: 1.5px solid var(--ink); border-radius: 50%; }
   .cnum__dots .is-on { background: var(--g500); }
@@ -250,7 +250,7 @@
   .ctotal { --num: 5.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.5rem; padding: 2.5rem; border: 1px solid var(--stroke); border-radius: 20px; background: var(--panel); }
   .ctotal h4 { margin: 0; font-size: 1.75rem; font-weight: 500; line-height: 1.35; }
 }
-/* 결과 카드는 장의 색을 바탕에 깔므로 칠한 점을 흰색으로 바꿔 구분합니다 */
+/* 결과 카드는 노란색을 바탕에 깔므로 칠한 점을 흰색으로 바꿔 구분합니다 */
 .card--result .dots.is-seen:not(.dots--stuck, .dots--quiz) .person--on circle:first-child { fill: var(--card); }
 .card--result .dots:not(.dots--stuck, .dots--quiz) .dots__unit::before { background: var(--card); }
 .sdots .dots__row { align-self: start; }

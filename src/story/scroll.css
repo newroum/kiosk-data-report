@@ -1,5 +1,5 @@
 /* 스크롤로 읽는 고궁·카페(12/24 Rom). 1280px 이상에서만 씁니다. 왼쪽 설명 5 : 오른쪽 키오스크 7.
-   색: 개선 전은 페이지 바탕색, 개선 후와 결과는 장의 색(--kwash). 움직임은 1.1초로 천천히. */
+   색: 개선 전은 페이지 바탕색, 개선 후와 결과는 연한 노랑(--kwash). 움직임은 1.1초로 천천히. */
 @media (min-width: 80rem) {
   .sc { --ease: cubic-bezier(.6, 0, .25, 1); --slow: 1.1s; display: grid; grid-template-columns: 5fr 8fr; column-gap: 3.5rem; align-items: start; }
 
