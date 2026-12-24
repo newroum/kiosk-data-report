@@ -192,6 +192,11 @@ body { line-height: 1.6; }
 .methods { gap: var(--s2); }
 .methods .chips { margin: var(--s2) 0; }
 .method__num { margin-bottom: .25rem; letter-spacing: 0; }
+.method__size { margin-bottom: var(--s2); }
+.method__size p { margin: 0; line-height: 1.6; }
+.method__size strong { font-size: 1.25em; font-weight: 600; }
+.method__size .method__src { margin-top: .25rem; font-size: var(--fs-small); line-height: 1.5; color: var(--ink-soft); }
+.methods + .footnote { margin-top: var(--s2); }
 .insights { gap: var(--s2); margin: 0; }
 .insights h4 { display: block; }
 .insights h4 b { display: block; margin-bottom: .25rem; font-size: var(--fs-body); }

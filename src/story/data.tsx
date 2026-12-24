@@ -96,7 +96,7 @@ export const palaceStory: Story = {
           rect: [49.5, 92.5, 24, 7],
           focus: [36, 91, 52, 9],
           shot: { src: 'palace-after-bigtext.webp', ratio: 960 / 540, alt: "고궁 키오스크 시제품의 수량 선택 화면. 아래 도움 버튼 줄에서 '큰글자'가 켜져 있다." },
-          method: '막히면 바로 도움 기능을',
+          method: '글자는 크게',
           line: "기본 글자를 키웠고, 더 크게 보려면 '큰글자' 버튼을 누르면 됩니다.",
         },
         {
