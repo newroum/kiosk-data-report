@@ -14,7 +14,7 @@ const CHIPS: { name: string; where: '고궁' | '카페'; basket: number }[] = [
   { name: '장바구니 버튼', where: '카페', basket: 1 },
   { name: '무료 입장 대상 안내', where: '고궁', basket: 2 },
   { name: '단체 요금', where: '고궁', basket: 2 },
-  { name: '옵션 낱말', where: '카페', basket: 3 },
+  { name: '크기 고르기 화면', where: '카페', basket: 3 }, // 카드 이름은 '옵션 낱말'이지만 방법 1과 겹쳐 보여서 바뀐 화면의 이름으로 적음(12/24)
   { name: '글자', where: '고궁', basket: 4 },
 ]
 const BASKETS = ['쉬운 우리말로', '버튼에 이름과 할 일을', '알아야 할 것은 먼저', '고를 것은 하나씩', '글자는 크게']
