@@ -144,14 +144,12 @@
   .ccard__lines p { text-wrap: pretty; }
   .ccard mark { color: inherit; background: linear-gradient(transparent 58%, var(--kiosk) 58%, var(--kiosk) 94%, transparent 94%); }
 
-  .ccols { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), auto); gap: 1.5rem; }
+  .ccols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), auto); gap: 1.5rem; }
   .ccol { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; align-content: start; align-items: start; padding: 2.5rem; border-radius: 20px; }
   .ccol--before { grid-column: 1; background: #ebebe2; }
   .ccol--after { grid-column: 2; background: #fff; box-shadow: 0 10px 40px rgb(25 38 25 / .14); }
   .ccol__tag { justify-self: start; margin: 0; padding: .35rem 1.25rem; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 1.25rem; font-weight: 600; line-height: 1.5; letter-spacing: -.02em; }
   .ccol--after .ccol__tag { background: var(--kiosk); }
-  .ccols__arrow { position: absolute; z-index: 1; left: 50%; top: 9.5rem; display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--ink); color: var(--g50); transform: translateX(-50%); }
-  .ccols__arrow svg { width: 2rem; }
 
   .cnum__big { line-height: 1.1; white-space: nowrap; }
   .cnum__big span { display: block; font-size: 1.75rem; font-weight: 600; line-height: 1.5; }

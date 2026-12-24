@@ -233,11 +233,6 @@ function CompareCard({ pair }: { pair: Pair }) {
           <Num side={before} kind="before" showTotal={differ} />
           {screens ? screens.map(([s], i) => <CallStage key={i} screen={s} start={starts![i]} />) : pair.was && <Shot cut={pair.was} />}
         </section>
-        <span className="ccols__arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 12h16M13 5l7 7-7 7" />
-          </svg>
-        </span>
         <section className="ccol ccol--after">
           <h5 className="ccol__tag">개선 후</h5>
           <Num side={after} kind="after" showTotal={differ} />
