@@ -11,10 +11,6 @@ on:
     branches: [main, v2]
   workflow_dispatch:
 
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
 jobs:
   request-from-v2:
     name: v2에서 배포 요청
@@ -30,6 +26,10 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    # 배포가 겹치면 앞선 것을 멈춥니다. (워크플로 전체에 걸면 'v2에서 배포 요청'까지 멈춰서 작업 단위로 겁니다)
+    concurrency:
+      group: pages
+      cancel-in-progress: true
     permissions:
       contents: read
     steps:

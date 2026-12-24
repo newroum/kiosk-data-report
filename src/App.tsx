@@ -1,27 +1,28 @@
-import { Chapter0 } from './chapters/Chapter0'
-import { Chapter1 } from './chapters/Chapter1'
-import { Chapter2 } from './chapters/Chapter2'
-import { Chapter3 } from './chapters/Chapter3'
-import { Chapter4 } from './chapters/Chapter4'
+import { Cafe } from './chapters/Cafe'
 import { Ending } from './chapters/Ending'
+import { Gather } from './chapters/Gather'
 import { Method } from './chapters/Method'
-import { DraftBanner, Toc } from './components/parts'
+import { Opening } from './chapters/Opening'
+import { Palace } from './chapters/Palace'
+import { Quiz } from './chapters/Quiz'
+import { TopBar } from './components/parts'
 
+// v2 새 구성(12/21 Rom): 장소로 묶습니다.
+// 시작 → 1 청주 퀴즈 → 2 고궁 키오스크 → 3 카페 키오스크 → 4 모아 보기 → 5 다음에 고칠 것 → 조사 안내·만든 사람들
+// v1의 Chapter0~4 파일은 재료로 남겨 두었고, 여기서는 쓰지 않습니다(v1 브랜치가 고정본).
 export default function App() {
   return (
     <>
-      <DraftBanner />
+      <TopBar />
       <main>
-        <Chapter0 />
-        <Chapter1 />
-        <Chapter2 />
-        <Chapter3 />
-        <Chapter4 />
+        <Opening />
+        <Quiz />
+        <Palace />
+        <Cafe />
+        <Gather />
         <Ending />
         <Method />
       </main>
-      <Toc />
-      {/* 큰 글씨·고대비 버튼 줄(HelpBar)은 12/17 Rom 결정으로 일단 뺌. 되살리려면 parts의 HelpBar를 여기 다시 넣습니다. */}
     </>
   )
 }

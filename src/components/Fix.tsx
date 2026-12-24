@@ -17,7 +17,7 @@ type Side = {
 function Half({ kind, side }: { kind: 'before' | 'after'; side: Side }) {
   return (
     <div className={`fix__half fix__half--${kind}`}>
-      <span className="fix__label">{kind === 'before' ? '고치기 전' : '고친 뒤'}</span>
+      <span className="fix__label">{kind === 'before' ? '개선 전' : '개선 후'}</span>
       <p>{side.text}</p>
       {side.small && <p className="fix__small">{side.small}</p>}
       {side.img ? (
@@ -76,4 +76,23 @@ export function FixRow({ swipe, children }: { swipe?: boolean; children: ReactNo
       {swipe && <p className="fixrow__hint">옆으로 넘겨 보세요 →</p>}
     </div>
   )
+}
+
+// 고친 화면 칸(전체 화면을 순서대로 걷는 장면)에서, 그 자리의 고치기 전 모습을 작게 곁들이는 조각.
+// 회색조로 보여 줘서 고친 화면(원래 색)과 한눈에 구분됩니다.
+export function BeforeInset({ text, img, alt }: { text: string; img?: string; alt?: string }) {
+  return (
+    <figure className="before-inset">
+      <figcaption>
+        <span className="fix__label">개선 전</span>
+        {text}
+      </figcaption>
+      {img && <img src={`${import.meta.env.BASE_URL}img/${img}`} alt={alt ?? ''} loading="lazy" />}
+    </figure>
+  )
+}
+
+// 고친 방법 이름표: 어느 방법으로 고쳤는지 작게 붙입니다. 끝의 '모아 보기'에서 다시 만납니다.
+export function MethodTag({ children }: { children: ReactNode }) {
+  return <p className="method-tag">{children}</p>
 }

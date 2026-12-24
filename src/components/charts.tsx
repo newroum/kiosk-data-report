@@ -74,11 +74,11 @@ export const WHO_IMG: Record<string, { src: string; alt: string }> = {
   '휠체어 사용자': { src: 'who-wheelchair.webp', alt: '휠체어에 앉은 사람' },
 }
 
-// lime: 시니어 인물만 라임 옷을 입힌 그림을 씁니다('그중 시니어부터' 인물 줄). 표지·불편함 카드는 흑백(12/17 Rom).
-export function WhoImg({ who, className = '', lime = false }: { who: string; className?: string; lime?: boolean }) {
+// tint: 시니어 인물만 노란 옷을 입힌 그림을 씁니다('그중 시니어부터' 인물 줄). 표지·불편함 카드는 흑백(12/17 Rom).
+export function WhoImg({ who, className = '', tint = false }: { who: string; className?: string; tint?: boolean }) {
   const img = WHO_IMG[who]
   if (!img) return <IllustrationSlot small>{who}</IllustrationSlot>
-  const src = lime && img.src === 'who-senior.webp' ? 'who-senior-lime.webp' : img.src
+  const src = tint && img.src === 'who-senior.webp' ? 'who-senior-yellow.webp' : img.src
   return <img className={`who ${className}`} src={`${import.meta.env.BASE_URL}img/${src}`} alt="" loading="lazy" />
 }
 

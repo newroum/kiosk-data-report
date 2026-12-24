@@ -1,162 +1,197 @@
 import type { ReactNode } from 'react'
-import { DotGrid } from '../components/DotGrid'
-import { ChapterBand, Placeholder, Scene, SourceTag, Speaker } from '../components/parts'
-import type { Survey } from '../data/numbers'
-import { ending as n } from '../data/numbers'
+import { ChapterBand, Placeholder, Scene } from '../components/parts'
 
 // 결말 '남은 숙제'
 // 문장은 구성안 문서 '5. 결말 · 조사 방법' 탭의 장면별 전문에서 확정된 것만 옮깁니다.
 // 4장 끝 말풍선 "그럼 아직 남은 건 뭘까?"를 받아, 숙제를 두 묶음으로 답합니다.
 // 숙제마다 굵은 첫 문장이 숙제 이름입니다. (디자인을 다시 볼 때 빈 네모 칸 목록으로 바꾸는 안을 검토)
 
-type Evidence = { label: string; href: string }
-
-function Homework({
-  title,
-  children,
-  survey,
-  evidence,
-}: {
-  title: string
-  children: ReactNode
-  survey?: Survey
-  evidence?: Evidence
-}) {
+// 숙제는 '제목 + 숫자 한 줄' 목록입니다(12/22 Rom). 말풍선·점 그림·근거 꼬리표는 뺐습니다.
+// 출처 꼬리표가 없으므로 한 줄 안에서 누가 답했는지 밝힙니다.
+function HomeworkList({ items }: { items: { title: string; line: ReactNode }[] }) {
   return (
-    <div className="hw">
-      <div className="hw__head">
-        {survey && <SourceTag survey={survey} />}
-        <h4 className="hw__title">{title}</h4>
-      </div>
-      <div className="hw__body">
-      {children}
-      {evidence && (
-        <p className="evidence">
-          <span className="evidence__label">근거</span>
-          <a className="evidence__chip" href={evidence.href}>
-            {evidence.label}
-          </a>
-        </p>
-      )}
-      </div>
-    </div>
+    <ol className="hwlist">
+      {items.map((it) => (
+        <li key={it.title}>
+          <h4>{it.title}</h4>
+          <p>{it.line}</p>
+        </li>
+      ))}
+    </ol>
   )
 }
+
+const ADVICE_FILES = [
+  { src: 'advice-palace.pdf', saveAs: '고궁-키오스크-자문-결과-NIA.pdf', title: 'NIA 자문 결과: 고궁', note: '고궁 키오스크 · PDF 2MB' },
+  { src: 'advice-cafe.pdf', saveAs: '카페-키오스크-자문-결과-NIA.pdf', title: 'NIA 자문 결과: 카페', note: '카페 키오스크 · PDF 1.5MB' },
+  { src: 'advice-careyou.pdf', saveAs: '고궁-카페-키오스크-자문-결과-캐어유.pdf', title: '캐어유 자문 결과', note: '고궁·카페 키오스크 · PDF 0.2MB' },
+]
 
 export function Ending() {
   return (
     <article className="chapter" id="homework">
-      <ChapterBand num="" title="남은 숙제" />
+      <ChapterBand num="5" title="다음에 개선할 것">
+      </ChapterBand>
 
       {/* 결말-1 들어가기 */}
       <Scene>
         <p className="lead">
-          남은 숙제는 두 가지예요. 기관이 운영으로 풀어야 할 일, 그리고 실제 기기에서 다시 확인해야 할 일이에요.
+          개선 후에도 남은 숙제는 두 가지입니다. 기관이 운영으로 풀어야 할 일과, 실제 기기에서 다시 확인해야 할 일입니다.
         </p>
       </Scene>
 
       {/* 결말-2 기관이 운영으로 풀어야 할 일 */}
       <Scene id="hw-operation">
         <h3>기관이 운영으로 풀어야 할 일</h3>
-        <p className="lead">키오스크를 쉽게 만들어도, 운영이 그대로면 불편해요. 결제 방법, 영수증, 무료 입장권처럼요.</p>
+        <p className="lead">화면을 쉽게 바꿔도 운영이 그대로면 불편은 남습니다. 결제 방법, 영수증, 무료 입장권이 그렇습니다.</p>
 
-        <Homework title="현금 결제도 필요해요." survey="tour">
-          <p>
-            함께투어 18명 중 7명이 고궁 키오스크에서 가장 불편했던 점으로 '결제를 카드로만 할 수 있었다'를 골랐어요.
-            그중 3명은 현금도 받아 달라고 직접 적었어요.
-          </p>
-          <DotGrid
-            survey="tour"
-            total={n.tourCardOnly.total}
-            on={n.tourCardOnly.count}
-            label="함께투어 18명 중 7명이 고궁 키오스크에서 가장 불편했던 점으로 카드로만 결제할 수 있었던 것을 골랐어요."
-          />
-          <Speaker kind="reader" who="시니어 인물 (지갑을 든 모습)">
-            카드 없는 사람도 많은데, 현금은 안 되나?
-          </Speaker>
-        </Homework>
-
-        <Homework title="영수증이 필요해요." survey="palace">
-          <p>고친 화면을 사용한 뒤에도 18명 중 11명은 '영수증 발권 기능'이 여전히 필요하다고 골랐어요.</p>
-          <DotGrid
-            survey="palace"
-            total={n.palaceReceipt.total}
-            on={n.palaceReceipt.count}
-            none={n.palaceReceipt.none}
-            label="고친 화면을 사용한 뒤에도 18명 중 11명이 영수증 발권 기능이 여전히 필요하다고 골랐어요. 1명은 답하지 않았어요."
-          />
-          <p className="sub">회색으로 칠한 사람은 답하지 않은 분이에요.</p>
-          <Speaker kind="reader" side="right" who="시니어 인물 (두리번거리는 표정)">
-            영수증은 어디서 받지?
-          </Speaker>
-        </Homework>
-
-        <Homework title="무료 입장권도 키오스크에서 받을 수 있어야 해요." evidence={{ label: '1장 고궁 ②', href: '#ch1-palace' }}>
-          <p>지금은 무료 입장권을 고른 뒤에야 매표소로 가라는 알림이 떠요.</p>
-        </Homework>
-
-        <Homework title="도움 기능이 실제로 작동하는지 살펴야 해요." evidence={{ label: '1장 카페 ①', href: '#ch1-cafe' }}>
-          <p>
-            현장에서는 화면 높이 조절 버튼을 눌러도 화면이 내려오지 않았어요. 도움 기능은 달아 두는 것만큼 꾸준히
-            점검하는 일도 중요하죠.
-          </p>
-        </Homework>
-
-        <Homework title="'직원 부르기'를 누르면 어떤 방식으로 도움을 받는지 미리 알려야 해요." survey="cafe">
-          <p>
-            카페 키오스크를 사용해 본 11명 중 6명은 직원이 자리로 온다고 생각했지만, 5명은 기계에서 직원 목소리가
-            나온다고 여겼거든요. 도와주는 방식은 기관 사정에 맞게 정하면 돼요.
-          </p>
-          <DotGrid
-            survey="cafe"
-            total={n.cafeStaffComes.total}
-            on={n.cafeStaffComes.count}
-            label="카페 키오스크 11명 중 6명은 직원 부르기를 누르면 직원이 자리로 온다고 답했어요. 나머지 5명은 기계에서 직원 목소리가 나온다고 답했어요."
-          />
-          <Speaker kind="reader" who="시니어 인물 (편안한 표정)">
-            직원이 꼭 안 와도 돼. 목소리로만 알려 줘도 괜찮아.
-          </Speaker>
-        </Homework>
+        <HomeworkList
+          items={[
+            {
+              title: '현금 결제도 필요합니다.',
+              line: "개선 전 고궁 키오스크를 사용한 18명 중 7명이 가장 불편했던 점으로 '결제를 카드로만 할 수 있었다'를 골랐습니다.",
+            },
+            {
+              title: '영수증이 필요합니다.',
+              line: "고궁 키오스크의 개선 후 화면을 사용한 뒤에도 18명 중 11명이 '영수증 발권 기능'이 필요하다고 답했습니다.",
+            },
+            {
+              title: '무료 입장권도 키오스크에서 발권할 수 있어야 합니다.',
+              line: '지금은 무료 입장권을 고른 뒤에야 매표소로 가라는 알림 창이 뜹니다.',
+            },
+            {
+              title: '도움 기능이 실제로 작동하는지 점검해야 합니다.',
+              line: '카페 키오스크 현장 기기에서는 휠체어 그림 버튼을 눌러도 화면이 내려오지 않았습니다.',
+            },
+            {
+              title: "'직원 부르기'를 누르면 어떻게 도움을 받는지 미리 알려야 합니다.",
+              line: '카페 키오스크의 개선 후 화면을 사용한 11명 중 6명은 직원이 자리로 온다고 생각했고, 5명은 기계에서 직원 목소리가 나온다고 생각했습니다.',
+            },
+          ]}
+        />
       </Scene>
 
       {/* 결말-3 실제 기기에서 다시 확인해야 할 일 */}
       <Scene id="hw-device">
         <h3>실제 기기에서 다시 확인해야 할 일</h3>
 
-        <Homework title="글자가 잘 보이는지 실제 크기 화면에서 다시 봐야 해요." survey="cafe">
-          <p>
-            카페 키오스크 11명은 고친 화면을 실제 기기가 아니라 휴대폰이나 컴퓨터로
-            사용했어요. 이때 화면의 글자가 잘
-            보였다는 사람은 11명 중 4명이었고, 3명은 잘 보이지 않았다고 답했죠.
-          </p>
-          <DotGrid
-            survey="cafe"
-            total={n.cafeTextSeen.total}
-            on={n.cafeTextSeen.count}
-            label="휴대폰이나 컴퓨터로 사용한 카페 키오스크 11명 중 4명이 화면의 글자가 잘 보였다고 답했어요."
-          />
-        </Homework>
-
-        <Homework title="남은 시간을 알려 주는 창은 실제 사용 환경에서 다시 살펴봐야 해요." survey="cafe">
-          <p>
-            화면 사진만 본 11명 중 6명은 재촉받는 느낌이 든다고 답했거든요. 시간을 안내하면서도 심리적 부담은 덜
-            주도록 표현과 방식을 더 다듬어야 해요.
-          </p>
-          <DotGrid
-            survey="cafe"
-            total={n.cafeTimerRushed.total}
-            on={n.cafeTimerRushed.count}
-            label="남은 시간을 알려 주는 창의 사진을 본 11명 중 6명이 재촉받는 느낌이 든다고 답했어요."
-          />
-          <Speaker kind="reader" side="right" who="시니어 인물 (당황한 표정)">
-            벌써 시간이 다 됐다고? 괜히 마음이 급해져.
-          </Speaker>
-        </Homework>
+        <HomeworkList
+          items={[
+            {
+              title: '글자가 잘 보이는지 실제 크기의 화면에서 다시 확인해야 합니다.',
+              line: '카페 키오스크의 개선 후 화면을 휴대폰이나 컴퓨터로 사용한 11명 중 글자가 잘 보였다고 답한 사람은 4명이었습니다.',
+            },
+            {
+              title: '남은 시간을 알려 주는 창은 실제 사용 환경에서 다시 확인해야 합니다.',
+              line: '화면 사진만 본 11명 중 6명이 재촉받는 느낌이 든다고 답했습니다.',
+            },
+          ]}
+        />
       </Scene>
 
-      {/* 결말-4 맺기: Rom이 고민 중 */}
+      {/* 결말-4 맺기 (12/23 Rom): 두 기관 소개 → 고궁·카페 자문 요약 → 자문 파일 → GA4 계획.
+          요약은 자문 결과 파일(NIA 고궁·카페 2026.11.25, 캐어유 2026.11.24)에서 옮겼습니다. '판단불가'와 '해당없음' 항목은 뺐습니다.
+          자문 파일은 이메일과 이름을 지운 것만 올립니다(12/23 Rom). 원본은 저장소에 넣지 않습니다. */}
       <Scene id="hw-closing">
-        <Placeholder>맺음말 쓰는 중</Placeholder>
+        <h3>앞으로의 개선 계획</h3>
+        <p className="lead">NIA와 캐어유의 자문으로 놓친 부분을 확인했습니다. 실제 사용 기록도 모아 다음 개선에 반영할 계획입니다.</p>
+
+        <section className="plan">
+          <h4>자문해 준 두 기관</h4>
+          <dl className="advisors">
+            <div>
+              <dt>NIA(한국지능정보사회진흥원)</dt>
+              <dd>배리어프리 키오스크 제작과 기술을 컨설팅하는 공공기관입니다.</dd>
+            </div>
+            <div>
+              <dt>캐어유</dt>
+              <dd>고령층에게 디지털 기기 사용법을 가르치고 교육용 키오스크를 만드는 기업입니다.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section className="plan">
+          <h4>고궁 키오스크 자문 요약</h4>
+          <p>
+            NIA는 「무인정보단말기 접근성 표준」의 40개 지표로 진단했습니다. 화면만 보고 판단할 수 있었던 지표는 15개입니다. 이 가운데 3개는 기준에 맞았고, 12개는 고쳐야 한다는 진단을 받았습니다.
+          </p>
+          <p className="plan__good">
+            <b>캐어유가 꼽은 잘된 점</b> 네 단계 진행 표시, 모든 화면에 있는 '직원 도움' 버튼, 늘 같은 자리에 있는 이전 버튼
+          </p>
+          <HomeworkList
+            items={[
+              { title: '남은 시간을 미리 알려야 합니다.', line: "시간이 끝나기 20초 전부터 알리고, '시간 연장' 버튼을 함께 보여 줍니다." },
+              { title: '음성 안내를 조절할 수 있어야 합니다.', line: '다시 듣기, 멈춤, 음량 조절 버튼을 모든 화면에 넣습니다.' },
+              { title: '큰 글자가 모든 글자에 적용돼야 합니다.', line: '지금은 큰 글자를 켜면 상품 금액이 오히려 작아집니다.' },
+              { title: '고대비 화면의 알림 창도 잘 보여야 합니다.', line: '할인 안내 창의 글자와 버튼이 바탕색에 묻혀 읽기 어렵습니다.' },
+              { title: '직원을 불러도 고른 내용이 남아 있어야 합니다.', line: '지금은 시간이 지나면 첫 화면으로 돌아가고, 고른 입장권 수량이 지워집니다.' },
+              { title: '무료 입장 확인 창의 버튼이 잘리지 않아야 합니다.', line: '창을 끝까지 내려도 마지막 버튼 두 개가 다 보이지 않습니다.' },
+              { title: "'LANGUAGE' 버튼을 '언어 변경'으로 바꿔야 합니다.", line: '한국어 화면에서는 버튼 이름도 한국어로 적습니다.' },
+            ]}
+          />
+        </section>
+
+        <section className="plan">
+          <h4>카페 키오스크 자문 요약</h4>
+          <p>
+            NIA가 같은 40개 지표 가운데 화면만 보고 판단할 수 있었던 지표는 12개입니다. 이 가운데 8개는 기준에 맞았고, 4개는 고쳐야
+            한다는 진단을 받았습니다. 캐어유도 음성 안내가 미흡하다고 평가했습니다. 색상 구분은 의견이 달라서, 캐어유는 기준을 충족한다고
+            보았고 NIA는 고쳐야 한다고 보았습니다.
+          </p>
+          <p className="plan__good">
+            <b>캐어유가 꼽은 잘된 점</b> 남은 시간 안내, 결제 직전 금액 확인 창, 카드 넣는 그림, 큰 주문번호
+          </p>
+          <HomeworkList
+            items={[
+              { title: '음성 안내가 모든 선택지를 읽어야 합니다.', line: '화면이 바뀔 때마다 설명하고, 원하는 선택지를 골라 들을 수 있게 합니다.' },
+              { title: '다시 듣기와 음량 조절 버튼이 늘 보여야 합니다.', line: "지금은 '음성 안내'를 켜야 두 버튼이 나타납니다." },
+              { title: '고른 항목을 색이 아닌 표시로도 알려야 합니다.', line: "지금은 진행 단계와 검색 결과에서 고른 메뉴를 색으로만 구분합니다. 체크 표시나 '선택됨' 글자를 더합니다." },
+              { title: '낮은 화면에서도 도움 버튼이 남아 있어야 합니다.', line: '지금은 낮은 화면에서 검색 자판을 열면 아래쪽 도움 버튼이 모두 사라집니다.' },
+              { title: "장바구니의 '×' 버튼에 '상품 삭제'라고 적어야 합니다.", line: '지금은 기호만 있어 무슨 버튼인지 알아보기 어렵습니다.' },
+              { title: '글자 크기를 단계별로 고를 수 있어야 합니다.', line: '지금은 화면 전체의 글자를 단계별로 키우는 기능이 없습니다.' },
+              { title: '첫 화면에도 고대비가 적용돼야 합니다.', line: '지금은 첫 화면에서 고대비가 적용되지 않습니다.' },
+              { title: "'직원 부르기'를 누른 뒤 안내가 오래 남아야 합니다.", line: "'곧 도와드릴게요' 같은 안내를 10초 이상 보여 줍니다." },
+              { title: '아직 쓸 수 없는 언어 선택은 숨겨야 합니다.', line: '언어 선택 기능을 만들기 전까지 버튼을 보여 주지 않습니다.' },
+            ]}
+          />
+          <p className="plan__next">
+            캐어유는 두 키오스크 모두 실제 기기에 연결해 다시 시험해야 한다고 조언했습니다.
+          </p>
+        </section>
+
+        <section className="plan">
+          <h4>자문 결과 파일</h4>
+          <ul className="files">
+            {ADVICE_FILES.map((f) => (
+              <li key={f.src}>
+                <a href={`${import.meta.env.BASE_URL}files/${f.src}`} download={f.saveAs}>
+                  <span>
+                    <b>{f.title}</b>
+                    <small>{f.note}</small>
+                  </span>
+                  <span className="files__go">내려받기</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="plan">
+          <h4>GA4로 모을 사용 기록</h4>
+          <p>
+            GA4는 웹 화면에서 어떤 버튼을 눌렀는지 모아 보여 주는 구글의 분석 도구입니다. 카페 키오스크 시제품에서는 네 가지를 먼저 확인할
+            계획입니다.
+          </p>
+          <HomeworkList
+            items={[
+              { title: '주문을 끝까지 마치는지', line: '어느 화면에서 그만두고, 화면마다 얼마나 머무는지 봅니다.' },
+              { title: '이전 화면으로 돌아가는 버튼을 찾는지', line: "'메뉴로 돌아가기' 같은 이전 버튼을 언제 누르는지 봅니다." },
+              { title: '도움 기능을 쓰는지', line: '큰 글씨, 고대비, 낮은 화면, 음성 안내를 켠 횟수와 켜 둔 시간을 봅니다.' },
+              { title: '어느 화면에서 직원을 부르는지', line: "'직원 부르기'를 누른 화면을 찾아 혼자 하기 어려운 곳을 확인합니다." },
+            ]}
+          />
+          <Placeholder>고궁 키오스크에서 모을 기록이 들어갈 자리예요.</Placeholder>
+        </section>
       </Scene>
     </article>
   )
