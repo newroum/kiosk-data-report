@@ -9,7 +9,11 @@ const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matche
 // 카드 한 장에는 한 가지만 담습니다(12/23 Rom: 카드가 너무 가득 참).
 // 개선 전 카드는 둘로 나눕니다: 화면과 설명 한 장, 응답한 사람 수 한 장.
 type Page = Card | (Omit<ResultCard, 'kind'> & { kind: 'count' })
+// 두 화면 중 고르기도 '가' 한 장, '나' 한 장으로 나눕니다. 나란히 두면 화면 속 글자가 너무 작습니다. 덧붙이는 문장은 마지막 장에만 두고, 사람 수를 되풀이하는 문장은 뺍니다.
 const split = (c: Card): Page[] =>
+  c.kind === 'pick'
+    ? c.options.map((o, i) => ({ ...c, options: [o], line: o.line, sub: i === c.options.length - 1 ? c.phoneSub : undefined }))
+    :
   c.kind === 'before' && c.dots
     ? [
         { ...c, line: null, dots: undefined, sub: c.sub?.slice(0, 1) },
@@ -40,7 +44,7 @@ function Face({ card, title }: { card: Page; title: string }) {
     return (
       <>
         {head}
-        <Picks options={card.options} />
+        <Picks card={card} />
         <div className="card__text">
           <ResultText card={card} />
         </div>
@@ -86,8 +90,8 @@ export function CardView({ story }: { story: Story }) {
   const topic = cards[now].topic
   const start = cards.findIndex((c) => c.topic === topic)
   const count = cards.filter((c) => c.topic === topic).length
-  // 점은 지금 주제의 카드 수만큼. 카드가 모두 10장 이하면(퀴즈) 전체를 셉니다. 애플 가이드: 점은 10개를 넘기지 않기
-  const dots = n <= 10 ? { start: 0, count: n } : { start, count }
+  // 점은 지금 주제의 카드 수만큼. 카드가 모두 12장 이하면(퀴즈) 전체를 셉니다
+  const dots = n <= 12 ? { start: 0, count: n } : { start, count }
   const drawNow = useRef(() => {})
   const moving = useRef<{ anim: Animation; ghost: HTMLElement } | null>(null)
 

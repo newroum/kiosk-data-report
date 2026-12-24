@@ -26,7 +26,7 @@ function Column({ card, count, first }: { card: Card; count: string; first: bool
         <>
           <ResultText card={card} />
           <div className="step__pic">
-            {card.kind === 'pick' ? <Picks options={card.options} /> : <DotSet dots={card.dots} />}
+            {card.kind === 'pick' ? <Picks card={card} /> : <DotSet dots={card.dots} />}
           </div>
         </>
       )}

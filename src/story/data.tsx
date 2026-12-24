@@ -1,6 +1,5 @@
 import { HelpButtons } from './HelpButtons'
 import { ch1, ch3, quiz, surveys } from '../data/numbers'
-import { IdleCard, OrderCard } from './QuizScreens'
 import type { Dots, Shot, Story, Topic } from './types'
 
 // 고궁·카페·퀴즈의 내용을 주제별로 묶은 자료. 휴대폰과 태블릿의 카드, 컴퓨터의 퀴즈 단계가 씁니다. 컴퓨터의 고궁·카페는 compare.tsx에 있습니다.
@@ -323,30 +322,37 @@ export const quizStory: Story = {
     missed('주문 낱말', quiz.words, '주문 외래어 설명 중 틀린 것을 고르지 못했습니다.', `틀린 ${quiz.words}명 중 ${quiz.wordsToGo}명은 맞는 설명인 '투고(포장)'를 골랐습니다. 정답인 '드라이브 스루'는 배달이 아니라 차에 탄 채 주문하고 받는 방식입니다.`),
     missed('컵 크기', quiz.cup, '가장 큰 컵을 고르지 못했습니다.', `틀린 ${quiz.cup}명 중 ${quiz.cupTall}명이 '톨'을 가장 큰 컵으로 골랐습니다. 가장 큰 컵은 '벤티'입니다.`),
     {
-      title: '화면 고르기',
+      title: '알아보기 쉬운 화면',
       poll: true,
       cards: [
         {
           kind: 'pick',
-          label: '알아보기 쉬운 화면',
+          total: TOTAL,
+          label: '화면 고르기',
           line: <><strong>{TOTAL}명 중 {quiz.pickMore}명</strong>이 제목은 크게, 설명은 작게 나눈 화면을 골랐습니다.</>,
           options: [
-            { name: '가', count: quiz.pickLess, draw: <OrderCard packed />, alt: '가 화면. 포장 카드의 제목과 설명이 비슷한 크기의 글자로 빽빽하게 차 있다.' },
-            { name: '나', count: quiz.pickMore, draw: <OrderCard />, alt: '나 화면. 포장이라는 제목은 크고, 설명은 작은 글자로 띄어 놓았다.' },
+            { name: '가', count: quiz.pickLess, src: 'quiz-pick-read-a.webp', size: [958, 1242], line: '설명까지 크게 채운 화면입니다.', alt: '가 화면. 아이스 아메리카노 카드와 포장 카드의 제목과 설명이 비슷한 크기의 글자로 빽빽하게 차 있다.' },
+            { name: '나', count: quiz.pickMore, src: 'quiz-pick-read-b.webp', size: [958, 1242], line: '제목은 크게, 설명은 작게 나눈 화면입니다.', alt: '나 화면. 아이스 아메리카노 카드와 포장 카드의 제목은 크고, 설명은 작은 글자로 띄어 놓았다.' },
           ],
           sub: [`설명까지 크게 채운 화면도 ${quiz.pickLess}명이 골랐습니다.`],
-          note: '퀴즈에 나온 화면을 다시 그린 그림입니다.',
         },
+      ],
+    },
+    {
+      title: '오래 멈췄을 때 안내',
+      poll: true,
+      cards: [
         {
           kind: 'pick',
-          label: '오래 멈췄을 때 안내',
+          total: TOTAL,
+          label: '화면 고르기',
           line: <><strong>{TOTAL}명 중 {quiz.pickMore}명</strong>이 남은 시간을 알려 주고 직원을 부를 수 있는 안내를 골랐습니다.</>,
           options: [
-            { name: '가', count: quiz.pickLess, draw: <IdleCard />, alt: "가 화면. '서비스 이용이 없어 홈으로 이동합니다. 이용시간을 연장하시겠습니까?' 아래에 '아니요'와 '네' 버튼이 있다." },
-            { name: '나', count: quiz.pickMore, draw: <IdleCard helpful />, alt: "나 화면. '아직 주문중이시죠? 30초 후 첫 화면으로 돌아갑니다. 어려운 점이 있을 시 직원의 도움을 받아보세요.' 아래에 '직원호출'과 '계속 주문' 버튼이 있다." },
+            { name: '가', count: quiz.pickLess, src: 'quiz-pick-idle-a.webp', size: [1164, 976], line: '이용 시간을 연장할지 묻는 안내입니다.', alt: "가 화면. '서비스 이용이 없어 홈으로 이동합니다. 이용시간을 연장하시겠습니까?' 아래에 '아니요'와 '네' 버튼이 있다." },
+            { name: '나', count: quiz.pickMore, src: 'quiz-pick-idle-b.webp', size: [1164, 976], line: '남은 시간과 직원호출 버튼이 있습니다.', alt: "나 화면. '아직 주문중이시죠? 30초후 첫 화면으로 돌아갑니다. 어려운 점이 있을 시 직원의 도움을 받아보세요.' 아래에 '직원호출'과 '계속 주문' 버튼이 있다." },
           ],
           sub: ['시니어라고 모두 같은 화면을 편하게 느끼지는 않았습니다.'],
-          note: '퀴즈에 나온 화면을 다시 그린 그림입니다.',
+          phoneSub: ['시니어라고 모두 같은 화면을 편하게 느끼지는 않았습니다.'],
         },
       ],
     },

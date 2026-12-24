@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { DotGrid } from '../components/DotGrid'
-import type { Card, Dots, PickCard, PickOption, Rect, ResultCard, ScreenCard } from './types'
+import type { Card, Dots, PickCard, Rect, ResultCard, ScreenCard } from './types'
 
 const url = (src: string) => `${import.meta.env.BASE_URL}img/${src}`
 const place = ([x, y, w, h]: Rect) => ({ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }) as CSSProperties
@@ -80,18 +80,15 @@ export function Subs({ items }: { items?: React.ReactNode[] }) {
   )
 }
 
-// 두 화면을 나란히 두고 고른 사람 수를 적습니다. 더 많이 고른 쪽의 테두리를 진하게 합니다.
-export function Picks({ options }: { options: PickOption[] }) {
-  const most = Math.max(...options.map((o) => o.count))
+// 퀴즈에 나온 두 화면을 나란히 두고 고른 사람 수를 적습니다. 휴대폰에서는 글자가 읽히도록 한 장에 하나씩 둡니다.
+export function Picks({ card }: { card: PickCard }) {
   return (
-    <div className="picks">
-      {options.map((o) => (
-        <figure key={o.name} className={`pick ${o.count === most ? 'pick--most' : ''}`}>
-          <div className="pick__screen" role="img" aria-label={o.alt}>
-            <div aria-hidden="true">{o.draw}</div>
-          </div>
+    <div className={`picks ${card.options.length > 1 ? 'picks--two' : ''}`}>
+      {card.options.map((o) => (
+        <figure key={o.name} className="pick">
+          <img src={url(o.src)} width={o.size[0]} height={o.size[1]} alt={o.alt} loading="lazy" draggable={false} />
           <figcaption>
-            {o.name} <strong>{o.count}</strong>명
+            {o.name} <strong>{o.count}</strong>/ {card.total}명
           </figcaption>
         </figure>
       ))}

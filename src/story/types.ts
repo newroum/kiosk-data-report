@@ -20,8 +20,8 @@ export type ScreenCard = {
 export type ResultCard = { kind: 'result'; label?: string; line: ReactNode; dots: Dots[]; sub?: ReactNode[]; note?: string }
 export type InsightCard = { kind: 'insight'; title: string; why: string; method: string; line: string }
 // 정답 없이 두 화면 중 하나를 고른 문항. 화면 밑에 고른 사람 수를 적습니다.
-export type PickOption = { name: string; count: number; alt: string; draw: ReactNode }
-export type PickCard = { kind: 'pick'; label: string; line: ReactNode; options: PickOption[]; sub?: ReactNode[]; note?: string }
+export type PickOption = { name: string; count: number; src: string; size: [number, number]; alt: string; line: string } // line은 휴대폰 카드에 씁니다
+export type PickCard = { kind: 'pick'; label: string; line: ReactNode; options: PickOption[]; sub?: ReactNode[]; phoneSub?: ReactNode[]; note?: string; total: number }
 export type Card = ScreenCard | ResultCard | InsightCard | PickCard
 
 export type Topic = { title: string; cards: Card[]; poll?: boolean } // poll: 정답이 없는 문항. 문항 번호를 세지 않습니다
