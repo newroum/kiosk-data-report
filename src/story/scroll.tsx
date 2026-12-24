@@ -3,7 +3,7 @@ import { cafeCompare, palaceCompare, type Compare, type Pair, type Side, type To
 import { cafeStory, palaceStory } from './data'
 import type { Rect, ScreenCard, Shot, Story } from './types'
 
-// 컴퓨터(1280px 이상)의 고궁·카페를 스크롤로 읽는 자료(12/24 Rom): 왼쪽은 우리의 설명, 오른쪽은 시니어가 보고 있는 키오스크 화면.
+// 고궁·카페를 스크롤로 읽는 자료(12/24 Rom, 휴대폰과 컴퓨터가 함께 씀): 왼쪽(휴대폰은 아래)은 우리의 설명, 오른쪽(휴대폰은 위)은 시니어가 보고 있는 키오스크 화면.
 // 주제마다 개선 전 → 개선 후 → 결과 순서로 걷습니다. 문장, 숫자, 화면은 data.tsx와 compare.tsx의 것을 그대로 씁니다.
 // 여기에만 있는 것: 말풍선 세 개(카페의 도움 기능 버튼, 옵션 낱말, 고궁의 전체 평가)와 무료 입장의 '버튼을 누른 뒤' 한 칸.
 export type ScreenStep = {
