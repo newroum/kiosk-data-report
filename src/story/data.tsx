@@ -15,7 +15,7 @@ const FULL: Shot = { src: 'palace-before-full.webp', ratio: 1280 / 720, alt: '�
 
 export const palaceStory: Story = {
   id: 'palace-story',
-  title: '입장권을 사다가 멈춘 곳과 바꾼 화면',
+  title: '입장권 살 때 어려웠던 점, 이렇게 바꿨습니다',
   unit: '곳',
   topics: [
     {
@@ -174,7 +174,7 @@ const CART_LINE = "장바구니에는 고른 옵션을 '따뜻하게 · 크기\u
 
 export const cafeStory: Story = {
   id: 'cafe-story',
-  title: '커피를 주문하다가 멈춘 곳과 바꾼 화면',
+  title: '커피 주문할 때 어려웠던 점, 이렇게 바꿨습니다',
   unit: '곳',
   topics: [
     {

@@ -29,7 +29,7 @@ export function Palace() {
     <article className="chapter chapter--palace" id="palace">
       <ChapterBand num="2" title="고궁 키오스크">
         <p className="band__lead">
-          입장권 한 장을 사는 동안 멈춘 곳과 바꾼 화면, 달라진 점입니다.
+          입장권 한 장을 사는 동안 어려웠던 점과 바꾼 방법, 그 결과입니다.
         </p>
       </ChapterBand>
 

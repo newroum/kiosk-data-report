@@ -25,7 +25,7 @@ export function Cafe() {
     <article className="chapter chapter--cafe" id="cafe">
       <ChapterBand num="3" title="카페 키오스크">
         <p className="band__lead">
-          커피 한 잔을 주문하는 동안 멈춘 곳과 바꾼 화면, 달라진 점입니다.
+          커피 한 잔을 주문하는 동안 어려웠던 점과 바꾼 방법, 그 결과입니다.
         </p>
       </ChapterBand>
 
