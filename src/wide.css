@@ -17,8 +17,8 @@
   .chapter--first > .opening { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); align-items: end; min-height: 0; padding: 4.5rem 0 3.5rem; }
   .opening > div { grid-column: 1 / -1; width: auto; }
   .opening__part { font-size: var(--fs-body); }
-  .opening__title { margin: 1rem 0 2.5rem; line-height: 1.15; letter-spacing: -.055em; white-space: nowrap; }
-  .opening__lead { max-width: 34rem; font-size: 1.5rem; line-height: 1.5; letter-spacing: -.015em; }
+  .opening__title { margin: 1rem 0 2rem; white-space: nowrap; }
+  .opening__lead { font-size: 1.5rem; line-height: 1.5; letter-spacing: -.015em; }
   .opening__home { margin-top: 2rem; }
   .homelink { font-size: var(--fs-body); }
 

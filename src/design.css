@@ -86,12 +86,10 @@ html[data-high-contrast] .band__num { box-shadow: 0 0 0 2px var(--ink); }
 .focus--tint.focus--before { --tint: var(--bg); }
 .focus.focus--tint { clip-path: none; box-shadow: none; margin-left: -1rem; margin-right: -1rem; padding: 0 1rem 1rem; }
 
-/* 그림 뒤에 번지는 색 */
+/* 인물 그림. 뒤에 번지던 둥근 색은 뺐습니다(12/24 Rom) */
 .speaker { position: relative; isolation: isolate; }
 .speaker > .bubble--reader blockquote { color: var(--ink); }
 .focus .deck__say .bubble blockquote { color: var(--ink); }
-.speaker::before { content: ''; position: absolute; z-index: -1; left: -2.75rem; bottom: -2rem; width: 12rem; height: 12rem;
-  background: radial-gradient(closest-side, var(--kiosk, #fff) 15%, color-mix(in srgb, var(--kiosk, #fff) 55%, transparent) 50%, transparent); }
 .opening { position: relative; }
 .focus__card > p.sub { margin-top: .75rem; font-size: var(--fs-body); color: var(--ink); line-height: 1.6; }
 .focus__card > .dots + p.sub { margin-top: 1.1rem; }
