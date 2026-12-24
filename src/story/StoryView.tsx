@@ -6,7 +6,7 @@ import { CompareView } from './CompareView'
 import { StepView } from './StepView'
 import type { Story } from './types'
 
-function useWide() {
+export function useWide() {
   const q = '(min-width: 80rem)'
   const [wide, setWide] = useState(() => window.matchMedia(q).matches)
   useEffect(() => {

@@ -70,7 +70,6 @@ export const palaceStory: Story = {
           rect: [20, 70.5, 60, 4.8],
           focus: [16, 67, 68, 11],
           shot: { src: 'palace-after-home.webp', ratio: 960 / 540, alt: "고궁 키오스크 시제품의 첫 화면. '시작하기' 버튼 아래에 '무료 입장 대상자인지 궁금하신가요?' 버튼이 있다." },
-          method: '알아야 할 것은 먼저',
           line: '입장권을 고르기 전, 첫 화면에서 무료 입장 대상인지 확인할 수 있습니다.',
         },
         {
@@ -106,7 +105,7 @@ export const palaceStory: Story = {
             palace(calm(ch3.palaceTextBefore), '개선 전 화면에서 글자를 키워 달라고 고르지 않은 사람은 18명 중 4명이었습니다. 1명은 응답하지 않았습니다.', { none: ch3.palaceTextBefore.noAnswer, caption: '개선 전 화면 사용 후' }),
             palace(calm(ch3.palaceTextAfter), '개선 후 화면에서 글자가 아직 작다고 고르지 않은 사람은 18명 중 14명이었습니다. 1명은 응답하지 않았습니다.', { none: ch3.palaceTextAfter.noAnswer, caption: '개선 후 화면 사용 후' }),
           ],
-          note: '회색 점은 응답하지 않은 사람입니다.',
+          note: '회색 점은 답하지 않은 사람입니다.',
         },
       ],
     },
@@ -127,7 +126,6 @@ export const palaceStory: Story = {
           rect: [12, 37.1, 76, 25.8],
           focus: [8, 35, 84, 30],
           shot: { src: 'palace-after-group-modal.webp', ratio: 1920 / 1080, alt: "고궁 키오스크 시제품의 수량 선택 화면 위에 알림 창이 뜬 모습. '10명이상의 관람객은 단체 관람표로 700원 할인된 가격으로 표를 구매하실 수 있어요. 단체 관람표로 발권하시겠습니까?'라고 묻고, '취소'와 '단체 관람' 버튼이 있다." },
-          method: '알아야 할 것은 먼저',
           line: '수량이 10명이 되면 단체 요금으로 바꿀지 묻습니다.',
         },
         {
@@ -169,7 +167,7 @@ const CART_AFTER: Shot = {
   ratio: 960 / 540,
   alt: "카페 키오스크 시제품의 장바구니 화면. 아메리카노 아래에 '따뜻하게 · 크기-특대 · 카페인 있음'이 적혀 있고, 그 아래에 '선택 바꾸기' 버튼이, 맨 아래에 '메뉴 더 고르기' 버튼이 있다.",
 }
-const LARGE = "가장 큰 컵의 이름은 '벤티'에서 '특대'로 바꿨습니다."
+const LARGE = "'벤티'만 보고는 가장 큰 컵인지 알기 어려워서 '특대'로 바꿨습니다."
 const CART_LINE = "장바구니에는 고른 옵션을 '따뜻하게 · 크기\u2060-\u2060특대 · 카페인 있음'처럼 풀어서 적었습니다."
 
 export const cafeStory: Story = {
@@ -222,8 +220,8 @@ export const cafeStory: Story = {
         },
         {
           kind: 'after',
-          rect: [9, 24.5, 83, 26.5],
-          focus: [6, 26.5, 89, 23],
+          rect: [4.4, 24.5, 91.2, 26.5],
+          focus: [2.6, 26.5, 94.8, 23],
           shot: { src: 'cafe-after-size.webp', ratio: 960 / 540, alt: '카페 키오스크 시제품의 크기 고르기 화면. 기본, 대, 특대 가운데 특대가 골라져 있다.' },
           method: '고를 것은 하나씩 · 쉬운 우리말로',
           line: '한 화면에서 한 가지만 묻습니다.',

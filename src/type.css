@@ -1,0 +1,52 @@
+/* 글자 기준(12/24 Rom): 48가지를 15가지로 줄였습니다. 맨 마지막에 불러옵니다.
+   Figma의 글자 스타일과 이름, 크기가 같습니다. 크기는 컴퓨터(1280px 이상) / 휴대폰과 태블릿(px).
+     표지 제목 112/40 · 장 제목 56/30 · 구역 제목 40/24 · 큰 카드 제목 32/22 · 카드 제목 24/18 · 소제목 20/16 (굵기 600)
+     표지 설명글 24/16 · 카드 핵심 문장 18/18 · 본문 18/16(400, 500, 700) · 작은 글 14/12(400, 700)
+     큰 숫자 96/48 · 숫자 64/36 (굵기 700)
+   6.4%(컴퓨터)와 키오스크 화면을 다시 그린 글자는 이 기준에서 뺍니다. */
+:root {
+  --head: 600;
+  --t-cover: 2.5rem; --t-chapter: 1.875rem; --t-section: 1.5rem; --t-big: 1.375rem; --t-card: 1.125rem; --t-sub: 1rem;
+  --t-lead: 1rem; --t-key: 1.125rem; --t-hero: 3rem; --t-num: 2.25rem;
+  --fs-display: var(--t-cover); --fs-title: var(--t-chapter); --fs-section: var(--t-section); --fs-card: var(--t-card);
+}
+@media (min-width: 80rem) {
+  :root {
+    --t-cover: clamp(6rem, 7.8vw, 7.5rem); --t-chapter: 3.5rem; --t-section: 2.5rem; --t-big: 2rem; --t-card: 1.5rem; --t-sub: 1.25rem;
+    --t-lead: 1.5rem; --t-key: 1.125rem; --t-hero: 6rem; --t-num: 4rem;
+  }
+}
+
+/* 제목 */
+.opening__title { font-size: var(--t-cover) !important; line-height: 1.15 !important; letter-spacing: -.03em !important; }
+.band h2 { font-size: var(--t-chapter); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+.scene h2.opening__h, .steps2__side h3, .story__title, .scene__body > h3 { font-size: var(--t-section) !important; font-weight: 600 !important; line-height: 1.3 !important; letter-spacing: -.015em !important; }
+.card__big, .card__way, .ccard h4 { font-size: var(--t-big) !important; font-weight: 600 !important; line-height: 1.35 !important; letter-spacing: -.01em !important; }
+.band__num, .darkstat__line, .bridge, .ctotal h4, .step__big, .card .card__head h4, .methods h4, .plan > h4, .colophon h2, .step h4 { font-size: var(--t-card) !important; font-weight: 600 !important; line-height: 1.4 !important; letter-spacing: -.01em !important; }
+.band__num { line-height: 1 !important; }
+.step h4:has(~ .step__big), .ccol__tag, .speaker .bubble blockquote, .cnum__big span:not(.cnum__unit) { font-size: var(--t-sub) !important; font-weight: 600 !important; line-height: 1.45 !important; letter-spacing: -.005em !important; }
+
+/* 글 */
+.opening__lead { font-size: var(--t-lead) !important; line-height: 1.5 !important; letter-spacing: -.01em !important; }
+.lead, .band__lead { font-size: var(--fs-body) !important; line-height: 1.6 !important; letter-spacing: 0 !important; }
+:is(.card--count, .card--result) .sline { font-size: var(--t-key); line-height: 1.5; }
+:is(.card--count, .card--result) .sline strong { font-weight: 600; }
+.card--result .sdots--two ~ .card__text .sline { font-size: var(--fs-body); }
+.method__rule, .method__result { font-size: var(--fs-body); }
+.method__rule strong { font-size: var(--t-sub); font-weight: 600; line-height: 1.45; }
+
+/* 숫자 */
+.cnum__big strong, .sdots .dots__count strong { font-size: var(--t-num) !important; font-weight: 700 !important; letter-spacing: -.015em !important; }
+.ccard .cnum__big strong, .card--count .sdots .dots__count strong, .card--result .sdots:not(.sdots--two) .dots__count strong { font-size: var(--t-hero) !important; letter-spacing: -.02em !important; }
+.cnum__big small { font-size: var(--t-card) !important; font-weight: 600; letter-spacing: -.01em; }
+.ccard .cnum__big small { font-size: var(--t-section) !important; }
+.pick figcaption strong { font-size: var(--t-num); font-weight: 700; letter-spacing: -.015em; }
+@media (max-width: 79.99rem) { .darkstat__num { font-size: var(--t-hero); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; } }
+@media (min-width: 80rem) { .pick figcaption strong { font-size: var(--t-big); font-weight: 600; } }
+
+/* 본문 크기에서 두드러지는 글은 500, 작은 글에서는 700 */
+.opening__part, .homelink, .chart-title, .hwlist h4, .advisors dt, .files b, .files__go, .steps2__side li button[aria-current], .story .closing, .closing { font-weight: 500 !important; }
+.chip, .smethod { font-weight: 700 !important; }
+.scene--dark .note { font-size: 1rem; }
+@media (max-width: 79.99rem) { .opening__part { font-weight: 700 !important; } }
+@media (min-width: 80rem) { .hwlist p { font-size: var(--fs-body); } .scene--dark .note { font-size: var(--fs-small); } }

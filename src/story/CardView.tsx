@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Bubble } from '../components/parts'
 import { StepActive } from '../components/Pinned'
 import { Crop, DotSet, labelOf, Picks, ResultText, Subs } from './pieces'
@@ -74,15 +74,19 @@ function Face({ card, title }: { card: Page; title: string }) {
   )
 }
 
-// 화면 맨 아래에 걸쳐 있는 카드 묶음. 한 페이지에 셋이라 함께 셉니다.
-const low = new Set<Element>()
-
 // 휴대폰과 태블릿. 카드 더미에서 맨 위 카드를 옆으로 밀면 아래 카드가 나옵니다.
 // 다음 카드들은 sticky로 지금 카드 밑에 붙어 있어서, 손가락으로 밀 때 떨리지 않습니다.
 export function CardView({ story }: { story: Story }) {
-  const cards = story.topics.flatMap((t, topic) => t.cards.flatMap(split).map((card) => ({ card, topic, title: t.title })))
+  const cards = story.topics.flatMap((t, topic) =>
+    t.cards.flatMap(split).map((card) => ({ kind: card.kind, topic, title: t.title, face: <Face card={card} title={t.title} /> })),
+  )
+  return <CardDeck title={story.title} cards={cards} tabs={story.topics.map((t) => t.title)} />
+}
+
+export type DeckCard = { kind: string; topic: number; title: string; face: ReactNode }
+
+export function CardDeck({ title, cards, tabs: names }: { title: string; cards: DeckCard[]; tabs?: string[] }) {
   const n = cards.length
-  const root = useRef<HTMLElement>(null)
   const view = useRef<HTMLDivElement>(null)
   const faces = useRef<(HTMLDivElement | null)[]>([])
   const tabs = useRef<HTMLDivElement>(null)
@@ -127,24 +131,6 @@ export function CardView({ story }: { story: Story }) {
       window.removeEventListener('resize', ask)
     }
   }, [n])
-
-  // 카드가 화면 맨 아래 띠(목차 버튼 자리)에 걸쳐 있는 동안 '목차' 버튼을 숨깁니다.
-  useEffect(() => {
-    const el = root.current
-    if (!el || !('IntersectionObserver' in window)) return
-    const page = document.documentElement
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) low.add(el)
-      else low.delete(el)
-      page.classList.toggle('deck-open', low.size > 0)
-    }, { rootMargin: '-88% 0px 0px 0px' })
-    io.observe(el)
-    return () => {
-      io.disconnect()
-      low.delete(el)
-      page.classList.toggle('deck-open', low.size > 0)
-    }
-  }, [])
 
   // 지금 주제의 이름표가 늘 보이게 이름표 줄도 같이 움직입니다.
   useEffect(() => {
@@ -195,27 +181,27 @@ export function CardView({ story }: { story: Story }) {
   }
 
   return (
-    <section className="cards" ref={root} aria-label={`${story.title}. 카드 ${n}장`}>
-      <div className="cards__tabs" ref={tabs}>
-        {story.topics.map((t, i) => (
-          <button key={t.title} type="button" aria-current={i === topic || undefined} onClick={() => go(cards.findIndex((c) => c.topic === i))}>
-            {t.title}
-          </button>
-        ))}
-      </div>
+    <section className="cards" aria-label={`${title}. 카드 ${n}장`}>
+      {names && (
+        <div className="cards__tabs" ref={tabs}>
+          {names.map((name, i) => (
+            <button key={name} type="button" aria-current={i === topic || undefined} onClick={() => go(cards.findIndex((c) => c.topic === i))}>
+              {name}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="cards__view" ref={view} tabIndex={0} onKeyDown={onKey} role="group" aria-label="좌우 화살표 키로 넘길 수 있습니다">
         <div className="cards__track" style={{ width: `${n * 100}%` }}>
-          {cards.map(({ card, title }, i) => (
+          {cards.map(({ kind, face }, i) => (
             <div key={i} className="cards__slot" style={{ zIndex: n - i, width: `${100 / n}%` }}>
               <div
                 ref={(el) => {
                   faces.current[i] = el
                 }}
-                className={`card card--${card.kind}`}
+                className={`card card--${kind}`}
               >
-                <StepActive.Provider value={i === now}>
-                  <Face card={card} title={title} />
-                </StepActive.Provider>
+                <StepActive.Provider value={i === now}>{face}</StepActive.Provider>
               </div>
             </div>
           ))}
