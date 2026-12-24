@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { HelpButtons } from './HelpButtons'
 import type { Call, Compare, Cut, Pair, Screen, Side, Total } from './compare'
 
+// 12/24 Rom: 컴퓨터는 스크롤로 읽는 화면(ScrollView)으로 바뀌어 지금은 쓰지 않습니다. 되돌릴 때를 위해 남겨 둡니다.
 // 컴퓨터(1280px 이상)의 고궁·카페. 카드는 한 줄에 하나, 카드 안은 왼쪽이 개선 전, 오른쪽이 개선 후입니다(12/23 Rom).
 // 간격은 KRDS 값을 따릅니다: 두 칸 사이 24, 칸 안쪽 40, 제목과 칸 24, 카드와 카드 80.
 // 휴대폰과 태블릿은 넘기는 카드(CardView)를 씁니다.

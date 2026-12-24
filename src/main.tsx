@@ -8,6 +8,7 @@ import './wide.css'
 import './story/story.css'
 import './topbar.css'
 import './type.css'
+import './story/scroll.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

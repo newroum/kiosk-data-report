@@ -1,6 +1,6 @@
 import { Bridge, ChapterBand, Footnote, Scene, Speaker } from '../components/parts'
-import { palaceCompare } from '../story/compare'
 import { palaceStory } from '../story/data'
+import { palaceSteps } from '../story/scroll'
 import { CompareStory, Facts } from '../story/StoryView'
 
 // 고궁 키오스크 (v2 새 구성, 12/21 Rom)
@@ -23,7 +23,7 @@ import { CompareStory, Facts } from '../story/StoryView'
 //  - 결과 칸은 데이터가 말하는 만큼만 씁니다(12/22 Rom). 동작구 12명은 진행자에게 단체 요금·야간관람 설명을 듣고 답했고, 온라인 6명은 설명 없이 답했습니다.
 //    야간관람 11명은 설명을 들은 12명 중 10명 + 설명 없이 답한 6명 중 1명으로 나눠 보여 줍니다. 단체 요금 17명에는 온라인 6명이 모두 맞혔다는 한 줄을 붙입니다.
 //    맺음 문장은 뺐습니다(Rom이 더 생각하기로 함).
-// 12/23 Rom: 문제·개선·결과 세 칸을 주제별로 묶어 보여 줍니다. 휴대폰은 넘기는 카드(src/story/data.tsx), 컴퓨터는 전후 비교 카드(src/story/compare.tsx).
+// 12/23 Rom: 문제·개선·결과 세 칸을 주제별로 묶어 보여 줍니다. 휴대폰은 넘기는 카드(src/story/data.tsx), 컴퓨터는 스크롤로 읽는 화면(src/story/scroll.tsx, 12/24).
 // 12/24 Rom: 비슷한 말이 되풀이되지 않게 첫머리는 설명 한 줄, 말풍선, 조사 인원만 둡니다.
 export function Palace() {
   return (
@@ -49,7 +49,7 @@ export function Palace() {
         </Footnote>
       </Scene>
 
-      <CompareStory story={palaceStory} data={palaceCompare} />
+      <CompareStory story={palaceStory} steps={palaceSteps} person="grandma" />
 
       <Bridge>고궁을 둘러본 뒤, 쉬어 가려고 카페에 들렀습니다.</Bridge>
     </article>
