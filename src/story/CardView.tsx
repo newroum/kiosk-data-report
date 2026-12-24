@@ -21,7 +21,7 @@ function Face({ card, title }: { card: Page; title: string }) {
   const head = (
     <header className="card__head">
       <span className="card__stage">{card.kind === 'count' ? card.label : labelOf(card)}</span>
-      <h4>{title}</h4>
+      <h4 className={labelOf(card as Card) === title ? 'cards__say' : undefined}>{title}</h4>
     </header>
   )
   if (card.kind === 'insight')
@@ -60,11 +60,15 @@ function Face({ card, title }: { card: Page; title: string }) {
   )
 }
 
+// 화면 맨 아래에 걸쳐 있는 카드 묶음. 한 페이지에 셋이라 함께 셉니다.
+const low = new Set<Element>()
+
 // 휴대폰과 태블릿. 카드 더미에서 맨 위 카드를 옆으로 밀면 아래 카드가 나옵니다.
 // 다음 카드들은 sticky로 지금 카드 밑에 붙어 있어서, 손가락으로 밀 때 떨리지 않습니다.
 export function CardView({ story }: { story: Story }) {
   const cards = story.topics.flatMap((t, topic) => t.cards.flatMap(split).map((card) => ({ card, topic, title: t.title })))
   const n = cards.length
+  const root = useRef<HTMLElement>(null)
   const view = useRef<HTMLDivElement>(null)
   const faces = useRef<(HTMLDivElement | null)[]>([])
   const tabs = useRef<HTMLDivElement>(null)
@@ -90,7 +94,7 @@ export function CardView({ story }: { story: Story }) {
         if (!f) return
         const d = i - pos
         const deep = Math.min(Math.max(d, 0), 3)
-        f.style.transform = flat ? '' : d < 0 ? `rotate(${Math.max(d, -1) * 7}deg)` : `translateY(${deep * 0.75}rem) scale(${1 - deep * 0.045})`
+        f.style.transform = flat ? '' : d < 0 ? `rotate(${Math.max(d, -1) * 7}deg)` : `translateY(${deep * 0.5}rem) scale(${1 - deep * 0.045})`
         f.style.visibility = d > 3 || d < -1.2 ? 'hidden' : ''
       })
     }
@@ -109,6 +113,24 @@ export function CardView({ story }: { story: Story }) {
       window.removeEventListener('resize', ask)
     }
   }, [n])
+
+  // 카드가 화면 맨 아래 띠(목차 버튼 자리)에 걸쳐 있는 동안 '목차' 버튼을 숨깁니다.
+  useEffect(() => {
+    const el = root.current
+    if (!el || !('IntersectionObserver' in window)) return
+    const page = document.documentElement
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) low.add(el)
+      else low.delete(el)
+      page.classList.toggle('deck-open', low.size > 0)
+    }, { rootMargin: '-88% 0px 0px 0px' })
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      low.delete(el)
+      page.classList.toggle('deck-open', low.size > 0)
+    }
+  }, [])
 
   // 지금 주제의 이름표가 늘 보이게 이름표 줄도 같이 움직입니다.
   useEffect(() => {
@@ -159,7 +181,7 @@ export function CardView({ story }: { story: Story }) {
   }
 
   return (
-    <section className="cards" aria-label={`${story.title}. 카드 ${n}장`}>
+    <section className="cards" ref={root} aria-label={`${story.title}. 카드 ${n}장`}>
       <div className="cards__tabs" ref={tabs}>
         {story.topics.map((t, i) => (
           <button key={t.title} type="button" aria-current={i === topic || undefined} onClick={() => go(cards.findIndex((c) => c.topic === i))}>
