@@ -37,13 +37,14 @@ export function StoryView({ story }: { story: Story }) {
   )
 }
 
-// 고궁·카페의 개선 전후(12/23 Rom). 휴대폰과 태블릿은 한 장씩 넘기는 카드, 컴퓨터는 스크롤로 읽는 화면입니다(12/24 Rom: 왼쪽 설명, 오른쪽 키오스크).
+// 고궁·카페의 개선 전후를 스크롤로 읽는 화면(12/24 Rom). 컴퓨터는 왼쪽 설명, 오른쪽 키오스크. 휴대폰과 태블릿은 위 키오스크, 아래 설명입니다.
+// 휴대폰에서 쓰던 넘기는 카드(CardView)는 이제 퀴즈에만 씁니다.
 export function CompareStory({ story, steps, person }: { story: Story; steps: ScrollStep[]; person: SeniorPerson }) {
   const wide = useWide()
   return (
     <div className="story" id={story.id}>
       <h3 className="story__title">{story.title}</h3>
-      {wide ? <ScrollView steps={steps} person={person} /> : <CardView story={story} />}
+      <ScrollView steps={steps} person={person} phone={!wide} />
     </div>
   )
 }
