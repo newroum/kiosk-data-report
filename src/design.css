@@ -243,6 +243,9 @@ body { line-height: 1.6; }
 /* 장의 마지막 줄: 다음 장으로 이어 주는 문장 */
 .bridge { max-width: var(--text); margin: var(--s4) auto 0; font-size: var(--fs-card); font-weight: var(--head); line-height: 1.5; letter-spacing: -.02em; word-break: keep-all; text-wrap: pretty; }
 @media (min-width: 56rem) { .bridge { margin-left: 0; max-width: none; } }
+.bridge + .scene--dark { margin-top: var(--s3) !important; }
+.bridge__sub { max-width: var(--text); margin: var(--s2) auto 0; font-size: var(--fs-lead); line-height: 1.6; word-break: keep-all; text-wrap: pretty; }
+@media (min-width: 56rem) { .bridge__sub { text-align: center; text-wrap: balance; } }
 
 /* 넓은 화면의 장 첫머리(12/24): 그림과 말풍선, 소개, 앞 장의 이어 주는 문장까지 제목과 함께 가운데로. 카드부터는 본문 폭 */
 @media (min-width: 56rem) {
