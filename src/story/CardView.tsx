@@ -72,6 +72,8 @@ export function CardView({ story }: { story: Story }) {
   const topic = cards[now].topic
   const start = cards.findIndex((c) => c.topic === topic)
   const count = cards.filter((c) => c.topic === topic).length
+  // 점은 지금 주제의 카드 수만큼. 카드가 모두 10장 이하면(퀴즈) 전체를 셉니다. 애플 가이드: 점은 10개를 넘기지 않기
+  const dots = n <= 10 ? { start: 0, count: n } : { start, count }
   const drawNow = useRef(() => {})
   const moving = useRef<{ anim: Animation; ghost: HTMLElement } | null>(null)
 
@@ -188,16 +190,30 @@ export function CardView({ story }: { story: Story }) {
       </div>
       <div className="cards__nav">
         <button type="button" onClick={() => go(now - 1)} disabled={now === 0} aria-label="앞 카드">
-          <Arrow back />
+          <Chevron back />
         </button>
-        <p aria-live="polite">
-          <strong>{now - start + 1}</strong> / {count}
+        <span className="cards__dots" aria-hidden="true">
+          {Array.from({ length: dots.count }, (_, i) => (
+            <i key={i} className={i === now - dots.start ? 'is-now' : undefined} />
+          ))}
+        </span>
+        <p className="cards__say" aria-live="polite">
+          {cards[now].title}, {count}장 중 {now - start + 1}번째
         </p>
         <button type="button" onClick={() => go(now + 1)} disabled={now === n - 1} aria-label="다음 카드">
-          <Arrow />
+          <Chevron />
         </button>
       </div>
     </section>
+  )
+}
+
+// 휴대폰의 넘기기 버튼은 꺾쇠 그림만 두고 누르는 자리는 48px로 넓게 둡니다(12/24 Rom: 버튼이 부담스러움)
+function Chevron({ back }: { back?: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={back ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
+    </svg>
   )
 }
 
