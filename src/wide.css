@@ -1,6 +1,6 @@
 /* 컴퓨터 화면 (12/23 Rom이 고른 시안): 1280px 이상에서만 씁니다. 휴대폰과 태블릿은 그대로입니다.
    design.css 다음에 불러옵니다. 색과 카드 모양은 design.css를 그대로 씁니다.
-   1. 양옆 여백 160 → 48 (1440px 기준), 가장 넓을 때 내용 폭 1504
+   1. 양옆 여백은 topbar.css의 --pad, 내용 폭은 1180까지(12/24 Rom)
    2. 글자(1440px 기준): 표지 112 / 장 제목 80 / 결과 숫자 64 / 구역 제목 44 / 카드 제목 24 / 본문 18 / 작은 글 14
    3. 칸 사이는 24. 글과 그림이 나란하면 5:7 */
 @media (min-width: 80rem) {
@@ -9,7 +9,7 @@
     --fs-card: 1.5rem; --fs-body: 1.125rem; --fs-small: .875rem; --fs-count: 4rem;
     --s5: 7rem; --s6: 9rem; --g: 1.5rem;
   }
-  main { max-width: 100rem; padding-left: 3rem; padding-right: 3rem; --text: 42rem; --gap: var(--g); }
+  main { max-width: calc(var(--content) + 2 * var(--pad)); --text: 42rem; --gap: var(--g); }
   .lead, .scene-lead { font-size: 1.5rem; line-height: 1.5; letter-spacing: -.015em; }
   .stage__title, .scene h3, .scene h2.opening__h { letter-spacing: -.04em; line-height: 1.2; }
 
