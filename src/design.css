@@ -17,7 +17,8 @@
   --line: 1.5px solid var(--ink); --radius: 14px; --r-card: 20px; --head: 500;
 }
 html { background: var(--bg); }
-main { padding-left: 1rem; padding-right: 1rem; }
+main { padding-left: var(--pad); padding-right: var(--pad); }
+@media (min-width: 35.0625rem) and (max-width: 55.99rem) { main { --text: 100cqi; } }
 
 
 /* 굵기: 제목은 중간, 굵은 글자는 숫자에만 */
@@ -324,3 +325,5 @@ body { line-height: 1.6; }
   #senior-first .lineup__one.is-front .who { height: 10rem; }
   .field__head, .field__end { max-width: 30rem; }
 }
+/* 1180px 폭에서 "편할까요?"만 둘째 줄에 남지 않게 */
+#field h2.opening__h { text-wrap: balance; }

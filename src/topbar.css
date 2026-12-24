@@ -1,9 +1,12 @@
 /* 위쪽 메뉴와 목차판(12/24 Rom): 화면 위에 고정. 휴대폰과 태블릿 56px, 컴퓨터 64px */
 :root { --topbar: 3.5rem; }
+/* 양옆 여백(12/24 Rom이 준 시안 v33): 휴대폰 16px, 그다음부터 창 폭의 5%(최대 76px). 내용은 1180px까지만 넓어집니다. 위쪽 메뉴는 여백만 따릅니다 */
+:root { --pad: 1rem; --content: 73.75rem; }
+@media (min-width: 35.0625rem) { :root { --pad: clamp(1.25rem, 5vw, 4.75rem); } }
 html { scroll-padding-top: var(--topbar); }
 section[id], article[id], .story { scroll-margin-top: 0; }
 .topbar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: .75rem; box-sizing: border-box; height: var(--topbar);
-  padding: 0 max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left)); border-bottom: 1px solid var(--stroke); background: var(--bg); color: var(--ink); }
+  padding: 0 max(var(--pad), env(safe-area-inset-right)) 0 max(var(--pad), env(safe-area-inset-left)); border-bottom: 1px solid var(--stroke); background: var(--bg); color: var(--ink); }
 .topbar__btn { flex: none; display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-body); font-weight: 500; line-height: 1.6; cursor: pointer; }
 .topbar__btn:hover { color: var(--green-hover); text-decoration: underline; text-underline-offset: .3em; }
 .topbar__btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
@@ -16,15 +19,14 @@ section[id], article[id], .story { scroll-margin-top: 0; }
 @keyframes toc-down { from { opacity: 0; transform: translateY(-.5rem); } }
 
 @media (min-width: 56rem) {
-  .tocsheet { inset: calc(var(--topbar) + .5rem) auto auto 1rem; width: 22rem; max-height: calc(100vh - var(--topbar) - 1rem); border-radius: 16px; }
+  .tocsheet { inset: calc(var(--topbar) + .5rem) auto auto var(--pad); width: 22rem; max-height: calc(100vh - var(--topbar) - 1rem); border-radius: 16px; }
   .tocsheet::backdrop { background: transparent; }
 }
 @media (min-width: 80rem) {
-  :root { --topbar: 4rem; --page-x: max(3rem, calc((100vw - 100rem) / 2 + 3rem)); }
-  .topbar { gap: 1rem; padding: 0 var(--page-x); }
+  :root { --topbar: 4rem; }
+  .topbar { gap: 1rem; }
   .topbar__now { padding-left: 1rem; font-size: var(--fs-body); }
   .topbar__top { gap: .5rem; }
-  .tocsheet { left: var(--page-x); }
 }
 @media (prefers-reduced-motion: reduce) { .tocsheet[open] { animation: none; } }
 @media print { .topbar { display: none; } }
