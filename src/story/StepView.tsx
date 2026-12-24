@@ -7,12 +7,13 @@ import type { Card, Story } from './types'
 
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-function Column({ card, count, first }: { card: Card; count: string; first: boolean }) {
+function Column({ card, title, count, first }: { card: Card; title: string; count: string; first: boolean }) {
   if (card.kind !== 'result' && card.kind !== 'insight' && card.kind !== 'pick') return null
   return (
     <article className={`step ${first ? 'step--first' : ''} ${card.kind === 'pick' ? 'step--pick' : ''}`}>
       <p className="step__count">{count}</p>
-      <h4>{labelOf(card)}</h4>
+      {/* 이름표가 없는 칸도 화면 낭독기에는 문항 이름을 제목으로 읽어 줍니다 */}
+      <h4 className={labelOf(card) ? undefined : 'cards__say'}>{labelOf(card) ?? title}</h4>
       {card.kind === 'insight' ? (
         <>
           <p className="step__big">{card.title}</p>
@@ -125,7 +126,7 @@ export function StepView({ story }: { story: Story }) {
       <div className="steps2__row" ref={row} tabIndex={0} onKeyDown={onKey} onWheel={stop} onPointerDown={stop} role="group" aria-label="좌우 화살표 키로 넘길 수 있습니다">
         <StepActive.Provider value={seen}>
           {story.topics.flatMap((t, i) =>
-            t.cards.map((c, k) => <Column key={`${i}-${k}`} card={c} first={k === 0} count={t.poll ? `정답이 없는 ${story.unit} · ${t.title}` : i < total ? `${total}${story.unit} 중 ${i + 1}번째 · ${t.title}` : '\u00a0'} />),
+            t.cards.map((c, k) => <Column key={`${i}-${k}`} card={c} title={t.title} first={k === 0} count={t.poll ? `정답이 없는 ${story.unit} · ${t.title}` : i < total ? `${total}${story.unit} 중 ${i + 1}번째 · ${t.title}` : '\u00a0'} />),
           )}
         </StepActive.Provider>
       </div>

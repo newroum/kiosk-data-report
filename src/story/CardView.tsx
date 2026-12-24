@@ -22,9 +22,10 @@ const split = (c: Card): Page[] =>
     : [c]
 
 function Face({ card, title }: { card: Page; title: string }) {
+  const stage = card.kind === 'count' ? card.label : labelOf(card)
   const head = (
     <header className="card__head">
-      <span className="card__stage">{card.kind === 'count' ? card.label : labelOf(card)}</span>
+      {stage && <span className="card__stage">{stage}</span>}
       <h4 className={labelOf(card as Card) === title ? 'cards__say' : undefined}>{title}</h4>
     </header>
   )
