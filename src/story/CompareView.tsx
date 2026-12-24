@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { HelpButtons } from './HelpButtons'
 import type { Call, Compare, Cut, Pair, Screen, Side, Total } from './compare'
 
 // 컴퓨터(1280px 이상)의 고궁·카페. 카드는 한 줄에 하나, 카드 안은 왼쪽이 개선 전, 오른쪽이 개선 후입니다(12/23 Rom).
@@ -89,6 +90,7 @@ function LinkStage({ cut, next }: { cut: Cut; next: Cut }) {
 
 // 크게 띄운 글자와 버튼. 캡처를 키우면 흐려져서, 시제품과 같은 모양으로 다시 그린 것입니다.
 function Drawn({ shape, text }: Pick<Call, 'shape' | 'text'>) {
+  if (shape === 'icons' || shape === 'named') return <HelpButtons kind={shape === 'icons' ? 'before' : 'after'} />
   return (
     <span className={`cdraw cdraw--${shape}`}>
       {shape === 'size' && (
@@ -103,19 +105,6 @@ function Drawn({ shape, text }: Pick<Call, 'shape' | 'text'>) {
             {text}
           </span>
         </>
-      )}
-      {shape === 'wheel' && (
-        <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="휠체어 그림">
-          <circle cx="12" cy="4" r="2" />
-          <path d="M19 13v-2c-1.54.02-3.09-.75-4.07-1.83l-1.29-1.43c-.17-.19-.38-.34-.61-.45-.01 0-.01-.01-.02-.01H13c-.35-.2-.75-.3-1.19-.26C10.76 7.11 10 8.04 10 9.09V15c0 1.1.9 2 2 2h5v5h2v-5.5c0-1.1-.9-2-2-2h-3v-3.45c1.29 1.07 3.25 1.94 5 1.95zm-6.17 5c-.41 1.16-1.52 2-2.83 2-1.66 0-3-1.34-3-3 0-1.31.84-2.41 2-2.83V12.1c-2.28.46-4 2.48-4 4.9 0 2.76 2.24 5 5 5 2.42 0 4.44-1.72 4.9-4h-2.07z" />
-        </svg>
-      )}
-      {shape === 'dark' && (
-        <svg width="28" height="26" viewBox="0 0 28 26" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" aria-hidden="true">
-          <rect x="2" y="2" width="24" height="22" rx="3" />
-          <path d="M2 16h24v8H2z" fill="currentColor" />
-          <path d="M14 5v7m-3.5-3L14 12.5 17.5 9" strokeLinecap="round" />
-        </svg>
       )}
       {shape !== 'size' && text}
       {shape === 'pill' && (

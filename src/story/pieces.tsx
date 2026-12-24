@@ -36,21 +36,23 @@ function fit(box: { w: number; h: number }, ratio: number, [fx, fy, fw, fh]: Rec
 // 확대한 화면. 옆의 작은 그림은 화면 전체에서 어디를 보고 있는지 알려 줍니다.
 export function Crop({ card, map = false }: { card: ScreenCard; map?: boolean }) {
   const { ref, box } = useBox()
-  const { shot, rect, focus, kind } = card
+  const { shot, rect, focus, kind, draw } = card
   const f = fit(box, shot.ratio, focus, true)
   return (
-    <div className={`crop crop--${kind} ${map && shot.ratio > 1 ? 'crop--map' : ''}`}>
+    <div className={`crop crop--${kind} ${shot.ratio < 1 ? 'crop--flat' : map ? 'crop--map' : ''}`}>
       {map && shot.ratio > 1 && (
         <div className="crop__map" aria-hidden="true">
           <img src={url(shot.src)} alt="" loading="lazy" draggable={false} />
           <span style={place(rect)} />
         </div>
       )}
-      <div className="crop__win" ref={ref}>
-        <div className="crop__img" style={{ width: f.dw, height: f.dh, transform: `translate(${f.tx}px, ${f.ty}px)` }}>
-          <img src={url(shot.src)} alt={shot.alt} draggable={false} />
-          <span className="crop__mark" style={place(rect)} />
-        </div>
+      <div className={`crop__win ${draw ? 'crop__win--draw' : ''}`} ref={ref}>
+        {draw ?? (
+          <div className="crop__img" style={{ width: f.dw, height: f.dh, transform: `translate(${f.tx}px, ${f.ty}px)` }}>
+            <img src={url(shot.src)} alt={shot.alt} draggable={false} />
+            <span className="crop__mark" style={place(rect)} />
+          </div>
+        )}
       </div>
     </div>
   )

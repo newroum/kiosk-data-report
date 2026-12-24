@@ -1,3 +1,4 @@
+import { HelpButtons } from './HelpButtons'
 import { ch1, ch3, quiz, surveys } from '../data/numbers'
 import type { Dots, Shot, Story, Topic } from './types'
 
@@ -177,28 +178,29 @@ export const cafeStory: Story = {
   unit: '곳',
   topics: [
     {
-      title: '휠체어 버튼',
+      title: '도움 기능 버튼',
       cards: [
         {
           kind: 'before',
-          rect: [57, 66, 15, 30],
-          focus: [36, 58, 58, 42],
-          shot: { src: 'cafe-before-help.webp', ratio: 348 / 720, alt: '카페 키오스크 첫 화면 구석의 도움 버튼 세 개. 고대비, 휠체어, 돋보기 그림만 있다.' },
-          line: <>휠체어 그림 버튼이 화면을 낮추는 버튼이라는 것을 제대로 파악한 사람은 <strong>18명 중 6명</strong>에 그쳤습니다.</>,
-          dots: tour(ch1.cafeWheelchair.count, '휠체어 그림 버튼이 화면을 낮추는 버튼이라는 것을 제대로 파악한 사람은 18명 중 6명에 그쳤습니다.'),
-          sub: ['버튼에 휠체어 그림만 있어서 7명은 휠체어 사용자 전용 버튼으로 생각했습니다. 실제로는 화면이 높아 불편한 사람이면 누구나 누를 수 있습니다.'],
+          rect: [37.8, 64.2, 53.6, 34.4],
+          focus: [35, 58, 60, 42],
+          shot: { src: 'cafe-before-help.webp', ratio: 348 / 720, alt: '카페 키오스크 첫 화면 구석의 도움 기능 버튼 세 개. 고대비, 휠체어, 돋보기 그림만 있다.' },
+          line: <>휠체어 그림이 화면을 낮추는 버튼인 것을 맞힌 사람은 <strong>18명 중 6명</strong>에 그쳤습니다.</>,
+          dots: tour(ch1.cafeWheelchair.count, '휠체어 그림이 화면을 낮추는 버튼인 것을 맞힌 사람은 18명 중 6명에 그쳤습니다.'),
+          sub: ['도움 기능 버튼 세 개에 그림만 있고, 어떤 기능인지 이름이 없었습니다.', '화면을 낮추는 휠체어 그림 버튼은 7명이 휠체어 사용자 전용 버튼으로 생각했습니다.'],
         },
         {
           kind: 'after',
-          rect: [27.5, 86, 18, 8.8],
-          focus: [4, 84, 66, 12],
-          shot: { src: 'cafe-after-low.webp', ratio: 960 / 540, alt: "카페 키오스크 시제품의 메뉴 화면. 아래 기능 줄에서 '낮은 화면'이 켜져 있고, 화면이 아래로 내려와 있다." },
+          rect: [1.5, 83.3, 97, 11],
+          focus: [0, 80, 100, 18],
+          shot: { src: 'cafe-after-size.webp', ratio: 960 / 540, alt: '카페 키오스크 시제품의 화면. 아래쪽에 도움 기능 버튼이 두 줄로 있다.' },
+          draw: <HelpButtons kind="after" />,
           method: '버튼에 이름과 할 일을',
-          line: "휠체어 그림만 있던 버튼에 '낮은 화면'이라는 이름을 붙였습니다.",
+          line: "그림 옆에 '큰 글씨', '낮은 화면', '직원 부르기'처럼 어떤 기능인지 이름을 적었습니다.",
         },
         {
           kind: 'result',
-          line: <><strong>11명 중 7명</strong>이 '낮은 화면' 버튼이 어떤 기능인지 맞혔습니다.</>,
+          line: <>설문에서는 도움 기능 버튼 가운데 '낮은 화면'을 물었습니다. <strong>11명 중 7명</strong>이 어떤 기능인지 맞혔습니다.</>,
           dots: [cafe(ch3.cafeLowScreen.count, "11명 중 7명이 '낮은 화면' 버튼이 어떤 기능인지 맞혔습니다.")],
         },
       ],
@@ -326,7 +328,7 @@ export const quizStory: Story = {
           title: '버튼만 봐서는 누르면 어떻게 되는지 알기 어렵습니다',
           why: '화면 높이 조절과 직원 호출은 기기마다 방식이 달랐습니다.',
           method: '버튼에 이름과 할 일을',
-          line: "카페 키오스크에서 휠체어 그림만 있던 버튼에 '낮은 화면'이라는 이름을 붙였습니다.",
+          line: "카페 키오스크에서 그림만 있던 도움 기능 버튼에 '낮은 화면', '직원 부르기'처럼 이름을 적었습니다.",
         },
         {
           kind: 'insight',

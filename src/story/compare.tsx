@@ -34,7 +34,7 @@ export type Screen = {
   view?: [number, number, number, number] // 화면에서 보여 줄 자리(%)
   items: Call[]
 }
-export type Call = { title: string; rect?: Rect; under?: boolean; cut?: Cut; shape?: 'text' | 'size' | 'pill' | 'box' | 'dark' | 'word' | 'wheel'; text?: string }
+export type Call = { title: string; rect?: Rect; under?: boolean; cut?: Cut; shape?: 'text' | 'size' | 'pill' | 'box' | 'word' | 'icons' | 'named'; text?: string }
 export type Total = { count: number; total: number; what: string; line?: string }
 export type Compare = { good: string; pairs: Pair[]; totals: Total[] }
 
@@ -155,17 +155,21 @@ export const cafeCompare: Compare = {
       ],
     },
     {
-      title: '휠체어 버튼',
-      head: <>휠체어 그림만 있던 버튼에 <mark>'낮은 화면'이라는 이름</mark>을 붙였습니다</>,
+      title: '도움 기능 버튼',
+      head: <>그림만 있던 도움 기능 버튼에 <mark>어떤 기능인지 이름</mark>을 적었습니다</>,
+      // 설문은 도움 기능 버튼 가운데 화면을 낮추는 버튼만 물었습니다. 숫자가 버튼 전체의 결과로 읽히지 않게 무엇을 물었는지 적습니다.
       before: { count: ch1.cafeWheelchair.count, total: ch1.cafeWheelchair.total, what: '휠체어 그림이 화면을 낮추는 버튼인 것을 맞힌 사람' },
       after: { count: ch3.cafeLowScreen.count, total: ch3.cafeLowScreen.total, what: "'낮은 화면' 버튼의 기능을 맞힌 사람" },
-      lines: ['개선 전에는 휠체어 사용자 전용 버튼으로 생각한 사람도 있었습니다.'],
+      lines: [
+        "이제 '큰 글씨', '낮은 화면', '직원 부르기'처럼 이름을 읽고 필요한 기능을 고를 수 있습니다.",
+        '설문에서는 도움 기능 버튼 가운데 화면을 낮추는 버튼의 뜻을 물었습니다. 개선 전에는 휠체어 사용자 전용 버튼으로 생각한 사람도 있었습니다.',
+      ],
       note: OTHERS,
       // 개선 전 사진(cafe-before-help.webp)은 늘리면 흐려서 원본보다 작게만 쓰고, 버튼은 다시 그립니다.
       screens: [
         [
-          { src: 'cafe-before-help.webp', alt: '카페 키오스크 화면 구석의 도움 버튼 세 개', ratio: 348 / 720, view: [50, 0, 50, 100], items: [{ title: '버튼에 휠체어 그림만 있었습니다', rect: [57.6, 66.5, 14.4, 29], under: true, shape: 'wheel' }] },
-          { src: 'cafe-after-low.webp', alt: "카페 키오스크 시제품의 메뉴 화면. 아래 기능 줄에서 '낮은 화면'이 켜져 있다.", ratio: NEW, view: [0, 52, 100, 48], items: [{ title: "'낮은 화면'이라는 이름을 붙였습니다", rect: [27.6, 86.2, 17.6, 8.4], under: true, shape: 'dark', text: '낮은 화면' }] },
+          { src: 'cafe-before-help.webp', alt: '카페 키오스크 화면 구석의 도움 기능 버튼 세 개', ratio: 348 / 720, view: [34, 0, 66, 100], items: [{ title: '고대비, 휠체어, 돋보기 그림만 있었습니다', rect: [37.8, 64.2, 53.6, 34.4], shape: 'icons' }] },
+          { src: 'cafe-after-size.webp', alt: '카페 키오스크 시제품의 화면. 아래쪽에 도움 기능 버튼이 두 줄로 있다.', ratio: NEW, view: [0, 48, 100, 52], items: [{ title: '그림 옆에 이름을 적었습니다', rect: [1.5, 83.3, 97, 11], shape: 'named' }] },
         ],
       ],
     },

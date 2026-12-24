@@ -9,13 +9,13 @@ import { Bridge, ChapterBand, Footnote, Scene } from '../components/parts'
 const CHIPS: { name: string; where: '고궁' | '카페'; basket: number }[] = [
   { name: '야간관람 안내', where: '고궁', basket: 0 },
   { name: '옵션 낱말', where: '카페', basket: 0 },
-  { name: '휠체어 버튼', where: '카페', basket: 1 },
+  { name: '도움 기능 버튼', where: '카페', basket: 1 },
   { name: '장바구니 버튼', where: '카페', basket: 1 },
   { name: '무료 입장 대상 안내', where: '고궁', basket: 2 },
   { name: '단체 요금', where: '고궁', basket: 2 },
   { name: '옵션 낱말', where: '카페', basket: 3 },
   { name: '글자', where: '고궁', basket: 4 },
-  { name: '휠체어 버튼', where: '카페', basket: 4 }, // '낮은 화면'도 도움 기능이라 방법 2와 방법 5 양쪽에 둡니다(12/22 Rom, 다음에 다시 손보기로 함)
+  { name: '도움 기능 버튼', where: '카페', basket: 4 }, // 이름을 붙인 것이면서 도움 기능이라 방법 2와 방법 5 양쪽에 둡니다(12/22 Rom, 다음에 다시 손보기로 함)
 ]
 const BASKETS = ['쉬운 우리말로', '버튼에 이름과 할 일을', '알아야 할 것은 먼저', '고를 것은 하나씩', '막히면 바로 도움 기능을']
 // 숫자는 고궁·카페 장의 결과 칸에 나온 것만 다시 씁니다. 'OO명 중 OO명'만 굵게 해서 숫자가 문장에 묻히지 않게 합니다.

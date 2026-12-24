@@ -73,6 +73,22 @@
 .card__head { display: flex; align-items: center; gap: .6rem; }
 .card__head h4 { margin: 0; font-size: var(--fs-card); font-weight: 500; line-height: 1.3; letter-spacing: -.02em; }
 .card__stage { flex: none; padding: .2rem .65rem; border-radius: 999px; background: var(--ink); color: var(--g50); font-size: var(--fs-small); line-height: 1.6; }
+/* 다시 그린 도움 기능 버튼: 휴대폰은 좁아서 한 줄에 하나 */
+.crop__win--draw { display: grid; align-items: center; padding: .75rem; }
+.crop__win--draw .helps--after { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.crop__win--draw .helps--after li { padding: .55rem .75rem; font-size: 1.125rem; }
+/* 도움 기능 버튼: 개선 전은 그림만, 개선 후는 그림 옆에 이름 */
+.helps { display: grid; margin: 0; padding: 0; list-style: none; }
+.helps svg { display: block; flex: none; width: 1.5rem; }
+.helps--before { grid-template-columns: repeat(3, 4.25rem); gap: .75rem; padding: .75rem; border-radius: 10px; background: #a49a84; color: #fff; }
+.helps--before span { display: grid; place-items: center; aspect-ratio: 1; border: 2.5px solid #fff; border-radius: 12px; }
+.helps--before svg { width: 2.75rem; }
+.helps--after { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.helps--after li { display: flex; align-items: center; gap: .45rem; padding: .75rem .6rem; border-radius: 8px; background: #fff; color: #111; font-size: 1rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+/* 가로로 긴 사진은 창도 가로로 길게 해서 양옆이 잘리지 않게 합니다 */
+.crop--flat .crop__win { align-self: center; min-height: 0; aspect-ratio: 1.4; }
+.helps--after li > span { flex: none; width: 1.5rem; font-size: .7rem; text-align: center; }
+.helps--after li > span b { font-size: .9rem; }
 .card .crop { flex: 1; }
 .card .crop--map { align-items: stretch; }
 .card .crop__map { align-self: start; }
@@ -204,8 +220,6 @@
   .cdraw__ask b { display: grid; place-items: center; width: 2rem; height: 2rem; border: 2px solid #d9000f; border-radius: 50%; color: #d9000f; font-size: 1.125rem; }
   .cdraw__cup { display: flex; align-items: center; gap: 1rem; padding: .75rem 2rem; border: 2px solid #6b5428; border-radius: 12px; background: #fff3e0; }
   .cdraw__cup svg { color: #6b5428; }
-  .cdraw--dark { height: 4.375rem; padding: 0 2rem; border-radius: 4px; background: #000; color: #fff; }
-  .cdraw--wheel { padding: .6rem; border: 3px solid #fff; border-radius: 14px; background: #a49a84; color: #fff; }
   .cdraw--pill { width: 100%; height: 3.75rem; border: 1.5px solid #c9c9c9; border-radius: 999px; }
   .cdraw--box { height: 4.375rem; padding: 0 2rem; border: 1.5px solid #c9c9c9; border-radius: 12px; }
   .ccalls__lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
