@@ -1,12 +1,14 @@
+/* 포인트 글꼴(12/24 Rom): 창원단감아삭체 Bold. 표지 제목과 장 제목에만 씁니다. 나머지는 모두 Pretendard */
+@font-face { font-family: ChangwonDangamAsac; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/CWDangamAsac-Bold.woff') format('woff'); font-weight: 700; font-display: swap; }
 /* 글자 기준(12/24 Rom): 48가지를 15가지로 줄였습니다. 맨 마지막에 불러옵니다.
    Figma의 글자 스타일과 이름, 크기가 같습니다. 크기는 컴퓨터(1280px 이상) / 휴대폰과 태블릿(px).
-     표지 제목 112/40 · 장 제목 56/30 · 구역 제목 40/24 · 큰 카드 제목 32/22 · 카드 제목 24/18 · 소제목 20/16 (굵기 600)
+     표지 제목 112/44 · 장 제목 56/30 · 구역 제목 40/24 · 큰 카드 제목 32/22 · 카드 제목 24/18 · 소제목 20/16 (굵기 600)
      표지 설명글 24/16 · 카드 핵심 문장 18/18 · 본문 18/16(400, 500, 700) · 작은 글 14/12(400, 700)
      큰 숫자 96/48 · 숫자 64/36 (굵기 700)
    6.4%(컴퓨터)와 키오스크 화면을 다시 그린 글자는 이 기준에서 뺍니다. */
 :root {
   --head: 600;
-  --t-cover: 2.5rem; --t-chapter: 1.875rem; --t-section: 1.5rem; --t-big: 1.375rem; --t-card: 1.125rem; --t-sub: 1rem;
+  --t-cover: 2.75rem; --t-chapter: 1.875rem; --t-section: 1.5rem; --t-big: 1.375rem; --t-card: 1.125rem; --t-sub: 1rem;
   --t-lead: 1rem; --t-key: 1.125rem; --t-hero: 3rem; --t-num: 2.25rem;
   --fs-display: var(--t-cover); --fs-title: var(--t-chapter); --fs-section: var(--t-section); --fs-card: var(--t-card);
 }
@@ -25,6 +27,12 @@
 .band__num, .darkstat__line, .bridge, .ctotal h4, .step__big, .card .card__head h4, .methods h4, .plan > h4, .colophon h2, .step h4 { font-size: var(--t-card) !important; font-weight: 600 !important; line-height: 1.4 !important; letter-spacing: -.01em !important; }
 .band__num { line-height: 1 !important; }
 .step h4:has(~ .step__big), .ccol__tag, .speaker .bubble blockquote, .cnum__big span:not(.cnum__unit) { font-size: var(--t-sub) !important; font-weight: 600 !important; line-height: 1.45 !important; letter-spacing: -.005em !important; }
+
+/* 포인트 글꼴: 획이 굵고 넓은 글꼴이라 자간을 조금 벌립니다. 표지는 앞말을 작게, '모두의 키오스크'를 한 줄에 크게 */
+.opening__title, .band h2 { font-family: ChangwonDangamAsac, Pretendard Variable, Pretendard, sans-serif; font-weight: 700 !important; font-synthesis: none; letter-spacing: .02em !important; }
+.opening__title { font-size: min(var(--t-cover), 11.5vw) !important; }
+.opening__title span { display: block; margin-bottom: .15em; font-size: .5em; line-height: 1.2; }
+.band__num { font-family: Pretendard Variable, Pretendard, sans-serif; }
 
 /* 글 */
 .opening__lead { font-size: var(--t-lead) !important; line-height: 1.5 !important; letter-spacing: -.01em !important; }

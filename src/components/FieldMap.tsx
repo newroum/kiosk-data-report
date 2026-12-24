@@ -15,7 +15,7 @@ import { HANGARAM, HUB, MAP_H, MAP_W, seoulGu } from "../data/seoulMap";
 // - 칩을 누르면 그 칩 바로 아래에 메모창이 열리고, 아래 내용은 메모창 길이만큼 내려갑니다.
 // - 같은 칩을 다시 누르거나, 닫기·빈 곳·Esc로 닫습니다. 이전·다음 버튼은 두지 않습니다.
 // - 사진은 원본 화질이 낮아 뺐습니다(원본을 구하면 메모창 맨 위에 다시 넣기).
-// - 메모창 순서: 큰 문장 → 사용해 보니(나머지 관찰) → 관람약자를 위한 것('없어요.'면 칸을 뺌)
+// - 메모창 순서: 큰 문장 → 사용해 보니(나머지 관찰) → 관람약자를 위한 것('없습니다.'면 칸을 뺌)
 // - 큰 문장은 관찰 문장 가운데 하나를 그대로 고릅니다. 새로 쓰지 않습니다.
 
 type GroupKey = "none" | "hard" | "good";
@@ -36,21 +36,21 @@ const groupOf: Record<string, GroupKey> = {};
 groups.forEach((g) => g.ids.forEach((id) => (groupOf[id] = g.key)));
 
 const head: Record<string, string> = {
-  palace: "고른 수량과 수량을 지우는 버튼이 둘 다 '0'으로 적혀 있어요.",
+  palace: "고른 수량과 수량을 지우는 버튼이 둘 다 '0'으로 적혀 있습니다.",
   hangaram:
-    "현장에서 입장권을 살 수 없는데도 '티켓 예매' 버튼이 있어서 헷갈려요.",
-  hillmadang: "화면 전체가 흑백이라 버튼과 버튼이 아닌 곳을 구분하기 어려워요.",
-  wolji: "고르기 → 결제 → 끝, 세 단계로 간결해요.",
-  gogung: "벽면 대형 화면의 글자를 키울 수 없어요.",
+    "현장에서 입장권을 살 수 없는데도 '티켓 예매' 버튼이 있어서 헷갈립니다.",
+  hillmadang: "화면 전체가 흑백이라 버튼과 버튼이 아닌 곳을 구분하기 어렵습니다.",
+  wolji: "고르기 → 결제 → 끝, 세 단계로 간결합니다.",
+  gogung: "벽면 대형 화면의 글자를 키울 수 없습니다.",
   pascucci:
-    "확대, 고대비, 휠체어 그림 버튼이 있지만 찾기 어려운 자리에 있어요.",
-  gongye: "대형 화면의 메뉴 구성이 너무 실험적이라 사용하기 어려워요.",
-  minsok: "관람약자를 위한 설치물이 아주 적은 전시물에만 있어요.",
+    "확대, 고대비, 휠체어 그림 버튼이 있지만 찾기 어려운 자리에 있습니다.",
+  gongye: "대형 화면의 메뉴 구성이 너무 실험적이라 사용하기 어렵습니다.",
+  minsok: "관람약자를 위한 설치물이 아주 적은 전시물에만 있습니다.",
   sejong:
-    "높이 조절 버튼, 돋보기 버튼, 음성 안내(다시 듣기), 어두운 화면을 지원해요.",
-  dojaMuseum: "음성 안내, 고대비 모드, 화면 확대를 지원해요.",
-  cheonmachong: "자원봉사자가 한 사람씩 옆에서 안내해요.",
-  mmca: "쉬운 글로 적은 설명 자료가 있어요.",
+    "높이 조절 버튼, 돋보기 버튼, 음성 안내(다시 듣기), 어두운 화면을 지원합니다.",
+  dojaMuseum: "음성 안내, 고대비 모드, 화면 확대를 지원합니다.",
+  cheonmachong: "자원봉사자가 한 사람씩 옆에서 안내합니다.",
+  mmca: "쉬운 글로 적은 설명 자료가 있습니다.",
 };
 const chipName: Record<string, string> = {
   hillmadang: "힐마당 카페",
@@ -87,7 +87,7 @@ function Memo({ id, onClose }: { id: string; onClose: () => void }) {
   const s = sites[id];
   const lead = head[id];
   const rest = s.use.filter((t) => t !== lead);
-  const care = s.care.filter((t) => t !== lead && t !== "없어요.");
+  const care = s.care.filter((t) => t !== lead && t !== "없습니다.");
   return (
     <>
       <button type="button" className="fmemo__x" onClick={onClose}>
@@ -187,7 +187,10 @@ export function FieldMap() {
     const ro = new ResizeObserver(() => place());
     if (memoRef.current) ro.observe(memoRef.current);
     window.addEventListener("resize", place);
-    memoRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    // 메모창 자리가 정해진 다음에 움직여야 위쪽 메뉴에 가리지 않습니다
+    const raf = requestAnimationFrame(() =>
+      memoRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }),
+    );
     const onKey = (e: globalThis.KeyboardEvent) =>
       e.key === "Escape" && close(true);
     const onDown = (e: PointerEvent) => {
@@ -197,6 +200,7 @@ export function FieldMap() {
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onDown);
     return () => {
+      cancelAnimationFrame(raf);
       ro.disconnect();
       window.removeEventListener("resize", place);
       document.removeEventListener("keydown", onKey);
@@ -257,7 +261,7 @@ export function FieldMap() {
           <svg
             viewBox={`0 0 ${MAP_W} ${MAP_H}`}
             role="img"
-            aria-label="서울 지도. 고른 묶음의 장소가 있는 구를 진하게 칠했어요."
+            aria-label="서울 지도. 고른 묶음의 장소가 있는 구를 진하게 칠했습니다."
           >
             {seoulGu.map((gu) => (
               <path

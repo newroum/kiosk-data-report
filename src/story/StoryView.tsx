@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Closing } from '../components/parts'
 import { CardView } from './CardView'
-import type { Compare } from './compare'
-import { CompareView } from './CompareView'
+import type { SeniorPerson } from '../components/Senior'
+import { ScrollView } from './ScrollView'
+import type { ScrollStep } from './scroll'
 import { StepView } from './StepView'
 import type { Story } from './types'
 
@@ -36,13 +37,13 @@ export function StoryView({ story }: { story: Story }) {
   )
 }
 
-// 고궁·카페의 개선 전후(12/23 Rom). 휴대폰과 태블릿은 한 장씩 넘기는 카드, 컴퓨터는 전후 숫자를 맨 위에 둔 비교 카드입니다.
-export function CompareStory({ story, data }: { story: Story; data: Compare }) {
+// 고궁·카페의 개선 전후(12/23 Rom). 휴대폰과 태블릿은 한 장씩 넘기는 카드, 컴퓨터는 스크롤로 읽는 화면입니다(12/24 Rom: 왼쪽 설명, 오른쪽 키오스크).
+export function CompareStory({ story, steps, person }: { story: Story; steps: ScrollStep[]; person: SeniorPerson }) {
   const wide = useWide()
   return (
     <div className="story" id={story.id}>
       <h3 className="story__title">{story.title}</h3>
-      {wide ? <CompareView data={data} /> : <CardView story={story} />}
+      {wide ? <ScrollView steps={steps} person={person} /> : <CardView story={story} />}
     </div>
   )
 }
