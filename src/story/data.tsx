@@ -303,7 +303,7 @@ const missed = (title: string, count: number, headline: string, sub: string): To
   cards: [
     {
       kind: 'result',
-      label: '틀린 사람',
+      label: null, // 본문이 몇 명이 틀렸는지 말하므로 이름표를 두지 않습니다(12/24 Rom)
       line: <><strong>{TOTAL}명 중 {count}명</strong>이 {headline}</>,
       dots: [{ survey: 'quiz', total: TOTAL, on: count, label: `${TOTAL}명 중 ${count}명이 ${headline}` }],
       sub: [sub],

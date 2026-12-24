@@ -6,7 +6,7 @@ const url = (src: string) => `${import.meta.env.BASE_URL}img/${src}`
 const place = ([x, y, w, h]: Rect) => ({ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }) as CSSProperties
 
 export const LABEL = { before: '개선 전', after: '개선 후', result: '결과', insight: '알게 된 점', pick: '고른 화면' } as const
-export const labelOf = (c: Card) => ((c.kind === 'result' || c.kind === 'pick') && c.label) || LABEL[c.kind]
+export const labelOf = (c: Card) => (c.kind === 'result' && c.label === null ? null : ((c.kind === 'result' || c.kind === 'pick') && c.label) || LABEL[c.kind])
 
 function useBox() {
   const ref = useRef<HTMLDivElement>(null)
