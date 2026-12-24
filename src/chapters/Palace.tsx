@@ -33,12 +33,8 @@ export function Palace() {
         </p>
       </ChapterBand>
 
-      <Scene>
-        <p>시니어 18명과 함께 고궁 키오스크를 직접 사용해 봤습니다.</p>
-        <img className="scene-photo" src={`${import.meta.env.BASE_URL}img/field-palace-kiosk.webp`} alt="고궁 키오스크. 입장권 수량을 고르는 화면이 켜져 있고, 옆에 한복 무료 입장 안내문이 붙어 있다." loading="lazy" />
-      </Scene>
-
       <Scene id="ch1-palace">
+        <p className="scene-lead">시니어 18명과 함께 고궁 키오스크를 직접 사용해 봤습니다.</p>
         <Speaker kind="reader" who="할머니 (기대하는 표정)" senior={{ person: 'grandma', mood: 'hopeful' }}>
           입장권 한 장 사는 건 금방이겠지?
         </Speaker>
