@@ -331,8 +331,8 @@ export const quizStory: Story = {
           label: '화면 고르기',
           line: <><strong>{TOTAL}명 중 {quiz.pickMore}명</strong>이 제목은 크게, 설명은 작게 나눈 화면을 골랐습니다.</>,
           options: [
-            { name: '가', count: quiz.pickLess, src: 'quiz-pick-read-a.webp', size: [958, 1242], line: '설명까지 크게 채운 화면입니다.', alt: '가 화면. 아이스 아메리카노 카드와 포장 카드의 제목과 설명이 비슷한 크기의 글자로 빽빽하게 차 있다.' },
-            { name: '나', count: quiz.pickMore, src: 'quiz-pick-read-b.webp', size: [958, 1242], line: '제목은 크게, 설명은 작게 나눈 화면입니다.', alt: '나 화면. 아이스 아메리카노 카드와 포장 카드의 제목은 크고, 설명은 작은 글자로 띄어 놓았다.' },
+            { name: '가', count: quiz.pickLess, src: 'quiz-pick-read-a.webp', size: [902, 1185], line: '설명까지 크게 채운 화면입니다.', alt: '가 화면. 아이스 아메리카노 카드와 포장 카드의 제목과 설명이 비슷한 크기의 글자로 빽빽하게 차 있다.' },
+            { name: '나', count: quiz.pickMore, src: 'quiz-pick-read-b.webp', size: [902, 1185], line: '제목은 크게, 설명은 작게 나눈 화면입니다.', alt: '나 화면. 아이스 아메리카노 카드와 포장 카드의 제목은 크고, 설명은 작은 글자로 띄어 놓았다.' },
           ],
           sub: [`설명까지 크게 채운 화면도 ${quiz.pickLess}명이 골랐습니다.`],
         },
@@ -348,8 +348,8 @@ export const quizStory: Story = {
           label: '화면 고르기',
           line: <><strong>{TOTAL}명 중 {quiz.pickMore}명</strong>이 남은 시간을 알려 주고 직원을 부를 수 있는 안내를 골랐습니다.</>,
           options: [
-            { name: '가', count: quiz.pickLess, src: 'quiz-pick-idle-a.webp', size: [1164, 976], line: '이용 시간을 연장할지 묻는 안내입니다.', alt: "가 화면. '서비스 이용이 없어 홈으로 이동합니다. 이용시간을 연장하시겠습니까?' 아래에 '아니요'와 '네' 버튼이 있다." },
-            { name: '나', count: quiz.pickMore, src: 'quiz-pick-idle-b.webp', size: [1164, 976], line: '남은 시간과 직원호출 버튼이 있습니다.', alt: "나 화면. '아직 주문중이시죠? 30초후 첫 화면으로 돌아갑니다. 어려운 점이 있을 시 직원의 도움을 받아보세요.' 아래에 '직원호출'과 '계속 주문' 버튼이 있다." },
+            { name: '가', count: quiz.pickLess, src: 'quiz-pick-idle-a.webp', size: [1108, 918], line: '이용 시간을 연장할지 묻는 안내입니다.', alt: "가 화면. '서비스 이용이 없어 홈으로 이동합니다. 이용시간을 연장하시겠습니까?' 아래에 '아니요'와 '네' 버튼이 있다." },
+            { name: '나', count: quiz.pickMore, src: 'quiz-pick-idle-b.webp', size: [1108, 918], line: '남은 시간과 직원호출 버튼이 있습니다.', alt: "나 화면. '아직 주문중이시죠? 30초후 첫 화면으로 돌아갑니다. 어려운 점이 있을 시 직원의 도움을 받아보세요.' 아래에 '직원호출'과 '계속 주문' 버튼이 있다." },
           ],
           sub: ['시니어라고 모두 같은 화면을 편하게 느끼지는 않았습니다.'],
           phoneSub: ['시니어라고 모두 같은 화면을 편하게 느끼지는 않았습니다.'],
@@ -362,7 +362,7 @@ export const quizStory: Story = {
         {
           kind: 'insight',
           title: '버튼만 봐서는 누르면 어떻게 되는지 알기 어렵습니다',
-          why: '화면 높이 조절과 직원 호출은 기기마다 방식이 달랐습니다.',
+          why: `화면 높이 조절과 직원 호출은 기기마다 방식이 달랐습니다. 퀴즈 전에 설명을 보여 줬지만, 직원 호출과 확대 버튼 문항을 각각 ${quiz.staff}명이 틀렸습니다.`,
           method: '버튼에 이름과 할 일을',
           line: "카페 키오스크에서 그림만 있던 도움 기능 버튼에 '낮은 화면', '직원 부르기'처럼 이름을 적었습니다.",
         },
