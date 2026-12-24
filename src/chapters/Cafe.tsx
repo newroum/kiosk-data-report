@@ -20,12 +20,13 @@ import { CompareStory, Facts } from '../story/StoryView'
 // 메뉴 분류는 뺐고, 직원 부르기는 맺음말(남은 숙제)에만 둡니다.
 // 12/23 Rom: 문제·개선·결과 세 칸을 주제별로 묶어 보여 줍니다. 휴대폰은 넘기는 카드(src/story/data.tsx), 컴퓨터는 전후 비교 카드(src/story/compare.tsx).
 // 다시 그린 장바구니 화면(12/22 Rom)의 원본은 docs/redraw에 있습니다.
+// 12/24 Rom: 첫머리는 고궁과 같이 설명 한 줄, 말풍선, 조사 인원만 둡니다.
 export function Cafe() {
   return (
     <article className="chapter chapter--cafe" id="cafe">
       <ChapterBand num="3" title="카페 키오스크">
         <p className="band__lead">
-          커피 한 잔을 주문하는 동안 어려웠던 점과 바꾼 방법, 그 결과입니다.
+          시니어 참여자는 음료를 고르고 케이크를 추가하는 동안 세 곳에서 멈췄습니다.
         </p>
       </ChapterBand>
 
@@ -33,16 +34,13 @@ export function Cafe() {
         <Speaker kind="reader" who="할아버지 (기대하는 표정)" senior={{ person: 'grandpa', mood: 'hopeful' }}>
           커피 한 잔 시키는 건 좀 쉽겠지?
         </Speaker>
-        <p className="scene-lead">
-          카페 키오스크는 관람을 마치고 쉬어 가는 곳에 있습니다. 음료를 고르고 케이크를 추가하는 동안 시니어 참여자가 멈춘 세 곳입니다.
-        </p>
         <Facts
           items={[
             ['개선 전 화면', '18명(51~73세), 2026년 8월'],
             ['개선 후 설문', '11명(50~70대), 2026년 11월. 휴대폰이나 컴퓨터로 사용'],
           ]}
         />
-        <Footnote>개선 후 화면을 사용한 11명은 문제를 확인한 18명과는 다른 사람들입니다.</Footnote>
+        <Footnote>두 조사에 답한 사람은 서로 다릅니다.</Footnote>
       </Scene>
 
       <CompareStory story={cafeStory} data={cafeCompare} />
