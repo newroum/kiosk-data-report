@@ -1,5 +1,6 @@
 import { HelpButtons } from './HelpButtons'
 import { ch1, ch3, quiz, surveys } from '../data/numbers'
+import { IdleCard, OrderCard } from './QuizScreens'
 import type { Dots, Shot, Story, Topic } from './types'
 
 // 고궁·카페·퀴즈의 내용을 주제별로 묶은 자료. 휴대폰과 태블릿의 카드, 컴퓨터의 퀴즈 단계가 씁니다. 컴퓨터의 고궁·카페는 compare.tsx에 있습니다.
@@ -326,11 +327,26 @@ export const quizStory: Story = {
       poll: true,
       cards: [
         {
-          kind: 'result',
-          label: '더 나은 화면',
-          line: <>두 화면 중 나은 쪽을 묻자 <strong>{quiz.pickMore}명과 {quiz.pickLess}명</strong>으로 갈렸습니다.</>,
-          dots: [{ survey: 'quiz', total: TOTAL, on: quiz.pickMore, label: `두 화면 중 나은 쪽을 묻자 ${quiz.pickMore}명과 ${quiz.pickLess}명으로 갈렸습니다.` }],
-          sub: ["'알아보기 쉬운 화면'과 '더 편안한 안내 화면'을 물은 두 문항에서 똑같이 나뉘었습니다. 시니어라고 모두 같은 화면을 편하게 느끼지는 않았습니다."],
+          kind: 'pick',
+          label: '알아보기 쉬운 화면',
+          line: <><strong>{TOTAL}명 중 {quiz.pickMore}명</strong>이 제목은 크게, 설명은 작게 나눈 화면을 골랐습니다.</>,
+          options: [
+            { name: '가', count: quiz.pickLess, draw: <OrderCard packed />, alt: '가 화면. 포장 카드의 제목과 설명이 비슷한 크기의 글자로 빽빽하게 차 있다.' },
+            { name: '나', count: quiz.pickMore, draw: <OrderCard />, alt: '나 화면. 포장이라는 제목은 크고, 설명은 작은 글자로 띄어 놓았다.' },
+          ],
+          sub: [`설명까지 크게 채운 화면도 ${quiz.pickLess}명이 골랐습니다.`],
+          note: '퀴즈에 나온 화면을 다시 그린 그림입니다.',
+        },
+        {
+          kind: 'pick',
+          label: '오래 멈췄을 때 안내',
+          line: <><strong>{TOTAL}명 중 {quiz.pickMore}명</strong>이 남은 시간을 알려 주고 직원을 부를 수 있는 안내를 골랐습니다.</>,
+          options: [
+            { name: '가', count: quiz.pickLess, draw: <IdleCard />, alt: "가 화면. '서비스 이용이 없어 홈으로 이동합니다. 이용시간을 연장하시겠습니까?' 아래에 '아니요'와 '네' 버튼이 있다." },
+            { name: '나', count: quiz.pickMore, draw: <IdleCard helpful />, alt: "나 화면. '아직 주문중이시죠? 30초 후 첫 화면으로 돌아갑니다. 어려운 점이 있을 시 직원의 도움을 받아보세요.' 아래에 '직원호출'과 '계속 주문' 버튼이 있다." },
+          ],
+          sub: ['시니어라고 모두 같은 화면을 편하게 느끼지는 않았습니다.'],
+          note: '퀴즈에 나온 화면을 다시 그린 그림입니다.',
         },
       ],
     },

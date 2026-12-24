@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Bubble } from '../components/parts'
 import { StepActive } from '../components/Pinned'
-import { Crop, DotSet, labelOf, ResultText, Subs } from './pieces'
+import { Crop, DotSet, labelOf, Picks, ResultText, Subs } from './pieces'
 import type { Card, ResultCard, Story } from './types'
 
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -33,6 +33,16 @@ function Face({ card, title }: { card: Page; title: string }) {
         <div className="card__fix">
           <p className="smethod">{card.method}</p>
           <p className="sline">{card.line}</p>
+        </div>
+      </>
+    )
+  if (card.kind === 'pick')
+    return (
+      <>
+        {head}
+        <Picks options={card.options} />
+        <div className="card__text">
+          <ResultText card={card} />
         </div>
       </>
     )

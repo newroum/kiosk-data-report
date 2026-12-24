@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { DotGrid } from '../components/DotGrid'
-import type { Card, Dots, Rect, ResultCard, ScreenCard } from './types'
+import type { Card, Dots, PickCard, PickOption, Rect, ResultCard, ScreenCard } from './types'
 
 const url = (src: string) => `${import.meta.env.BASE_URL}img/${src}`
 const place = ([x, y, w, h]: Rect) => ({ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }) as CSSProperties
 
-export const LABEL = { before: '개선 전', after: '개선 후', result: '결과', insight: '알게 된 점' } as const
-export const labelOf = (c: Card) => (c.kind === 'result' && c.label) || LABEL[c.kind]
+export const LABEL = { before: '개선 전', after: '개선 후', result: '결과', insight: '알게 된 점', pick: '고른 화면' } as const
+export const labelOf = (c: Card) => ((c.kind === 'result' || c.kind === 'pick') && c.label) || LABEL[c.kind]
 
 function useBox() {
   const ref = useRef<HTMLDivElement>(null)
@@ -80,7 +80,26 @@ export function Subs({ items }: { items?: React.ReactNode[] }) {
   )
 }
 
-export function ResultText({ card }: { card: ResultCard }) {
+// 두 화면을 나란히 두고 고른 사람 수를 적습니다. 더 많이 고른 쪽의 테두리를 진하게 합니다.
+export function Picks({ options }: { options: PickOption[] }) {
+  const most = Math.max(...options.map((o) => o.count))
+  return (
+    <div className="picks">
+      {options.map((o) => (
+        <figure key={o.name} className={`pick ${o.count === most ? 'pick--most' : ''}`}>
+          <div className="pick__screen" role="img" aria-label={o.alt}>
+            <div aria-hidden="true">{o.draw}</div>
+          </div>
+          <figcaption>
+            {o.name} <strong>{o.count}</strong>명
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
+
+export function ResultText({ card }: { card: ResultCard | PickCard }) {
   return (
     <>
       <p className="sline">{card.line}</p>

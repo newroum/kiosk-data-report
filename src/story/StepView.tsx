@@ -2,15 +2,15 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { StepActive } from '../components/Pinned'
 import { useInView } from '../components/useInView'
 import { Arrow } from './CardView'
-import { DotSet, labelOf, ResultText } from './pieces'
+import { DotSet, labelOf, Picks, ResultText } from './pieces'
 import type { Card, Story } from './types'
 
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function Column({ card, count, first }: { card: Card; count: string; first: boolean }) {
-  if (card.kind !== 'result' && card.kind !== 'insight') return null
+  if (card.kind !== 'result' && card.kind !== 'insight' && card.kind !== 'pick') return null
   return (
-    <article className={`step ${first ? 'step--first' : ''}`}>
+    <article className={`step ${first ? 'step--first' : ''} ${card.kind === 'pick' ? 'step--pick' : ''}`}>
       <p className="step__count">{count}</p>
       <h4>{labelOf(card)}</h4>
       {card.kind === 'insight' ? (
@@ -26,7 +26,7 @@ function Column({ card, count, first }: { card: Card; count: string; first: bool
         <>
           <ResultText card={card} />
           <div className="step__pic">
-            <DotSet dots={card.dots} />
+            {card.kind === 'pick' ? <Picks options={card.options} /> : <DotSet dots={card.dots} />}
           </div>
         </>
       )}
