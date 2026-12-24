@@ -160,15 +160,8 @@ export function ChapterBand({
   return (
     <header className="band">
       <div className="band__in">
-        {num && (
-          <ol className="prog" aria-label={`다섯 장 중 ${num}장`}>
-            {[1, 2, 3, 4, 5].map((n) => (
-              <li key={n} className={n <= Number(num) ? 'is-on' : ''} />
-            ))}
-          </ol>
-        )}
         <h2>
-          {num && <span className="band__num">#{num}</span>}
+          {num && <span className="band__num">{num}</span>}
           {title}
         </h2>
         {note && <p className="band__note">{note}</p>}
@@ -236,7 +229,7 @@ export function Toc() {
           <i />
         </span>
         목차
-        {at?.num && <span className="tocbtn__now">#{at.num}</span>}
+        {at?.num && <span className="tocbtn__now">{at.num}장</span>}
       </button>
       <dialog
         ref={ref}
@@ -258,7 +251,7 @@ export function Toc() {
             {CHAPTERS.map((c) => (
               <li key={c.id} className={c.id === now ? 'is-now' : ''}>
                 <a href={`#${c.id}`} onClick={go(c.id)} aria-current={c.id === now ? 'location' : undefined}>
-                  <span className="tocsheet__num">{c.num && `#${c.num}`}</span>
+                  <span className="tocsheet__num">{c.num}</span>
                   <span className="tocsheet__title">{c.title}</span>
                   {c.id === now && <span className="tocsheet__here">지금 읽는 장</span>}
                 </a>

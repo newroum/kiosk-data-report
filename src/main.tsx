@@ -5,6 +5,7 @@ import '@fontsource/ibm-plex-mono/500.css'
 import './styles.css'
 import './design.css'
 import './wide.css'
+import './story/story.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
