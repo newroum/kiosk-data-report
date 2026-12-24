@@ -1,11 +1,11 @@
 import { Bars, Grid100, WhoImg } from '../components/charts'
 import { FieldMap } from '../components/FieldMap'
-import { Footnote, Scene } from '../components/parts'
+import { Bridge, Footnote, Scene } from '../components/parts'
 import { SharedNeeds } from '../components/SharedNeeds'
 import { ch0 } from '../data/numbers'
 
-// 시작 파트 (v2 새 구성): 첫 화면 → 6.4% 장면 → 현장 11곳 지도 → 시니어부터 시작한 까닭 → 시니어가 겪는 불편.
-// 현장 지도와 '시니어부터'는 v1 0장에서 가져왔습니다(12/24 Rom). '키오스크가 불편했던 사람' 막대는 이미 있으므로 한 번만 둡니다.
+// 시작 파트 (v2 새 구성): 첫 화면 → 시니어가 겪는 불편 → 그래서 시니어부터 → 6.4% 장면 → 현장 11곳 지도 → 1장 퀴즈 (12/24 Rom이 정한 순서).
+// 현장 지도와 '시니어부터'는 v1 0장에서 가져왔습니다(12/24 Rom). 고궁과 카페를 골랐다는 문단은 1장 끝, 고궁 바로 앞에 있습니다. '키오스크가 불편했던 사람' 막대는 이미 있으므로 한 번만 둡니다.
 // v1 0장의 표지·관람약자 뜻풀이·연표는 대문(프로젝트 소개)이 가져갑니다.
 // 숫자와 출처는 v1 0장 그대로이고, 문장만 합니다체로 바꿨습니다. v1에 없던 세 문장(첫 화면 소개, 제목 두 개)은 12/22 Rom이 확인했습니다.
 const HOME = 'https://code-for-korea.github.io/barrier-free-kiosk/'
@@ -30,63 +30,6 @@ export function Opening() {
         </div>
       </header>
 
-      <section className="scene scene--dark" aria-label="키오스크 가운데 글자를 키울 수 있는 기기의 비율">
-        <div className="darkstat">
-          <div className="darkstat__text">
-            <p className="darkstat__num">{ch0.textResizable}%</p>
-            <p className="darkstat__line">
-              <span>키오스크 83만 대 가운데</span> <span>글자를 키울 수 있는 기기는 {ch0.textResizable}%뿐입니다.</span>
-            </p>
-            <p className="note">출처: 과학기술정보통신부, 2025년 키오스크 정보접근성 현황 조사</p>
-          </div>
-          <Grid100
-            value={ch0.textResizable}
-            label={`키오스크 100대 가운데 글자를 키울 수 있는 기기는 ${ch0.textResizable}대꼴입니다.`}
-          />
-        </div>
-      </section>
-
-      <Scene id="field">
-        <h2 className="opening__h">공공 문화공간에서 만나는 키오스크, 관람약자도 사용하기 편할까요?</h2>
-        <div className="field">
-          <div className="field__head">
-            <p className="ask__sub">
-              박물관부터 고궁까지 <strong>11곳</strong>을 돌며 키오스크 <strong>12대</strong>를 직접 사용해 봤습니다.
-            </p>
-            <p className="ask__tip">지도에서 장소 이름을 눌러&nbsp;보세요.</p>
-          </div>
-          <FieldMap />
-          <div className="field__end">
-            <p>
-              같은 문화공간인데도 사정은 제각각이었습니다. 도움 기능이 아예 없는 곳도, 있는데 작동하지 않는 곳도 있었습니다.
-            </p>
-            <p>
-              관람을 시작하며 만나는 입장권 발권 키오스크, 그리고 관람을 마치고 이야기 나누며 쉬어 가는 카페 키오스크, 이렇게 두 가지를 골랐습니다.
-            </p>
-          </div>
-        </div>
-      </Scene>
-
-      <Scene id="senior-first">
-        <h2 className="opening__h">저희는 55세 이상 시니어부터 시작했습니다</h2>
-        <div className="first">
-          <div>
-            <div className="lineup" aria-hidden="true">
-              {['장·노년층', '외국인', '청각 장애', '어린이', '시각약자', '휠체어 사용자'].map((who, i) => (
-                <span key={who} className={`lineup__one ${i === 0 ? 'is-front' : ''}`}>
-                  <WhoImg who={who} tint={i === 0} />
-                  <span className="lineup__name">{who}</span>
-                </span>
-              ))}
-            </div>
-            <p className="first__why">
-              이분들에게 필요한 것은 다른 관람약자에게도 필요합니다. 먼저 고쳐 본 사례를 바탕으로 다른 관람약자까지 넓혀 가려 합니다.
-            </p>
-          </div>
-          <SharedNeeds />
-        </div>
-      </Scene>
-
       <Scene>
         <h2 className="opening__h">
           젊은 성인보다 55세 이상이 키오스크를 훨씬 더 불편해했습니다
@@ -106,6 +49,67 @@ export function Opening() {
         />
         <Footnote>서울시민 5,500명, 2025년 · 출처: 서울AI재단, 2025년 서울시민 디지털역량 실태조사</Footnote>
       </Scene>
+
+      <Scene id="senior-first">
+        <h2 className="opening__h">그래서 저희는 55세 이상 시니어부터 시작했습니다</h2>
+        <div className="first">
+          <div>
+            <div className="lineup" aria-hidden="true">
+              {['장·노년층', '외국인', '청각 장애', '어린이', '시각약자', '휠체어 사용자'].map((who, i) => (
+                <span key={who} className={`lineup__one ${i === 0 ? 'is-front' : ''}`}>
+                  <WhoImg who={who} tint={i === 0} />
+                  <span className="lineup__name">{who}</span>
+                </span>
+              ))}
+            </div>
+            <p className="first__why">
+              <span>이분들에게 필요한 것은 다른 관람약자에게도 필요합니다.</span>{' '}
+              <span>먼저 고쳐 본 사례를 바탕으로 다른 관람약자까지 넓혀 가려 합니다.</span>
+            </p>
+          </div>
+          <SharedNeeds />
+        </div>
+      </Scene>
+
+      <Bridge>그런데 키오스크는 얼마나 준비되어 있을까요?</Bridge>
+
+      <section className="scene scene--dark" aria-label="키오스크 가운데 글자를 키울 수 있는 기기의 비율">
+        <div className="darkstat">
+          <div className="darkstat__text">
+            <p className="darkstat__num">{ch0.textResizable}%</p>
+            <p className="darkstat__line">
+              <span>키오스크 83만 대 가운데</span> <span>글자를 키울 수 있는 기기는 {ch0.textResizable}%뿐입니다.</span>
+            </p>
+            <p className="note">출처: 과학기술정보통신부, 2025년 키오스크 정보접근성 현황 조사</p>
+          </div>
+          <Grid100
+            value={ch0.textResizable}
+            label={`키오스크 100대 가운데 글자를 키울 수 있는 기기는 ${ch0.textResizable}대꼴입니다.`}
+          />
+        </div>
+      </section>
+
+      <Bridge>현장은 어떤지 직접 가 봤습니다.</Bridge>
+
+      <Scene id="field">
+        <h2 className="opening__h">공공 문화공간에서 만나는 키오스크, 관람약자도 사용하기 편할까요?</h2>
+        <div className="field">
+          <div className="field__head">
+            <p className="ask__sub">
+              박물관부터 고궁까지 <strong>11곳</strong>을 돌며 키오스크 <strong>12대</strong>를 직접 사용해 봤습니다.
+            </p>
+            <p className="ask__tip">지도에서 장소 이름을 눌러&nbsp;보세요.</p>
+          </div>
+          <FieldMap />
+          <div className="field__end">
+            <p>
+              같은 문화공간인데도 사정은 제각각이었습니다. 도움 기능이 아예 없는 곳도, 있는데 작동하지 않는 곳도 있었습니다.
+            </p>
+          </div>
+        </div>
+      </Scene>
+
+      <Bridge>그렇다면 시니어는 이런 도움 기능을 얼마나 알고 있을까요?</Bridge>
     </article>
   )
 }

@@ -30,7 +30,10 @@ export function Quiz() {
 
       <StoryView story={quizStory} />
 
-      <Bridge>실제 키오스크에서는 어디에서 멈췄을까요? 먼저 고궁 키오스크를 살펴봤습니다.</Bridge>
+      <Bridge>실제 키오스크에서는 어디에서 멈췄을까요?</Bridge>
+      <p className="bridge__sub">
+        관람을 시작하며 만나는 입장권 발권 키오스크, 그리고 관람을 마치고 이야기 나누며 쉬어 가는 카페 키오스크, 이렇게 두 가지를 골랐습니다. 먼저 고궁 키오스크를 살펴봤습니다.
+      </p>
     </article>
   )
 }
