@@ -74,7 +74,7 @@ export function Opening() {
             <div className="lineup" aria-hidden="true">
               {['장·노년층', '외국인', '청각 장애', '어린이', '시각약자', '휠체어 사용자'].map((who, i) => (
                 <span key={who} className={`lineup__one ${i === 0 ? 'is-front' : ''}`}>
-                  <WhoImg who={who} lime={i === 0} />
+                  <WhoImg who={who} tint={i === 0} />
                   <span className="lineup__name">{who}</span>
                 </span>
               ))}

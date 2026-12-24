@@ -8,7 +8,7 @@ import type { Rect } from './types'
 //  3. 채운 점은 늘 좋아진 쪽(이해했거나 불편을 고르지 않은 사람). 무응답은 연한 회색 점이고, 그 점이 나오는 카드에서만 뜻을 적습니다.
 //  4. 같은 숫자를 글에서 되풀이하지 않습니다. 점 그림은 전후 비교에만 씁니다.
 //  5. 화면은 바뀐 곳만 잘라 칸 폭의 절반 이상으로. 전체 화면은 작은 그림으로 위치만. 흐린 사진은 확대하지 않습니다.
-//  6. 장의 색(고궁 라임, 카페 하늘색)은 제목 형광펜, '개선 후' 이름표, 개선 후 채운 점에만.
+//  6. 노랑은 제목 형광펜, '개선 후' 이름표, 개선 후 채운 점에만.
 // 전후에 답한 사람이나 질문이 다르면 note에 적습니다.
 export type Side = { count: number; total: number; none?: number; what: string }
 export type Cut = { src?: string; ratio: number; rect: Rect; alt: string; cap?: string }

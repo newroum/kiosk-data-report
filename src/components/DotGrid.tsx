@@ -15,7 +15,7 @@ type Props = {
   faint?: number // 이 숫자에서 빼고 보는 사람(예: '쉬웠다'고 답하지 않은 사람). 흐리게 그립니다
   label: string // 화면 낭독기가 읽을 문장
   caption?: string // 점 옆에 붙는 짧은 이름
-  got?: boolean // 문제 칸에서 '해낸 사람'을 셀 때: 검은 점 대신 장의 색 점
+  got?: boolean // 문제 칸에서 '해낸 사람'을 셀 때: 검은 점 대신 노란 점
   stuck?: boolean // 결과 칸에서도 '막히거나 불편을 말한 사람'을 셀 때: 색 점 대신 검은 점
 }
 

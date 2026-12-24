@@ -10,7 +10,7 @@
   --brown: #53453a; /* 장 머리 띠 */
   --lime: #f4fdaf; /* 장 머리 띠의 글자, 표시 */
 
-  /* 숫자 색: 고궁 = 라임, 카페 = 하늘색. 한 숫자 묶음 안에서는 한 계통만 씁니다. */
+  /* 숫자 색은 고궁과 카페 모두 노랑입니다(12/24 Rom). 화면에 보이는 값은 design.css가 정합니다. */
   --palace: #dcf26b;
   --palace-wash: #f4fdaf;
   --cafe: #97daff;
@@ -63,7 +63,7 @@ html[data-high-contrast] {
   --lime: #ffe100;
   --palace: #ffe100;
   --palace-wash: #000000;
-  --cafe: #7fdbff;
+  --cafe: #ffe100;
   --cafe-wash: #000000;
   --none: #8c8c8c;
 }
@@ -640,7 +640,7 @@ p {
   transform: none;
 }
 /* 시니어 인물의 말풍선(12/23 Rom, B안): 선 없이 색 면을 깔고, 왼쪽 아래 꼬리가 인물 쪽으로 비스듬히 뻗습니다.
-   색은 장의 색(고궁 라임, 카페 하늘색)을 따르고, 색이 없는 장(퀴즈)은 연한 회색입니다. */
+   색은 고궁과 카페 모두 노랑이고, 퀴즈는 연한 회색입니다. */
 .speaker:has(> .bubble--reader) {
   gap: 1.6rem;
 }
@@ -3685,7 +3685,7 @@ html[data-high-contrast] .fmemo {
   font-size: var(--fs-lead);
   line-height: 1.5;
 }
-/* 장소 = 색. 고궁 장은 라임, 카페 장은 하늘색 표지로 끝까지 갑니다. */
+/* 고궁과 카페의 표지 (지금은 design.css가 바탕을 지웁니다) */
 .chapter--palace > .band {
   background: var(--palace-wash);
 }
