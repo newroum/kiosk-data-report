@@ -32,13 +32,12 @@
   .darkstat__line { margin-top: auto; font-size: 1.75rem; line-height: 1.4; letter-spacing: -.02em; }
   .darkstat .grid100 { grid-column: 8 / -1; max-width: none; width: 100%; gap: .5rem; }
 
-  /* 장 표지: 색 면을 크게, 제목은 왼쪽 아래, 소개는 오른쪽 아래 */
-  .band, .chapter--palace > .band, .chapter--cafe > .band { padding: 2rem 2.5rem 2.5rem; }
-  .band__in { min-height: 14rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); max-width: none; }
-  .band h2 { grid-column: 1 / 9; align-self: end; font-size: clamp(4.5rem, 5.6vw, 5.5rem); line-height: 1.15; letter-spacing: -.05em; }
-  .band__num { line-height: 1.05; display: block; margin: 0 0 .5rem; font-size: 2rem; letter-spacing: -.02em; }
-  .band__top { grid-column: 9 / -1; align-self: end; margin: 0; }
-  .band__lead { margin: 0; font-size: 1.25rem; line-height: 1.5; }
+  /* 장 제목(12/24): 가운데로 모으는 규칙은 design.css에 있음 */
+  .band, .chapter--palace > .band, .chapter--cafe > .band { margin-bottom: 2.5rem; }
+  .band h2 { font-size: 3rem; }
+  .band__num { width: 3rem; height: 3rem; margin-bottom: 1rem; font-size: 1.5rem; }
+  .band__top { margin-top: 1.25rem; }
+  .band__lead { font-size: 1.25rem; line-height: 1.5; }
 
   /* 말하는 시니어 */
   .senior { width: 10rem; }
