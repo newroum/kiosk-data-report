@@ -354,7 +354,7 @@ export const quizStory: Story = {
         {
           kind: 'insight',
           title: '주문할 때 쓰는 낱말은 뜻을 풀어 적어야 합니다',
-          why: `컵 크기를 틀린 ${quiz.cup}명 중 ${quiz.cupAndWords}명은 주문 낱말 문항도 틀렸습니다.`,
+          why: `'투고'나 '드라이브 스루'처럼 매장에서 자주 쓰는 말도 뜻을 헷갈린 사람이 있었습니다. 컵 크기를 틀린 ${quiz.cup}명 중 ${quiz.cupAndWords}명은 주문 낱말 문항도 틀렸습니다.`,
           method: '쉬운 우리말로',
           line: "장바구니에 고른 옵션을 '따뜻하게 · 크기\u2060-\u2060특대 · 카페인 있음'처럼 풀어서 적었습니다.",
         },
