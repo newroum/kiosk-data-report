@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { DotGrid } from '../components/DotGrid'
-import type { Card, Dots, Rect, ResultCard, ScreenCard } from './types'
+import type { Card, Dots, PickCard, Rect, ResultCard, ScreenCard } from './types'
 
 const url = (src: string) => `${import.meta.env.BASE_URL}img/${src}`
 const place = ([x, y, w, h]: Rect) => ({ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }) as CSSProperties
 
-export const LABEL = { before: '개선 전', after: '개선 후', result: '결과', insight: '알게 된 점' } as const
-export const labelOf = (c: Card) => (c.kind === 'result' && c.label) || LABEL[c.kind]
+export const LABEL = { before: '개선 전', after: '개선 후', result: '결과', insight: '알게 된 점', pick: '고른 화면' } as const
+export const labelOf = (c: Card) => ((c.kind === 'result' || c.kind === 'pick') && c.label) || LABEL[c.kind]
 
 function useBox() {
   const ref = useRef<HTMLDivElement>(null)
@@ -80,7 +80,23 @@ export function Subs({ items }: { items?: React.ReactNode[] }) {
   )
 }
 
-export function ResultText({ card }: { card: ResultCard }) {
+// 퀴즈에 나온 두 화면을 나란히 두고 고른 사람 수를 적습니다. 휴대폰에서는 글자가 읽히도록 한 장에 하나씩 둡니다.
+export function Picks({ card }: { card: PickCard }) {
+  return (
+    <div className={`picks ${card.options.length > 1 ? 'picks--two' : ''}`}>
+      {card.options.map((o) => (
+        <figure key={o.name} className="pick">
+          <img src={url(o.src)} width={o.size[0]} height={o.size[1]} alt={o.alt} loading="lazy" draggable={false} />
+          <figcaption>
+            {o.name} <strong>{o.count}</strong>/ {card.total}명
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
+
+export function ResultText({ card }: { card: ResultCard | PickCard }) {
   return (
     <>
       <p className="sline">{card.line}</p>
