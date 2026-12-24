@@ -63,7 +63,8 @@ export function Opening() {
               ))}
             </div>
             <p className="first__why">
-              이분들에게 필요한 것은 다른 관람약자에게도 필요합니다. 먼저 고쳐 본 사례를 바탕으로 다른 관람약자까지 넓혀 가려 합니다.
+              <span>이분들에게 필요한 것은 다른 관람약자에게도 필요합니다.</span>{' '}
+              <span>먼저 고쳐 본 사례를 바탕으로 다른 관람약자까지 넓혀 가려 합니다.</span>
             </p>
           </div>
           <SharedNeeds />
