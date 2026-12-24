@@ -8,13 +8,13 @@
   --ink: #1f1b18; /* 선과 글자 */
   --ink-soft: #666461;
   --brown: #53453a; /* 장 머리 띠 */
-  --lime: #f4fdaf; /* 장 머리 띠의 글자, 표시 */
+  --lime: #f7f081; /* 장 머리 띠의 글자, 표시 */
 
   /* 숫자 색은 고궁과 카페 모두 노랑입니다(12/24 Rom). 화면에 보이는 값은 design.css가 정합니다. */
-  --palace: #dcf26b;
-  --palace-wash: #f4fdaf;
-  --cafe: #97daff;
-  --cafe-wash: #dcf2ff;
+  --palace: #f7f081;
+  --palace-wash: #f6f4ac;
+  --cafe: #f7f081;
+  --cafe-wash: #f6f4ac;
 
   --none: #9a9088; /* 답하지 않은 사람 */
   --alert: #d63135; /* 문제 자리 표시에만 */
