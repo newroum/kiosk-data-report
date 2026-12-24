@@ -42,7 +42,7 @@ export function StepView({ story }: { story: Story }) {
   const [end, setEnd] = useState(false)
   // 숫자는 칸마다 따로가 아니라 이 구역이 보일 때 함께 올라갑니다. 오른쪽 끝에 걸친 칸이 0으로 남지 않게 합니다.
   const { ref: section, seen } = useInView<HTMLElement>(0.3)
-  const total = story.topics.filter((t) => t.cards.every((c) => c.kind === 'result')).length
+  const total = story.topics.filter((t) => !t.poll && t.cards.every((c) => c.kind === 'result')).length
   const firsts = () => Array.from(row.current?.querySelectorAll<HTMLElement>('.step--first') ?? [])
 
   useEffect(() => {
@@ -125,7 +125,7 @@ export function StepView({ story }: { story: Story }) {
       <div className="steps2__row" ref={row} tabIndex={0} onKeyDown={onKey} onWheel={stop} onPointerDown={stop} role="group" aria-label="좌우 화살표 키로 넘길 수 있습니다">
         <StepActive.Provider value={seen}>
           {story.topics.flatMap((t, i) =>
-            t.cards.map((c, k) => <Column key={`${i}-${k}`} card={c} first={k === 0} count={i < total ? `${total}${story.unit} 중 ${i + 1}번째 · ${t.title}` : '\u00a0'} />),
+            t.cards.map((c, k) => <Column key={`${i}-${k}`} card={c} first={k === 0} count={t.poll ? `정답이 없는 ${story.unit} · ${t.title}` : i < total ? `${total}${story.unit} 중 ${i + 1}번째 · ${t.title}` : '\u00a0'} />),
           )}
         </StepActive.Provider>
       </div>

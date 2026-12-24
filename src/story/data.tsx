@@ -318,8 +318,22 @@ export const quizStory: Story = {
   topics: [
     missed('화면 높이 조절', quiz.height, '높이 조절 방식이 다른 키오스크를 고르지 못했습니다.', '화면만 내려오는 기기도 있고, 기계 전체가 움직이는 기기도 있습니다.'),
     missed('직원 호출', quiz.staff, "'직원 호출' 버튼의 쓰임을 다르게 답했습니다.", `오답 ${quiz.staff}명 모두 음성이나 화상으로 직원과 통화하는 버튼이라고 봤습니다. 퀴즈 기준은 직원이 직접 찾아오는 방식입니다.`),
+    missed('확대 버튼', quiz.zoom, "'확대보기'와 '가+' 버튼의 차이를 구별하지 못했습니다.", `틀린 ${quiz.zoom}명 중 ${quiz.zoomRight}명은 '확대보기'의 맞는 설명을 틀렸다고 골랐습니다. '확대보기'는 화면 일부를 돋보기처럼 키우고, '가+'는 글자를 키웁니다.`),
     missed('주문 낱말', quiz.words, '주문 외래어 설명 중 틀린 것을 고르지 못했습니다.', `틀린 ${quiz.words}명 중 ${quiz.wordsToGo}명은 맞는 설명인 '투고(포장)'를 골랐습니다. 정답인 '드라이브 스루'는 배달이 아니라 차에 탄 채 주문하고 받는 방식입니다.`),
     missed('컵 크기', quiz.cup, '가장 큰 컵을 고르지 못했습니다.', `틀린 ${quiz.cup}명 중 ${quiz.cupTall}명이 '톨'을 가장 큰 컵으로 골랐습니다. 가장 큰 컵은 '벤티'입니다.`),
+    {
+      title: '화면 고르기',
+      poll: true,
+      cards: [
+        {
+          kind: 'result',
+          label: '더 나은 화면',
+          line: <>두 화면 중 나은 쪽을 묻자 <strong>{quiz.pickMore}명과 {quiz.pickLess}명</strong>으로 갈렸습니다.</>,
+          dots: [{ survey: 'quiz', total: TOTAL, on: quiz.pickMore, label: `두 화면 중 나은 쪽을 묻자 ${quiz.pickMore}명과 ${quiz.pickLess}명으로 갈렸습니다.` }],
+          sub: ["'알아보기 쉬운 화면'과 '더 편안한 안내 화면'을 물은 두 문항에서 똑같이 나뉘었습니다. 시니어라고 모두 같은 화면을 편하게 느끼지는 않았습니다."],
+        },
+      ],
+    },
     {
       title: '알게 된 점',
       cards: [
@@ -340,7 +354,7 @@ export const quizStory: Story = {
         {
           kind: 'insight',
           title: '주문할 때 쓰는 낱말은 뜻을 풀어 적어야 합니다',
-          why: "'투고'나 '드라이브 스루'처럼 매장에서 자주 쓰는 말도 뜻을 헷갈린 사람이 있었습니다.",
+          why: `컵 크기를 틀린 ${quiz.cup}명 중 ${quiz.cupAndWords}명은 주문 낱말 문항도 틀렸습니다.`,
           method: '쉬운 우리말로',
           line: "장바구니에 고른 옵션을 '따뜻하게 · 크기\u2060-\u2060특대 · 카페인 있음'처럼 풀어서 적었습니다.",
         },
