@@ -5,7 +5,7 @@ import { Method } from './chapters/Method'
 import { Opening } from './chapters/Opening'
 import { Palace } from './chapters/Palace'
 import { Quiz } from './chapters/Quiz'
-import { Toc } from './components/parts'
+import { TopBar } from './components/parts'
 
 // v2 새 구성(12/21 Rom): 장소로 묶습니다.
 // 시작 → 1 청주 퀴즈 → 2 고궁 키오스크 → 3 카페 키오스크 → 4 모아 보기 → 5 다음에 고칠 것 → 조사 안내·만든 사람들
@@ -13,6 +13,7 @@ import { Toc } from './components/parts'
 export default function App() {
   return (
     <>
+      <TopBar />
       <main>
         <Opening />
         <Quiz />
@@ -22,7 +23,6 @@ export default function App() {
         <Ending />
         <Method />
       </main>
-      <Toc />
     </>
   )
 }

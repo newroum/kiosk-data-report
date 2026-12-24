@@ -139,7 +139,7 @@ export const CHAPTERS = [
   { id: 'quiz', num: '1', title: '키오스크 교육과 퀴즈' },
   { id: 'palace', num: '2', title: '고궁 키오스크' },
   { id: 'cafe', num: '3', title: '카페 키오스크' },
-  { id: 'gather', num: '4', title: '개선 방법 다섯 가지' },
+  { id: 'gather', num: '4', title: '개선 방법 네 가지' },
   { id: 'homework', num: '5', title: '다음에 개선할 것' },
   { id: 'method', num: '', title: '조사 안내 · 만든 사람들' },
 ]
@@ -171,9 +171,9 @@ export function ChapterBand({
   )
 }
 
-// 목차(12/17 Rom 결정): 화면에 늘 띄우지 않고, 오른쪽 아래 '목차' 버튼을 누르면 목차판이 열립니다.
-// 휴대폰에서는 아래에서 올라오고, 넓은 화면에서는 버튼 위에 메모처럼 작게 뜹니다.
-// 목적은 다시 보고 싶은 장을 찾아가는 것이라 장 번호, 장 제목, 지금 읽는 장만 보여 줍니다.
+// 위쪽 메뉴(12/24 Rom): 화면 위에 고정합니다. 왼쪽에 '목차'와 지금 읽는 장, 오른쪽에 '맨 위로'.
+// 자기 자리를 따로 차지하므로 첫 화면의 글을 가리지 않습니다. 지금 읽는 장과 '맨 위로'는 아래로 내려왔을 때만 나옵니다.
+// 목차판에는 장 번호, 장 제목, 지금 읽는 장만 보여 줍니다.
 function useCurrentChapter() {
   const [now, setNow] = useState(CHAPTERS[0].id)
   useEffect(() => {
@@ -195,9 +195,28 @@ function useCurrentChapter() {
   return now
 }
 
-export function Toc() {
+function useScrolled() {
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    const check = () => setOn(window.scrollY > 240)
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    return () => window.removeEventListener('scroll', check)
+  }, [])
+  return on
+}
+
+const LineIcon = ({ d }: { d: string }) => (
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+)
+
+export function TopBar() {
   const now = useCurrentChapter()
+  const scrolled = useScrolled()
   const ref = useRef<HTMLDialogElement>(null)
+  const menu = useRef<HTMLButtonElement>(null)
   const open = () => {
     const d = ref.current
     if (!d) return
@@ -219,18 +238,33 @@ export function Toc() {
     el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' })
     history.replaceState(null, '', `#${id}`)
   }
+  const toTop = () => {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    menu.current?.focus({ preventScroll: true }) // '맨 위로'는 맨 위에서 사라지므로 초점을 목차 버튼으로 옮깁니다
+    window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' })
+    history.replaceState(null, '', location.pathname + location.search)
+  }
   const at = CHAPTERS.find((c) => c.id === now)
   return (
     <>
-      <button type="button" className="tocbtn" onClick={open} aria-haspopup="dialog">
-        <span className="tocbtn__icon" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-        목차
-        {at?.num && <span className="tocbtn__now">{at.num}장</span>}
-      </button>
+      <nav className="topbar" aria-label="리포트 메뉴">
+        <button type="button" className="topbar__btn" ref={menu} onClick={open} aria-haspopup="dialog">
+          <LineIcon d="M4 7h16M4 12h16M4 17h16" />
+          목차
+        </button>
+        {scrolled && at && (
+          <p className="topbar__now">
+            {at.num && `${at.num}장 `}
+            {at.title}
+          </p>
+        )}
+        {scrolled && (
+          <button type="button" className="topbar__btn topbar__top" onClick={toTop}>
+            맨 위로
+            <LineIcon d="M12 20V5M5 12l7-7 7 7" />
+          </button>
+        )}
+      </nav>
       <dialog
         ref={ref}
         className="tocsheet"

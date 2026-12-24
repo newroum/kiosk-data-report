@@ -112,10 +112,8 @@
 
   /* 알게 된 점, 개선 방법 */
   .insights { gap: var(--g); } .insights > li { padding: 2rem; }
-  .methods { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--g); max-width: none; }
-  .methods > li { grid-column: span 2; display: flex; flex-direction: column; min-height: 20rem; padding: 2rem; }
-  .methods > li:nth-child(-n + 2) { grid-column: span 3; }
-  .methods h4 { font-size: 1.75rem !important; }
+  .methods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g); max-width: none; }
+  .methods > li { display: flex; flex-direction: column; padding: 2rem; }
   .methods .chips { margin: 1rem 0 2rem; }
   .methods > li > .method__result { margin-top: auto; }
 

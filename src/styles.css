@@ -2943,77 +2943,16 @@ article[id] {
   }
 }
 
-/* ── 목차 버튼과 목차판 (12/17 Rom 결정) ─────────────
-   늘 떠 있는 목차 대신, 오른쪽 아래 '목차' 버튼을 누르면 목차판이 열립니다.
-   버튼에는 그림만 두지 않고 '목차'라는 이름을 함께 씁니다(권고 2를 리포트도 지킴).
-   휴대폰: 아래에서 올라오는 판 / 넓은 화면(56rem~): 버튼 위에 작은 메모처럼 */
-.tocbtn {
-  position: fixed;
-  right: max(1rem, env(safe-area-inset-right));
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  z-index: 50;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 3rem;
-  padding: 0 1.1rem 0 1rem;
-  border: 0;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
-  font: inherit;
-  font-size: var(--fs-small);
-  font-weight: 700;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
-  cursor: pointer;
-}
-.tocbtn__icon {
-  display: grid;
-  gap: 3px;
-  width: 1rem;
-}
-.tocbtn__icon i {
-  display: block;
-  height: 2px;
-  border-radius: 1px;
-  background: currentColor;
-}
-.tocbtn__now {
-  font-family: var(--mono);
-  font-weight: 500;
-  color: var(--palace);
-}
-.tocbtn:focus-visible {
-  outline: 3px solid var(--palace);
-  outline-offset: 3px;
-}
-
+/* ── 목차판 ── 위쪽 메뉴의 '목차'를 누르면 열립니다. 자리와 메뉴의 모양은 topbar.css에 있습니다. */
 .tocsheet {
-  /* 휴대폰: 화면 아래에 붙는 판 */
   position: fixed;
-  inset: auto 0 0 0;
-  width: 100%;
   max-width: none;
-  max-height: 85vh;
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 1.25rem 1.25rem 0 0;
   background: var(--bg);
   color: var(--ink);
-  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.15);
   overflow: auto;
-}
-.tocsheet[open] {
-  animation: sheet-up 0.25s ease both;
-}
-.tocsheet::backdrop {
-  background: rgba(31, 27, 24, 0.35);
-}
-@keyframes sheet-up {
-  from {
-    transform: translateY(100%);
-  }
 }
 .tocsheet__in {
   padding: 1.25rem 1.25rem max(1.5rem, env(safe-area-inset-bottom));
@@ -3083,28 +3022,6 @@ article[id] {
 .tocsheet a:hover .tocsheet__title {
   text-decoration: underline;
   text-underline-offset: 0.2em;
-}
-@media (min-width: 56rem) {
-  /* 넓은 화면: 버튼 바로 위에 작은 메모처럼 */
-  .tocsheet {
-    inset: auto 1rem 5rem auto;
-    width: 22rem;
-    max-height: min(32rem, 80vh);
-    border-radius: 1rem;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
-  }
-  .tocsheet::backdrop {
-    background: rgba(31, 27, 24, 0.12);
-  }
-  .tocsheet[open] {
-    animation: sheet-pop 0.2s ease both;
-  }
-}
-@keyframes sheet-pop {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .tocsheet[open] {

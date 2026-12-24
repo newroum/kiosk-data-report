@@ -5,7 +5,7 @@ import type { Rect } from './types'
 // 컴퓨터(1280px 이상)에서 쓰는 고궁·카페의 개선 전후 비교 카드(12/23 Rom이 정한 규칙).
 //  1. 카드는 한 줄에 하나. 왼쪽 칸은 개선 전, 오른쪽 칸은 개선 후이고 숫자, 점 그림, 화면이 모두 자기 칸에 들어갑니다.
 //  2. 칸의 맨 위에 '개선 전 N명', '개선 후 N명'을 가장 크게. 분모가 다르면 숫자 옆에 'OO명 중'을 붙입니다.
-//  3. 채운 점은 늘 좋아진 쪽(이해했거나 불편을 고르지 않은 사람). 무응답은 회색 점.
+//  3. 채운 점은 늘 좋아진 쪽(이해했거나 불편을 고르지 않은 사람). 무응답은 연한 회색 점이고, 그 점이 나오는 카드에서만 뜻을 적습니다.
 //  4. 같은 숫자를 글에서 되풀이하지 않습니다. 점 그림은 전후 비교에만 씁니다.
 //  5. 화면은 바뀐 곳만 잘라 칸 폭의 절반 이상으로. 전체 화면은 작은 그림으로 위치만. 흐린 사진은 확대하지 않습니다.
 //  6. 장의 색(고궁 라임, 카페 하늘색)은 제목 형광펜, '개선 후' 이름표, 개선 후 채운 점에만.
@@ -36,7 +36,7 @@ export type Screen = {
 }
 export type Call = { title: string; rect?: Rect; under?: boolean; cut?: Cut; shape?: 'text' | 'size' | 'pill' | 'box' | 'word' | 'icons' | 'named'; text?: string }
 export type Total = { count: number; total: number; what: string; line?: string }
-export type Compare = { good: string; pairs: Pair[]; totals: Total[] }
+export type Compare = { pairs: Pair[]; totals: Total[] }
 
 const OTHERS = '개선 전과 후에 답한 사람이 서로 다릅니다.'
 const FULL = 1280 / 720
@@ -45,7 +45,6 @@ const CART = 'cafe-before-cart-redraw.webp'
 const CART_RATIO = 1286 / 720
 
 export const palaceCompare: Compare = {
-  good: '이해했거나 불편을 고르지 않은 사람',
   pairs: [
     {
       title: '글자',
@@ -99,7 +98,6 @@ export const palaceCompare: Compare = {
 }
 
 export const cafeCompare: Compare = {
-  good: '뜻을 맞혔거나 버튼을 맞게 고른 사람',
   pairs: [
     {
       title: '옵션 낱말',
@@ -117,8 +115,8 @@ export const cafeCompare: Compare = {
           { src: 'cafe-after-cart.webp', alt: '카페 키오스크 시제품의 장바구니 화면', ratio: NEW, view: [0, 0, 100, 60], items: [{ title: '고른 옵션을 풀어서 적었습니다', rect: [7.5, 38.9, 51, 4], shape: 'text', text: '따뜻하게 · 크기\u2060-\u2060특대\u00a0· 카페인\u00a0있음' }] },
         ],
         [
-          { items: [{ title: "가장 큰 컵을 '벤티'로 적었습니다", shape: 'word', text: '벤티' }] },
-          { src: 'cafe-after-size.webp', alt: '카페 키오스크 시제품의 크기 고르기 화면', ratio: NEW, view: [0, 0, 100, 60], items: [{ title: "한 가지만 묻고, 가장 큰 컵을 '특대'로 적었습니다", rect: [4.5, 24.7, 91, 27], shape: 'size', text: '특대' }] },
+          { items: [{ title: "'벤티'만 보고는 가장 큰 컵인지 알기 어려웠습니다", shape: 'word', text: '벤티' }] },
+          { src: 'cafe-after-size.webp', alt: '카페 키오스크 시제품의 크기 고르기 화면', ratio: NEW, view: [0, 0, 100, 60], items: [{ title: "한 가지만 묻고, 가장 큰 컵을 '특대'로 적었습니다", rect: [4.5, 24.7, 91, 27], shape: 'size' }] },
         ],
       ],
     },
@@ -137,7 +135,7 @@ export const cafeCompare: Compare = {
             ratio: CART_RATIO,
             view: [0, 0, 100, 77],
             items: [
-              { title: '연필 그림만 있었습니다', rect: [83.8, 12.4, 8, 4.4], under: true, cut: { src: CART, ratio: CART_RATIO, rect: [83.6, 12.6, 14.8, 3.8], alt: '연필 그림 버튼과 삭제하는 X 버튼' } },
+              { title: '연필 그림만 있어 무슨 버튼인지 알기 어려웠습니다', rect: [83.8, 12.4, 8, 4.4], under: true, cut: { src: CART, ratio: CART_RATIO, rect: [83.6, 12.6, 14.8, 3.8], alt: '연필 그림 버튼과 삭제하는 X 버튼' } },
               { title: "메뉴를 더 고르려면 '닫기'를 눌러야 했습니다", rect: [1, 68.8, 26, 6], under: true, cut: { src: CART, ratio: CART_RATIO, rect: [0.3, 68.9, 27, 5.8], alt: "'닫기' 버튼" } },
             ],
           },
@@ -168,7 +166,7 @@ export const cafeCompare: Compare = {
       // 개선 전 사진(cafe-before-help.webp)은 늘리면 흐려서 원본보다 작게만 쓰고, 버튼은 다시 그립니다.
       screens: [
         [
-          { src: 'cafe-before-help.webp', alt: '카페 키오스크 화면 구석의 도움 기능 버튼 세 개', ratio: 348 / 720, view: [34, 0, 66, 100], items: [{ title: '고대비, 휠체어, 돋보기 그림만 있었습니다', rect: [37.8, 64.2, 53.6, 34.4], shape: 'icons' }] },
+          { src: 'cafe-before-help.webp', alt: '카페 키오스크 화면 구석의 도움 기능 버튼 세 개', ratio: 348 / 720, view: [34, 0, 66, 100], items: [{ title: '그림만 있어 어떤 기능인지 알기 어려웠습니다', rect: [37.8, 64.2, 53.6, 34.4], shape: 'icons' }] },
           { src: 'cafe-after-size.webp', alt: '카페 키오스크 시제품의 화면. 아래쪽에 도움 기능 버튼이 두 줄로 있다.', ratio: NEW, view: [0, 48, 100, 52], items: [{ title: '그림 옆에 이름을 적었습니다', rect: [1.5, 83.3, 97, 11], shape: 'named' }] },
         ],
       ],

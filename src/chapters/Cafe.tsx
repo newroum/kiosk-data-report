@@ -45,7 +45,7 @@ export function Cafe() {
 
       <CompareStory story={cafeStory} data={cafeCompare} />
 
-      <Bridge>고궁과 카페에서 손본 곳을 모아 보면 크게 <span className="nowrap">다섯 가지로</span> 정리됩니다.</Bridge>
+      <Bridge>고궁과 카페에서 손본 곳을 모아 보면 크게 <span className="nowrap">네 가지로</span> 정리됩니다.</Bridge>
     </article>
   )
 }

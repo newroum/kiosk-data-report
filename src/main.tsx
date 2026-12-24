@@ -6,6 +6,8 @@ import './styles.css'
 import './design.css'
 import './wide.css'
 import './story/story.css'
+import './topbar.css'
+import './type.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

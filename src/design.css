@@ -23,7 +23,7 @@ main { padding-left: 1rem; padding-right: 1rem; }
 /* 굵기: 제목은 중간, 굵은 글자는 숫자에만 */
 h1, h2, h3, h4, .opening__title, .opening__h, .band h2, .stage__title, .result-topic, .chart-title,
 .hwlist h4, .methods h4, .plan > h4, .homelink, .scene-lead, .closing, .bubble blockquote,
-.deck__text h4, .advisors dt, .opening__part, .files b, .files__go, .chip, .focus__band, .tocbtn, .lead { font-weight: var(--head) !important; }
+.deck__text h4, .advisors dt, .opening__part, .files b, .files__go, .chip, .focus__band, .lead { font-weight: var(--head) !important; }
 .stage__steps li.is-current { font-weight: 700; }
 
 /* 첫 화면 */
@@ -72,7 +72,6 @@ html[data-high-contrast] .band__num { box-shadow: 0 0 0 2px var(--ink); }
 /* 누르는 곳: 흰 카드 + 노랑 */
 .files a { background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r-card); }
 .files__go { padding: .45rem .9rem; border: 1px solid var(--btn-line); border-radius: 12px; background: var(--btn); text-decoration: none; }
-.tocbtn { border-radius: var(--radius); }
 .scene-photo { border-radius: var(--r-card) !important; }
 
 /* 고정 화면 */
@@ -108,10 +107,8 @@ html[data-high-contrast] .band__num { box-shadow: 0 0 0 2px var(--ink); }
 .homelink:hover, .files a:hover .files__go { background: var(--btn-hover); }
 .homelink:active, .files a:active .files__go { background: var(--btn-press); }
 .files a:hover { background: var(--g100); color: var(--ink); }
-.tocbtn:hover { background: var(--green-hover); }
-.tocbtn:active { background: var(--green-press); }
 .stage__steps li.is-current, .method-tag, .steps li.is-current { color: var(--ink) !important; }
-.scene--dark, .tocbtn { color: var(--g50); } .scene--dark .grid100 { --g-on: var(--palace); }
+.scene--dark { color: var(--g50); } .scene--dark .grid100 { --g-on: var(--palace); }
 /* 고궁과 카페의 표시를 색만으로 나누지 않게: 고궁은 동그라미, 카페는 네모 */
 .chip--cafe small::before { border-radius: 2px; }
 .chip small::before { box-shadow: 0 0 0 1px var(--ink); }
@@ -195,12 +192,13 @@ body { line-height: 1.6; }
 
 /* 개선 방법, 알게 된 점 */
 .methods { gap: var(--s2); }
+.method__result strong { white-space: nowrap; }
 .methods .chips { margin: var(--s2) 0; }
 .method__num { margin-bottom: .25rem; letter-spacing: 0; }
-.method__size { margin-bottom: var(--s2); }
-.method__size p { margin: 0; line-height: 1.6; }
-.method__size strong { font-size: 1.25em; font-weight: 600; }
-.method__size .method__src { margin-top: .25rem; font-size: var(--fs-small); line-height: 1.5; color: var(--ink-soft); }
+/* 방법마다: 할 일 한 줄, 근거와 예시, 확인한 결과 */
+.method__rule { display: grid; gap: .25rem; margin-bottom: var(--s2); }
+.method__rule p { margin: 0; line-height: 1.6; }
+.method__rule .method__src { font-size: var(--fs-small); line-height: 1.5; color: var(--ink-soft); }
 .methods + .footnote { margin-top: var(--s2); }
 .insights { gap: var(--s2); margin: 0; }
 .insights h4 { display: block; }
@@ -261,7 +259,7 @@ body { line-height: 1.6; }
   .band + .scene > .scene__body > :is(.lead, .scene-lead, .footnote) { margin-left: auto; margin-right: auto; text-align: center; text-wrap: balance; word-break: keep-all; }
   .band + .scene > .scene__body > .speaker { width: fit-content; margin-left: auto; margin-right: auto; }
   .band + .scene > .scene__body > .methods { align-self: stretch; }
-  .band + .scene > .scene__body > .methods ~ .footnote { align-self: flex-start; margin-left: 0; text-align: left; }
+  .band + .scene > .scene__body > .methods ~ .footnote { align-self: flex-start; margin-left: 0; max-width: none; text-align: left; }
   .bridge { text-align: center; }
 }
 

@@ -7,7 +7,8 @@ import type { Call, Compare, Cut, Pair, Screen, Side, Total } from './compare'
 // 휴대폰과 태블릿은 넘기는 카드(CardView)를 씁니다.
 const url = (src: string) => `${import.meta.env.BASE_URL}img/${src}`
 
-function Num({ side, kind, showTotal }: { side: Side; kind: 'before' | 'after'; showTotal: boolean }) {
+// unit: '점 하나당 한 명'. 장마다 첫 카드의 점 바로 위에 한 번만 적습니다(12/24 Rom)
+function Num({ side, kind, showTotal, unit }: { side: Side; kind: 'before' | 'after'; showTotal: boolean; unit?: boolean }) {
   const { count, total, none = 0, what } = side
   return (
     <div className={`cnum cnum--${kind}`}>
@@ -15,13 +16,17 @@ function Num({ side, kind, showTotal }: { side: Side; kind: 'before' | 'after'; 
         {showTotal && <span>{total}명 중 </span>}
         <strong>{count}</strong>
         <small>명</small>
+        {unit && <span className="cnum__unit">점 하나당 한 명</span>}
       </p>
       <div className="cnum__dots" role="img" aria-label={`${total}명 중 ${count}명${none ? `, 무응답 ${none}명` : ''}`}>
         {Array.from({ length: total }, (_, i) => (
           <i key={i} className={i < count ? 'is-on' : i >= total - none ? 'is-none' : undefined} />
         ))}
       </div>
-      <p className="cnum__what">{what}</p>
+      <p className="cnum__what">
+        {what}
+        {none > 0 && <span>연한 회색 점 {none}개는 답하지 않은 사람</span>}
+      </p>
     </div>
   )
 }
@@ -89,6 +94,11 @@ function LinkStage({ cut, next }: { cut: Cut; next: Cut }) {
 }
 
 // 크게 띄운 글자와 버튼. 캡처를 키우면 흐려져서, 시제품과 같은 모양으로 다시 그린 것입니다.
+const CUPS = [
+  { name: '기본', height: 22 },
+  { name: '대', height: 26 },
+  { name: '특대', height: 30 },
+]
 function Drawn({ shape, text }: Pick<Call, 'shape' | 'text'>) {
   if (shape === 'icons' || shape === 'named') return <HelpButtons kind={shape === 'icons' ? 'before' : 'after'} />
   return (
@@ -98,11 +108,15 @@ function Drawn({ shape, text }: Pick<Call, 'shape' | 'text'>) {
           <span className="cdraw__ask">
             <b aria-hidden="true">2</b>어떤 크기로 드릴까요?
           </span>
-          <span className="cdraw__cup">
-            <svg width="30" height="38" viewBox="0 0 36 46" fill="currentColor" aria-hidden="true">
-              <path d="M6 0h24l2 6H4zM1 8h34v5H1zM4 15h28l-3.4 29a2 2 0 0 1-2 2H9.4a2 2 0 0 1-2-2z" />
-            </svg>
-            {text}
+          <span className="cdraw__cups">
+            {CUPS.map(({ name, height }) => (
+              <span key={name} className={name === '특대' ? 'is-on' : undefined}>
+                <svg height={height} viewBox="0 0 36 46" fill="currentColor" aria-hidden="true">
+                  <path d="M6 0h24l2 6H4zM1 8h34v5H1zM4 15h28l-3.4 29a2 2 0 0 1-2 2H9.4a2 2 0 0 1-2-2z" />
+                </svg>
+                {name}
+              </span>
+            ))}
           </span>
         </>
       )}
@@ -198,7 +212,7 @@ function After({ pair: { now = [], stage, next } }: { pair: Pair }) {
   return now.map((c) => <Shot key={c.src} cut={c} />)
 }
 
-function CompareCard({ pair }: { pair: Pair }) {
+function CompareCard({ pair, first }: { pair: Pair; first: boolean }) {
   const { before, after, screens } = pair
   const differ = before.total !== after.total
   const starts = screens?.map((_, i) => screens.slice(0, i).reduce((n, [s]) => n + s.items.length, 1))
@@ -219,7 +233,7 @@ function CompareCard({ pair }: { pair: Pair }) {
       <div className="ccols" style={{ '--rows': 2 + (screens?.length ?? 1) } as CSSProperties}>
         <section className="ccol ccol--before">
           <h5 className="ccol__tag">개선 전</h5>
-          <Num side={before} kind="before" showTotal={differ} />
+          <Num side={before} kind="before" showTotal={differ} unit={first} />
           {screens ? screens.map(([s], i) => <CallStage key={i} screen={s} start={starts![i]} />) : pair.was && <Shot cut={pair.was} />}
         </section>
         <section className="ccol ccol--after">
@@ -253,32 +267,12 @@ function Totals({ items }: { items: Total[] }) {
 
 export function CompareView({ data }: { data: Compare }) {
   return (
-    <>
-      <ul className="ckey">
-        <li>
-          <strong>점 하나당 한 명</strong>
-        </li>
-        <li>
-          <i className="is-on" />
-          <i className="is-now" />
-          {data.good}
-        </li>
-        <li>
-          <i />그 밖의 사람
-        </li>
-        {data.pairs.some((p) => p.before.none || p.after.none) && (
-          <li>
-            <i className="is-none" />
-            무응답
-          </li>
-        )}
-      </ul>
-      <div className="ccards">
-        {data.pairs.map((p) => (
-          <CompareCard key={p.title} pair={p} />
-        ))}
-        <Totals items={data.totals} />
-      </div>
-    </>
+    <div className="ccards">
+
+        {data.pairs.map((p, i) => (
+        <CompareCard key={p.title} pair={p} first={i === 0} />
+      ))}
+      <Totals items={data.totals} />
+    </div>
   )
 }

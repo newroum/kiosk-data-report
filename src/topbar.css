@@ -1,0 +1,30 @@
+/* 위쪽 메뉴와 목차판(12/24 Rom): 화면 위에 고정. 휴대폰과 태블릿 56px, 컴퓨터 64px */
+:root { --topbar: 3.5rem; }
+html { scroll-padding-top: var(--topbar); }
+section[id], article[id], .story { scroll-margin-top: 0; }
+.topbar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: .75rem; box-sizing: border-box; height: var(--topbar);
+  padding: 0 max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left)); border-bottom: 1px solid var(--stroke); background: var(--bg); color: var(--ink); }
+.topbar__btn { flex: none; display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-body); font-weight: 500; line-height: 1.6; cursor: pointer; }
+.topbar__btn:hover { color: var(--green-hover); text-decoration: underline; text-underline-offset: .3em; }
+.topbar__btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+.topbar__now { min-width: 0; margin: 0; padding-left: .75rem; overflow: hidden; background: linear-gradient(var(--stroke), var(--stroke)) 0 50% / 1px 1rem no-repeat; color: var(--ink-soft); font-size: var(--fs-small); line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
+.topbar__top { gap: .25rem; margin-left: auto; }
+
+.tocsheet { inset: var(--topbar) 0 auto; width: 100%; max-height: calc(100vh - var(--topbar)); max-height: calc(100svh - var(--topbar)); border-radius: 0 0 20px 20px; box-shadow: 0 12px 30px rgb(25 38 25 / .16); }
+.tocsheet[open] { animation: toc-down .2s ease both; }
+.tocsheet::backdrop { background: linear-gradient(transparent 3.5rem, rgb(25 38 25 / .25) 3.5rem); }
+@keyframes toc-down { from { opacity: 0; transform: translateY(-.5rem); } }
+
+@media (min-width: 56rem) {
+  .tocsheet { inset: calc(var(--topbar) + .5rem) auto auto 1rem; width: 22rem; max-height: calc(100vh - var(--topbar) - 1rem); border-radius: 16px; }
+  .tocsheet::backdrop { background: transparent; }
+}
+@media (min-width: 80rem) {
+  :root { --topbar: 4rem; --page-x: max(3rem, calc((100vw - 100rem) / 2 + 3rem)); }
+  .topbar { gap: 1rem; padding: 0 var(--page-x); }
+  .topbar__now { padding-left: 1rem; font-size: var(--fs-body); }
+  .topbar__top { gap: .5rem; }
+  .tocsheet { left: var(--page-x); }
+}
+@media (prefers-reduced-motion: reduce) { .tocsheet[open] { animation: none; } }
+@media print { .topbar { display: none; } }
