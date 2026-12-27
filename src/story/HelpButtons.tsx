@@ -8,6 +8,12 @@ const Icon = ({ children }: { children: ReactNode }) => (
   </svg>
 )
 
+export const BellIcon = () => (
+  <Icon>
+    <path d="M12 2.5a6 6 0 0 0-6 6V14l-2 3v1h16v-1l-2-3V8.5a6 6 0 0 0-6-6zM9.5 19.5a2.5 2.5 0 0 0 5 0z" />
+  </Icon>
+)
+
 const BEFORE: ReactNode[] = [
   <Icon key="contrast">
     <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" strokeWidth="1.8" />
@@ -55,11 +61,7 @@ const AFTER: { name: string; icon: ReactNode }[] = [
   },
   {
     name: '직원 부르기',
-    icon: (
-      <Icon>
-        <path d="M12 2.5a6 6 0 0 0-6 6V14l-2 3v1h16v-1l-2-3V8.5a6 6 0 0 0-6-6zM9.5 19.5a2.5 2.5 0 0 0 5 0z" />
-      </Icon>
-    ),
+    icon: <BellIcon />,
   },
   {
     name: '처음으로',
