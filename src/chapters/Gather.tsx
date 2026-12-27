@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react'
-import { Bridge, ChapterBand, Footnote, Scene } from '../components/parts'
+import { Bridge, ChapterBand, Scene } from '../components/parts'
 import { CardDeck } from '../story/CardView'
 import { useWide } from '../story/StoryView'
 
@@ -81,7 +81,7 @@ function WayDeck() {
   return (
     <div className="story story--ways">
       <CardDeck
-        title="개선 방법 네 가지"
+        title="개선 방법"
         cards={WAYS.map((way, i) => ({
           kind: 'way',
           topic: 0,
@@ -105,9 +105,8 @@ export function Gather() {
   const wide = useWide()
   return (
     <article className="chapter" id="gather">
-      <ChapterBand num="4" title="개선 방법 네 가지" />
+      <ChapterBand num="4" title="개선 방법" />
       <Scene>
-        <Footnote>결과는 고궁 설문 18명과 카페 설문 11명의 답입니다.</Footnote>
         {wide ? (
           <ol className="methods">
             {WAYS.map((way, i) => (
