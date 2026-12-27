@@ -260,7 +260,7 @@
 /* 4장 개선 방법: 휴대폰과 태블릿의 넘기는 카드 */
 .story--ways { padding-top: 0; }
 .scene__body > .story--ways { width: 100%; }
-.card--way { min-height: 24rem; }
+.card--way { min-height: 21rem; }
 .card--way .chips { margin: 0; }
 .card--way .method__rule { margin: 0; }
 .card--way .method__result { margin: auto 0 0; padding-top: 1rem; border-top: 1.5px solid var(--ink); }
