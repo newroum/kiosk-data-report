@@ -109,7 +109,11 @@
 
   /* 알게 된 점, 개선 방법 */
   .insights { gap: var(--g); } .insights > li { padding: 2rem; }
+  /* 개선 방법(12/28 Rom): 카드 한 장은 본문 폭을 셋으로 나눈 크기. 두 장씩 두 줄로 묶어 가운데에 놓고, 아래의 근거도 묶음의 왼쪽 끝에 맞춥니다 */
+  #gather { --ways: calc((2 * var(--content) - var(--g)) / 3); }
   .methods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g); max-width: none; }
+  .band + .scene > .scene__body > .methods { align-self: center; width: var(--ways); }
+  .band + .scene > .scene__body > .methods ~ .footnote { align-self: center; width: var(--ways); margin-left: auto; margin-right: auto; text-wrap: wrap; }
   .methods > li { display: flex; flex-direction: column; padding: 2rem; }
   .methods .chips { margin: 1rem 0 2rem; }
   .methods > li > .method__result { margin-top: auto; }
