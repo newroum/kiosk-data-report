@@ -1,14 +1,12 @@
 import { type ReactNode } from 'react'
 import { Bridge, ChapterBand, Footnote, Scene } from '../components/parts'
 import { CardDeck } from '../story/CardView'
-import { BellIcon } from '../story/HelpButtons'
 import { useWide } from '../story/StoryView'
 
 // 모아 보기: 고궁과 카페에서 손본 곳을 네 가지 방법으로 묶습니다.
 // 12/24 Rom: '알아야 할 것은 먼저'를 뺌. 무료 입장과 단체 요금은 2장에 그대로 있고 여기서는 묶지 않습니다.
 // 12/24 Rom: '도움 기능 버튼'은 방법 2에만 둡니다.
-// 12/28 Rom: 카드의 근거 글을 '예시) 전 → 후' 한 줄로 줄이고, 근거는 아래 출처 문장에 모음.
-//  - 방법 3의 예시는 전후가 아니라 시제품이 묻는 차례. 개선 전 옵션 화면은 자료가 없습니다.
+// 12/28 Rom: 카드의 근거 글을 시제품에서 바꾼 것 한 줄로 줄이고, 근거는 아래 출처 문장에 모음
 // 휴대폰과 태블릿은 넘기는 카드, 컴퓨터는 한눈에 보는 2×2입니다(12/28 Rom이 고름).
 //
 // 근거(2026-12-24 확인)
@@ -18,7 +16,7 @@ import { useWide } from '../story/StoryView'
 //  - 9.8mm: 실제로 잰 값이 아니라 계산한 값. 시제품(cfk-app.vercel.app/kiosk-tour)은 1080×1920, 27인치 기준으로 디자인함(Rom).
 //    36px × 0.3113mm(27인치에서 1px) × 0.875(Pretendard 한글의 높이 비율, 가운데값)
 type Chip = { name: string; where: '고궁' | '카페' }
-type Way = { title: string; chips: Chip[]; rule: ReactNode; eg: ReactNode; result: ReactNode }
+type Way = { title: string; chips: Chip[]; rule: ReactNode; did: string; result: ReactNode }
 
 // 결과 숫자는 고궁·카페 장에 나온 것만 다시 씁니다.
 const WAYS: Way[] = [
@@ -29,7 +27,7 @@ const WAYS: Way[] = [
       { name: '옵션 낱말', where: '카페' },
     ],
     rule: <>어려운 말은 <strong>일상에서 쓰는 말</strong>로 바꿉니다.</>,
-    eg: <>벤티 → 특대</>,
+    did: "컵 이름 '벤티'를 '특대'로 바꿨습니다.",
     result: <>카페에서 <strong>11명 중 8명</strong>이 풀어서 적은 <span className="nowrap">'크기-기본'</span>의 뜻을 맞혔습니다.</>,
   },
   {
@@ -39,32 +37,21 @@ const WAYS: Way[] = [
       { name: '장바구니 버튼', where: '카페' },
     ],
     rule: <>그림 옆에는 <strong>글자를 함께</strong> 적습니다.</>,
-    eg: (
-      <>
-        <span role="img" aria-label="종 그림">
-          <BellIcon />
-        </span>{' '}
-        → <BellIcon /> 직원 부르기
-      </>
-    ),
+    did: "연필 그림을 '선택 바꾸기' 버튼으로 바꿨습니다.",
     result: <>카페에서 이름을 붙인 버튼 두 개는 각각 <strong>11명 중 7명</strong>이 맞혔습니다.</>,
   },
   {
     title: '고를 것은 하나씩',
     chips: [{ name: '크기 고르기 화면', where: '카페' }], // 카드 이름은 '옵션 낱말'이지만 방법 1과 겹쳐 보여서 바뀐 화면의 이름으로 적음(12/24)
     rule: <>한 화면에서는 <strong>한 가지만</strong> 묻습니다.</>,
-    eg: <>온도 → 크기 → 카페인</>,
+    did: '온도, 크기, 카페인을 차례로 묻습니다.',
     result: <>카페에서 <strong>11명 모두</strong> 다음에 무엇을 고를지 알 수 있었다고 답했습니다.</>,
   },
   {
     title: '글자는 크게',
     chips: [{ name: '글자', where: '고궁' }],
     rule: <>가로와 세로 모두 <strong>10mm 이상</strong>이 좋습니다.</>,
-    eg: (
-      <>
-        <small>입장권 가격</small> → <big>입장권 가격</big>
-      </>
-    ),
+    did: "기본 글자를 키우고 '큰글자' 버튼을 두었습니다.",
     result: <>고궁에서 글자가 작다는 답이 <strong>18명 중 13명에서 3명</strong>으로 줄었습니다.</>,
   },
 ]
@@ -82,9 +69,7 @@ function WayBody({ way }: { way: Way }) {
       </ul>
       <div className="method__rule">
         <p>{way.rule}</p>
-        <p className="method__eg">
-          <span>예시)</span> {way.eg}
-        </p>
+        <p className="method__did">{way.did}</p>
       </div>
       <p className="method__result">{way.result}</p>
     </>
