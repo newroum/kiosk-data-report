@@ -76,12 +76,11 @@ html[data-high-contrast] .needs__line { stroke: var(--ink); }
 
 /* 넓은 화면 */
 @media (min-width: 56rem) {
-  /* 현장: 제목, 글, 지도, '그 외'를 한 줄로 쌓고 모두 가운데로(12/28 Rom) */
+  /* 현장: 제목, 글, 지도를 한 줄로 쌓고 가운데로. '그 외'는 지도의 왼쪽 끝에 맞춥니다(12/28 Rom) */
   #field .scene__body { max-width: none; width: auto; }
   #field .opening__h, #field .ask__sub { text-align: center; }
   .field { max-width: 46rem !important; margin-inline: auto; }
   .fmap { margin-bottom: 0; }
-  .fmap__outt, .fmap__row { max-width: 13rem; margin-inline: auto; }
 }
 @media (min-width: 80rem) {
   #field .scene__body, #senior-first .scene__body { max-width: none; width: auto; }

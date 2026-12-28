@@ -106,10 +106,14 @@ export function Opening() {
 
       <TextResizable />
 
-      <Bridge>현장은 어떤지 직접 가 봤습니다.</Bridge>
+      <Bridge>현장은 어떨까요?</Bridge>
 
       <Scene id="field">
-        <h2 className="opening__h">공공 문화공간에서 만나는 키오스크, 관람약자도 사용하기 편할까요?</h2>
+        <h2 className="opening__h">
+          공공 문화공간의 키오스크,
+          <br />
+          관람약자도 사용하기 편할까요?
+        </h2>
         <div className="field">
           <div className="field__head">
             <p className="ask__sub">
