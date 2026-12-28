@@ -117,7 +117,7 @@ export function Opening() {
         <div className="field">
           <div className="field__head">
             <p className="ask__sub">
-              박물관과 고궁 <strong>11곳</strong>에 설치된 키오스크 <strong>12대</strong>를 직접 사용해 봤습니다.
+              문화공간 <strong>11곳</strong>에 설치된 키오스크 <strong>12대</strong>를 직접 사용해 봤습니다.
             </p>
           </div>
           <FieldMap />
