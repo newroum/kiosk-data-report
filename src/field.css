@@ -75,15 +75,19 @@ html[data-high-contrast] .needs__line { stroke: var(--ink); }
 @media (min-width: 56rem) { .field__end { max-width: 44rem; text-align: center; text-wrap: balance; } }
 
 /* 넓은 화면 */
+@media (min-width: 56rem) {
+  /* 현장: 제목, 글, 지도, '그 외'를 한 줄로 쌓고 모두 가운데로(12/28 Rom) */
+  #field .scene__body { max-width: none; width: auto; }
+  #field .opening__h, #field .ask__sub { text-align: center; }
+  .field { max-width: 46rem !important; margin-inline: auto; }
+  .fmap { margin-bottom: 0; }
+  .fmap__outt, .fmap__row { max-width: 13rem; margin-inline: auto; }
+}
 @media (min-width: 80rem) {
   #field .scene__body, #senior-first .scene__body { max-width: none; width: auto; }
   #senior-first .opening__h, .first__why { text-align: center; }
   .first__why span { display: block; }
   .first { max-width: 48rem !important; margin-inline: auto; }
-  /* 현장: 글은 왼쪽, 지도는 오른쪽 */
-  .field { display: grid; grid-template-columns: 5fr 7fr; grid-template-rows: auto 1fr; column-gap: 3.5rem; max-width: none !important; }
-  .field__head { grid-column: 1; max-width: 30rem; }
-  .field > .fmap { grid-column: 2; grid-row: 1 / 3; min-width: 0; margin: 0; }
   .fmemo__name { font-size: var(--t-card); }
   .fmemo__lead { font-size: var(--t-sub); }
 }
