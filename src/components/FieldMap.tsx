@@ -8,7 +8,7 @@ import { KOREA_H, KOREA_PIN, koreaPath } from "../data/koreaMap";
 // - 지도의 이름을 누르면 목록의 같은 장소가 펼쳐집니다. 다시 누르거나 Esc로 닫습니다. 한 번에 한 곳만 펼칩니다.
 // - 노랑은 지금 고른 장소에만 씁니다.
 // - 사진은 원본 화질이 낮아 뺐습니다.
-// - 상세 순서: 사용해 보니(나머지 관찰) → 관람약자를 위한 것('없습니다.'면 뺌)
+// - 상세 순서: 사용해 보니(나머지 관찰) → 관람약자를 위한 것('없습니다.'면 뺌) → 장소 정보
 // - 큰 문장은 관찰 문장 가운데 하나를 그대로 고릅니다. 새로 쓰지 않습니다.
 
 type GroupKey = "none" | "hard" | "good";
@@ -64,9 +64,6 @@ function Detail({ id }: { id: string }) {
   ].filter((p) => p.lines.length > 0);
   return (
     <>
-      <p className="fplace__meta">
-        {s.name} · {s.where} · {s.form}
-      </p>
       {parts.map((p) => (
         <div key={p.label} className="fplace__part">
           <h4>{p.label}</h4>
@@ -77,6 +74,9 @@ function Detail({ id }: { id: string }) {
           </ul>
         </div>
       ))}
+      <p className="fplace__meta">
+        {s.name} · {s.where} · {s.form}
+      </p>
     </>
   );
 }
