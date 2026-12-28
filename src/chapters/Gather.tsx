@@ -11,7 +11,7 @@ import { useWide } from '../story/StoryView'
 // 휴대폰과 태블릿은 넘기는 카드, 컴퓨터는 한눈에 보는 2×2입니다(12/28 Rom이 고름).
 //
 // 근거(2026-12-24 확인)
-//  - 고시: 과기정통부 「장애인·고령자 등의 정보 접근 및 이용 편의 증진을 위한 고시」 별표 5
+//  - 고시: 과기정통부 「디지털취약계층의 정보 접근 및 이용 편의 증진을 위한 고시」 별표 5 (2026. 1. 22.부터 이 이름. 전에는 「장애인·고령자 등의 …」)
 //    방법 1은 7.h(쉬운 용어), 방법 2는 7.f(기호와 문자), 방법 3은 7.c(단순한 배치), 방법 4는 3.g(글자 높이 7.25mm)
 //  - 10mm: 서울디지털재단 「고령층 친화 디지털 접근성 표준」 무인정보단말기 적용가이드(2021) 1-1. 화면에서 자로 잰 크기
 //  - 9.8mm: 실제로 잰 값이 아니라 계산한 값. 시제품(cfk-app.vercel.app/kiosk-tour)은 1080×1920, 27인치 기준으로 디자인함(Rom).
@@ -20,8 +20,8 @@ type Chip = { name: string; where: '고궁' | '카페' }
 type Way = { title: string; chips: Chip[]; rule: ReactNode; did: ReactNode; result: ReactNode }
 
 // 각주: 카드의 작은 번호를 누르면 아래 각주로 갑니다.
-const NOTICE_URL =
-  'https://www.law.go.kr/LSW/flDownload.do?flSeq=157698277&flNm=%5B%EB%B3%84%ED%91%9C+5%5D+%EB%AC%B4%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%8B%A8%EB%A7%90%EA%B8%B0+%EC%A0%91%EA%B7%BC%EC%84%B1+%EA%B2%80%EC%A6%9D+%EA%B8%B0%EC%A4%80%28%EC%A0%9C18%EC%A1%B0%EC%A0%9C1%ED%95%AD+%EA%B4%80%EB%A0%A8%29&bylClsCd=200201'
+// 표기는 국내 논문의 방식입니다. 법령은 「이름」(고시 번호, 시행일), 조항. 보고서는 저자, 『제목』(연도), 쪽.
+const NOTICE_URL = 'https://www.law.go.kr/행정규칙/디지털취약계층의정보접근및이용편의증진을위한고시'
 const GUIDE_URL = 'https://www.khan.co.kr/kh_storytelling/2022/kiosk_quiz/data/kiosk_guide.pdf'
 
 function Ref({ n }: { n: 1 | 2 }) {
@@ -137,12 +137,10 @@ export function Gather() {
         )}
         <ol className="notes" aria-label="각주">
           <li id="way-note-1">
-            과학기술정보통신부 고시 「장애인·고령자 등의 정보 접근 및 이용 편의 증진을 위한 고시」 별표 5{' '}
-            <a href={NOTICE_URL} target="_blank" rel="noreferrer">무인정보단말기 접근성 검증 기준</a>. 방법 1은 7.h, 방법 2는 7.f, 방법 3은 7.c, 방법 4는 3.g 항목입니다.
+            <a href={NOTICE_URL} target="_blank" rel="noreferrer">「디지털취약계층의 정보 접근 및 이용 편의 증진을 위한 고시」</a>(과학기술정보통신부고시 제2026-1호, 2026. 1. 22. 시행), 별표 5, <span className="nowrap">7.h(방법 1)</span>, 7.f(방법 2), 7.c(방법 3), 3.g(방법 4).
           </li>
           <li id="way-note-2">
-            서울디지털재단 「고령층 친화 디지털 접근성 표준」{' '}
-            <a href={GUIDE_URL} target="_blank" rel="noreferrer">무인정보단말기(키오스크) 적용가이드(2021)</a>. 1-1 항목입니다.
+            서울디지털재단, <a href={GUIDE_URL} target="_blank" rel="noreferrer">『고령층 친화 디지털 접근성 표준: 무인정보단말기(키오스크) 적용가이드』</a>(2021), 11-12쪽.
           </li>
         </ol>
       </Scene>
