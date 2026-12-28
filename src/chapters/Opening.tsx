@@ -117,14 +117,12 @@ export function Opening() {
             </p>
           </div>
           <FieldMap />
-          <div className="field__end">
-            <p>
-              같은 문화공간인데도 사정은 제각각이었습니다. 도움 기능이 아예 없는 곳도, 있는데 작동하지 않는 곳도 있었습니다.
-            </p>
-          </div>
         </div>
       </Scene>
 
+      <p className="field__end">
+        장소마다, 키오스크마다 지원하는 편의 기능과 작동 상태가 제각각이었습니다. 도움 기능이 아예 없는 곳도 있었고, 있지만 작동하지 않는 곳도 있었습니다.
+      </p>
       <Bridge>그렇다면 시니어는 이런 도움 기능을 얼마나 알고 있을까요?</Bridge>
     </article>
   )
