@@ -167,69 +167,16 @@ function KoreaMap({
   );
 }
 
-const sortedIds = (ids: string[]) =>
-  regions.flatMap((r) => ids.filter((id) => regionOf(id) === r.name));
-
-// 고른 장소의 상세를 지도 바로 아래에 보여 줍니다. 늘 한 곳이 골라져 있고, 앞뒤 버튼으로 같은 묶음 안에서 옮겨 갑니다.
-function Panel({
-  list,
-  cur,
-  go,
-}: {
-  list: string[];
-  cur: string;
-  go: (id: string) => void;
-}) {
-  const box = useRef<HTMLDivElement>(null);
-  const first = useRef(cur);
-  // 상세가 화면 아래로 잘리면 보일 만큼만 움직입니다. 처음 열렸을 때는 움직이지 않습니다.
-  useEffect(() => {
-    if (first.current === cur) return;
-    first.current = "";
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    box.current?.scrollIntoView({
-      behavior: still ? "auto" : "smooth",
-      block: "nearest",
-    });
-  }, [cur]);
-  const i = list.indexOf(cur);
-  const step = (d: number) => go(list[(i + d + list.length) % list.length]);
-  return (
-    <div className="fpanel" ref={box}>
-      <div className="fpanel__top is-on">
-        <span className="fnum">{i + 1}</span>
-        <p className="fplace__name">{nameOf(cur)}</p>
-        <span className="fplace__where">{regionOf(cur)}</span>
-        <div className="fpanel__nav">
-          <button type="button" aria-label="이전 장소" onClick={() => step(-1)}>
-            <i className="is-prev" />
-          </button>
-          <button type="button" aria-label="다음 장소" onClick={() => step(1)}>
-            <i />
-          </button>
-        </div>
-      </div>
-      <div aria-live="polite">
-        <p className="fpanel__lead">{glue(head[cur])}</p>
-        <Detail id={cur} />
-      </div>
-    </div>
-  );
-}
-
-export function FieldMap({ view = "list" }: { view?: "list" | "panel" }) {
-  const panel = view === "panel";
+export function FieldMap() {
   const [tab, setTab] = useState<GroupKey>("none");
-  const [cur, setCur] = useState<string | null>(
-    panel ? sortedIds(groups[0].ids)[0] : null,
-  );
+  const [cur, setCur] = useState<string | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const itemRefs = useRef<Record<string, HTMLLIElement | null>>({});
 
-  const pick = (id: string) => setCur((c) => (c === id && !panel ? null : id));
+  const pick = (id: string) => setCur((c) => (c === id ? null : id));
   const pickTab = (k: GroupKey) => {
     setTab(k);
-    setCur(panel ? sortedIds(groups.find((x) => x.key === k)!.ids)[0] : null);
+    setCur(null);
   };
   const onTabKey = (e: KeyboardEvent, i: number) => {
     const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -242,7 +189,7 @@ export function FieldMap({ view = "list" }: { view?: "list" | "panel" }) {
 
   // 펼친 장소가 화면 밖이면 보일 만큼만 움직입니다. 그래야 지도가 되도록 함께 남습니다.
   useEffect(() => {
-    if (!cur || panel) return;
+    if (!cur) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     itemRefs.current[cur]?.scrollIntoView({
       behavior: still ? "auto" : "smooth",
@@ -252,10 +199,10 @@ export function FieldMap({ view = "list" }: { view?: "list" | "panel" }) {
       e.key === "Escape" && setCur(null);
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [cur, panel]);
+  }, [cur]);
 
   const g = groups.find((x) => x.key === tab)!;
-  const list = sortedIds(g.ids);
+  const list = regions.flatMap((r) => g.ids.filter((id) => regionOf(id) === r.name));
 
   return (
     <div className="fmap">
@@ -282,8 +229,7 @@ export function FieldMap({ view = "list" }: { view?: "list" | "panel" }) {
         <KoreaMap list={list} cur={cur} pick={pick} />
       </div>
 
-      {panel && cur && <Panel list={list} cur={cur} go={setCur} />}
-      {!panel && <ol className="fplaces">
+      <ol className="fplaces">
         {list.map((id, i) => {
           const open = cur === id;
           return (
@@ -313,7 +259,7 @@ export function FieldMap({ view = "list" }: { view?: "list" | "panel" }) {
             </li>
           );
         })}
-      </ol>}
+      </ol>
     </div>
   );
 }
