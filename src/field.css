@@ -27,10 +27,10 @@ html[data-high-contrast] .needs__line { stroke: var(--ink); }
 /* ── 현장: 묶음 탭 → 서울 지도와 장소 칩 → 메모창 ── */
 .fmap { margin-bottom: var(--s3); }
 .ftabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); }
-.ftabs button { min-height: 3rem; margin-bottom: -1px; padding: .7rem .25rem .75rem; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-soft); font: inherit; font-size: var(--fs-body); font-weight: 500; cursor: pointer; word-break: keep-all; }
+.ftabs button { min-height: 3rem; margin-bottom: -1px; padding: .75rem .25rem; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-soft); font: inherit; font-size: var(--fs-body); font-weight: 500; cursor: pointer; word-break: keep-all; }
 .ftabs button[aria-selected='true'] { border-bottom-color: var(--ink); color: var(--ink); }
 .fmap :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.fmap__seoul { position: relative; margin-top: 1.25rem; transition: padding-bottom .2s; }
+.fmap__seoul { position: relative; margin-top: 1.5rem; transition: padding-bottom .2s; }
 .fmap__canvas { position: relative; }
 .fmap__canvas svg { display: block; width: 100%; height: auto; overflow: visible; }
 .fgu { fill: var(--g300); stroke: var(--bg); stroke-width: 1.5; transition: fill .3s; }
@@ -38,7 +38,7 @@ html[data-high-contrast] .needs__line { stroke: var(--ink); }
 .fpin { fill: var(--ink); stroke: var(--bg); stroke-width: 3; }
 .flead { stroke: var(--ink); stroke-width: 1.5; }
 .fhub { fill: var(--ink-soft); font-size: 18px; font-weight: 700; }
-.fchip { display: inline-block; min-height: 2.75rem; padding: .35rem .65rem; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; font-size: var(--fs-small); font-weight: 700; line-height: 1.25; white-space: nowrap; cursor: pointer; transition: background .2s, color .2s; }
+.fchip { display: inline-block; min-height: 2.75rem; padding: .25rem .75rem; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; font-size: var(--fs-small); font-weight: 700; line-height: 1.25; white-space: nowrap; cursor: pointer; transition: background .2s, color .2s; }
 .fchip.is-on { background: var(--ink); color: var(--bg); }
 .fmap__canvas .fchip { position: absolute; }
 .fchip--nw { transform: translate(-100%, -100%); }
@@ -47,30 +47,30 @@ html[data-high-contrast] .needs__line { stroke: var(--ink); }
 .fchip--n { transform: translate(-50%, -100%); }
 .fchip--ne { transform: translate(0, -100%); }
 .fchip--e { transform: translate(0, -50%); }
-.fmap__out { margin-top: 1.75rem; }
+.fmap__out { margin-top: 2.5rem; }
 .fmap__out > div { position: relative; }
 .fmap__outt { margin: 0; color: var(--ink-soft); font-size: var(--fs-small); font-weight: 700; }
-.fmap__row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .4rem 0; }
+.fmap__row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .5rem 0; }
 .fmap__reg { min-width: 4.5rem; color: var(--ink-soft); font-size: var(--fs-small); font-weight: 700; }
 .fmap__none { color: var(--ink-soft); font-size: var(--fs-small); }
 /* 메모창: 그림자는 화면 가장자리에서 잘려 보여 뺐습니다(12/28 Rom). 칩과 같은 테두리로 지도와 구분합니다 */
-.fmemo { position: absolute; z-index: 10; box-sizing: border-box; padding: 1.125rem 1.125rem .25rem; border: 1.5px solid var(--ink); border-radius: var(--r-card); background: var(--card); animation: fmemo-up .22s ease-out; scroll-margin: calc(var(--topbar) + .5rem) 0 1rem; word-break: keep-all; text-wrap: pretty; }
+.fmemo { position: absolute; z-index: 10; box-sizing: border-box; padding: 1.25rem 1.25rem .25rem; border: 1.5px solid var(--ink); border-radius: var(--r-card); background: var(--card); animation: fmemo-up .22s ease-out; scroll-margin: calc(var(--topbar) + .5rem) 0 1rem; word-break: keep-all; text-wrap: pretty; }
 .fmemo::before { content: ''; position: absolute; top: -7px; left: calc(var(--nx, 40px) - 8px); box-sizing: border-box; width: 14px; height: 14px; border: solid var(--ink); border-width: 1.5px 0 0 1.5px; background: linear-gradient(135deg, var(--card) 50%, transparent 50%); transform: rotate(45deg); }
-.fmemo--flow { position: relative; margin: .75rem 0 .6rem; }
+.fmemo--flow { position: relative; margin: .75rem 0 .5rem; }
 @keyframes fmemo-up { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
-.fmemo__x { position: absolute; top: .625rem; right: .625rem; min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink-soft); font: inherit; font-size: var(--fs-small); font-weight: 700; cursor: pointer; }
+.fmemo__x { position: absolute; top: .75rem; right: .75rem; min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink-soft); font: inherit; font-size: var(--fs-small); font-weight: 700; cursor: pointer; }
 /* 글의 위계: 이름 20 → 큰 문장 18 → 소제목 16 굵게 → 본문 16. 묶음은 연한 선으로, 문장은 점으로 나눕니다 */
 .fmemo__name { margin: 0; padding-right: 3rem; font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
 .fmemo__meta { margin: .25rem 0 0; color: var(--ink-soft); font-size: var(--fs-small); line-height: 1.5; }
 .fmemo__lead { margin: .75rem 0 1rem; font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
-.fmemo__sec { padding: 1rem 0 1.125rem; border-top: 1px solid var(--rule); }
-.fmemo__lab { margin: 0 0 .375rem; font-size: var(--fs-body); font-weight: 600; line-height: 1.5; }
+.fmemo__sec { padding: 1rem 0; border-top: 1px solid var(--rule); }
+.fmemo__lab { margin: 0 0 .5rem; font-size: var(--fs-body); font-weight: 600; line-height: 1.5; }
 .fmemo__list { margin: 0; padding: 0; list-style: none; }
-.fmemo__list li { position: relative; padding-left: .875rem; font-size: var(--fs-body); line-height: 1.6; }
+.fmemo__list li { position: relative; padding-left: 1rem; font-size: var(--fs-body); line-height: 1.6; }
 .fmemo__list li::before { content: ''; position: absolute; top: .75em; left: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-soft); }
-.fmemo__list li + li { margin-top: .375rem; }
-/* 맺는 문장은 지도보다 바로 뒤의 질문에 가깝게 둡니다(12/28 Rom) */
-.field__end { max-width: var(--text); margin: var(--s4) auto 0; font-size: var(--fs-body); line-height: 1.7; word-break: keep-all; text-wrap: pretty; }
+.fmemo__list li + li { margin-top: .5rem; }
+/* 맺는 문장은 지도보다 바로 뒤의 질문에 가깝게 둡니다. 이 부분의 여백은 모두 4의 배수(12/28 Rom) */
+.field__end { max-width: var(--text); margin: 3.75rem auto 0; font-size: var(--fs-body); line-height: 1.7; word-break: keep-all; text-wrap: pretty; }
 .field__end + .bridge { margin-top: var(--s2); }
 @media (min-width: 56rem) { .field__end { max-width: 44rem; text-align: center; text-wrap: balance; } }
 
@@ -81,6 +81,7 @@ html[data-high-contrast] .needs__line { stroke: var(--ink); }
   #field .opening__h, #field .ask__sub { text-align: center; }
   .field { max-width: 46rem !important; margin-inline: auto; }
   .fmap { margin-bottom: 0; }
+  .fmap__seoul { margin-top: 2rem; }
 }
 @media (min-width: 80rem) {
   #field .scene__body, #senior-first .scene__body { max-width: none; width: auto; }

@@ -8,7 +8,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { sites } from "../data/fieldwork";
-import { HANGARAM, HUB, MAP_H, MAP_W, seoulGu } from "../data/seoulMap";
+import { HANGARAM, HUB, LAND_H, LAND_TOP, MAP_W, seoulGu } from "../data/seoulMap";
 
 // 현장 12대 (12/17 Rom 확정 시안 23. 12/28 전국 지도와 비교한 뒤 이 모습으로 되돌림. 메모창은 그림자 없이 테두리)
 // - 묶음 탭을 고르면 서울 지도 위에 그 묶음의 장소 이름 칩이 뜹니다. 서울 밖은 아래 '그 외' 줄에 칩으로 둡니다.
@@ -259,7 +259,7 @@ export function FieldMap() {
       >
         <div className="fmap__canvas">
           <svg
-            viewBox={`0 0 ${MAP_W} ${MAP_H}`}
+            viewBox={`0 ${LAND_TOP} ${MAP_W} ${LAND_H}`}
             role="img"
             aria-label="서울 지도. 고른 묶음의 장소가 있는 구를 진하게 칠했습니다."
           >
@@ -308,7 +308,7 @@ export function FieldMap() {
               id,
               {
                 left: `${((px + dx) / MAP_W) * 100}%`,
-                top: `${((py + dy) / MAP_H) * 100}%`,
+                top: `${((py + dy - LAND_TOP) / LAND_H) * 100}%`,
               },
               dir,
             );
