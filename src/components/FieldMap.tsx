@@ -1,14 +1,21 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+} from "react";
 import { sites } from "../data/fieldwork";
-import { KOREA_H, KOREA_PIN, koreaPath } from "../data/koreaMap";
+import { HANGARAM, HUB, MAP_H, MAP_W, seoulGu } from "../data/seoulMap";
 
-// 현장 12대 (12/28 Rom: 휴대폰에서 메모창이 지도를 가려 다시 디자인)
-// - 묶음 탭 → 전국 지도 → 그 묶음의 장소 목록. 지도와 목록은 같은 번호로 이어집니다.
-// - 목록에는 장소 이름과 핵심 평가(큰 문장)가 늘 보입니다. 누르면 그 자리에서 상세가 펼쳐지고, 지도는 가리지 않습니다.
-// - 지도의 이름을 누르면 목록의 같은 장소가 펼쳐집니다. 다시 누르거나 Esc로 닫습니다. 한 번에 한 곳만 펼칩니다.
-// - 노랑은 지금 고른 장소에만 씁니다.
-// - 사진은 원본 화질이 낮아 뺐습니다.
-// - 상세 순서: 사용해 보니(나머지 관찰) → 관람약자를 위한 것('없습니다.'면 뺌) → 장소 정보
+// 현장 12대 (12/17 Rom 확정 시안 23. 12/28 전국 지도와 비교한 뒤 이 모습으로 되돌림. 메모창은 그림자 없이 테두리)
+// - 묶음 탭을 고르면 서울 지도 위에 그 묶음의 장소 이름 칩이 뜹니다. 서울 밖은 아래 '그 외' 줄에 칩으로 둡니다.
+// - 칩을 누르면 그 칩 바로 아래에 메모창이 열리고, 아래 내용은 메모창 길이만큼 내려갑니다.
+// - 같은 칩을 다시 누르거나, 닫기·빈 곳·Esc로 닫습니다. 이전·다음 버튼은 두지 않습니다.
+// - 사진은 원본 화질이 낮아 뺐습니다(원본을 구하면 메모창 맨 위에 다시 넣기).
+// - 메모창 순서: 이름 → 장소 정보 → 큰 문장 → 사용해 보니(나머지 관찰) → 관람약자를 위한 것('없습니다.'면 칸을 뺌)
 // - 큰 문장은 관찰 문장 가운데 하나를 그대로 고릅니다. 새로 쓰지 않습니다.
 
 type GroupKey = "none" | "hard" | "good";
@@ -25,6 +32,8 @@ const groups: { key: GroupKey; tab: string; ids: string[] }[] = [
     ids: ["sejong", "mmca", "dojaMuseum", "cheonmachong"],
   },
 ];
+const groupOf: Record<string, GroupKey> = {};
+groups.forEach((g) => g.ids.forEach((id) => (groupOf[id] = g.key)));
 
 const head: Record<string, string> = {
   palace: "고른 수량과 수량을 지우는 버튼이 둘 다 '0'으로 적혀 있습니다.",
@@ -47,152 +56,98 @@ const chipName: Record<string, string> = {
   hillmadang: "힐마당 카페",
   pascucci: "서울역사박물관 카페",
 };
-// 원래 이름에서 짧은 이름에 들어가지 않은 말. 장소 정보 줄에 함께 적습니다.
-const more: Record<string, string> = {
-  palace: "입장권 발권기",
-  hangaram: "예매 입장권 발권기",
-  pascucci: "1층",
-  hillmadang: "경기도자미술관 1층",
-  wolji: "입구",
-};
 const nameOf = (id: string) => chipName[id] ?? sites[id].short;
+
+// 서울 지도 위 칩: 핀에서 떨어진 거리(지도 단위)와 칩이 뻗는 방향. 탭마다 서울 칩이 3개를 넘지 않아 겹치지 않습니다.
+type Dir = "nw" | "w" | "sw" | "n" | "ne" | "e";
+const fan: Record<string, [number, number, Dir]> = {
+  palace: [-70, -62, "nw"],
+  gogung: [-92, 18, "w"],
+  minsok: [-20, -92, "n"],
+  gongye: [92, -6, "e"],
+  pascucci: [-54, 58, "sw"],
+  sejong: [-78, 58, "sw"],
+  mmca: [78, -58, "ne"],
+  hangaram: [-24, 46, "sw"],
+};
+const seoulIds = new Set(Object.keys(fan));
+const guOf: Record<string, string> = { hangaram: "서초구" };
+const pinOf = (id: string) => (id === "hangaram" ? HANGARAM : HUB);
+const outside = [
+  { label: "경기 이천", ids: ["hillmadang", "dojaMuseum"] },
+  { label: "경북 경주", ids: ["wolji", "cheonmachong"] },
+];
+const regionOf = (id: string) =>
+  seoulIds.has(id) ? "서울" : outside.find((r) => r.ids.includes(id))!.label;
 
 // 마지막 두 어절을 붙여 끝 단어가 혼자 줄에 남지 않게(text-wrap: pretty를 모르는 브라우저 대비)
 const glue = (t: string) => t.replace(/\s+(\S+)$/, "\u00a0$1");
 
-function Detail({ id }: { id: string }) {
+function Memo({ id, onClose }: { id: string; onClose: () => void }) {
   const s = sites[id];
   const lead = head[id];
-  const parts = [
-    { label: "사용해 보니", lines: s.use.filter((t) => t !== lead) },
-    {
-      label: "관람약자를 위한 것",
-      lines: s.care.filter((t) => t !== lead && t !== "없습니다."),
-    },
-  ].filter((p) => p.lines.length > 0);
+  const rest = s.use.filter((t) => t !== lead);
+  const care = s.care.filter((t) => t !== lead && t !== "없습니다.");
   return (
     <>
-      {parts.map((p) => (
-        <div key={p.label} className="fplace__part">
-          <h4>{p.label}</h4>
-          <ul>
-            {p.lines.map((t) => (
+      <button type="button" className="fmemo__x" onClick={onClose}>
+        닫기
+      </button>
+      <h4 className="fmemo__name">{s.name}</h4>
+      <p className="fmemo__meta">
+        {regionOf(id)} · {s.where} · {s.form}
+      </p>
+      <p className="fmemo__lead">{glue(lead)}</p>
+      {rest.length > 0 && (
+        <div className="fmemo__sec">
+          <p className="fmemo__lab">사용해 보니</p>
+          <ul className="fmemo__list">
+            {rest.map((t) => (
               <li key={t}>{glue(t)}</li>
             ))}
           </ul>
         </div>
-      ))}
+      )}
+      {care.length > 0 && (
+        <div className="fmemo__sec">
+          <p className="fmemo__lab">관람약자를 위한 것</p>
+          <ul className="fmemo__list">
+            {care.map((t) => (
+              <li key={t}>{glue(t)}</li>
+            ))}
+          </ul>
+        </div>
+      )}
     </>
   );
 }
 
-// 전국 지도(12/28 Rom: 서울 지도만 있으면 이천과 경주가 빠진 것처럼 보여서 바꿈).
-// 세 지역을 똑같은 점으로 찍고, 해당하는 장소가 없는 지역도 빈 점과 '해당하는 곳 없음'으로 남깁니다.
-// at: 점의 위치, y: 지역 이름의 높이(지도 단위). 서울은 장소가 많게는 3곳이라 자리를 넓게 둡니다.
-const BOX_W = 358;
-const NAME_X = 212;
-const regions = [
-  { name: "서울", y: 2 },
-  { name: "경기 이천", y: 158 },
-  { name: "경북 경주", y: 246 },
-];
-const regionOf = (id: string) =>
-  id === "hillmadang" || id === "dojaMuseum"
-    ? "경기 이천"
-    : id === "wolji" || id === "cheonmachong"
-      ? "경북 경주"
-      : "서울";
-
-function KoreaMap({
-  list,
-  cur,
-  pick,
-}: {
-  list: string[];
-  cur: string | null;
-  pick: (id: string) => void;
-}) {
-  const shown = regions.map((r) => ({
-    ...r,
-    at: KOREA_PIN[r.name],
-    ids: list.filter((id) => regionOf(id) === r.name),
-  }));
-  return (
-    <div className="kmap">
-      <svg
-        viewBox={`0 0 ${BOX_W} ${KOREA_H}`}
-        role="img"
-        aria-label="전국 지도. 서울, 경기 이천, 경북 경주에 점을 찍었습니다."
-      >
-        <path d={koreaPath} className="kland" />
-        {shown.map((r) => {
-          const on = !!cur && r.ids.includes(cur);
-          const [x, y] = r.at;
-          return (
-            <g
-              key={r.name}
-              className={`kpt${r.ids.length ? "" : " is-none"}${on ? " is-on" : ""}`}
-            >
-              {r.ids.length > 0 && (
-                <path d={`M${x},${y}L${NAME_X - 30},${r.y + 12}H${NAME_X - 8}`} />
-              )}
-              <circle cx={x} cy={y} r={6} />
-            </g>
-          );
-        })}
-      </svg>
-      {shown.map((r) => (
-        <div
-          key={r.name}
-          className={`kreg${r.ids.length ? "" : " is-none"}`}
-          style={{
-            left: `${(NAME_X / BOX_W) * 100}%`,
-            top: `${(r.y / KOREA_H) * 100}%`,
-          }}
-        >
-          <p>
-            {r.name}
-            {r.ids.length === 0 && <span> 해당하는 곳 없음</span>}
-          </p>
-          {r.ids.map((id) => (
-            <button
-              key={id}
-              type="button"
-              className={cur === id ? "is-on" : ""}
-              aria-pressed={cur === id}
-              onClick={() => pick(id)}
-            >
-              <span className="fnum">{list.indexOf(id) + 1}</span>
-              <span className="kreg__name">{nameOf(id)}</span>
-            </button>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-const sorted = (ids: string[]) =>
-  regions.flatMap((r) => ids.filter((id) => regionOf(id) === r.name));
-const firstOf = (k: GroupKey) => sorted(groups.find((g) => g.key === k)!.ids)[0];
-
-export function FieldMap({ fold = true }: { fold?: boolean }) {
+export function FieldMap() {
   const [tab, setTab] = useState<GroupKey>("none");
-  const [cur, setCur] = useState<string | null>(
-    fold ? firstOf("none") : null,
-  );
-  const moved = useRef(false);
+  const [cur, setCur] = useState<string | null>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const memoRef = useRef<HTMLDivElement>(null);
+  const chipRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const itemRefs = useRef<Record<string, HTMLLIElement | null>>({});
+  const [pos, setPos] = useState<{
+    top: number;
+    left: number;
+    width: number;
+    nx: number;
+  } | null>(null);
+  const [pad, setPad] = useState(0);
 
-  const pick = (id: string) => {
-    moved.current = true;
-    setCur((c) => (c === id ? null : id));
-  };
+  const close = useCallback((focusChip = false) => {
+    setCur((id) => {
+      if (focusChip && id) chipRefs.current[id]?.focus();
+      return null;
+    });
+  }, []);
+
+  const pick = (id: string) => setCur((c) => (c === id ? null : id));
   const pickTab = (k: GroupKey) => {
     setTab(k);
-    moved.current = false;
-    setCur(fold ? firstOf(k) : null);
+    setCur(null);
   };
   const onTabKey = (e: KeyboardEvent, i: number) => {
     const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -203,23 +158,77 @@ export function FieldMap({ fold = true }: { fold?: boolean }) {
     pickTab(groups[n].key);
   };
 
-  // 펼친 장소가 화면 밖이면 보일 만큼만 움직입니다. 그래야 지도가 되도록 함께 남습니다.
-  useEffect(() => {
-    if (!cur) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (moved.current)
-      itemRefs.current[cur]?.scrollIntoView({
-        behavior: still ? "auto" : "smooth",
-        block: "nearest",
-      });
-    const onKey = (e: globalThis.KeyboardEvent) =>
-      e.key === "Escape" && setCur(null);
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+  // 서울 칩: 칩 바로 아래에 메모창을 놓고, 지도 밖으로 내려가면 그만큼 아래 내용을 밉니다.
+  const place = useCallback(() => {
+    const wrap = wrapRef.current;
+    if (!cur || !wrap || !seoulIds.has(cur)) {
+      setPos(null);
+      setPad(0);
+      return;
+    }
+    const chip = chipRefs.current[cur];
+    if (!chip) return;
+    const W = wrap.getBoundingClientRect();
+    const C = chip.getBoundingClientRect();
+    const wide = window.matchMedia("(min-width: 56rem)").matches;
+    const width = Math.min(W.width, wide ? 460 : W.width);
+    const cx = C.left + C.width / 2 - W.left;
+    const left = Math.max(0, Math.min(W.width - width, cx - width / 2));
+    const top = C.bottom - W.top + 12;
+    setPos({ top, left, width, nx: cx - left });
+    const h = memoRef.current?.offsetHeight ?? 0;
+    const mapH = wrap.querySelector("svg")?.getBoundingClientRect().height ?? 0;
+    setPad(Math.max(0, top + h + 20 - mapH));
   }, [cur]);
 
+  useLayoutEffect(place, [place, tab]);
+  useEffect(() => {
+    if (!cur) return;
+    const ro = new ResizeObserver(() => place());
+    if (memoRef.current) ro.observe(memoRef.current);
+    window.addEventListener("resize", place);
+    // 메모창 자리가 정해진 다음에 움직여야 위쪽 메뉴에 가리지 않습니다
+    const raf = requestAnimationFrame(() =>
+      memoRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }),
+    );
+    const onKey = (e: globalThis.KeyboardEvent) =>
+      e.key === "Escape" && close(true);
+    const onDown = (e: PointerEvent) => {
+      const t = e.target as Element;
+      if (!t.closest(".fmemo, .fchip, .ftabs")) close();
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      window.removeEventListener("resize", place);
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [cur, place, close]);
+
   const g = groups.find((x) => x.key === tab)!;
-  const list = sorted(g.ids);
+  const inSeoul = g.ids.filter((id) => seoulIds.has(id));
+  const hubUsed = inSeoul.some((id) => id !== "hangaram");
+  const guOn = new Set(inSeoul.map((id) => guOf[id] ?? "종로구"));
+
+  const chip = (id: string, style?: CSSProperties, dir?: Dir) => (
+    <button
+      key={id}
+      ref={(el) => {
+        chipRefs.current[id] = el;
+      }}
+      type="button"
+      className={`fchip${dir ? ` fchip--${dir}` : ""}${cur === id ? " is-on" : ""}`}
+      style={style}
+      aria-pressed={cur === id}
+      aria-expanded={cur === id}
+      onClick={() => pick(id)}
+    >
+      {nameOf(id)}
+    </button>
+  );
 
   return (
     <div className="fmap">
@@ -242,45 +251,125 @@ export function FieldMap({ fold = true }: { fold?: boolean }) {
         ))}
       </div>
 
-      <div className="fmap__canvas">
-        <KoreaMap list={list} cur={cur} pick={pick} />
+      <div
+        className="fmap__seoul"
+        ref={wrapRef}
+        style={{ paddingBottom: pad || undefined }}
+        role="tabpanel"
+      >
+        <div className="fmap__canvas">
+          <svg
+            viewBox={`0 0 ${MAP_W} ${MAP_H}`}
+            role="img"
+            aria-label="서울 지도. 고른 묶음의 장소가 있는 구를 진하게 칠했습니다."
+          >
+            {seoulGu.map((gu) => (
+              <path
+                key={gu.name}
+                d={gu.d}
+                className={guOn.has(gu.name) ? "fgu is-on" : "fgu"}
+              />
+            ))}
+            {inSeoul.map((id) => {
+              const [px, py] = pinOf(id);
+              const [dx, dy] = fan[id];
+              return (
+                <line
+                  key={id}
+                  x1={px}
+                  y1={py}
+                  x2={px + dx}
+                  y2={py + dy}
+                  className="flead"
+                />
+              );
+            })}
+            {hubUsed && (
+              <circle cx={HUB[0]} cy={HUB[1]} r={6} className="fpin" />
+            )}
+            {inSeoul.includes("hangaram") && (
+              <circle
+                cx={HANGARAM[0]}
+                cy={HANGARAM[1]}
+                r={6}
+                className="fpin"
+              />
+            )}
+            {hubUsed && (
+              <text x={HUB[0] + 12} y={HUB[1] + 42} className="fhub">
+                광화문 일대
+              </text>
+            )}
+          </svg>
+          {inSeoul.map((id) => {
+            const [px, py] = pinOf(id);
+            const [dx, dy, dir] = fan[id];
+            return chip(
+              id,
+              {
+                left: `${((px + dx) / MAP_W) * 100}%`,
+                top: `${((py + dy) / MAP_H) * 100}%`,
+              },
+              dir,
+            );
+          })}
+        </div>
+        {cur && seoulIds.has(cur) && (
+          <div
+            ref={memoRef}
+            className="fmemo"
+            role="region"
+            aria-label={`${sites[cur].name} 관찰 내용`}
+            style={
+              pos
+                ? ({
+                    top: pos.top,
+                    left: pos.left,
+                    width: pos.width,
+                    "--nx": `${pos.nx}px`,
+                  } as CSSProperties)
+                : { visibility: "hidden" }
+            }
+          >
+            <Memo id={cur} onClose={() => close(true)} />
+          </div>
+        )}
       </div>
 
-      <ol className={`fplaces${fold ? " is-fold" : ""}`}>
-        {list.map((id, i) => {
-          const open = cur === id;
+      <div className="fmap__out">
+        <p className="fmap__outt">그 외</p>
+        {outside.map((r) => {
+          const ids = r.ids.filter((id) => groupOf[id] === tab);
+          const open = ids.find((id) => id === cur);
           return (
-            <li
-              key={id}
-              ref={(el) => {
-                itemRefs.current[id] = el;
-              }}
-              className={`fplace${open ? " is-on" : ""}`}
-            >
-              <button
-                type="button"
-                className="fplace__btn"
-                aria-expanded={open}
-                aria-controls={`fplace-${id}`}
-                onClick={() => pick(id)}
-              >
-                <span className="fnum">{i + 1}</span>
-                <span className="fplace__name">{nameOf(id)}</span>
-                <span className="fplace__sign" aria-hidden="true" />
-                <span className="fplace__meta">
-                  {[regionOf(id), more[id], sites[id].where, sites[id].form]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </span>
-                <span className="fplace__lead">{glue(head[id])}</span>
-              </button>
-              <div className="fplace__more" id={`fplace-${id}`} hidden={!open}>
-                <Detail id={id} />
+            <div key={r.label}>
+              <div className="fmap__row">
+                <span className="fmap__reg">{r.label}</span>
+                {ids.length ? (
+                  ids.map((id) => chip(id))
+                ) : (
+                  <span className="fmap__none">해당하는 곳 없음</span>
+                )}
               </div>
-            </li>
+              {open && (
+                <div
+                  ref={memoRef}
+                  className="fmemo fmemo--flow"
+                  role="region"
+                  aria-label={`${sites[open].name} 관찰 내용`}
+                  style={
+                    {
+                      "--nx": `${(chipRefs.current[open]?.offsetLeft ?? 0) + (chipRefs.current[open]?.offsetWidth ?? 0) / 2}px`,
+                    } as CSSProperties
+                  }
+                >
+                  <Memo id={open} onClose={() => close(true)} />
+                </div>
+              )}
+            </div>
           );
         })}
-      </ol>
+      </div>
     </div>
   );
 }

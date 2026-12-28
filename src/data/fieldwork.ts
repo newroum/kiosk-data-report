@@ -19,7 +19,7 @@ export const sites: Record<string, Site> = {
     short: "경복궁",
     where: "야외",
     seen: ["없음"],
-    form: "세워 둔 기기",
+    form: "스탠드형 키오스크",
     use: [
       "고대비, 큰 글씨, 화면 높이 조절 기능이 없습니다.",
       "입장권을 뽑는 데 맞지 않는, 공연·영화 예매용 단계 표시가 있습니다.",
@@ -48,7 +48,7 @@ export const sites: Record<string, Site> = {
     short: "서울역사박물관 카페",
     where: "실내",
     seen: ["화면 확대 가능, 고대비 모드 가능", "장기지연시 안내 팝업 노출"],
-    form: "세워 둔 기기",
+    form: "스탠드형 키오스크",
     use: [
       "고대비 모드에서는 흰 바탕의 상품 사진 위에 글자가 얹혀서 눈이 부십니다.",
       "휠체어 그림 버튼을 눌러도 바뀌는 것이 없고, 화면을 확대하는 동작이 쉽지 않습니다.",
@@ -80,7 +80,7 @@ export const sites: Record<string, Site> = {
     short: "경기도자미술관 힐마당 카페",
     where: "실내",
     seen: ["없음"],
-    form: "세워 둔 기기",
+    form: "스탠드형 키오스크",
     use: [
       "화살표가 너무 많아 어디를 눌러야 할지 헷갈리고, 필요 없는 동작 안내 그림이 움직입니다.",
       "화면 전체가 흑백이라 버튼과 버튼이 아닌 곳을 구분하기 어렵습니다.",
@@ -107,7 +107,7 @@ export const sites: Record<string, Site> = {
     short: "한가람디자인미술관",
     where: "실내",
     seen: ["없음"],
-    form: "세워 둔 기기",
+    form: "스탠드형 키오스크",
     use: [
       "현장에서 입장권을 살 수 없는데도 '티켓 예매' 버튼이 있어서 헷갈립니다.",
       "예매 번호가 길고 복잡합니다. 입력할 시간이 얼마나 남았는지 보여 주면 좋겠습니다.",
@@ -135,7 +135,7 @@ export const sites: Record<string, Site> = {
     short: "경주 천마총",
     where: "야외",
     seen: ["다크모드, 고대비"],
-    form: "세워 둔 기기",
+    form: "스탠드형 키오스크",
     use: [
       "화면 세 장으로 끝나서 단순합니다.",
       "장바구니가 늘 보여서 알기 쉽습니다.",
@@ -154,7 +154,7 @@ export const sites: Record<string, Site> = {
     short: "경주 동궁과 월지",
     where: "야외",
     seen: ["세부 텍스트 작음"],
-    form: "세워 둔 기기",
+    form: "스탠드형 키오스크",
     use: ["고르기 → 결제 → 끝, 세 단계로 간결합니다."],
     care: ["없습니다."],
     etc: ["카드 전용"],
@@ -174,7 +174,7 @@ export const sites: Record<string, Site> = {
     short: "국립현대미술관",
     where: "실내",
     seen: ["글자 확대 상시 노출"],
-    form: "세워 둔 기기 · 버튼도 함께 있는 배리어프리형",
+    form: "스탠드형 키오스크 · 버튼도 함께 있는 배리어프리형",
     use: ["전체 구성과 이용 순서가 잘 짜여 있습니다."],
     care: [
       "배리어프리 키오스크를 들였습니다.",
@@ -235,7 +235,7 @@ export const sites: Record<string, Site> = {
     short: "경기도자미술관",
     where: "실내",
     seen: ["다크모드"],
-    form: "세워 둔 기기",
+    form: "스탠드형 키오스크",
     use: ["전체 구성과 이용 순서가 잘 짜여 있습니다."],
     care: [
       "음성 안내, 고대비 모드, 화면 확대를 지원합니다.",
@@ -251,7 +251,7 @@ export const sites: Record<string, Site> = {
     short: "세종문화회관",
     where: "실내",
     seen: ["다크모드"],
-    form: "세워 둔 기기",
+    form: "스탠드형 키오스크",
     use: [
       "키오스크 여러 대가 1, 2층에 나란히 있습니다.",
       "1층에 배리어프리 키오스크가 1대 있습니다.",
