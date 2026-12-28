@@ -48,19 +48,6 @@ html[data-high-contrast] .needs__line { stroke: var(--ink); }
 .kreg button { display: flex; align-items: center; gap: .375rem; min-height: 2.375rem; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--fs-small); font-weight: 700; line-height: 1.25; text-align: left; white-space: nowrap; cursor: pointer; }
 .kreg .is-on .kreg__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
 @media (max-width: 22.4rem) { .kreg button { min-height: 2rem; white-space: normal; word-break: keep-all; } }
-/* 12대 모아 보기: 키오스크 한 대가 그림 하나 */
-.ftw__row { padding: .25rem 0 1rem; border-top: 1px solid var(--rule); }
-.ftw__name { display: flex; justify-content: space-between; align-items: baseline; width: 100%; min-height: 2.75rem; padding: .625rem 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--fs-body); font-weight: 500; text-align: left; cursor: pointer; }
-.ftw__name b { font-size: 1.5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-.is-tab .ftw__name span { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
-.ftw__units { display: grid; grid-template-columns: repeat(5, 3rem); justify-content: start; gap: .625rem; }
-.ftw__one { position: relative; height: 4.75rem; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
-.ftw__one span { position: absolute; inset: 0 .25rem 1.125rem; display: grid; place-items: center; border: 1.5px solid var(--ink); border-radius: 5px; background: var(--bg); font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.ftw__one::before { content: ''; position: absolute; left: calc(50% - 4px); bottom: 4px; width: 8px; height: 1rem; background: var(--ink); }
-.ftw__one::after { content: ''; position: absolute; left: .625rem; right: .625rem; bottom: 0; height: 4px; border-radius: 2px; background: var(--ink); }
-.is-tab .ftw__one span { background: var(--ink); color: var(--g50); }
-.ftw .ftw__one.is-on span { background: var(--palace); color: var(--ink); }
-.ftw__h { margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 2px solid var(--ink); font-size: var(--fs-section); font-weight: 600; }
 /* 장소 목록: 이름 → 핵심 평가 → (펼치면) 상세 */
 .fplaces { margin: 1rem 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--rule); }
 .fplace { border-top: 1px solid var(--rule); scroll-margin: calc(var(--topbar) + .5rem) 0 1rem; }

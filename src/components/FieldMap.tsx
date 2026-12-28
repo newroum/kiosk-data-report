@@ -167,58 +167,7 @@ function KoreaMap({
   );
 }
 
-const sorted = (ids: string[]) =>
-  regions.flatMap((r) => ids.filter((id) => regionOf(id) === r.name));
-// 12대에 붙이는 번호(1~12). 묶음 순서대로 이어집니다.
-const all = groups.flatMap((g) => sorted(g.ids));
-
-// 12대 모아 보기: 묶음마다 한 줄, 키오스크 한 대가 그림 하나입니다.
-// 이름을 누르면 아래 목록이 그 묶음으로 바뀌고, 키오스크를 누르면 그 장소가 펼쳐집니다.
-function Twelve({
-  tab,
-  cur,
-  pickTab,
-  pickIn,
-}: {
-  tab: GroupKey;
-  cur: string | null;
-  pickTab: (k: GroupKey) => void;
-  pickIn: (k: GroupKey, id: string) => void;
-}) {
-  return (
-    <div className="ftw">
-      {groups.map((g) => (
-        <div key={g.key} className={`ftw__row${tab === g.key ? " is-tab" : ""}`}>
-          <button
-            type="button"
-            className="ftw__name"
-            aria-pressed={tab === g.key}
-            onClick={() => pickTab(g.key)}
-          >
-            <span>{g.tab}</span>
-            <b>{g.ids.length}대</b>
-          </button>
-          <div className="ftw__units">
-            {sorted(g.ids).map((id) => (
-              <button
-                key={id}
-                type="button"
-                className={`ftw__one${cur === id ? " is-on" : ""}`}
-                aria-label={`${all.indexOf(id) + 1}번 ${nameOf(id)}`}
-                aria-pressed={cur === id}
-                onClick={() => pickIn(g.key, id)}
-              >
-                <span>{all.indexOf(id) + 1}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export function FieldMap({ view = "map" }: { view?: "map" | "twelve" }) {
+export function FieldMap() {
   const [tab, setTab] = useState<GroupKey>("none");
   const [cur, setCur] = useState<string | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -228,10 +177,6 @@ export function FieldMap({ view = "map" }: { view?: "map" | "twelve" }) {
   const pickTab = (k: GroupKey) => {
     setTab(k);
     setCur(null);
-  };
-  const pickIn = (k: GroupKey, id: string) => {
-    setTab(k);
-    pick(id);
   };
   const onTabKey = (e: KeyboardEvent, i: number) => {
     const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -257,15 +202,10 @@ export function FieldMap({ view = "map" }: { view?: "map" | "twelve" }) {
   }, [cur]);
 
   const g = groups.find((x) => x.key === tab)!;
-  const list = sorted(g.ids);
-  const twelve = view === "twelve";
+  const list = regions.flatMap((r) => g.ids.filter((id) => regionOf(id) === r.name));
 
   return (
     <div className="fmap">
-      {twelve ? (
-        <Twelve tab={tab} cur={cur} pickTab={pickTab} pickIn={pickIn} />
-      ) : (
-        <>
       <div className="ftabs" role="tablist" aria-label="키오스크 묶음">
         {groups.map((x, i) => (
           <button
@@ -288,10 +228,7 @@ export function FieldMap({ view = "map" }: { view?: "map" | "twelve" }) {
       <div className="fmap__canvas">
         <KoreaMap list={list} cur={cur} pick={pick} />
       </div>
-        </>
-      )}
 
-      {twelve && <h3 className="ftw__h">{g.tab} {g.ids.length}대</h3>}
       <ol className="fplaces">
         {list.map((id, i) => {
           const open = cur === id;
@@ -310,7 +247,7 @@ export function FieldMap({ view = "map" }: { view?: "map" | "twelve" }) {
                 aria-controls={`fplace-${id}`}
                 onClick={() => pick(id)}
               >
-                <span className="fnum">{twelve ? all.indexOf(id) + 1 : i + 1}</span>
+                <span className="fnum">{i + 1}</span>
                 <span className="fplace__name">{nameOf(id)}</span>
                 <span className="fplace__where">{regionOf(id)}</span>
                 <span className="fplace__sign" aria-hidden="true" />
