@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { sites } from "../data/fieldwork";
+import { KOREA_H, KOREA_PIN, koreaPath } from "../data/koreaMap";
 import { HANGARAM, HUB, MAP_H, MAP_W, seoulGu } from "../data/seoulMap";
 
 // 현장 12대 (12/28 Rom: 휴대폰에서 메모창이 지도를 가려 다시 디자인)
@@ -103,7 +104,88 @@ function Detail({ id }: { id: string }) {
   );
 }
 
-export function FieldMap() {
+// 전국 지도에서 지역 이름이 놓이는 높이(지도 단위). 서울은 장소가 많게는 3곳이라 자리를 넓게 둡니다.
+const regions = ["서울", ...outside.map((r) => r.label)];
+const KOREA_BOX = 358;
+
+function KoreaMap({
+  list,
+  cur,
+  pick,
+  small = false,
+}: {
+  list: string[];
+  cur: string | null;
+  pick: (id: string) => void;
+  small?: boolean;
+}) {
+  const k = small ? 0.62 : 1;
+  const ox = small ? 18 : 0; // '서울' 이름표가 왼쪽에서 잘리지 않게
+  const w = small ? 330 : KOREA_BOX;
+  const h = small ? 222 : KOREA_H;
+  const x = small ? 168 : 212;
+  const tops = small ? [0, 38, 122] : [2, 158, 246];
+  const shown = regions.map((name, i) => ({
+    name,
+    ids: list.filter((id) => regionOf(id) === name),
+    y: tops[i],
+    at: [KOREA_PIN[name][0] * k + ox, KOREA_PIN[name][1] * k] as [number, number],
+  }));
+  return (
+    <div className={`kmap${small ? " kmap--small" : ""}`}>
+      <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label="전국 지도. 서울, 경기 이천, 경북 경주에 점을 찍었습니다.">
+        <path d={koreaPath} transform={`translate(${ox} 0) scale(${k})`} className="fgu" />
+        {shown.map((r) => {
+          if (small && r.name === "서울")
+            return (
+              <g key={r.name}>
+                <rect x={r.at[0] - 6} y={r.at[1] - 5} width={12} height={10} className="kseoul" />
+                <text x={r.at[0] - 11} y={r.at[1] + 5} textAnchor="end" className="kseoul__t">
+                  서울
+                </text>
+              </g>
+            );
+          const on = !!cur && r.ids.includes(cur);
+          const y = r.y + 12;
+          return (
+            <g key={r.name} className={`kpt${r.ids.length ? "" : " is-none"}${on ? " is-on" : ""}`}>
+              {r.ids.length > 0 && <path d={`M${r.at}L${x - 30},${y}H${x - 8}`} className="flead" />}
+              <circle cx={r.at[0]} cy={r.at[1]} r={6} />
+            </g>
+          );
+        })}
+      </svg>
+      {shown
+        .filter((r) => !(small && r.name === "서울"))
+        .map((r) => (
+          <div
+            key={r.name}
+            className={`kreg${r.ids.length ? "" : " is-none"}`}
+            style={{ left: `${(x / w) * 100}%`, top: `${(r.y / h) * 100}%` }}
+          >
+            <p>
+              {r.name}
+              {r.ids.length === 0 && <span> 해당하는 곳 없음</span>}
+            </p>
+            {r.ids.map((id) => (
+              <button
+                key={id}
+                type="button"
+                className={cur === id ? "is-on" : ""}
+                aria-pressed={cur === id}
+                onClick={() => pick(id)}
+              >
+                <span className="fnum">{list.indexOf(id) + 1}</span>
+                <span className="fchip__name">{nameOf(id)}</span>
+              </button>
+            ))}
+          </div>
+        ))}
+    </div>
+  );
+}
+
+export function FieldMap({ view = "korea" }: { view?: "korea" | "both" }) {
   const [tab, setTab] = useState<GroupKey>("none");
   const [cur, setCur] = useState<string | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -166,6 +248,12 @@ export function FieldMap() {
         ))}
       </div>
 
+      {view === "korea" ? (
+        <div className="fmap__canvas">
+          <KoreaMap list={list} cur={cur} pick={pick} />
+        </div>
+      ) : (
+        <>
       <div className="fmap__canvas">
         <svg
           viewBox={`0 0 ${MAP_W} ${MAP_H}`}
@@ -224,6 +312,9 @@ export function FieldMap() {
           );
         })}
       </div>
+          <KoreaMap list={list} cur={cur} pick={pick} small />
+        </>
+      )}
 
       <ol className="fplaces">
         {list.map((id, i) => {

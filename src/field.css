@@ -6,28 +6,23 @@
 
 /* ── 시니어부터: 여섯 사람과 함께 필요한 기능 ── */
 .first__why { margin: 0; }
-.needs { --k: .28; --cols: 1.16fr repeat(5, minmax(0, 1fr)); margin: var(--s4, 3rem) 0 0; }
+.needs { margin: var(--s4, 3rem) 0 0; }
 .needs__title { font-size: var(--fs-body); font-weight: 600; line-height: 1.5; }
-.needs__people, .needs__track { display: grid; grid-template-columns: var(--cols); justify-items: center; }
-.needs__people { align-items: end; margin-top: 1.5rem; }
-.needs__who { display: grid; justify-items: center; align-content: end; gap: .5rem; min-width: 0; }
-.needs__who img { width: calc(var(--w) * var(--k) * 1px); max-width: none; height: auto; }
-.needs__who > span { display: grid; align-content: start; height: 2.6em; font-size: .8125rem; line-height: 1.3; text-align: center; word-break: keep-all; }
-.needs__who.is-senior > span { font-weight: 700; }
-.needs__row { padding: .75rem 0 .875rem; border-top: 1px solid var(--rule); }
-.needs__name { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0 0 .5rem; line-height: 1.5; }
-.needs__name b { font-size: var(--fs-body); font-weight: 600; }
-.needs__name span { color: var(--ink-soft); font-size: var(--fs-small); text-align: right; }
-.needs__track { position: relative; align-items: center; height: 1.25rem; }
-/* 선: 시니어 칸의 가운데에서 마지막 사람 칸의 가운데까지 */
-.needs__line { position: absolute; top: 50%; left: calc(100% * .58 / 6.16); width: calc(100% * (var(--to) - .92) / 6.16); height: 2px; margin-top: -1px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform .7s cubic-bezier(.45, 0, .25, 1) calc(var(--d) + .2s); }
-.needs__dot { position: relative; grid-row: 1; box-sizing: border-box; width: 1.125rem; height: 1.125rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--ink); transform: scale(0); transition: transform .35s ease calc(var(--d, 0s) + .75s); }
-.needs__dot.is-senior { background: var(--palace); transition-delay: var(--d, 0s); }
-.needs__dot.is-some { background: linear-gradient(90deg, var(--palace) 50%, var(--bg) 50%); }
-.is-seen .needs__line { transform: none; }
-.is-seen .needs__dot, .needs__key .needs__dot { transform: none; }
-.needs__key { display: flex; gap: .5rem; margin: 0; padding-top: .75rem; border-top: 1px solid var(--rule); color: var(--ink-soft); font-size: var(--fs-small); line-height: 1.5; word-break: keep-all; }
-.needs__key .needs__dot { flex: none; margin-top: .1rem; }
+.needs__chart { position: relative; container-type: inline-size; aspect-ratio: 358 / 600; max-width: 34rem; margin: 1rem auto 0; }
+.needs__chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.needs__line { stroke: var(--ink); stroke-width: 1.75; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .7s ease .1s; }
+.needs__line.is-next { transition-delay: .8s; }
+.is-seen .needs__line { stroke-dashoffset: 0; }
+.needs__who, .needs__name { position: absolute; transform: translateY(-50%); }
+.needs__who { left: 80%; right: 0; display: grid; justify-items: center; gap: .25rem; font-size: max(.8125rem, 3.4cqi); line-height: 1.3; text-align: center; word-break: keep-all; }
+.needs__who.is-senior { left: 0; right: auto; font-weight: 700; }
+.needs__who img { width: calc(var(--w) * .0762cqi); max-width: none; height: auto; }
+.needs__name { left: 35.5%; width: 21.2%; font-size: max(.9375rem, 4.3cqi); font-weight: 600; line-height: 1.35; text-align: center; word-break: keep-all; }
+.needs__chart circle { fill: var(--ink); }
+.needs__name span { white-space: nowrap; }
+.needs__name span + span { display: block; }
+.needs__name sup { font-size: .8em; line-height: 0; }
+.needs__key { margin: .75rem 0 0; color: var(--ink-soft); font-size: var(--fs-small); line-height: 1.5; word-break: keep-all; }
 
 /* ── 현장: 묶음 탭 → 지도 → 장소 목록 ── */
 .ftabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); }
@@ -54,6 +49,25 @@
 .fchip--n { transform: translate(-50%, -75%); }
 .fchip--ne { transform: translate(0, -75%); }
 .fchip--e { transform: translate(0, -50%); }
+/* 전국 지도: 지역마다 점 하나, 옆에 그 지역의 장소 */
+.kmap { position: relative; }
+.kmap svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kmap .fgu { stroke: none; }
+.kpt circle { fill: var(--ink); stroke: var(--bg); stroke-width: 2; }
+.kpt .flead { fill: none; }
+.kpt.is-on circle { fill: var(--palace); stroke: var(--ink); }
+.kpt.is-none circle { fill: var(--bg); stroke: var(--ink-soft); }
+.kreg { position: absolute; }
+.kreg p { margin: 0; color: var(--ink-soft); font-size: var(--fs-small); font-weight: 700; line-height: 1.5rem; white-space: nowrap; }
+.kreg p span { font-weight: 400; }
+.kreg.is-none p { font-weight: 500; white-space: normal; }
+.kreg.is-none p span { display: block; line-height: 1.3; }
+.kreg button { display: flex; align-items: center; gap: .375rem; min-height: 2.375rem; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--fs-small); font-weight: 700; line-height: 1.25; text-align: left; white-space: nowrap; cursor: pointer; }
+.kreg .is-on .fchip__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.kmap--small { max-width: 24rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+@media (max-width: 22.4rem) { .kreg button { min-height: 2rem; white-space: normal; word-break: keep-all; } }
+.kseoul { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+.kseoul__t { fill: var(--ink); font-size: 14px; font-weight: 700; }
 /* 장소 목록: 이름 → 핵심 평가 → (펼치면) 상세 */
 .fplaces { margin: 1rem 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--rule); }
 .fplace { border-top: 1px solid var(--rule); scroll-margin: calc(var(--topbar) + .5rem) 0 1rem; }
@@ -75,12 +89,7 @@
 .fplace__part li + li { margin-top: .5rem; }
 .field__end { margin-top: var(--s3); }
 
-@media (max-width: 22.4rem) { .needs { --k: .235; } }
 /* 넓은 화면 */
-@media (min-width: 56rem) {
-  .needs { --k: .42; }
-  .needs__who > span { height: auto; font-size: var(--fs-small); }
-}
 @media (min-width: 80rem) {
   #field .scene__body, #senior-first .scene__body { max-width: none; width: auto; }
   #senior-first .opening__h, .first__why { text-align: center; }
@@ -94,5 +103,5 @@
   .fplaces { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fgu, .needs__line, .needs__dot, .fplace__sign::after { transition: none; }
+  .fgu, .needs__line, .fplace__sign::after { transition: none; }
 }

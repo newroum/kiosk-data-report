@@ -3,9 +3,9 @@ import { WHO_IMG } from './charts'
 import { useInView } from './useInView'
 
 // 시니어와 다른 관람약자에게 함께 필요한 기능(12/28 Rom: 초록 방울 그림을 다시 디자인).
-// 위에는 여섯 사람, 아래에는 기능마다 한 줄. 그 기능이 필요한 사람 아래에 점을 찍고 선으로 잇습니다.
+// 왼쪽 시니어 → 가운데 기능 다섯 가지 → 오른쪽 관람약자를 곧은 선으로 잇습니다(12/28 Rom: 곡선 말고 직선).
 // - 여섯 그림은 같은 배율로 줄여서 선 굵기가 같습니다. 따로 키우거나 흐리게 하지 마세요.
-// - 노랑은 시니어에만 씁니다. 다른 관람약자는 짙은 초록 점입니다.
+// - 노랑은 시니어에만 씁니다. 선은 모두 같은 굵기와 색입니다.
 
 type Who = 'senior' | 'sight' | 'hearing' | 'wheel' | 'child' | 'foreign'
 // w, h: 원본 그림의 크기(px)
@@ -21,13 +21,24 @@ const at = (k: Who) => PEOPLE.findIndex((p) => p.key === k)
 const nameOf = (k: Who) => PEOPLE[at(k)].name
 
 // some: 시니어 모두가 아니라 일부(휠체어 사용자, 키가 작은 분)에게만 필요한 기능
-const NEEDS: { name: string; to: Who[]; some?: boolean }[] = [
-  { name: '큰 글씨와 고대비', to: ['sight'] },
+const NEEDS: { name: string; br?: string[]; to: Who[]; some?: boolean }[] = [
+  { name: '큰 글씨와 고대비', br: ['큰 글씨와', '고대비'], to: ['sight'] },
   { name: '음성 안내', to: ['sight'] },
-  { name: '글로 보는 안내', to: ['hearing'] },
+  { name: '글로 보는 안내', br: ['글로 보는', '안내'], to: ['hearing'] },
   { name: '낮은 화면', to: ['wheel', 'child'], some: true },
   { name: '쉬운 말', to: ['child', 'foreign'] },
 ]
+
+// 그림의 자리(그림 단위). 기능 다섯 줄과 사람 다섯 명을 같은 높이에 두어 선이 서로 엇갈리지 않습니다.
+const W = 358
+const H = 600
+const rowY = (i: number) => 62 + i * 119
+const SENIOR_X = 72
+const SENIOR_Y = rowY(2)
+const FEAT_L = 126
+const FEAT_R = 204
+const WHO_X = 284
+const pct = (y: number) => `${(y / H) * 100}%`
 
 const css = (o: Record<string, string | number>) => o as CSSProperties
 const LABEL =
@@ -40,46 +51,56 @@ export function SharedNeeds() {
     <figure className="needs">
       <figcaption className="needs__title">시니어와 다른 관람약자에게 함께 필요한 기능</figcaption>
       <div ref={ref} className={`needs__chart ${seen ? 'is-seen' : ''}`} role="img" aria-label={LABEL}>
-        <div className="needs__people">
-          {PEOPLE.map((p) => (
-            <span key={p.key} className={`needs__who ${p.key === 'senior' ? 'is-senior' : ''}`}>
-              <img
-                src={`${import.meta.env.BASE_URL}img/${p.img}`}
-                alt=""
-                width={p.w}
-                height={p.h}
-                style={css({ '--w': p.w })}
-                loading="lazy"
-              />
-              <span>{p.name}</span>
-            </span>
-          ))}
-        </div>
-        {NEEDS.map((n, i) => (
-          <div key={n.name} className="needs__row" style={css({ '--d': `${i * 220}ms` })}>
-            <p className="needs__name">
-              <b>{n.name}</b>
-              <span>{n.to.map(nameOf).join(', ')}</span>
-            </p>
-            <div className="needs__track">
-              <i className="needs__line" style={css({ '--to': at(n.to[n.to.length - 1]) + 1 })} />
-              {PEOPLE.map((p, c) => (
-                <Fragment key={p.key}>
-                  {(p.key === 'senior' || n.to.includes(p.key)) && (
-                    <i
-                      className={`needs__dot ${p.key === 'senior' ? 'is-senior' : ''} ${p.key === 'senior' && n.some ? 'is-some' : ''}`}
-                      style={css({ gridColumn: c + 1 })}
-                    />
-                  )}
-                </Fragment>
+        <svg viewBox={`0 0 ${W} ${H}`}>
+          {NEEDS.map((n, i) => (
+            <Fragment key={n.name}>
+              <line x1={SENIOR_X} y1={SENIOR_Y} x2={FEAT_L} y2={rowY(i)} pathLength={1} className="needs__line" />
+              {n.to.map((t) => (
+                <line
+                  key={t}
+                  x1={FEAT_R}
+                  y1={rowY(i)}
+                  x2={WHO_X}
+                  y2={rowY(at(t) - 1)}
+                  pathLength={1}
+                  className="needs__line is-next"
+                />
               ))}
-            </div>
-          </div>
+              <circle cx={FEAT_L} cy={rowY(i)} r={3} />
+              <circle cx={FEAT_R} cy={rowY(i)} r={3} />
+              <circle cx={WHO_X} cy={rowY(i)} r={3} />
+            </Fragment>
+          ))}
+          <circle cx={SENIOR_X} cy={SENIOR_Y} r={3} />
+        </svg>
+        {PEOPLE.map((p, i) => (
+          <span
+            key={p.key}
+            className={`needs__who ${p.key === 'senior' ? 'is-senior' : ''}`}
+            style={css({ top: pct(i ? rowY(i - 1) : SENIOR_Y) })}
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}img/${p.img}`}
+              alt=""
+              width={p.w}
+              height={p.h}
+              style={css({ '--w': p.w })}
+              loading="lazy"
+            />
+            <span>{p.name}</span>
+          </span>
+        ))}
+        {NEEDS.map((n, i) => (
+          <b key={n.name} className="needs__name" style={css({ top: pct(rowY(i)) })}>
+            {(n.br ?? [n.name]).map((t) => (
+              <span key={t}>{t} </span>
+            ))}
+            {n.some && <sup>*</sup>}
+          </b>
         ))}
       </div>
       <p className="needs__key">
-        <i className="needs__dot is-senior is-some" aria-hidden="true" />
-        시니어 가운데 휠체어 사용자나 키가 작은 분에게 필요합니다.
+        <span>*</span> 낮은 화면은 시니어 가운데 휠체어 사용자나 키가 작은 분에게 필요합니다.
       </p>
     </figure>
   )
