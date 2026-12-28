@@ -47,7 +47,17 @@ html[data-high-contrast] .needs__line { stroke: var(--ink); }
 .kreg.is-none p span { display: block; line-height: 1.3; }
 .kreg button { display: flex; align-items: center; gap: .375rem; min-height: 2.375rem; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--fs-small); font-weight: 700; line-height: 1.25; text-align: left; white-space: nowrap; cursor: pointer; }
 .kreg .is-on .kreg__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
-@media (max-width: 22.4rem) { .kreg button { min-height: 2rem; white-space: normal; word-break: keep-all; } }
+@media (max-width: 22.4rem) { .kreg button { min-height: 2rem; letter-spacing: -.05em; white-space: normal; word-break: keep-all; } }
+/* 고른 장소의 상세: 지도 바로 아래 */
+.fpanel { scroll-margin: calc(var(--topbar) + .5rem) 0 1rem; margin-top: 1rem; padding-top: 1rem; border-top: 2px solid var(--ink); word-break: keep-all; text-wrap: pretty; }
+.fpanel__top { display: flex; align-items: center; gap: .5rem; }
+.fpanel__top .fplace__name { margin: 0; }
+.fpanel__top .fplace__where { flex: none; }
+.fpanel__nav { display: flex; margin: 0 -.75rem 0 auto; }
+.fpanel__nav button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.fpanel__nav i { width: .625rem; height: .625rem; border: solid var(--ink); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.fpanel__nav i.is-prev { transform: rotate(-135deg); }
+.fpanel__lead { margin: .375rem 0 .75rem; font-size: 1.25rem; font-weight: 600; line-height: 1.5; }
 /* 장소 목록: 이름 → 핵심 평가 → (펼치면) 상세 */
 .fplaces { margin: 1rem 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--rule); }
 .fplace { border-top: 1px solid var(--rule); scroll-margin: calc(var(--topbar) + .5rem) 0 1rem; }
