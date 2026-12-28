@@ -1,4 +1,4 @@
-import { Bars, Grid100, WhoImg } from '../components/charts'
+import { Bars, Grid100 } from '../components/charts'
 import { FieldMap } from '../components/FieldMap'
 import { Bridge, Notes, Ref, Scene } from '../components/parts'
 import { SharedNeeds } from '../components/SharedNeeds'
@@ -94,20 +94,10 @@ export function Opening() {
       <Scene id="senior-first">
         <h2 className="opening__h">그래서 저희는 55세 이상 시니어부터 시작했습니다</h2>
         <div className="first">
-          <div>
-            <div className="lineup" aria-hidden="true">
-              {['장·노년층', '외국인', '청각 장애', '어린이', '시각약자', '휠체어 사용자'].map((who, i) => (
-                <span key={who} className={`lineup__one ${i === 0 ? 'is-front' : ''}`}>
-                  <WhoImg who={who} tint={i === 0} />
-                  <span className="lineup__name">{who}</span>
-                </span>
-              ))}
-            </div>
-            <p className="first__why">
-              <span>이분들에게 필요한 것은 다른 관람약자에게도 필요합니다.</span>{' '}
-              <span>먼저 고쳐 본 사례를 바탕으로 다른 관람약자까지 넓혀 가려 합니다.</span>
-            </p>
-          </div>
+          <p className="first__why">
+            <span>시니어가 사용하기 편한 환경은 다른 관람약자에게도 도움이 될 수 있습니다.</span>{' '}
+            <span>시니어를 대상으로 살펴본 개선점을 바탕으로, 다른 관람약자에게 필요한 기능도 함께 살펴봤습니다.</span>
+          </p>
           <SharedNeeds />
         </div>
       </Scene>
@@ -125,7 +115,7 @@ export function Opening() {
             <p className="ask__sub">
               박물관부터 고궁까지 <strong>11곳</strong>을 돌며 키오스크 <strong>12대</strong>를 직접 사용해 봤습니다.
             </p>
-            <p className="ask__tip">지도에서 장소 이름을 눌러&nbsp;보세요.</p>
+            <p className="ask__tip">지도나 목록에서 장소를 눌러&nbsp;보세요.</p>
           </div>
           <FieldMap />
           <div className="field__end">

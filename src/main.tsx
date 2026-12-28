@@ -9,6 +9,7 @@ import './story/story.css'
 import './topbar.css'
 import './type.css'
 import './story/scroll.css'
+import './field.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
