@@ -10,6 +10,7 @@ import './topbar.css'
 import './type.css'
 import './story/scroll.css'
 import './field.css'
+import './space.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

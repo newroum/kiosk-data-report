@@ -1,19 +1,13 @@
 /* 시작 부분의 두 장면(12/28 Rom): '시니어부터'와 현장 지도.
    노랑은 한 장면에서 한 가지 뜻으로만 씁니다. '시니어부터'에서는 시니어, 지도에서는 고른 묶음의 장소가 있는 구. */
-/* 여백 네 단계(12/29 Rom): 숫자가 아니라 두 요소의 사이로 고릅니다. 값은 화면 크기마다 다릅니다.
-   xs 한 묶음 안 / sm 바로 이어지는 글 / md 같은 이야기의 다음 요소 / lg 이야기가 바뀔 때 */
-:root { --space-xs: .5rem; --space-sm: 1rem; --space-md: 1.5rem; --space-lg: 3.5rem; }
-@media (min-width: 56rem) { :root { --space-md: 2rem; --space-lg: 4rem; } }
-@media (min-width: 80rem) { :root { --space-sm: 1.25rem; --space-md: 2.5rem; --space-lg: 4.5rem; } }
 #field, #senior-first { --ink-faint: var(--ink-soft); }
 .ask__sub, .ask__tip, .first__why { word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
-#field { padding-top: var(--space-md); }
 #field h2.opening__h { margin-bottom: var(--space-sm); }
 #field .ask__sub { margin-bottom: var(--space-md); color: var(--ink); }
 
 /* ── 시니어부터: 여섯 사람과 함께 필요한 기능 ── */
 .first__why { margin: 0; }
-.needs { margin: var(--s4, 3rem) 0 0; }
+.needs { margin: var(--space-md) 0 0; }
 .needs__title { font-size: var(--fs-body); font-weight: 600; line-height: 1.5; }
 .needs__chart { position: relative; container-type: inline-size; aspect-ratio: 358 / 640; max-width: 34rem; margin: 1rem auto 0; }
 .needs__chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -29,7 +23,7 @@ html[data-high-contrast] .needs__line { stroke: var(--ink); }
 .needs__name span { white-space: nowrap; }
 .needs__name span + span { display: block; }
 .needs__name sup { font-size: .8em; line-height: 0; }
-.needs__key { margin: .75rem 0 0; color: var(--ink-soft); font-size: var(--fs-small); line-height: 1.5; word-break: keep-all; }
+.needs__key { margin: var(--space-sm) 0 0; color: var(--ink-soft); font-size: var(--fs-small); line-height: 1.5; word-break: keep-all; }
 
 /* ── 현장: 묶음 탭 → 서울 지도와 장소 칩 → 메모창 ── */
 .fmap { margin-bottom: 0; }
