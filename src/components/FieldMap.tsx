@@ -47,6 +47,14 @@ const chipName: Record<string, string> = {
   hillmadang: "힐마당 카페",
   pascucci: "서울역사박물관 카페",
 };
+// 원래 이름에서 짧은 이름에 들어가지 않은 말. 장소 정보 줄에 함께 적습니다.
+const more: Record<string, string> = {
+  palace: "입장권 발권기",
+  hangaram: "예매 입장권 발권기",
+  pascucci: "1층",
+  hillmadang: "경기도자미술관 1층",
+  wolji: "입구",
+};
 const nameOf = (id: string) => chipName[id] ?? sites[id].short;
 
 // 마지막 두 어절을 붙여 끝 단어가 혼자 줄에 남지 않게(text-wrap: pretty를 모르는 브라우저 대비)
@@ -74,9 +82,6 @@ function Detail({ id }: { id: string }) {
           </ul>
         </div>
       ))}
-      <p className="fplace__meta">
-        {s.name} · {s.where} · {s.form}
-      </p>
     </>
   );
 }
@@ -167,16 +172,27 @@ function KoreaMap({
   );
 }
 
-export function FieldMap() {
+const sorted = (ids: string[]) =>
+  regions.flatMap((r) => ids.filter((id) => regionOf(id) === r.name));
+const firstOf = (k: GroupKey) => sorted(groups.find((g) => g.key === k)!.ids)[0];
+
+export function FieldMap({ fold = true }: { fold?: boolean }) {
   const [tab, setTab] = useState<GroupKey>("none");
-  const [cur, setCur] = useState<string | null>(null);
+  const [cur, setCur] = useState<string | null>(
+    fold ? firstOf("none") : null,
+  );
+  const moved = useRef(false);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const itemRefs = useRef<Record<string, HTMLLIElement | null>>({});
 
-  const pick = (id: string) => setCur((c) => (c === id ? null : id));
+  const pick = (id: string) => {
+    moved.current = true;
+    setCur((c) => (c === id ? null : id));
+  };
   const pickTab = (k: GroupKey) => {
     setTab(k);
-    setCur(null);
+    moved.current = false;
+    setCur(fold ? firstOf(k) : null);
   };
   const onTabKey = (e: KeyboardEvent, i: number) => {
     const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -191,10 +207,11 @@ export function FieldMap() {
   useEffect(() => {
     if (!cur) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    itemRefs.current[cur]?.scrollIntoView({
-      behavior: still ? "auto" : "smooth",
-      block: "nearest",
-    });
+    if (moved.current)
+      itemRefs.current[cur]?.scrollIntoView({
+        behavior: still ? "auto" : "smooth",
+        block: "nearest",
+      });
     const onKey = (e: globalThis.KeyboardEvent) =>
       e.key === "Escape" && setCur(null);
     document.addEventListener("keydown", onKey);
@@ -202,7 +219,7 @@ export function FieldMap() {
   }, [cur]);
 
   const g = groups.find((x) => x.key === tab)!;
-  const list = regions.flatMap((r) => g.ids.filter((id) => regionOf(id) === r.name));
+  const list = sorted(g.ids);
 
   return (
     <div className="fmap">
@@ -229,7 +246,7 @@ export function FieldMap() {
         <KoreaMap list={list} cur={cur} pick={pick} />
       </div>
 
-      <ol className="fplaces">
+      <ol className={`fplaces${fold ? " is-fold" : ""}`}>
         {list.map((id, i) => {
           const open = cur === id;
           return (
@@ -249,8 +266,12 @@ export function FieldMap() {
               >
                 <span className="fnum">{i + 1}</span>
                 <span className="fplace__name">{nameOf(id)}</span>
-                <span className="fplace__where">{regionOf(id)}</span>
                 <span className="fplace__sign" aria-hidden="true" />
+                <span className="fplace__meta">
+                  {[regionOf(id), more[id], sites[id].where, sites[id].form]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </span>
                 <span className="fplace__lead">{glue(head[id])}</span>
               </button>
               <div className="fplace__more" id={`fplace-${id}`} hidden={!open}>

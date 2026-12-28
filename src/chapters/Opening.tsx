@@ -113,9 +113,8 @@ export function Opening() {
         <div className="field">
           <div className="field__head">
             <p className="ask__sub">
-              박물관부터 고궁까지 <strong>11곳</strong>을 돌며 키오스크 <strong>12대</strong>를 직접 사용해 봤습니다.
+              박물관과 고궁 <strong>11곳</strong>에 설치된 키오스크 <strong>12대</strong>를 직접 사용해 봤습니다.
             </p>
-            <p className="ask__tip">지도나 목록에서 장소를 눌러&nbsp;보세요.</p>
           </div>
           <FieldMap />
           <div className="field__end">
