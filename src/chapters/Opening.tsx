@@ -2,6 +2,8 @@ import { Bars, Grid100, WhoImg } from '../components/charts'
 import { FieldMap } from '../components/FieldMap'
 import { Bridge, Notes, Ref, Scene } from '../components/parts'
 import { SharedNeeds } from '../components/SharedNeeds'
+import { useInView } from '../components/useInView'
+import { useRise } from '../components/useRise'
 import { ch0 } from '../data/numbers'
 
 // 시작 파트 (v2 새 구성): 첫 화면 → 시니어가 겪는 불편 → 그래서 시니어부터 → 6.4% 장면 → 현장 11곳 지도 → 1장 퀴즈 (12/24 Rom이 정한 순서).
@@ -9,6 +11,38 @@ import { ch0 } from '../data/numbers'
 // v1 0장의 표지·관람약자 뜻풀이·연표는 대문(프로젝트 소개)이 가져갑니다.
 // 숫자와 출처는 v1 0장 그대로이고, 문장만 합니다체로 바꿨습니다. v1에 없던 세 문장(첫 화면 소개, 제목 두 개)은 12/22 Rom이 확인했습니다.
 const HOME = 'https://code-for-korea.github.io/barrier-free-kiosk/'
+
+// 6.4%: 점 그림이 보이면 숫자와 점이 함께 서서히 차오릅니다(12/28 Rom).
+function TextResizable() {
+  const { ref, seen } = useInView<HTMLDivElement>(0.4)
+  const shown = useRise(ch0.textResizable, seen)
+  return (
+    <section className="scene scene--dark" aria-label="키오스크 가운데 글자를 키울 수 있는 기기의 비율">
+      <div className="darkstat">
+        <div className="darkstat__text">
+          {/* 움직이는 숫자는 화면 낭독기가 건너뜁니다. 같은 숫자가 바로 아래 문장에 있습니다 */}
+          <p className="darkstat__num" aria-hidden="true">{shown.toFixed(1)}%</p>
+          <p className="darkstat__line">
+            <span>키오스크 83만 대 가운데</span> <span>글자를 키울 수 있는 기기는 {ch0.textResizable}%뿐입니다.<Ref n={2} /></span>
+          </p>
+          <Notes
+            start={2}
+            items={[
+              <>
+                과학기술정보통신부, 『2025년 키오스크 정보접근성 현황 조사』. 강소현, <a href="https://www.ddaily.co.kr/page/view/2026092716200808219" target="_blank" rel="noreferrer">“키오스크 83만대 돌파했는데…정보접근성은 ‘제자리’”</a>, 디지털데일리, 2026. 9. 27.에서 재인용.
+              </>,
+            ]}
+          />
+        </div>
+        <Grid100
+          gridRef={ref}
+          value={shown}
+          label={`키오스크 100대 가운데 글자를 키울 수 있는 기기는 ${ch0.textResizable}대꼴입니다.`}
+        />
+      </div>
+    </section>
+  )
+}
 
 export function Opening() {
   return (
@@ -80,28 +114,7 @@ export function Opening() {
 
       <Bridge>그런데 키오스크는 얼마나 준비되어 있을까요?</Bridge>
 
-      <section className="scene scene--dark" aria-label="키오스크 가운데 글자를 키울 수 있는 기기의 비율">
-        <div className="darkstat">
-          <div className="darkstat__text">
-            <p className="darkstat__num">{ch0.textResizable}%</p>
-            <p className="darkstat__line">
-              <span>키오스크 83만 대 가운데</span> <span>글자를 키울 수 있는 기기는 {ch0.textResizable}%뿐입니다.<Ref n={2} /></span>
-            </p>
-            <Notes
-              start={2}
-              items={[
-                <>
-                  과학기술정보통신부, 『2025년 키오스크 정보접근성 현황 조사』. 강소현, <a href="https://www.ddaily.co.kr/page/view/2026092716200808219" target="_blank" rel="noreferrer">“키오스크 83만대 돌파했는데…정보접근성은 ‘제자리’”</a>, 디지털데일리, 2026. 9. 27.에서 재인용.
-                </>,
-              ]}
-            />
-          </div>
-          <Grid100
-            value={ch0.textResizable}
-            label={`키오스크 100대 가운데 글자를 키울 수 있는 기기는 ${ch0.textResizable}대꼴입니다.`}
-          />
-        </div>
-      </section>
+      <TextResizable />
 
       <Bridge>현장은 어떤지 직접 가 봤습니다.</Bridge>
 
