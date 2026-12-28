@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { ChapterBand, Scene } from '../components/parts'
 
-// 결말 '남은 숙제'
+// 결말 '남은 숙제' (12/28 Rom: 장 제목도 '다음에 개선할 것'에서 이 이름으로 바꿈)
 // 문장은 구성안 문서 '5. 결말 · 조사 방법' 탭의 장면별 전문에서 확정된 것만 옮깁니다.
 // 4장 끝 말풍선 "그럼 아직 남은 건 뭘까?"를 받아, 숙제를 두 묶음으로 답합니다.
 // 숙제마다 굵은 첫 문장이 숙제 이름입니다. (디자인을 다시 볼 때 빈 네모 칸 목록으로 바꾸는 안을 검토)
@@ -30,7 +30,7 @@ const ADVICE_FILES = [
 export function Ending() {
   return (
     <article className="chapter" id="homework">
-      <ChapterBand num="5" title="다음에 개선할 것">
+      <ChapterBand num="5" title="남은 숙제">
       </ChapterBand>
 
       {/* 결말-1 들어가기 */}
