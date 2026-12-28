@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { sites } from "../data/fieldwork";
 import { KOREA_H, KOREA_PIN, koreaPath } from "../data/koreaMap";
-import { HANGARAM, HUB, MAP_H, MAP_W, seoulGu } from "../data/seoulMap";
 
 // 현장 12대 (12/28 Rom: 휴대폰에서 메모창이 지도를 가려 다시 디자인)
-// - 묶음 탭 → 서울 지도 → 그 묶음의 장소 목록. 지도와 목록은 같은 번호로 이어집니다.
+// - 묶음 탭 → 전국 지도 → 그 묶음의 장소 목록. 지도와 목록은 같은 번호로 이어집니다.
 // - 목록에는 장소 이름과 핵심 평가(큰 문장)가 늘 보입니다. 누르면 그 자리에서 상세가 펼쳐지고, 지도는 가리지 않습니다.
 // - 지도의 이름을 누르면 목록의 같은 장소가 펼쳐집니다. 다시 누르거나 Esc로 닫습니다. 한 번에 한 곳만 펼칩니다.
 // - 노랑은 지금 고른 장소에만 씁니다.
@@ -50,28 +49,6 @@ const chipName: Record<string, string> = {
 };
 const nameOf = (id: string) => chipName[id] ?? sites[id].short;
 
-// 서울 지도 위 이름: 핀에서 떨어진 거리(지도 단위)와 이름이 뻗는 방향. 탭마다 서울의 장소가 3곳을 넘지 않아 겹치지 않습니다.
-type Dir = "nw" | "w" | "sw" | "n" | "ne" | "e";
-const fan: Record<string, [number, number, Dir]> = {
-  palace: [-70, -62, "nw"],
-  gogung: [-92, 18, "w"],
-  minsok: [-20, -92, "n"],
-  gongye: [92, -6, "e"],
-  pascucci: [-54, 58, "sw"],
-  sejong: [-78, 58, "sw"],
-  mmca: [78, -58, "ne"],
-  hangaram: [-24, 46, "sw"],
-};
-const seoulIds = new Set(Object.keys(fan));
-const guOf: Record<string, string> = { hangaram: "서초구" };
-const pinOf = (id: string) => (id === "hangaram" ? HANGARAM : HUB);
-const outside = [
-  { label: "경기 이천", ids: ["hillmadang", "dojaMuseum"] },
-  { label: "경북 경주", ids: ["wolji", "cheonmachong"] },
-];
-const regionOf = (id: string) =>
-  seoulIds.has(id) ? "서울" : outside.find((r) => r.ids.includes(id))!.label;
-
 // 마지막 두 어절을 붙여 끝 단어가 혼자 줄에 남지 않게(text-wrap: pretty를 모르는 브라우저 대비)
 const glue = (t: string) => t.replace(/\s+(\S+)$/, "\u00a0$1");
 
@@ -104,88 +81,93 @@ function Detail({ id }: { id: string }) {
   );
 }
 
-// 전국 지도에서 지역 이름이 놓이는 높이(지도 단위). 서울은 장소가 많게는 3곳이라 자리를 넓게 둡니다.
-const regions = ["서울", ...outside.map((r) => r.label)];
-const KOREA_BOX = 358;
+// 전국 지도(12/28 Rom: 서울 지도만 있으면 이천과 경주가 빠진 것처럼 보여서 바꿈).
+// 세 지역을 똑같은 점으로 찍고, 해당하는 장소가 없는 지역도 빈 점과 '해당하는 곳 없음'으로 남깁니다.
+// at: 점의 위치, y: 지역 이름의 높이(지도 단위). 서울은 장소가 많게는 3곳이라 자리를 넓게 둡니다.
+const BOX_W = 358;
+const NAME_X = 212;
+const regions = [
+  { name: "서울", y: 2 },
+  { name: "경기 이천", y: 158 },
+  { name: "경북 경주", y: 246 },
+];
+const regionOf = (id: string) =>
+  id === "hillmadang" || id === "dojaMuseum"
+    ? "경기 이천"
+    : id === "wolji" || id === "cheonmachong"
+      ? "경북 경주"
+      : "서울";
 
 function KoreaMap({
   list,
   cur,
   pick,
-  small = false,
 }: {
   list: string[];
   cur: string | null;
   pick: (id: string) => void;
-  small?: boolean;
 }) {
-  const k = small ? 0.62 : 1;
-  const ox = small ? 18 : 0; // '서울' 이름표가 왼쪽에서 잘리지 않게
-  const w = small ? 330 : KOREA_BOX;
-  const h = small ? 222 : KOREA_H;
-  const x = small ? 168 : 212;
-  const tops = small ? [0, 38, 122] : [2, 158, 246];
-  const shown = regions.map((name, i) => ({
-    name,
-    ids: list.filter((id) => regionOf(id) === name),
-    y: tops[i],
-    at: [KOREA_PIN[name][0] * k + ox, KOREA_PIN[name][1] * k] as [number, number],
+  const shown = regions.map((r) => ({
+    ...r,
+    at: KOREA_PIN[r.name],
+    ids: list.filter((id) => regionOf(id) === r.name),
   }));
   return (
-    <div className={`kmap${small ? " kmap--small" : ""}`}>
-      <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label="전국 지도. 서울, 경기 이천, 경북 경주에 점을 찍었습니다.">
-        <path d={koreaPath} transform={`translate(${ox} 0) scale(${k})`} className="fgu" />
+    <div className="kmap">
+      <svg
+        viewBox={`0 0 ${BOX_W} ${KOREA_H}`}
+        role="img"
+        aria-label="전국 지도. 서울, 경기 이천, 경북 경주에 점을 찍었습니다."
+      >
+        <path d={koreaPath} className="kland" />
         {shown.map((r) => {
-          if (small && r.name === "서울")
-            return (
-              <g key={r.name}>
-                <rect x={r.at[0] - 6} y={r.at[1] - 5} width={12} height={10} className="kseoul" />
-                <text x={r.at[0] - 11} y={r.at[1] + 5} textAnchor="end" className="kseoul__t">
-                  서울
-                </text>
-              </g>
-            );
           const on = !!cur && r.ids.includes(cur);
-          const y = r.y + 12;
+          const [x, y] = r.at;
           return (
-            <g key={r.name} className={`kpt${r.ids.length ? "" : " is-none"}${on ? " is-on" : ""}`}>
-              {r.ids.length > 0 && <path d={`M${r.at}L${x - 30},${y}H${x - 8}`} className="flead" />}
-              <circle cx={r.at[0]} cy={r.at[1]} r={6} />
+            <g
+              key={r.name}
+              className={`kpt${r.ids.length ? "" : " is-none"}${on ? " is-on" : ""}`}
+            >
+              {r.ids.length > 0 && (
+                <path d={`M${x},${y}L${NAME_X - 30},${r.y + 12}H${NAME_X - 8}`} />
+              )}
+              <circle cx={x} cy={y} r={6} />
             </g>
           );
         })}
       </svg>
-      {shown
-        .filter((r) => !(small && r.name === "서울"))
-        .map((r) => (
-          <div
-            key={r.name}
-            className={`kreg${r.ids.length ? "" : " is-none"}`}
-            style={{ left: `${(x / w) * 100}%`, top: `${(r.y / h) * 100}%` }}
-          >
-            <p>
-              {r.name}
-              {r.ids.length === 0 && <span> 해당하는 곳 없음</span>}
-            </p>
-            {r.ids.map((id) => (
-              <button
-                key={id}
-                type="button"
-                className={cur === id ? "is-on" : ""}
-                aria-pressed={cur === id}
-                onClick={() => pick(id)}
-              >
-                <span className="fnum">{list.indexOf(id) + 1}</span>
-                <span className="fchip__name">{nameOf(id)}</span>
-              </button>
-            ))}
-          </div>
-        ))}
+      {shown.map((r) => (
+        <div
+          key={r.name}
+          className={`kreg${r.ids.length ? "" : " is-none"}`}
+          style={{
+            left: `${(NAME_X / BOX_W) * 100}%`,
+            top: `${(r.y / KOREA_H) * 100}%`,
+          }}
+        >
+          <p>
+            {r.name}
+            {r.ids.length === 0 && <span> 해당하는 곳 없음</span>}
+          </p>
+          {r.ids.map((id) => (
+            <button
+              key={id}
+              type="button"
+              className={cur === id ? "is-on" : ""}
+              aria-pressed={cur === id}
+              onClick={() => pick(id)}
+            >
+              <span className="fnum">{list.indexOf(id) + 1}</span>
+              <span className="kreg__name">{nameOf(id)}</span>
+            </button>
+          ))}
+        </div>
+      ))}
     </div>
   );
 }
 
-export function FieldMap({ view = "korea" }: { view?: "korea" | "both" }) {
+export function FieldMap() {
   const [tab, setTab] = useState<GroupKey>("none");
   const [cur, setCur] = useState<string | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -220,12 +202,7 @@ export function FieldMap({ view = "korea" }: { view?: "korea" | "both" }) {
   }, [cur]);
 
   const g = groups.find((x) => x.key === tab)!;
-  const inSeoul = g.ids.filter((id) => seoulIds.has(id));
-  const list = [...inSeoul, ...g.ids.filter((id) => !seoulIds.has(id))];
-  const hubUsed = inSeoul.some((id) => id !== "hangaram");
-  const guName = (id: string) => guOf[id] ?? "종로구";
-  const guHas = new Set(inSeoul.map(guName));
-  const guCur = cur && seoulIds.has(cur) ? guName(cur) : null;
+  const list = regions.flatMap((r) => g.ids.filter((id) => regionOf(id) === r.name));
 
   return (
     <div className="fmap">
@@ -248,73 +225,9 @@ export function FieldMap({ view = "korea" }: { view?: "korea" | "both" }) {
         ))}
       </div>
 
-      {view === "korea" ? (
-        <div className="fmap__canvas">
-          <KoreaMap list={list} cur={cur} pick={pick} />
-        </div>
-      ) : (
-        <>
       <div className="fmap__canvas">
-        <svg
-          viewBox={`0 0 ${MAP_W} ${MAP_H}`}
-          role="img"
-          aria-label="서울 지도. 고른 묶음의 장소가 있는 구를 진하게 칠했습니다."
-        >
-          {seoulGu.map((gu) => (
-            <path
-              key={gu.name}
-              d={gu.d}
-              className={`fgu${guHas.has(gu.name) ? " has-place" : ""}${guCur === gu.name ? " is-on" : ""}`}
-            />
-          ))}
-          {inSeoul.map((id) => {
-            const [px, py] = pinOf(id);
-            const [dx, dy] = fan[id];
-            return (
-              <line
-                key={id}
-                x1={px}
-                y1={py}
-                x2={px + dx}
-                y2={py + dy}
-                className="flead"
-              />
-            );
-          })}
-          {hubUsed && <circle cx={HUB[0]} cy={HUB[1]} r={6} className="fpin" />}
-          {inSeoul.includes("hangaram") && (
-            <circle cx={HANGARAM[0]} cy={HANGARAM[1]} r={6} className="fpin" />
-          )}
-          {hubUsed && (
-            <text x={HUB[0] + 12} y={HUB[1] + 42} className="fhub">
-              광화문 일대
-            </text>
-          )}
-        </svg>
-        {inSeoul.map((id) => {
-          const [px, py] = pinOf(id);
-          const [dx, dy, dir] = fan[id];
-          return (
-            <button
-              key={id}
-              type="button"
-              className={`fchip fchip--${dir}${cur === id ? " is-on" : ""}`}
-              style={{
-                left: `${((px + dx) / MAP_W) * 100}%`,
-                top: `${((py + dy) / MAP_H) * 100}%`,
-              }}
-              aria-pressed={cur === id}
-              onClick={() => pick(id)}
-            >
-              <span className="fnum">{list.indexOf(id) + 1}</span>
-              <span className="fchip__name">{nameOf(id)}</span>
-            </button>
-          );
-        })}
+        <KoreaMap list={list} cur={cur} pick={pick} />
       </div>
-          <KoreaMap list={list} cur={cur} pick={pick} small />
-        </>
-      )}
 
       <ol className="fplaces">
         {list.map((id, i) => {

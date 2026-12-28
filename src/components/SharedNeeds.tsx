@@ -29,15 +29,16 @@ const NEEDS: { name: string; br?: string[]; to: Who[]; some?: boolean }[] = [
   { name: '쉬운 말', to: ['child', 'foreign'] },
 ]
 
-// 그림의 자리(그림 단위). 기능 다섯 줄과 사람 다섯 명을 같은 높이에 두어 선이 서로 엇갈리지 않습니다.
+// 그림의 자리(그림 단위). 기능을 그 기능이 필요한 사람들의 가운데 높이에 두어 선이 짧고 서로 엇갈리지 않습니다.
 const W = 358
-const H = 600
-const rowY = (i: number) => 62 + i * 119
+const H = 640
+const WHO_Y = [300, 106, 236, 350, 462, 580] // PEOPLE 순서
+const NEED_Y = [62, 150, 236, 406, 521] // NEEDS 순서
 const SENIOR_X = 72
-const SENIOR_Y = rowY(2)
-const FEAT_L = 126
-const FEAT_R = 204
-const WHO_X = 284
+const TRUNK_X = 96
+const FEAT_L = 124
+const FEAT_R = 206
+const WHO_X = 282
 const pct = (y: number) => `${(y / H) * 100}%`
 
 const css = (o: Record<string, string | number>) => o as CSSProperties
@@ -52,32 +53,31 @@ export function SharedNeeds() {
       <figcaption className="needs__title">시니어와 다른 관람약자에게 함께 필요한 기능</figcaption>
       <div ref={ref} className={`needs__chart ${seen ? 'is-seen' : ''}`} role="img" aria-label={LABEL}>
         <svg viewBox={`0 0 ${W} ${H}`}>
+          {/* 시니어에서 나온 선 하나가 세로선에서 다섯 기능으로 나뉩니다 */}
+          <line x1={SENIOR_X} y1={WHO_Y[0]} x2={TRUNK_X} y2={WHO_Y[0]} pathLength={1} className="needs__line" />
+          <line x1={TRUNK_X} y1={NEED_Y[0]} x2={TRUNK_X} y2={NEED_Y[4]} pathLength={1} className="needs__line" />
           {NEEDS.map((n, i) => (
             <Fragment key={n.name}>
-              <line x1={SENIOR_X} y1={SENIOR_Y} x2={FEAT_L} y2={rowY(i)} pathLength={1} className="needs__line" />
+              <line x1={TRUNK_X} y1={NEED_Y[i]} x2={FEAT_L} y2={NEED_Y[i]} pathLength={1} className="needs__line" />
               {n.to.map((t) => (
                 <line
                   key={t}
                   x1={FEAT_R}
-                  y1={rowY(i)}
+                  y1={NEED_Y[i]}
                   x2={WHO_X}
-                  y2={rowY(at(t) - 1)}
+                  y2={WHO_Y[at(t)]}
                   pathLength={1}
                   className="needs__line is-next"
                 />
               ))}
-              <circle cx={FEAT_L} cy={rowY(i)} r={3} />
-              <circle cx={FEAT_R} cy={rowY(i)} r={3} />
-              <circle cx={WHO_X} cy={rowY(i)} r={3} />
             </Fragment>
           ))}
-          <circle cx={SENIOR_X} cy={SENIOR_Y} r={3} />
         </svg>
         {PEOPLE.map((p, i) => (
           <span
             key={p.key}
             className={`needs__who ${p.key === 'senior' ? 'is-senior' : ''}`}
-            style={css({ top: pct(i ? rowY(i - 1) : SENIOR_Y) })}
+            style={css({ top: pct(WHO_Y[i]) })}
           >
             <img
               src={`${import.meta.env.BASE_URL}img/${p.img}`}
@@ -91,7 +91,7 @@ export function SharedNeeds() {
           </span>
         ))}
         {NEEDS.map((n, i) => (
-          <b key={n.name} className="needs__name" style={css({ top: pct(rowY(i)) })}>
+          <b key={n.name} className="needs__name" style={css({ top: pct(NEED_Y[i]) })}>
             {(n.br ?? [n.name]).map((t) => (
               <span key={t}>{t} </span>
             ))}
