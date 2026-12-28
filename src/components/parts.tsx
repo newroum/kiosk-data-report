@@ -140,7 +140,7 @@ export const CHAPTERS = [
   { id: 'palace', num: '2', title: '고궁 키오스크' },
   { id: 'cafe', num: '3', title: '카페 키오스크' },
   { id: 'gather', num: '4', title: '개선 방법' },
-  { id: 'homework', num: '5', title: '다음에 개선할 것' },
+  { id: 'homework', num: '5', title: '남은 숙제' },
   { id: 'method', num: '', title: '조사 안내 · 만든 사람들' },
 ]
 
@@ -433,7 +433,27 @@ export function NewCopy({ children }: { children: ReactNode }) {
   )
 }
 
-// 각주: 조사가 처음 나오는 자리에 붙이는 작은 회색 글(합니다체). 결론만 씁니다.
+// 출처 각주(12/28 Rom): 번호는 리포트 전체에서 이어집니다. 본문의 작은 번호를 누르면 각주로 갑니다.
+// 표기는 국내 논문의 방식입니다. 법령은 「이름」(고시 번호, 시행일), 조항. 보고서는 저자, 『제목』(연도), 쪽. 기사는 기자, “제목”, 매체, 날짜.
+export function Ref({ n }: { n: number }) {
+  return (
+    <sup className="ref">
+      <a href={`#note-${n}`} aria-label={`각주 ${n}`}>{n}</a>
+    </sup>
+  )
+}
+
+export function Notes({ start, items }: { start: number; items: ReactNode[] }) {
+  return (
+    <ol className="notes" start={start} aria-label="각주">
+      {items.map((item, i) => (
+        <li key={i} id={`note-${start + i}`}>{item}</li>
+      ))}
+    </ol>
+  )
+}
+
+// 조사 안내: 조사가 처음 나오는 자리에 붙이는 작은 회색 글(합니다체). 결론만 씁니다.
 export function Footnote({ children }: { children: ReactNode }) {
   return <p className="footnote">{children}</p>
 }

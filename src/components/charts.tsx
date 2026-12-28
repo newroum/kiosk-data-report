@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from 'react'
+import { useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { useInView } from './useInView'
 import { IllustrationSlot } from './parts'
 
@@ -31,17 +31,15 @@ export function Bars({
 }
 
 // 100칸 그림: 100 가운데 얼마인지 칸으로 보여 줍니다. 소수점은 한 칸을 그만큼만 칠합니다.
-export function Grid100({ value, label }: { value: number; label: string }) {
-  const { ref, seen } = useInView<HTMLDivElement>(0.4)
-  const full = Math.floor(value)
-  const part = value - full
+// value가 커지는 대로 점이 왼쪽부터 하나씩 차오릅니다(12/28 Rom).
+export function Grid100({ value, label, gridRef }: { value: number; label: string; gridRef?: RefObject<HTMLDivElement> }) {
   return (
-    <div ref={ref} className={`grid100 ${seen ? 'is-seen' : ''}`} role="img" aria-label={label}>
+    <div ref={gridRef} className="grid100" role="img" aria-label={label}>
       {Array.from({ length: 100 }, (_, i) => (
         <span
           key={i}
           className="grid100__cell"
-          style={{ '--fill': i < full ? '100%' : i === full ? `${part * 100}%` : '0%' } as CSSProperties}
+          style={{ '--shown': `${Math.min(1, Math.max(0, value - i)) * 100}%` } as CSSProperties}
         />
       ))}
     </div>

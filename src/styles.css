@@ -987,10 +987,6 @@ html[data-high-contrast] .flip.is-open {
   border: 1px solid var(--ink);
   border-radius: 2px;
   background: linear-gradient(90deg, var(--ink) var(--shown, 0%), transparent var(--shown, 0%));
-  transition: background 0.4s ease;
-}
-.grid100.is-seen .grid100__cell {
-  --shown: var(--fill);
 }
 .big {
   font-size: 1.6em;
@@ -1092,8 +1088,7 @@ html[data-high-contrast] .lineup__one.is-front {
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
-  .bars__fill,
-  .grid100__cell {
+  .bars__fill {
     transition: none;
   }
   .reveal {
@@ -3339,6 +3334,7 @@ article[id] {
   color: #fff;
 }
 .darkstat__num {
+  font-variant-numeric: tabular-nums; /* 숫자가 올라갈 때 폭이 흔들리지 않게 */
   font-size: 3rem;
   font-weight: 500;
   line-height: 1;
