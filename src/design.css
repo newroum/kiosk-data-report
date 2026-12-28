@@ -191,6 +191,13 @@ body { line-height: 1.6; }
 .method__rule p { margin: 0; line-height: 1.6; }
 .method__rule .method__did { font-size: .875rem; line-height: 1.5; color: var(--ink-soft); }
 .methods + .footnote { margin-top: var(--s2); }
+/* 각주: 카드의 작은 번호와, 카드 아래에서 기준 원문으로 잇는 목록 */
+.ref { font-size: .75em; line-height: 0; }
+.ref a { padding: .5rem .1rem; color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+.notes { margin: var(--s2) 0 0; padding-left: 1.25rem; font-size: .875rem; line-height: 1.6; color: var(--ink-soft); word-break: keep-all; }
+.notes li { list-style: decimal; scroll-margin-top: 6rem; }
+.notes li + li { margin-top: .5rem; }
+.notes a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
 .insights { gap: var(--s2); margin: 0; }
 .insights h4 { display: block; }
 .insights h4 b { display: block; margin-bottom: .25rem; font-size: var(--fs-body); }
