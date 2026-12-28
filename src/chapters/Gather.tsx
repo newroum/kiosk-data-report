@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react'
-import { Bridge, ChapterBand, Scene } from '../components/parts'
+import { Bridge, ChapterBand, Notes, Ref, Scene } from '../components/parts'
 import { CardDeck } from '../story/CardView'
 import { useWide } from '../story/StoryView'
 
@@ -19,18 +19,8 @@ import { useWide } from '../story/StoryView'
 type Chip = { name: string; where: '고궁' | '카페' }
 type Way = { title: string; chips: Chip[]; rule: ReactNode; did: ReactNode; result: ReactNode }
 
-// 각주: 카드의 작은 번호를 누르면 아래 각주로 갑니다.
-// 표기는 국내 논문의 방식입니다. 법령은 「이름」(고시 번호, 시행일), 조항. 보고서는 저자, 『제목』(연도), 쪽.
 const NOTICE_URL = 'https://www.law.go.kr/행정규칙/디지털취약계층의정보접근및이용편의증진을위한고시'
 const GUIDE_URL = 'https://www.khan.co.kr/kh_storytelling/2022/kiosk_quiz/data/kiosk_guide.pdf'
-
-function Ref({ n }: { n: 1 | 2 }) {
-  return (
-    <sup className="ref">
-      <a href={`#way-note-${n}`} aria-label={`각주 ${n}`}>{n}</a>
-    </sup>
-  )
-}
 
 // 결과 숫자는 고궁·카페 장에 나온 것만 다시 씁니다.
 const WAYS: Way[] = [
@@ -41,7 +31,7 @@ const WAYS: Way[] = [
       { name: '옵션 낱말', where: '카페' },
     ],
     rule: <>낯선 용어는 <strong>쉬운 말</strong>로 풀어 씁니다.</>,
-    did: <>'벤티'를 '특대'로 바꾼 것처럼, 어려운 외래어를 피하라는 과기정통부 접근성 고시의 기준을 반영했습니다.<Ref n={1} /></>,
+    did: <>'벤티'를 '특대'로 바꾼 것처럼, 어려운 외래어를 피하라는 과기정통부 접근성 고시의 기준을 반영했습니다.<Ref n={3} /></>,
     result: <>카페에서 <strong>11명 중 8명</strong>이 풀어서 적은 <span className="nowrap">'크기-기본'</span>의 뜻을 맞혔습니다.</>,
   },
   {
@@ -51,21 +41,21 @@ const WAYS: Way[] = [
       { name: '장바구니 버튼', where: '카페' },
     ],
     rule: <>아이콘 옆에 <strong>알기 쉬운 이름</strong>을 붙입니다.</>,
-    did: <>연필 아이콘을 '선택 바꾸기'로 바꾼 것처럼, 기호와 문자를 함께 두라는 정부 고시 기준을 따랐습니다.<Ref n={1} /></>,
+    did: <>연필 아이콘을 '선택 바꾸기'로 바꾼 것처럼, 기호와 문자를 함께 두라는 정부 고시 기준을 따랐습니다.<Ref n={3} /></>,
     result: <>카페에서 이름을 붙인 버튼 두 개는 각각 <strong>11명 중 7명</strong>이 맞혔습니다.</>,
   },
   {
     title: '고를 것은 하나씩',
     chips: [{ name: '크기 고르기 화면', where: '카페' }], // 카드 이름은 '옵션 낱말'이지만 방법 1과 겹쳐 보여서 바뀐 화면의 이름으로 적음(12/24)
     rule: <>한 화면에서는 <strong>하나만</strong> 고르게 합니다.</>,
-    did: <>온도·크기·카페인 순으로 단계를 나눠, 화면을 단순하게 배치하라는 정부 고시 기준을 반영했습니다.<Ref n={1} /></>,
+    did: <>온도·크기·카페인 순으로 단계를 나눠, 화면을 단순하게 배치하라는 정부 고시 기준을 반영했습니다.<Ref n={3} /></>,
     result: <>카페에서 <strong>11명 모두</strong> 다음에 무엇을 고를지 알 수 있었다고 답했습니다.</>,
   },
   {
     title: '글자는 크게',
     chips: [{ name: '글자', where: '고궁' }],
     rule: <>가로·세로 모두 <strong>10mm 이상</strong>을 권장합니다.</>,
-    did: <>정부 고시의 최소 높이(7.25mm)<Ref n={1} />보다 여유 있게 잡은 서울디지털재단 기준을 참고했습니다.<Ref n={2} /></>,
+    did: <>정부 고시의 최소 높이(7.25mm)<Ref n={3} />보다 여유 있게 잡은 서울디지털재단 기준을 참고했습니다.<Ref n={4} /></>,
     result: <>고궁에서 글자가 작다는 답이 <strong>18명 중 13명에서 3명</strong>으로 줄었습니다.</>,
   },
 ]
@@ -135,14 +125,17 @@ export function Gather() {
         ) : (
           <WayDeck />
         )}
-        <ol className="notes" aria-label="각주">
-          <li id="way-note-1">
-            <a href={NOTICE_URL} target="_blank" rel="noreferrer">「디지털취약계층의 정보 접근 및 이용 편의 증진을 위한 고시」</a>(과학기술정보통신부고시 제2026-1호, 2026. 1. 22. 시행), 별표 5, <span className="nowrap">7.h(방법 1)</span>, 7.f(방법 2), 7.c(방법 3), 3.g(방법 4).
-          </li>
-          <li id="way-note-2">
-            서울디지털재단, <a href={GUIDE_URL} target="_blank" rel="noreferrer">『고령층 친화 디지털 접근성 표준: 무인정보단말기(키오스크) 적용가이드』</a>(2021), 11-12쪽.
-          </li>
-        </ol>
+        <Notes
+          start={3}
+          items={[
+            <>
+              <a href={NOTICE_URL} target="_blank" rel="noreferrer">「디지털취약계층의 정보 접근 및 이용 편의 증진을 위한 고시」</a>(과학기술정보통신부고시 제2026-1호, 2026. 1. 22. 시행), 별표 5, <span className="nowrap">7.h(방법 1)</span>, 7.f(방법 2), 7.c(방법 3), 3.g(방법 4).
+            </>,
+            <>
+              서울디지털재단, <a href={GUIDE_URL} target="_blank" rel="noreferrer">『고령층 친화 디지털 접근성 표준: 무인정보단말기(키오스크) 적용가이드』</a>(2021), 11-12쪽.
+            </>,
+          ]}
+        />
       </Scene>
 
       <Bridge>화면을 바꾼 뒤에도 풀어야 할 숙제가 남았습니다.</Bridge>

@@ -1,6 +1,6 @@
 import { Bars, Grid100, WhoImg } from '../components/charts'
 import { FieldMap } from '../components/FieldMap'
-import { Bridge, Footnote, Scene } from '../components/parts'
+import { Bridge, Notes, Ref, Scene } from '../components/parts'
 import { SharedNeeds } from '../components/SharedNeeds'
 import { ch0 } from '../data/numbers'
 
@@ -34,7 +34,7 @@ export function Opening() {
         <h2 className="opening__h">
           젊은 성인보다 55세 이상이 키오스크를 훨씬 더 불편해했습니다
         </h2>
-        <p className="chart-title">키오스크가 불편했던 사람</p>
+        <p className="chart-title">키오스크가 불편했던 사람<Ref n={1} /></p>
         <Bars
           label={`키오스크가 불편했던 사람: 성인(19~54세) ${ch0.troubleAdult}%, 55세 이상 ${ch0.troubleSenior}%`}
           items={[
@@ -42,12 +42,19 @@ export function Opening() {
             { name: '55세 이상', value: ch0.troubleSenior, strong: true },
           ]}
         />
-        <p className="chart-title">불편한 이유 (55세 이상, 2개까지)</p>
+        <p className="chart-title">불편한 이유 (55세 이상, 2개까지)<Ref n={1} /></p>
         <Bars
           label={`55세 이상이 꼽은 불편한 이유: ${ch0.reasons.map((r) => `${r.name} ${r.value.toFixed(1)}%`).join(', ')}`}
           items={ch0.reasons.map((r) => ({ name: r.name, value: r.value, strong: true }))}
         />
-        <Footnote>서울시민 5,500명, 2025년 · 출처: 서울AI재단, 2025년 서울시민 디지털역량 실태조사</Footnote>
+        <Notes
+          start={1}
+          items={[
+            <>
+              서울AI재단, <a href="https://saif.or.kr/research-report" target="_blank" rel="noreferrer">『2025년 서울시민 디지털역량실태조사』</a>(2026). 서울시민 5,500명이 답했습니다.
+            </>,
+          ]}
+        />
       </Scene>
 
       <Scene id="senior-first">
@@ -78,9 +85,16 @@ export function Opening() {
           <div className="darkstat__text">
             <p className="darkstat__num">{ch0.textResizable}%</p>
             <p className="darkstat__line">
-              <span>키오스크 83만 대 가운데</span> <span>글자를 키울 수 있는 기기는 {ch0.textResizable}%뿐입니다.</span>
+              <span>키오스크 83만 대 가운데</span> <span>글자를 키울 수 있는 기기는 {ch0.textResizable}%뿐입니다.<Ref n={2} /></span>
             </p>
-            <p className="note">출처: 과학기술정보통신부, 2025년 키오스크 정보접근성 현황 조사</p>
+            <Notes
+              start={2}
+              items={[
+                <>
+                  과학기술정보통신부, 『2025년 키오스크 정보접근성 현황 조사』. 강소현, <a href="https://www.ddaily.co.kr/page/view/2026092716200808219" target="_blank" rel="noreferrer">“키오스크 83만대 돌파했는데…정보접근성은 ‘제자리’”</a>, 디지털데일리, 2026. 9. 27.에서 재인용.
+                </>,
+              ]}
+            />
           </div>
           <Grid100
             value={ch0.textResizable}
