@@ -68,7 +68,7 @@ const fan: Record<string, [number, number, Dir]> = {
   pascucci: [-54, 58, "sw"],
   sejong: [-78, 58, "sw"],
   mmca: [78, -58, "ne"],
-  hangaram: [-24, 46, "sw"],
+  hangaram: [-24, 28, "sw"],
 };
 const seoulIds = new Set(Object.keys(fan));
 const guOf: Record<string, string> = { hangaram: "서초구" };
