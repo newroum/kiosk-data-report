@@ -91,7 +91,6 @@ function Areas({ name, areas }: { name: string; areas: Area[] }) {
   return (
     <section className="areas">
       <h5>{name} <span>{count(areas)}개</span></h5>
-      <div className="areas__card">
       {areas.map((a) => (
         <div key={a.tag} className="area">
           <h6><AreaIcon tag={a.tag} />{a.tag}</h6>
@@ -108,7 +107,6 @@ function Areas({ name, areas }: { name: string; areas: Area[] }) {
           </ul>
         </div>
       ))}
-      </div>
     </section>
   )
 }
