@@ -1,16 +1,16 @@
 /* 5장 '앞으로의 계획'(12/29 Rom): 흰 카드만 되풀이하지 않도록 부분마다 모양을 달리합니다.
-   요약은 짙은 면, 지표는 바탕 위의 네모 그림, 먼저 고칠 것은 연한 회녹색 면(12/30 Rom: 노랑이 너무 눈에 띔), 고칠 항목은 작은 흰 카드, 검증은 큰 흰 카드, GA4는 검증과 같은 흰 카드. 왼쪽에 선이 있는 카드는 쓰지 않습니다(12/29 Rom).
+   요약은 짙은 면, 지표는 바탕 위의 네모 그림, 고칠 항목은 선으로 나눈 목록, 검증은 큰 흰 카드, GA4는 검증과 같은 흰 카드. 왼쪽에 선이 있는 카드는 쓰지 않습니다(12/29 Rom).
    노랑은 '고쳐야 할 것'과 '답한 사람'에만 씁니다. 글자 크기는 type.css, 간격은 space.css의 값을 씁니다. */
 #homework { --kiosk: var(--a3); word-break: keep-all; }
 #homework :is(h5, h6, dl, dd, ul, ol) { margin: 0; padding: 0; }
-#homework :is(.kpi, .gauge__good, .areas ul, .top3 ol, .checks, .events) { list-style: none; }
+#homework :is(.kpi, .gauge__good, .areas ul, .checks, .events) { list-style: none; }
 .stepno { display: block; margin-bottom: var(--space-xs); font-size: var(--t-sub); font-weight: 600; line-height: 1.45; letter-spacing: 0; color: var(--ink-soft); }
 #homework h5 { font-size: var(--t-sub); font-weight: 600; line-height: 1.45; }
 #homework h5 span { margin-left: .25rem; font-weight: 400; color: var(--ink-soft); }
 /* 마지막 줄에 한 낱말만 남지 않게 */
 #homework .scene:not(.band + .scene) .lead { text-wrap: pretty; }
 #homework mark { padding: 0 .25em; background: var(--a3); color: inherit; font-weight: 600; }
-#homework .plan > :is(.orgs, .gauges, .views, .areas, .top3) { max-width: none; }
+#homework .plan > :is(.orgs, .gauges, .views, .areas) { max-width: none; }
 
 /* 요약 숫자 셋 */
 #homework .kpi { align-self: stretch; max-width: none; margin-top: var(--space-md); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 1.5rem .25rem; background: var(--ink); color: var(--g50); border-radius: var(--r-card); }
@@ -49,14 +49,6 @@
 .gauge__good li::before { content: ''; position: absolute; left: .25rem; top: .4em; width: .4rem; height: .75rem; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .views { margin-top: var(--space-md); padding: 1rem 1.25rem; background: var(--g300); border-radius: 8px; font-size: .875rem; line-height: 1.6; }
 #homework .views p { margin: .25rem 0 0; font-size: inherit; }
-
-/* 먼저 고칠 3가지 */
-.top3 { margin-top: var(--space-md); padding: 1.5rem 1.25rem; background: var(--g300); border-radius: var(--r-card); }
-.top3 ol { counter-reset: t; display: grid; gap: .75rem; }
-#homework .top3 ol { margin-top: var(--space-sm); }
-.top3 li { counter-increment: t; display: flex; align-items: baseline; gap: .75rem; font-size: var(--fs-body); font-weight: 600; line-height: 1.45; }
-.top3 li::before { content: counter(t); flex: none; min-width: .75rem; font-weight: 700; }
-#homework .top3 p { max-width: none; margin: var(--space-sm) 0 0; font-size: .875rem; }
 
 /* 고칠 항목: 상자 없이 선으로 나눈 목록(12/30 Rom). 묶음 사이를 항목 사이보다 넓게 둡니다 */
 .plan > .areas { margin-top: var(--space-lg); }
@@ -125,8 +117,6 @@
   .orgs, .gauges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .area li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 2.5rem; }
   #homework .area li dl { margin-top: 0; }
-  .top3 { padding: 2rem; }
-  .top3 ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 }
 @media (min-width: 64rem) {
   .events { grid-template-columns: repeat(6, minmax(0, 1fr)); }

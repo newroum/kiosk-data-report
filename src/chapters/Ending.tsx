@@ -174,8 +174,6 @@ const KPI = [
   { step: '3단계 실행', n: 5, unit: '개', what: 'GA4로 답할 질문', of: '공통 3 · 전용 2' },
 ]
 
-const TOP3 = ['큰 글자를 모든 글자에 적용', '고대비 화면의 알림 창도 잘 보이게', '직원을 불러도 고른 내용 유지']
-
 const CHECKS: { title: string; who: string; on?: number; big?: string; label: string; why: string; how: string }[] = [
   { title: '화면 글자가 잘 보이는지', who: '카페', on: 4, label: '글자가 잘 보였다', why: '개선 후 화면을 휴대폰이나 컴퓨터로 사용한 11명 가운데 4명만 글자가 잘 보였다고 답했습니다.', how: '실제 크기의 화면에서 다시 확인' },
   { title: '남은 시간 알림 창이 재촉하는 느낌을 주는지', who: '카페', on: 6, label: '재촉받는 느낌이 든다', why: '화면 사진만 본 11명 가운데 6명이 재촉받는 느낌이 든다고 답했습니다.', how: '실제 사용 환경에서 다시 확인' },
@@ -313,11 +311,6 @@ export function Ending() {
         <section className="plan">
           <h4>(3) 개선 필요 항목</h4>
           <p>고칠 항목은 고궁 7개, 카페 9개입니다. 두 기관의 의견을 함께 모았으므로 위의 지표 수와는 다릅니다.</p>
-          <section className="top3">
-            <h5>가장 먼저 고칠 3가지 <span>고궁</span></h5>
-            <ol>{TOP3.map((t) => <li key={t}>{t}</li>)}</ol>
-            <p>NIA가 고궁 종합 진단에서 짚은 문제 가운데 골랐습니다.</p>
-          </section>
           <Areas name="고궁 키오스크" areas={PALACE} />
           <Areas name="카페 키오스크" areas={CAFE} />
         </section>
