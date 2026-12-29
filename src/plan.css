@@ -1,0 +1,61 @@
+/* 5장 '앞으로의 계획'(12/29 Rom): 단계 이름, 표, 영역별 목록. 글자 크기는 type.css, 간격은 space.css의 값을 씁니다. */
+.stepno { display: block; margin-bottom: var(--space-xs); font-size: var(--t-sub); font-weight: 600; line-height: 1.45; letter-spacing: 0; color: var(--ink-soft); }
+.plan--files { margin-top: 0; }
+.plan > .notes { max-width: none; }
+
+/* 표: 휴대폰에서는 한 줄이 카드 하나 */
+.dtable { width: 100%; max-width: none; margin-top: var(--space-md); border-collapse: collapse; font-size: var(--fs-body); line-height: 1.5; text-align: left; word-break: keep-all; }
+.scene__body > .lead + .dtable { margin-top: var(--space-md); }
+.dtable strong { font-weight: 700; }
+.dtable th { font-weight: 600; }
+@media (max-width: 47.99rem) {
+  .dtable, .dtable tbody, .dtable tr, .dtable tbody th, .dtable td { display: block; }
+  .dtable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dtable tr { padding: 1.25rem var(--s3); background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r-card); }
+  .dtable tbody tr + tr { margin-top: var(--space-xs); }
+  .dtable tbody th { margin-bottom: .75rem; font-size: var(--t-key); line-height: 1.45; }
+  .dtable td { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 1rem; padding: .625rem 0; border-top: 1px solid var(--rule); }
+  .dtable td:last-child { padding-bottom: 0; }
+  .dtable td::before { content: attr(data-label); padding-top: .125rem; font-size: .875rem; color: var(--ink-soft); }
+}
+@media (min-width: 48rem) {
+  .dtable { background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r-card); border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  .dtable :is(th, td) { padding: 1.25rem 0 1.25rem 1.25rem; vertical-align: top; }
+  .dtable :is(th, td):last-child { padding-right: 1.25rem; }
+  .dtable thead th { padding-top: 1rem; padding-bottom: 1rem; font-size: .875rem; color: var(--ink-soft); vertical-align: bottom; }
+  .dtable tbody :is(th, td) { border-top: 1px solid var(--rule); }
+  .dtable--compare thead th:nth-child(1) { width: 10%; }
+  .dtable--compare thead th:nth-child(2) { width: 16%; }
+  .dtable--compare thead th:is(:nth-child(3), :nth-child(4)) { width: 11%; }
+  .dtable--check thead th:nth-child(1) { width: 27%; }
+  .dtable--check thead th:nth-child(2) { width: 10%; }
+  .dtable--measure thead th:nth-child(1) { width: 22%; }
+}
+@media (min-width: 80rem) {
+  .dtable :is(th, td) { padding-left: 2rem; }
+  .dtable :is(th, td):last-child { padding-right: 2rem; }
+}
+
+/* 영역별 목록 */
+.plan > .areas { max-width: none; margin-top: var(--space-md); }
+.areas h5 { margin: 0 0 var(--space-sm); font-size: var(--t-sub); font-weight: 600; line-height: 1.45; }
+.areas h5 span { margin-left: .25rem; font-weight: 400; color: var(--ink-soft); }
+.areas dl { margin: 0; padding: 0 var(--s3); background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r-card); }
+.areas dl > div { padding: 1.25rem 0; }
+.areas dl > div + div { border-top: 1px solid var(--rule); }
+.areas dt { margin-bottom: .75rem; font-size: .875rem; font-weight: 700; line-height: 1.5; color: var(--ink-soft); }
+.areas dd { margin: 0; }
+.areas ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
+.areas li b { display: block; font-weight: 600; line-height: 1.5; }
+.areas li p { margin: .25rem 0 0; font-size: .875rem; line-height: 1.5; color: var(--ink-soft); }
+@media (min-width: 48rem) {
+  .areas dl > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: 1.25rem; }
+  .areas dt { margin: 0; padding-top: .125rem; }
+}
+@media (min-width: 80rem) {
+  .areas dl { padding: 0 2rem; }
+  .areas dl > div { grid-template-columns: 9rem minmax(0, 1fr); column-gap: 2rem; padding: 1.5rem 0; }
+  .areas dt { padding-top: 0; font-size: var(--fs-body); }
+  .areas li { display: grid; grid-template-columns: 5fr 7fr; column-gap: 2rem; }
+  .areas li p { margin: 0; font-size: var(--fs-body); }
+}
