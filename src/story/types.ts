@@ -18,7 +18,9 @@ export type ScreenCard = {
   dots?: Dots
   sub?: ReactNode[]
 }
-export type ResultCard = { kind: 'result'; label?: string | null; /* null이면 이름표 없음 */ line: ReactNode; dots: Dots[]; sub?: ReactNode[]; note?: string }
+export type ResultCard = { kind: 'result'; label?: string | null; /* null이면 이름표 없음 */ line: ReactNode; dots: Dots[]; sub?: ReactNode[]; note?: string; ask?: Ask }
+// 퀴즈에 나온 사진과 질문. 휴대폰은 결과 앞에 카드 한 장으로, 컴퓨터는 사진만 점 그림 위에 둡니다.
+export type Ask = { src: string; size: [number, number]; alt: string; line: string; sub: string }
 export type InsightCard = { kind: 'insight'; title: string; why: string; line: string } // line은 개선 방향
 // 정답 없이 두 화면 중 하나를 고른 문항. 화면 밑에 고른 사람 수를 적습니다.
 export type PickOption = { name: string; count: number; src: string; size: [number, number]; alt: string }

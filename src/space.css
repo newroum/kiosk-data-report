@@ -73,3 +73,10 @@
 #quiz .card--insight .card__big { font-size: min(2rem, 8.2vw) !important; line-height: 2.5rem !important; text-wrap: balance; }
 #quiz .card--insight .card__fix { padding-top: 0; border-top: 0; gap: .75rem; }
 #quiz .card--insight .card__fix .sline { font-size: var(--t-key); font-weight: 600; }
+
+/* 퀴즈에 나온 사진. 휴대폰 390px에서는 점 그림과 같은 높이(156)가 됩니다. 컵 그림은 잘리지 않게 */
+.askphoto { display: block; width: 100%; max-width: 19.375rem; height: auto; aspect-ratio: 310 / 156; object-fit: cover; border-radius: 4px; }
+.askphoto[src*="cup"] { object-fit: contain; }
+.askphoto[src*="height"] { object-position: right; } /* 오른쪽 번호 3이 잘리지 않게 */
+.step__pic .askphoto { margin-bottom: 1.5rem; }
+#quiz .card--ask .sline { font-size: var(--t-key); font-weight: 600; }

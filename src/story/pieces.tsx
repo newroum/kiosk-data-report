@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { DotGrid } from '../components/DotGrid'
-import type { Card, Dots, PickCard, Rect, ResultCard, ScreenCard } from './types'
+import type { Ask, Card, Dots, PickCard, Rect, ResultCard, ScreenCard } from './types'
 
 const url = (src: string) => `${import.meta.env.BASE_URL}img/${src}`
 const place = ([x, y, w, h]: Rect) => ({ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }) as CSSProperties
@@ -56,6 +56,10 @@ export function Crop({ card, map = false }: { card: ScreenCard; map?: boolean })
       </div>
     </div>
   )
+}
+
+export function AskPhoto({ ask }: { ask: Ask }) {
+  return <img className="askphoto" src={url(ask.src)} width={ask.size[0]} height={ask.size[1]} alt={ask.alt} loading="lazy" draggable={false} />
 }
 
 export function DotSet({ dots }: { dots: Dots[] }) {

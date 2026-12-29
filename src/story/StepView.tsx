@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { StepActive } from '../components/Pinned'
 import { useInView } from '../components/useInView'
 import { Arrow } from './CardView'
-import { DotSet, labelOf, Picks, ResultText } from './pieces'
+import { AskPhoto, DotSet, labelOf, Picks, ResultText } from './pieces'
 import type { Card, Story } from './types'
 
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -27,6 +27,7 @@ function Column({ card, title, count, first }: { card: Card; title: string; coun
         <>
           <ResultText card={card} />
           <div className="step__pic">
+            {card.kind === 'result' && card.ask && <AskPhoto ask={card.ask} />}
             {card.kind === 'pick' ? <Picks card={card} /> : <DotSet dots={card.dots} />}
           </div>
         </>

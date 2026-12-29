@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Bubble } from '../components/parts'
 import { StepActive } from '../components/Pinned'
-import { Crop, DotSet, labelOf, Picks, ResultText, Subs } from './pieces'
-import type { Card, ResultCard, Story } from './types'
+import { AskPhoto, Crop, DotSet, labelOf, Picks, ResultText, Subs } from './pieces'
+import type { Ask, Card, ResultCard, Story } from './types'
 
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // 카드 한 장에는 한 가지만 담습니다(12/23 Rom: 카드가 너무 가득 참).
 // 개선 전 카드는 둘로 나눕니다: 화면과 설명 한 장, 응답한 사람 수 한 장.
-type Page = Card | (Omit<ResultCard, 'kind'> & { kind: 'count' })
+type Page = Card | (Omit<ResultCard, 'kind'> & { kind: 'count' }) | (Ask & { kind: 'ask' })
 // 두 화면 중 고르기는 '가'와 '나'를 한 카드에 나란히 둡니다(12/29 Rom). 그림 아래에는 그림 설명이 아니라 알게 된 것을 적고, 사람 수를 되풀이하는 문장은 뺍니다.
 const split = (c: Card): Page[] =>
   c.kind === 'pick'
@@ -19,16 +19,29 @@ const split = (c: Card): Page[] =>
         { ...c, line: null, dots: undefined, sub: c.sub?.slice(0, 1) },
         { kind: 'count', label: '개선 전', line: c.line, dots: [c.dots], sub: c.sub?.slice(1) },
       ]
-    : [c]
+    : c.kind === 'result' && c.ask
+      ? [{ ...c.ask, kind: 'ask' }, c] // 무엇을 물었는지 먼저 보고, 다음 카드에서 결과를 봅니다
+      : [c]
 
 function Face({ card, title }: { card: Page; title: string }) {
-  const stage = card.kind === 'count' ? card.label : labelOf(card)
+  const stage = card.kind === 'count' ? card.label : card.kind === 'ask' ? '퀴즈 문항' : labelOf(card)
   const head = (
     <header className="card__head">
       {stage && <span className="card__stage">{stage}</span>}
       <h4 className={labelOf(card as Card) === title ? 'cards__say' : undefined}>{title}</h4>
     </header>
   )
+  if (card.kind === 'ask')
+    return (
+      <>
+        {head}
+        <AskPhoto ask={card} />
+        <div className="card__text">
+          <p className="sline">{card.line}</p>
+          <p className="ssub">{card.sub}</p>
+        </div>
+      </>
+    )
   if (card.kind === 'insight')
     return (
       <>
