@@ -96,7 +96,9 @@
 /* 다른 조사에서 찾은 근거(12/29 Rom): 흰 카드 하나에 다섯 줄. 점 하나가 키오스크 한 대 */
 .found, .learn { display: grid; margin: 0; padding: 1.5rem; list-style: none; background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r-card); word-break: keep-all; }
 .found-people .bars { box-sizing: border-box; width: auto; max-width: none; margin: 0; padding: 1.5rem; background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r-card); }
-.found-people + .found-people, .found-kiosks { margin-top: var(--space-md); }
+.found-people { margin-top: var(--space-md); }
+.found__also { margin: var(--space-md) 0 0; line-height: 1.6; word-break: keep-all; }
+.found__also strong { font-weight: 700; }
 .found { gap: 2rem; }
 .found li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .5rem .75rem; }
 .found h3 { margin: 0; font-size: var(--t-key); font-weight: 600; line-height: 1.75rem; }
@@ -121,6 +123,7 @@
 @media (min-width: 56rem) {
   #found .scene__body, #learn .scene__body { max-width: none; width: auto; }
   #found .opening__h, #senior-first .found__senior, .learn__title { max-width: none; text-align: center; }
+  .scene__body > .found__also { grid-column: 1 / -1; max-width: none; }
   .found-people, .found-kiosks { max-width: 60rem; margin-inline: auto !important; }
   .found-people .bars { padding: 2rem 2.5rem; }
   .found { padding: 1rem 2.5rem; gap: 0; }
