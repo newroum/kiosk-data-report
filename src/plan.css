@@ -58,21 +58,31 @@
 .top3 li::before { content: counter(t); flex: none; font-size: var(--t-num); font-weight: 700; line-height: 1; min-width: 1.5rem; }
 #homework .top3 p { max-width: none; margin: var(--space-sm) 0 0; font-size: .875rem; }
 
-/* 고칠 항목 */
+/* 고칠 항목: 상자 없이 선으로 나눈 목록(12/30 Rom). 묶음 사이를 항목 사이보다 넓게 둡니다 */
 .plan > .areas { margin-top: var(--space-lg); }
-.area { margin-top: var(--space-sm); padding-top: var(--space-sm); border-top: 1px solid var(--g400); }
-.area h6 { display: flex; align-items: center; gap: .5rem; font-size: var(--fs-body); font-weight: 700; line-height: 1.5; }
+#homework .areas + .areas { margin-top: 5rem; }
+.area { margin-top: 2.5rem; }
+.areas h5 + .area { margin-top: var(--space-md); }
+.area h6 { display: flex; align-items: center; gap: .5rem; padding-bottom: .75rem !important; border-bottom: 1.5px solid var(--ink); font-size: var(--fs-body); font-weight: 700; line-height: 1.5; }
 .aicon { flex: none; width: 1.75rem; height: 1.75rem; }
-.area ul { display: grid; gap: .75rem; }
-#homework .area ul { margin-top: .75rem; }
-.area li { padding: 1rem 1.25rem; background: var(--card); border: 1px solid var(--stroke); border-radius: 14px; }
+.area li { padding: 1.25rem 0; border-bottom: 1px solid var(--g400); }
 .area li b { display: block; font-weight: 600; line-height: 1.5; }
 #homework .area li dl { margin-top: .5rem; }
 .area li dl > div { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .5rem; font-size: .875rem; line-height: 1.5; color: var(--ink-soft); }
-.area li dl > div + div { margin-top: .375rem; }
+.area li dl > div + div { margin-top: .5rem; }
 .area li dt { font-weight: 700; }
 .area li .is-next { color: var(--ink); }
 .area li .is-next dd { font-weight: 500; }
+/* 휴대폰: 줄 전체가 누르는 곳 */
+.area li:has(details) { padding: 0; }
+.area summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; list-style: none; cursor: pointer; }
+.area summary::-webkit-details-marker { display: none; }
+.area summary svg { flex: none; width: 1.25rem; height: 1.25rem; transition: transform .2s; }
+.area [open] summary { padding-bottom: 0; }
+.area [open] summary svg { transform: rotate(180deg); }
+.area [open] { padding-bottom: 1.25rem; }
+@media (max-width: 47.99rem) { #homework .plan > .areas { margin-inline: .25rem; } }
+@media (prefers-reduced-motion: reduce) { .area summary svg { transition: none; } }
 
 /* 검증 카드 */
 .checks, .events { max-width: none !important; display: grid; gap: var(--space-sm); }
@@ -112,7 +122,9 @@
   #homework .kpi { padding: 2rem .75rem; }
   .kpi li { padding: 0 1.5rem; }
   .orgs > div { padding: 1.25rem 1.5rem; }
-  .orgs, .gauges, .area ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .orgs, .gauges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .area li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 2.5rem; }
+  #homework .area li dl { margin-top: 0; }
   .top3 { padding: 2rem; }
   .top3 ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
   .top3 li { flex-direction: column; }
@@ -127,9 +139,11 @@
 @media (min-width: 80rem) {
   #homework .kpi { padding: 2.5rem 1rem; }
   .kpi li { padding: 0 2rem; font-size: var(--fs-body); }
-  .area { display: grid; grid-template-columns: 9rem minmax(0, 1fr); column-gap: 1.25rem; align-items: start; }
-  #homework .area ul { margin-top: 0; }
-  .area li { padding: 1.25rem 1.5rem; }
+  .area { display: grid; grid-template-columns: 9rem minmax(0, 1fr); column-gap: 2.5rem; align-items: start; margin-top: 3.5rem; }
+  #homework .areas + .areas { margin-top: 6.5rem; }
+  .area h6 { padding: 1.625rem 0 0 !important; border: 0; }
+  .area ul { border-top: 1.5px solid var(--ink); }
+  .area li { padding: 1.75rem 0; }
   .area li dl > div { font-size: 1rem; grid-template-columns: 2.25rem minmax(0, 1fr); }
   .checks > li, .events > li { padding: 2rem; }
   .views { padding: 1.25rem 1.5rem; font-size: 1rem; }
