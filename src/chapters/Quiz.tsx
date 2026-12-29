@@ -11,6 +11,15 @@ import { StoryView } from '../story/StoryView'
 // 장 제목 '키오스크 교육과 퀴즈'(12/22 Rom). 청주에서는 강사가 따로 강의하지 않았고, 퀴즈 안에 설명(교육 내용)이 들어 있었습니다. '강의를 듣고'라고 쓰지 않습니다.
 const TOTAL = surveys.quiz.total
 
+// 퀴즈를 풀기 전에 보여 준 설명(12/29 Rom). 그림은 퀴즈 4쪽의 원본을 리포트 색으로 바꿨고, 글은 원문을 한 문장으로 줄였습니다.
+const LEARN = [
+  { img: 'contrast', name: '고대비', text: '배경과 글자의 색을 뚜렷하게 구분해 보여 줍니다.' },
+  { img: 'zoom', name: '확대 보기', text: '화면의 글자와 그림을 부분 확대합니다.' },
+  { img: 'text', name: '가+', text: '글자 크기 자체를 키웁니다.' },
+  { img: 'height', name: '높낮이 조절', text: '기기의 높낮이나 화면의 배치를 조절합니다.' },
+  { img: 'staff', name: '직원 호출', text: '누르면 직원이 직접 찾아옵니다.' },
+]
+
 export function Quiz() {
   return (
     <article className="chapter" id="quiz">
@@ -22,6 +31,21 @@ export function Quiz() {
         </Speaker>
         <p className="lead">키오스크의 도움 기능과 주문 외래어를 시니어가 얼마나 알고 있는지 퀴즈로 살펴봤습니다.</p>
         <Footnote>2026년 8월 청주 박람회에서 50~70대 {TOTAL}명이 답했습니다.</Footnote>
+      </Scene>
+
+      <Scene id="learn">
+        <h3 className="learn__title">퀴즈를 풀기 전에 이 설명을 먼저 보여 줬습니다</h3>
+        <ul className="learn">
+          {LEARN.map((l) => (
+            <li key={l.img}>
+              <img src={`${import.meta.env.BASE_URL}img/quiz-learn-${l.img}.webp`} alt="" width={224} height={224} loading="lazy" />
+              <div>
+                <h4>{l.name}</h4>
+                <p>{l.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </Scene>
 
       <StoryView story={quizStory} />
