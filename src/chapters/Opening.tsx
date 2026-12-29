@@ -71,9 +71,9 @@ export function Opening() {
         <h2 className="opening__h">
           젊은 성인보다 55세 이상이 키오스크를 훨씬 더 불편해했습니다
         </h2>
-        <p className="chart-title">키오스크가 불편했던 사람<Ref n={1} /></p>
+        <p className="chart-title">연령별 키오스크 불편 경험<Ref n={1} /></p>
         <Bars
-          label={`키오스크가 불편했던 사람: 성인(19~54세) ${ch0.troubleAdult}%, 55세 이상 ${ch0.troubleSenior}%`}
+          label={`연령별 키오스크 불편 경험: 성인(19~54세) ${ch0.troubleAdult}%, 55세 이상 ${ch0.troubleSenior}%`}
           items={[
             { name: '성인(19~54세)', value: ch0.troubleAdult },
             { name: '55세 이상', value: ch0.troubleSenior, strong: true },
