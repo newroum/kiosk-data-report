@@ -9,10 +9,10 @@ const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matche
 // 카드 한 장에는 한 가지만 담습니다(12/23 Rom: 카드가 너무 가득 참).
 // 개선 전 카드는 둘로 나눕니다: 화면과 설명 한 장, 응답한 사람 수 한 장.
 type Page = Card | (Omit<ResultCard, 'kind'> & { kind: 'count' })
-// 두 화면 중 고르기도 '가' 한 장, '나' 한 장으로 나눕니다. 나란히 두면 화면 속 글자가 너무 작습니다. 덧붙이는 문장은 마지막 장에만 두고, 사람 수를 되풀이하는 문장은 뺍니다.
+// 두 화면 중 고르기는 '가'와 '나'를 한 카드에 나란히 둡니다(12/29 Rom). 화면 속 글자가 작으므로 어떤 화면인지 그림 아래에 읽히는 크기로 적고, 사람 수를 되풀이하는 문장은 뺍니다.
 const split = (c: Card): Page[] =>
   c.kind === 'pick'
-    ? c.options.map((o, i) => ({ ...c, options: [o], line: o.line, sub: i === c.options.length - 1 && c.phoneSub ? c.phoneSub : o.sub ? [o.sub] : undefined }))
+    ? [{ ...c, line: null, sub: c.phoneSub }]
     :
   c.kind === 'before' && c.dots
     ? [
@@ -45,10 +45,12 @@ function Face({ card, title }: { card: Page; title: string }) {
     return (
       <>
         {head}
-        <Picks card={card} />
-        <div className="card__text">
-          <ResultText card={card} />
-        </div>
+        <Picks card={card} lines />
+        {card.sub && (
+          <div className="card__text">
+            <Subs items={card.sub} />
+          </div>
+        )}
       </>
     )
   if (card.kind === 'result' || card.kind === 'count')

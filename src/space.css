@@ -49,13 +49,17 @@
 .card { padding: 1.5rem; }
 
 /* 1장 퀴즈 카드(12/29 Rom: 그래프 위아래는 너무 넓고 카드 아래쪽은 빠듯함)
-   카드 높이는 가장 긴 '화면 고르기' 카드가 정하고, 다른 카드의 남는 자리는 그래프 위아래에 똑같이 나눕니다.
+   카드 높이는 모두 같고, 남는 자리는 그래프와 그림의 위아래에 똑같이 나눕니다.
    숫자를 키워 그 자리를 줄였습니다. 노란 카드는 선 없이 간격으로만 나눕니다 */
-#quiz .card { min-height: 0; }
+#quiz .card { min-height: 26.5rem; }
 #quiz .card .sdots { margin-block: auto; }
 #quiz .card--result .dots__count strong { font-size: 4.5rem !important; }
 #quiz .card--pick { gap: 1rem; }
 #quiz .card--pick .picks { margin-block: auto; }
-#quiz .card--pick .pick img { max-height: 12rem; }
+#quiz .card .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 22rem; }
+#quiz .card .picks:last-child { margin-bottom: 0; } /* 아래 글이 없어도 카드 아래쪽은 24 */
+#quiz .card .pick { align-content: start; gap: 1rem; }
+#quiz .card .pick img { width: 100%; max-height: none; }
+.pick__line { display: block; margin-top: .75rem; line-height: 1.5; text-wrap: pretty; }
 #quiz .card--insight .card__big { margin-block: 1rem !important; }
 #quiz .card--insight .card__fix { margin-top: auto; padding-top: 0; border-top: 0; }
