@@ -162,3 +162,17 @@
   #opening .bars, #opening .found { padding: 1.75rem 2rem 2rem; }
   #opening .found { padding-bottom: 1.5rem; }
 }
+
+/* 6.4% 카드를 바로 아래 '키오스크 20대 점검' 카드와 같은 비율로(12/30 Rom): 같은 폭, 같은 안쪽 여백, 같은 점 크기(한 줄에 20개씩 다섯 줄) */
+.scene--dark { padding: 1.5rem !important; }
+.scene--dark .grid100 { grid-template-columns: repeat(20, minmax(0, 1fr)); gap: .25rem; width: 100%; max-width: 30rem; margin: var(--space-md) 0 0; }
+.darkstat__line { margin-top: var(--space-xs); }
+@media (min-width: 56rem) {
+  .scene--dark { box-sizing: border-box; width: 100%; max-width: 60rem; margin-inline: auto !important; padding: 2rem !important; }
+  .darkstat { grid-template-columns: minmax(0, 1fr) 24rem; column-gap: 2rem; align-items: center; }
+  .darkstat__text { grid-column: 1; display: block; }
+  .darkstat__chart { grid-column: 2; }
+  .darkstat__num { font-size: 4rem; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
+  .darkstat__line { margin-top: var(--space-xs); }
+  .scene--dark .grid100 { max-width: none; margin: 0; gap: .25rem; }
+}
