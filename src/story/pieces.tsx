@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { DotGrid } from '../components/DotGrid'
-import type { Card, Dots, PickCard, Rect, ResultCard, ScreenCard } from './types'
+import type { Ask, Card, Dots, PickCard, Rect, ResultCard, ScreenCard } from './types'
 
 const url = (src: string) => `${import.meta.env.BASE_URL}img/${src}`
 const place = ([x, y, w, h]: Rect) => ({ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }) as CSSProperties
@@ -58,6 +58,24 @@ export function Crop({ card, map = false }: { card: ScreenCard; map?: boolean })
   )
 }
 
+export function AskPhoto({ ask: { photo } }: { ask: Ask }) {
+  return photo ? <img className="askphoto" src={url(photo.src)} width={photo.size[0]} height={photo.size[1]} alt={photo.alt} loading="lazy" draggable={false} /> : null
+}
+
+export function AskOptions({ ask }: { ask: Ask }) {
+  return (
+    <ol className={`askopts askopts--${ask.options.length}`}>
+      {ask.options.map((o, i) => (
+        <li key={o} className={i === ask.answer ? 'is-answer' : undefined}>
+          <span aria-hidden="true">{i + 1}</span>
+          {o}
+          {i === ask.answer && <b>정답</b>}
+        </li>
+      ))}
+    </ol>
+  )
+}
+
 export function DotSet({ dots }: { dots: Dots[] }) {
   return (
     <div className={`sdots ${dots.length > 1 ? 'sdots--two' : ''}`}>
@@ -80,7 +98,7 @@ export function Subs({ items }: { items?: React.ReactNode[] }) {
   )
 }
 
-// 퀴즈에 나온 두 화면을 나란히 두고 고른 사람 수를 적습니다. 휴대폰에서는 글자가 읽히도록 한 장에 하나씩 둡니다.
+// 퀴즈에 나온 두 화면을 나란히 두고 고른 사람 수를 적습니다.
 export function Picks({ card }: { card: PickCard }) {
   return (
     <div className={`picks ${card.options.length > 1 ? 'picks--two' : ''}`}>

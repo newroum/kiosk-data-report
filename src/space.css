@@ -44,3 +44,51 @@
 .colophon, .sitefoot { margin-top: var(--space-lg); }
 .colophon__list { margin-bottom: var(--space-md); }
 .colophon__list:has(+ .sitefoot) { margin-bottom: 0; }
+
+/* 넘기는 카드의 안쪽 여백은 상하좌우 24(12/29 Rom) */
+.card { padding: 1.5rem; }
+
+/* 1장 퀴즈 카드(12/29 Rom: 카드 안 여백은 모두 4의 배수, 위아래는 24)
+   덩어리 사이 36, 글과 글 사이 8. 덩어리의 높이도 4의 배수로 맞춰 휴대폰 390px에서 열 장의 높이가 저절로 같습니다.
+   폭이 달라 줄 수가 바뀌면 남는 자리는 덩어리 사이에 똑같이 나눕니다. 노란 카드는 선 없이 제목을 크게 해서 나눕니다 */
+.card__way-to { font-size: var(--fs-small); line-height: 1.25rem; color: var(--ink-soft); }
+#quiz .card { justify-content: space-between; gap: 2.25rem; min-height: 0; }
+#quiz .card__head { height: 1.75rem; }
+#quiz .card__head h4 { line-height: 1.75rem !important; }
+#quiz .card .sline { line-height: 1.75rem; }
+#quiz .card .ssub, #quiz .card--insight > .sline { line-height: 1.5rem; }
+#quiz .card :is(.sdots, .picks, .card__big) { margin-block: 0 !important; }
+#quiz .card--result .sdots { min-height: 9.75rem; align-content: start; }
+#quiz .card--result .dots { gap: .75rem !important; }
+#quiz .card--result .dots__count strong { font-size: 4.5rem !important; }
+#quiz .card .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 19.375rem; min-height: 14.75rem; align-content: start; }
+#quiz .card .picks:has(+ .card__text .ssub) { gap: .5rem; min-height: 11.25rem; } /* 가로로 긴 그림은 글자가 작아서 조금 더 크게 */
+#quiz .card .pick { align-content: start; gap: .75rem; }
+#quiz .card .picks:has(+ .card__text .ssub) .pick { gap: 1rem; }
+#quiz .card .pick img { width: 100%; max-height: none; }
+#quiz .card .pick figcaption { line-height: 2.25rem; }
+#quiz .card .pick figcaption strong { line-height: 0; } /* 큰 숫자가 줄 높이를 밀지 않게 */
+#quiz .card--pick .sline { font-size: var(--t-key); }
+#quiz .card--pick .sline strong { font-weight: 600; }
+#quiz .card--insight .card__big { font-size: min(2rem, 8.2vw) !important; line-height: 2.5rem !important; text-wrap: balance; }
+#quiz .card--insight .card__fix { padding-top: 0; border-top: 0; gap: .75rem; }
+#quiz .card--insight .card__fix .sline { font-size: var(--t-key); font-weight: 600; }
+
+/* 퀴즈 문항 카드: 사진, 질문 한 줄, 보기. 휴대폰 390px에서 사진 144(컵은 108) + 보기 104(네 개는 140)로 결과 카드와 높이가 같습니다 */
+.askphoto { display: block; width: 100%; max-width: 19.375rem; height: auto; aspect-ratio: 310 / 144; object-fit: contain; }
+.askphoto[src*="cup"] { aspect-ratio: 310 / 108; }
+.askopts { display: grid; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.askopts li { display: flex; align-items: center; gap: .5rem; min-height: 2rem; padding: 0 .75rem; border: 1px solid var(--g300); border-radius: 8px; font-size: 1rem; line-height: 1.5rem; }
+.askopts li span { flex: none; min-width: .75rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.askopts li b { flex: none; margin-left: auto; font-weight: 600; }
+.askopts li.is-answer { border-color: transparent; background: var(--btn); font-weight: 600; }
+.askopts--2 { gap: .5rem; }
+.askopts--2 li { min-height: 3rem; }
+.askopts--7 li { min-height: 2.25rem; }
+#quiz .card--ask .card__text { gap: 1rem; }
+#quiz .card--ask .card__text:has(.askopts--7) { gap: 1.5rem; }
+#quiz .card--ask .sline { font-size: var(--t-key); font-weight: 600; }
+.step--ask .sline { font-weight: 600; }
+.step--ask .step__pic { margin-top: 0; padding-top: .5rem; } /* 질문 바로 아래에 보기 */
+.step--ask .askopts li { padding-block: .375rem; }
+.step__pic .askphoto { margin-bottom: 1.5rem; }

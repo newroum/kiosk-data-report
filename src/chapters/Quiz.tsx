@@ -14,17 +14,13 @@ const TOTAL = surveys.quiz.total
 export function Quiz() {
   return (
     <article className="chapter" id="quiz">
-      <ChapterBand num="1" title="키오스크 교육과 퀴즈">
-        <p className="band__lead">
-          키오스크의 도움 기능과 주문 외래어를 시니어가 얼마나 알고 있는지 퀴즈로 살펴봤습니다.
-        </p>
-      </ChapterBand>
+      <ChapterBand num="1" title="키오스크 교육과 퀴즈" />
 
       <Scene>
         <Speaker kind="reader" who="할아버지 (고개를 갸웃하는 모습)" senior={{ person: 'grandpa', mood: 'puzzled' }}>
           이 버튼은 누르면 어떻게 되는 거지?
         </Speaker>
-        <p className="lead">별도 강의 없이, 퀴즈 안에 도움 기능과 외래어 설명을 넣어 바로 확인했습니다.</p>
+        <p className="lead">키오스크의 도움 기능과 주문 외래어를 시니어가 얼마나 알고 있는지 퀴즈로 살펴봤습니다.</p>
         <Footnote>2026년 8월 청주 박람회에서 50~70대 {TOTAL}명이 답했습니다.</Footnote>
       </Scene>
 
