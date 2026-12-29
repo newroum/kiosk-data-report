@@ -47,12 +47,13 @@ function TextResizable() {
 // 기기를 점검한 결과. 점 하나가 키오스크 한 대이고, 채운 점이 문제가 있던 기기입니다.
 // 사람에게 물은 조사와 기기를 점검한 조사는 기준이 다르므로 한 그래프에 섞지 않습니다(12/30 Rom).
 // 필요한 기능의 이름은 여기서 먼저 말하지 않고 다음 그림에서 보여 줍니다(12/30 Rom: 유도하는 것처럼 보임).
+// 다섯 이름은 띄어쓰기까지 14자로 맞췄습니다(12/30 Rom).
 const FOUND: { name: string; count: number }[] = [
   { name: '글자가 기준보다 작은 기기', count: kca.text },
-  { name: '점자와 음성 안내가 부족한 기기', count: kca.voice },
-  { name: '직원과 전화로만 연결되는 기기', count: kca.hearing },
+  { name: '점자와 음성이 부족한 기기', count: kca.voice },
+  { name: '직원 호출이 전화뿐인 기기', count: kca.hearing },
   { name: '화면이 기준보다 높은 기기', count: kca.height },
-  { name: '영어나 외국어로 적힌 기기', count: kca.words },
+  { name: '영어나 외국어가 적힌 기기', count: kca.words },
 ]
 function Evidence() {
   return (
@@ -114,9 +115,14 @@ export function Opening() {
           label={`55세 이상이 꼽은 불편한 이유: ${ch0.reasons.map((r) => `${r.name} ${r.value.toFixed(1)}%`).join(', ')}`}
           items={ch0.reasons.map((r) => ({ name: r.name, value: r.value, strong: true }))}
         />
-        <p className="found__also">
-          다른 조사에서는 키오스크를 사용해 본 65세 이상의 <strong>{kcaSenior.hardToSee}%</strong>가 그림과 글씨가 잘 안 보인다고 답했습니다.<Ref n={2} />
-        </p>
+        {/* 다른 조사이고 나이 기준도 달라서 그래프를 따로 둡니다(12/30 Rom: 그래프로). 네 항목을 모두 보이고 글씨 항목만 진하게 */}
+        <div className="also">
+          <p className="chart-title">키오스크를 쓸 때 불편한 점 (65세 이상, 여러 개 선택)<Ref n={2} /></p>
+          <Bars
+            label={`65세 이상이 꼽은 불편한 점: ${kcaSenior.reasons.map((r) => `${r.name} ${r.value.toFixed(1)}%`).join(', ')}`}
+            items={kcaSenior.reasons.map((r) => ({ name: r.name, value: r.value, strong: r.name === kcaSenior.focus }))}
+          />
+        </div>
         <Notes
           start={1}
           items={[
@@ -138,7 +144,7 @@ export function Opening() {
             <span>시니어에게서 찾은 개선점을 바탕으로, 다른 관람약자에게 필요한 기능도 함께 살펴봤습니다.</span>
           </p>
           <SharedNeeds />
-          <p className="found__senior">정부 고시도 이 다섯 가지를 키오스크가 갖춰야 할 기준으로 정했습니다.<Ref n={3} /></p>
+          <p className="found__senior">이 다섯 가지는 정부가 고시한 키오스크 접근성 기준에도 들어 있습니다.<Ref n={3} /></p>
           <Notes
             start={3}
             items={[
