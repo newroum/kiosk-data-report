@@ -80,8 +80,8 @@ export function Subs({ items }: { items?: React.ReactNode[] }) {
   )
 }
 
-// 퀴즈에 나온 두 화면을 나란히 두고 고른 사람 수를 적습니다. 휴대폰 카드에서는 어떤 화면인지도 그 아래에 적습니다(lines).
-export function Picks({ card, lines }: { card: PickCard; lines?: boolean }) {
+// 퀴즈에 나온 두 화면을 나란히 두고 고른 사람 수를 적습니다.
+export function Picks({ card }: { card: PickCard }) {
   return (
     <div className={`picks ${card.options.length > 1 ? 'picks--two' : ''}`}>
       {card.options.map((o) => (
@@ -89,7 +89,6 @@ export function Picks({ card, lines }: { card: PickCard; lines?: boolean }) {
           <img src={url(o.src)} width={o.size[0]} height={o.size[1]} alt={o.alt} loading="lazy" draggable={false} />
           <figcaption>
             {o.name} <strong>{o.count}</strong>/ {card.total}명
-            {lines && <span className="pick__line">{o.line}</span>}
           </figcaption>
         </figure>
       ))}

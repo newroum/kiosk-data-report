@@ -19,9 +19,9 @@ export type ScreenCard = {
   sub?: ReactNode[]
 }
 export type ResultCard = { kind: 'result'; label?: string | null; /* null이면 이름표 없음 */ line: ReactNode; dots: Dots[]; sub?: ReactNode[]; note?: string }
-export type InsightCard = { kind: 'insight'; title: string; why: string; method: string; line: string }
+export type InsightCard = { kind: 'insight'; title: string; why: string; line: string } // line은 개선 방향
 // 정답 없이 두 화면 중 하나를 고른 문항. 화면 밑에 고른 사람 수를 적습니다.
-export type PickOption = { name: string; count: number; src: string; size: [number, number]; alt: string; line: string } // line은 휴대폰 카드에 씁니다
+export type PickOption = { name: string; count: number; src: string; size: [number, number]; alt: string }
 export type PickCard = { kind: 'pick'; label: string; line: ReactNode; options: PickOption[]; sub?: ReactNode[]; phoneSub?: ReactNode[]; note?: string; total: number }
 export type Card = ScreenCard | ResultCard | InsightCard | PickCard
 

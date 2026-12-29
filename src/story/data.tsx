@@ -311,7 +311,8 @@ const missed = (title: string, count: number, headline: string, sub: string): To
   ],
 })
 
-// 카드마다 글의 줄 수를 되도록 맞춥니다(12/29 Rom). 휴대폰 390px에서 결과 카드는 굵은 글 두 줄과 설명 세 줄, 알게 된 점은 두 줄·세 줄·두 줄입니다.
+// 카드마다 글의 줄 수를 되도록 맞춥니다(12/29 Rom). 휴대폰 390px에서 결과 카드는 굵은 글 두 줄과 설명 세 줄, 알게 된 점은 세 줄·두 줄·두 줄입니다.
+// 퀴즈는 인사이트를 주는 장입니다(12/29 Rom). 화면 고르기에는 그림 설명 대신 알게 된 것을 적고, 알게 된 점에는 뒤에 나올 개선 화면을 미리 말하지 않고 개선 방향만 적습니다.
 export const quizStory: Story = {
   id: 'quiz-story',
   title: '퀴즈 결과와 알게 된 점',
@@ -331,12 +332,13 @@ export const quizStory: Story = {
           kind: 'pick',
           total: TOTAL,
           label: '화면 고르기',
-          line: <><strong>{TOTAL}명 중 {quiz.pickMore}명</strong>이 제목은 크게, 설명은 작게 나눈 화면을 골랐습니다.</>,
+          line: <strong>글자를 모두 키우기보다, 중요한 글자를 먼저 눈에 띄게 해야 합니다.</strong>,
           options: [
-            { name: '가', count: quiz.pickLess, src: 'quiz-pick-read-a.webp', size: [902, 1185], line: '설명까지 크게 채운 화면입니다.', alt: '가 화면. 아이스 아메리카노 카드와 포장 카드의 제목과 설명이 비슷한 크기의 글자로 빽빽하게 차 있다.' },
-            { name: '나', count: quiz.pickMore, src: 'quiz-pick-read-b.webp', size: [902, 1185], line: '제목은 크게, 설명은 작게 나눈 화면입니다.', alt: '나 화면. 아이스 아메리카노 카드와 포장 카드의 제목은 크고, 설명은 작은 글자로 띄어 놓았다.' },
+            { name: '가', count: quiz.pickLess, src: 'quiz-pick-read-a.webp', size: [902, 1185], alt: '가 화면. 아이스 아메리카노 카드와 포장 카드의 제목과 설명이 비슷한 크기의 글자로 빽빽하게 차 있다.' },
+            { name: '나', count: quiz.pickMore, src: 'quiz-pick-read-b.webp', size: [902, 1185], alt: '나 화면. 아이스 아메리카노 카드와 포장 카드의 제목은 크고, 설명은 작은 글자로 띄어 놓았다.' },
           ],
-          sub: [`설명까지 크게 채운 화면도 ${quiz.pickLess}명이 골랐습니다.`],
+          sub: [`${TOTAL}명 중 ${quiz.pickMore}명이 제목은 크게, 설명은 작게 나눈 화면을 골랐습니다. 설명까지 크게 채운 화면도 ${quiz.pickLess}명이 골랐습니다.`],
+          phoneSub: [],
         },
       ],
     },
@@ -348,12 +350,12 @@ export const quizStory: Story = {
           kind: 'pick',
           total: TOTAL,
           label: '화면 고르기',
-          line: <><strong>{TOTAL}명 중 {quiz.pickMore}명</strong>이 남은 시간을 알려 주고 직원을 부를 수 있는 안내를 골랐습니다.</>,
+          line: <strong>남은 시간을 알려 주고, 직원을 부를 방법도 함께 보여 줘야 합니다.</strong>,
           options: [
-            { name: '가', count: quiz.pickLess, src: 'quiz-pick-idle-a.webp', size: [1108, 918], line: '이용 시간을 연장할지 묻는 안내입니다.', alt: "가 화면. '서비스 이용이 없어 홈으로 이동합니다. 이용시간을 연장하시겠습니까?' 아래에 '아니요'와 '네' 버튼이 있다." },
-            { name: '나', count: quiz.pickMore, src: 'quiz-pick-idle-b.webp', size: [1108, 918], line: '남은 시간과 직원호출 버튼이 있습니다.', alt: "나 화면. '아직 주문중이시죠? 30초후 첫 화면으로 돌아갑니다. 어려운 점이 있을 시 직원의 도움을 받아보세요.' 아래에 '직원호출'과 '계속 주문' 버튼이 있다." },
+            { name: '가', count: quiz.pickLess, src: 'quiz-pick-idle-a.webp', size: [1108, 918], alt: "가 화면. '서비스 이용이 없어 홈으로 이동합니다. 이용시간을 연장하시겠습니까?' 아래에 '아니요'와 '네' 버튼이 있다." },
+            { name: '나', count: quiz.pickMore, src: 'quiz-pick-idle-b.webp', size: [1108, 918], alt: "나 화면. '아직 주문중이시죠? 30초후 첫 화면으로 돌아갑니다. 어려운 점이 있을 시 직원의 도움을 받아보세요.' 아래에 '직원호출'과 '계속 주문' 버튼이 있다." },
           ],
-          sub: ['시니어라고 모두 같은 화면을 편하게 느끼지는 않았습니다.'],
+          sub: [`${TOTAL}명 중 ${quiz.pickMore}명이 남은 시간을 알려 주고 직원을 부를 수 있는 안내를 골랐습니다.`, '시니어라고 모두 같은 화면을 편하게 느끼지는 않았습니다.'],
           phoneSub: ['시니어라고 모두 같은 화면을 편하게 느끼지는 않았습니다.'],
         },
       ],
@@ -364,23 +366,20 @@ export const quizStory: Story = {
         {
           kind: 'insight',
           title: '버튼만 봐서는 누르면 어떻게 되는지 알기 어렵습니다',
-          why: `화면 높이 조절과 직원 호출은 기기마다 방식이 달랐습니다. 퀴즈 전에 설명을 보여 줬지만, 직원 호출과 확대 버튼 문항은 ${quiz.staff}명씩 틀렸습니다.`,
-          method: '버튼에 이름과 할 일을',
-          line: "카페 키오스크에서 그림만 있던 도움 기능 버튼에 '낮은 화면', '직원 부르기'처럼 이름을 적었습니다.",
+          why: `퀴즈 전에 설명을 보여 줬지만, 직원 호출과 확대 버튼 문항은 ${quiz.staff}명씩 틀렸습니다.`,
+          line: '버튼에 이름을 적고, 누르면 무슨 일이 일어나는지도 알려야 합니다.',
         },
         {
           kind: 'insight',
           title: '외래어 이름으로는 컵 크기를 비교하기 어렵습니다',
-          why: `'톨'과 '벤티' 가운데 어느 쪽이 큰지 이름에 드러나지 않습니다. 컵 크기를 틀린 ${quiz.cup}명 중 ${quiz.cupTall}명이 '톨'을 가장 큰 컵으로 골랐습니다.`,
-          method: '쉬운 우리말로',
-          line: "카페 키오스크에서 가장 큰 컵의 이름을 '벤티'에서 '특대'로 바꿨습니다.",
+          why: `컵 크기를 틀린 ${quiz.cup}명 중 ${quiz.cupTall}명이 '톨'을 가장 큰 컵으로 골랐습니다.`,
+          line: '이름만 봐도 어느 컵이 더 큰지 알 수 있는 우리말로 적어야 합니다.',
         },
         {
           kind: 'insight',
-          title: '주문할 때 쓰는 낱말은 뜻을 풀어 적어야 합니다',
-          why: `'투고'나 '드라이브 스루'처럼 매장에서 자주 쓰는 말도 뜻을 헷갈린 사람이 있었습니다. 컵 크기를 틀린 ${quiz.cup}명 중 ${quiz.cupAndWords}명은 주문 낱말도 틀렸습니다.`,
-          method: '쉬운 우리말로',
-          line: "장바구니에 고른 옵션을 '따뜻하게 · 크기\u2060-\u2060특대 · 카페인 있음'처럼 풀어서 적었습니다.",
+          title: '매장에서 자주 쓰는 외래어도 뜻을 헷갈리기 쉽습니다',
+          why: `주문 낱말을 틀린 ${quiz.words}명 중 ${quiz.cupAndWords}명은 가장 큰 컵도 고르지 못했습니다.`,
+          line: '외래어를 그대로 쓰지 말고, 누구나 아는 말로 뜻을 풀어 적어야 합니다.',
         },
       ],
     },

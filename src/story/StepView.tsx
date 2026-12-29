@@ -19,7 +19,7 @@ function Column({ card, title, count, first }: { card: Card; title: string; coun
           <p className="step__big">{card.title}</p>
           <p className="sline">{card.why}</p>
           <div className="step__pic step__fix">
-            <p className="smethod">{card.method}</p>
+            <p className="card__way-to">개선 방향</p>
             <p className="sline">{card.line}</p>
           </div>
         </>
