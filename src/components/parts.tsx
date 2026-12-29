@@ -140,7 +140,7 @@ export const CHAPTERS = [
   { id: 'palace', num: '2', title: '고궁 키오스크' },
   { id: 'cafe', num: '3', title: '카페 키오스크' },
   { id: 'gather', num: '4', title: '개선 방법' },
-  { id: 'homework', num: '5', title: '남은 숙제' },
+  { id: 'homework', num: '5', title: '앞으로의 계획' },
   { id: 'method', num: '', title: '조사 안내 · 만든 사람들' },
 ]
 
