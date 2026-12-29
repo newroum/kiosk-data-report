@@ -58,8 +58,22 @@ export function Crop({ card, map = false }: { card: ScreenCard; map?: boolean })
   )
 }
 
-export function AskPhoto({ ask }: { ask: Ask }) {
-  return <img className="askphoto" src={url(ask.src)} width={ask.size[0]} height={ask.size[1]} alt={ask.alt} loading="lazy" draggable={false} />
+export function AskPhoto({ ask: { photo } }: { ask: Ask }) {
+  return photo ? <img className="askphoto" src={url(photo.src)} width={photo.size[0]} height={photo.size[1]} alt={photo.alt} loading="lazy" draggable={false} /> : null
+}
+
+export function AskOptions({ ask }: { ask: Ask }) {
+  return (
+    <ol className={`askopts askopts--${ask.options.length}`}>
+      {ask.options.map((o, i) => (
+        <li key={o} className={i === ask.answer ? 'is-answer' : undefined}>
+          <span aria-hidden="true">{i + 1}</span>
+          {o}
+          {i === ask.answer && <b>정답</b>}
+        </li>
+      ))}
+    </ol>
+  )
 }
 
 export function DotSet({ dots }: { dots: Dots[] }) {

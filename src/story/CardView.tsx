@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Bubble } from '../components/parts'
 import { StepActive } from '../components/Pinned'
-import { AskPhoto, Crop, DotSet, labelOf, Picks, ResultText, Subs } from './pieces'
+import { AskOptions, AskPhoto, Crop, DotSet, labelOf, Picks, ResultText, Subs } from './pieces'
 import type { Ask, Card, ResultCard, Story } from './types'
 
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -38,7 +38,7 @@ function Face({ card, title }: { card: Page; title: string }) {
         <AskPhoto ask={card} />
         <div className="card__text">
           <p className="sline">{card.line}</p>
-          <p className="ssub">{card.sub}</p>
+          <AskOptions ask={card} />
         </div>
       </>
     )
