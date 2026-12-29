@@ -39,7 +39,7 @@ export function Grid100({ value, label, gridRef }: { value: number; label: strin
         <span
           key={i}
           className="grid100__cell"
-          style={{ '--shown': `${Math.min(1, Math.max(0, value - i)) * 100}%` } as CSSProperties}
+          style={{ '--shown': value > i ? `${Math.min(1, value - i) * 100}%` : '-5%' } as CSSProperties}
         />
       ))}
     </div>

@@ -3300,7 +3300,7 @@ article[id] {
 .darkstat__text {
   display: contents;
 }
-.darkstat .grid100 {
+.darkstat__chart {
   order: 2;
 }
 .darkstat .note {
@@ -3345,7 +3345,7 @@ article[id] {
 .grid100__cell {
   border: 0;
   border-radius: 50%;
-  background: linear-gradient(90deg, var(--g-on) var(--shown, 0%), var(--g-off) var(--shown, 0%));
+  background: linear-gradient(90deg, var(--g-on) var(--shown, 0%), var(--g-off) 0) 0 0 / 100% 100% no-repeat var(--g-off); /* 0%일 때 왼쪽 끝에 노란 선이 비치지 않게 */
 }
 
 /* ── 0장 현장 12대: 지도 (12/17 Rom 확정 시안 23) ─────────────

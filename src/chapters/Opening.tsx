@@ -34,11 +34,14 @@ function TextResizable() {
             ]}
           />
         </div>
-        <Grid100
-          gridRef={ref}
-          value={shown}
-          label={`키오스크 100대 가운데 글자를 키울 수 있는 기기는 ${ch0.textResizable}대꼴입니다.`}
-        />
+        <div className="darkstat__chart">
+          <Grid100
+            gridRef={ref}
+            value={shown}
+            label={`키오스크 100대 가운데 글자를 키울 수 있는 기기는 ${ch0.textResizable}대꼴입니다.`}
+          />
+          <p className="key key--point" aria-hidden="true">점 하나당 1%</p>
+        </div>
       </div>
     </section>
   )
@@ -115,12 +118,12 @@ export function Opening() {
           label={`55세 이상이 꼽은 불편한 이유: ${ch0.reasons.map((r) => `${r.name} ${r.value.toFixed(1)}%`).join(', ')}`}
           items={ch0.reasons.map((r) => ({ name: r.name, value: r.value, strong: true }))}
         />
-        {/* 다른 조사이고 나이 기준도 달라서 그래프를 따로 둡니다(12/30 Rom: 그래프로). 네 항목을 모두 보이고 글씨 항목만 진하게 */}
+        {/* 다른 조사이고 나이 기준도 달라서 그래프를 따로 둡니다(12/30 Rom: 그래프로, 네 막대 모두 녹색) */}
         <div className="also">
           <p className="chart-title">키오스크를 쓸 때 불편한 점 (65세 이상, 여러 개 선택)<Ref n={2} /></p>
           <Bars
             label={`65세 이상이 꼽은 불편한 점: ${kcaSenior.reasons.map((r) => `${r.name} ${r.value.toFixed(1)}%`).join(', ')}`}
-            items={kcaSenior.reasons.map((r) => ({ name: r.name, value: r.value, strong: r.name === kcaSenior.focus }))}
+            items={kcaSenior.reasons.map((r) => ({ name: r.name, value: r.value, strong: true }))}
           />
         </div>
         <Notes
@@ -163,7 +166,10 @@ export function Opening() {
       <Scene id="found">
         <h2 className="opening__h">화면 높이와 안내 방식에도 문제가 있었습니다</h2>
         <div className="found-kiosks">
-          <p className="chart-title">2022년 키오스크 {kca.total}대 점검 (점 하나가 한 대)<Ref n={5} /></p>
+          <div className="found__head">
+            <p className="chart-title">2022년 키오스크 {kca.total}대 점검<Ref n={5} /></p>
+            <p className="key">점 하나당 한 대</p>
+          </div>
           <Evidence />
         </div>
         <Notes

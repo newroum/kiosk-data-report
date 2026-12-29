@@ -98,8 +98,8 @@ function Count({ tag, side: { count, total, none = 0, what }, wait, unit }: { ta
       </div>
       <p className="sc__what">
         {what}
-        {unit && <span>점 하나당 한 명</span>}
-        {none > 0 && <span>연한 회색 점 {none}개는 답하지 않은 사람</span>}
+        {unit && <span className={`key ${tag === '개선 전' ? 'key--before' : 'key--point'}`}>점 하나당 한 명</span>}
+        {none > 0 && <span className="key key--none">답하지 않은 사람 {none}명</span>}
       </p>
     </div>
   )

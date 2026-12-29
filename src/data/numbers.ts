@@ -74,7 +74,6 @@ export const kca = {
 // 126명·125명·120명·108명 (확인한 날: 2026-12-30, 천지일보 기사)
 export const kcaSenior = {
   total: 245,
-  focus: '그림과 글씨가 잘 안 보임',
   reasons: [
     { name: '복잡한 단계', value: 51.4 },
     { name: '다음 단계 버튼을 찾기 어려움', value: 51.0 },
