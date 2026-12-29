@@ -322,7 +322,7 @@ const ASKS = {
 } satisfies Record<string, Ask>
 
 // 카드마다 글의 줄 수를 되도록 맞춥니다(12/29 Rom). 휴대폰 390px에서 결과 카드는 굵은 글 두 줄과 설명 세 줄, 알게 된 점은 세 줄·두 줄·두 줄입니다.
-// 퀴즈는 인사이트를 주는 장입니다(12/29 Rom). 화면 고르기에는 그림 설명 대신 알게 된 것을 적고, 알게 된 점에는 뒤에 나올 개선 화면을 미리 말하지 않고 개선 방향만 적습니다.
+// 퀴즈는 인사이트를 주는 장입니다(12/29 Rom). 화면 고르기는 정답이 없는 선호도 문항이라, 많이 고른 쪽이 정답처럼 읽히지 않게 적습니다(12/29 Rom). 알게 된 점에는 뒤에 나올 개선 화면을 미리 말하지 않고 개선 방향만 적습니다.
 export const quizStory: Story = {
   id: 'quiz-story',
   title: '퀴즈 결과와 알게 된 점',
@@ -341,13 +341,13 @@ export const quizStory: Story = {
         {
           kind: 'pick',
           total: TOTAL,
-          label: '화면 고르기',
-          line: <strong>글자를 모두 키우기보다, 중요한 글자를 먼저 눈에 띄게 해야 합니다.</strong>,
+          label: '선호도',
+          line: <strong>제목만 키운 화면을 조금 더 골랐지만, 편한 화면은 사람마다 달랐습니다.</strong>,
           options: [
             { name: '가', count: quiz.pickLess, src: 'quiz-pick-read-a.webp', size: [902, 1185], alt: '가 화면. 아이스 아메리카노 카드와 포장 카드의 제목과 설명이 비슷한 크기의 글자로 빽빽하게 차 있다.' },
             { name: '나', count: quiz.pickMore, src: 'quiz-pick-read-b.webp', size: [902, 1185], alt: '나 화면. 아이스 아메리카노 카드와 포장 카드의 제목은 크고, 설명은 작은 글자로 띄어 놓았다.' },
           ],
-          sub: [`${TOTAL}명 중 ${quiz.pickMore}명이 제목은 크게, 설명은 작게 나눈 화면을 골랐습니다. 설명까지 크게 채운 화면도 ${quiz.pickLess}명이 골랐습니다.`],
+          sub: [`정답 없이 더 알아보기 쉬운 쪽을 물었습니다. ${quiz.pickMore}명은 제목만 크게 키운 화면을, ${quiz.pickLess}명은 설명까지 크게 키운 화면을 골랐습니다.`],
           phoneSub: [],
         },
       ],
@@ -359,14 +359,14 @@ export const quizStory: Story = {
         {
           kind: 'pick',
           total: TOTAL,
-          label: '화면 고르기',
-          line: <strong>남은 시간을 알려 주고, 직원을 부를 방법도 함께 보여 줘야 합니다.</strong>,
+          label: '선호도',
+          line: <strong>남은 시간을 알려 주는 안내를 고른 사람이 조금 더 많았습니다.</strong>,
           options: [
             { name: '가', count: quiz.pickLess, src: 'quiz-pick-idle-a.webp', size: [1108, 918], alt: "가 화면. '서비스 이용이 없어 홈으로 이동합니다. 이용시간을 연장하시겠습니까?' 아래에 '아니요'와 '네' 버튼이 있다." },
             { name: '나', count: quiz.pickMore, src: 'quiz-pick-idle-b.webp', size: [1108, 918], alt: "나 화면. '아직 주문중이시죠? 30초후 첫 화면으로 돌아갑니다. 어려운 점이 있을 시 직원의 도움을 받아보세요.' 아래에 '직원호출'과 '계속 주문' 버튼이 있다." },
           ],
-          sub: [`${TOTAL}명 중 ${quiz.pickMore}명이 남은 시간을 알려 주고 직원을 부를 수 있는 안내를 골랐습니다.`, '시니어라고 모두 같은 화면을 편하게 느끼지는 않았습니다.'],
-          phoneSub: ['시니어라고 모두 같은 화면을 편하게 느끼지는 않았습니다.'],
+          sub: [`정답 없이 더 편한 쪽을 물었습니다. ${quiz.pickLess}명은 시간을 늘릴지 묻는 안내를 골랐습니다. 편한 안내도 사람마다 달랐습니다.`],
+          phoneSub: [`${quiz.pickLess}명은 시간을 늘릴지 묻는 안내를 골랐습니다. 편한 안내도 사람마다 달랐습니다.`],
         },
       ],
     },
