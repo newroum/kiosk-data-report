@@ -110,6 +110,8 @@
 /* 퀴즈 전에 보여 준 설명 */
 #learn { padding-top: var(--space-md); }
 .learn__title { margin: 0 0 var(--space-sm); font-size: var(--fs-card); line-height: 1.4; word-break: keep-all; }
+.learn__what { margin: 0 0 var(--space-md); line-height: 1.6; word-break: keep-all; }
+.learn__what strong { font-weight: 600; }
 .found, .learn { box-sizing: border-box; width: 100%; }
 .learn { gap: 1.25rem; }
 .learn li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); align-items: center; gap: 1rem; }
@@ -127,6 +129,8 @@
   .found__dots { grid-area: 1 / 2 / 3; width: 100%; }
   .found__num { grid-area: 1 / 3 / 3; text-align: right; }
   #found .notes { max-width: 60rem; margin-inline: auto; }
+  .learn__what { max-width: none; text-align: center; }
+  .learn__what span { display: block; }
   .learn { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; max-width: 70rem; margin-inline: auto; padding: 2rem 1.5rem; }
   .learn li { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: center; text-align: center; }
   .learn img { width: 6rem; height: 6rem; }

@@ -34,7 +34,11 @@ export function Quiz() {
       </Scene>
 
       <Scene id="learn">
-        <h3 className="learn__title">퀴즈를 풀기 전에 이 설명을 먼저 보여 줬습니다</h3>
+        <h3 className="learn__title">퀴즈를 풀기 전에 배리어프리 키오스크를 먼저 설명했습니다</h3>
+        <p className="learn__what">
+          <span><strong>배리어프리 키오스크</strong>는 나이가 많거나 장애가 있어도 누구나 어려움 없이 사용할 수 있게 만든 키오스크입니다.</span>{' '}
+          <span>배리어프리(barrier-free)는 '장벽이 없다'는 뜻입니다. 아래의 도움 기능 다섯 가지가 대표적인 예입니다.</span>
+        </p>
         <ul className="learn">
           {LEARN.map((l) => (
             <li key={l.img}>
