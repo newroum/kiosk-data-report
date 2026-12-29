@@ -160,3 +160,7 @@ html[data-high-contrast] .sc__line mark { background: var(--kiosk); }
 @media (prefers-reduced-motion: reduce) {
   .sc, .sc *, .sc *::before { animation: none !important; transition: none !important; }
 }
+
+/* 결과 카드가 하나뿐일 때도(카페의 마지막 결과) 점의 크기를 두 장일 때와 같게 합니다(12/30 Rom) */
+@media (max-width: 79.99rem) { .sc__count:only-child .sc__dots { width: 45%; } }
+@media (min-width: 80rem) { .sc__count:only-child .sc__dots { max-width: 14.75rem; } }
