@@ -89,21 +89,39 @@ function AreaIcon({ tag }: { tag: Tag }) {
   )
 }
 
-function Areas({ name, areas }: { name: string; areas: Area[] }) {
+function FixText({ it }: { it: Fix }) {
+  return (
+    <dl>
+      <div><dt>현재</dt><dd>{it.now}</dd></div>
+      <div className="is-next"><dt>개선</dt><dd>{it.next}</dd></div>
+    </dl>
+  )
+}
+
+// 상자 없이 선으로 나눈 목록(12/30 Rom). 휴대폰은 제목을 누르면 글이 펼쳐지고, 태블릿과 컴퓨터는 제목 옆에 글이 다 보입니다.
+// 눌러서 펼치는 목록인 것을 알 수 있게 openFirst가 있으면 첫 항목만 펼쳐 둡니다.
+function Areas({ name, areas, openFirst = false }: { name: string; areas: Area[]; openFirst?: boolean }) {
+  const wide = useWide('(min-width: 48rem)')
   return (
     <section className="areas">
       <h5>{name} <span>{count(areas)}개</span></h5>
-      {areas.map((a) => (
+      {areas.map((a, ai) => (
         <div key={a.tag} className="area">
           <h6><AreaIcon tag={a.tag} />{a.tag}</h6>
           <ul>
-            {a.items.map((it) => (
+            {a.items.map((it, i) => (
               <li key={it.title}>
-                <b>{it.title}</b>
-                <dl>
-                  <div><dt>현재</dt><dd>{it.now}</dd></div>
-                  <div className="is-next"><dt>개선</dt><dd>{it.next}</dd></div>
-                </dl>
+                {wide ? (
+                  <><b>{it.title}</b><FixText it={it} /></>
+                ) : (
+                  <details open={openFirst && ai === 0 && i === 0}>
+                    <summary>
+                      <b>{it.title}</b>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                    </summary>
+                    <FixText it={it} />
+                  </details>
+                )}
               </li>
             ))}
           </ul>
@@ -300,7 +318,7 @@ export function Ending() {
             <ol>{TOP3.map((t) => <li key={t}>{t}</li>)}</ol>
             <p>NIA가 고궁 종합 진단에서 짚은 문제 가운데 골랐습니다.</p>
           </section>
-          <Areas name="고궁 키오스크" areas={PALACE} />
+          <Areas name="고궁 키오스크" areas={PALACE} openFirst />
           <Areas name="카페 키오스크" areas={CAFE} />
         </section>
       </Scene>
