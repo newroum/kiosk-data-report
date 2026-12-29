@@ -311,17 +311,18 @@ const missed = (title: string, count: number, headline: string, sub: string): To
   ],
 })
 
+// 카드마다 글의 줄 수를 되도록 맞춥니다(12/29 Rom). 휴대폰 390px에서 결과 카드는 굵은 글 두 줄과 설명 세 줄, 화면 고르기는 한 줄과 두 줄, 알게 된 점은 두 줄·세 줄·두 줄입니다.
 export const quizStory: Story = {
   id: 'quiz-story',
   title: '퀴즈 결과와 알게 된 점',
   closing: '버튼의 쓰임을 다르게 아는 경우와, 기기와 매장마다 이름과 방식이 달라 알기 어려운 경우가 함께 드러났습니다.',
   unit: '문항',
   topics: [
-    missed('화면 높이 조절', quiz.height, '높이 조절 방식이 다른 키오스크를 고르지 못했습니다.', '화면만 내려오는 기기도 있고, 기계 전체가 움직이는 기기도 있습니다.'),
+    missed('화면 높이 조절', quiz.height, '높이 조절 방식이 다른 키오스크를 고르지 못했습니다.', '높이 조절은 기기마다 방식이 다릅니다. 화면만 내려오는 기기도 있고, 기계 전체가 움직이는 기기도 있습니다.'),
     missed('직원 호출', quiz.staff, "'직원 호출' 버튼의 쓰임을 다르게 답했습니다.", `오답 ${quiz.staff}명 모두 음성이나 화상으로 직원과 통화하는 버튼이라고 봤습니다. 퀴즈 기준은 직원이 직접 찾아오는 방식입니다.`),
     missed('확대 버튼', quiz.zoom, "'확대보기'와 '가+' 버튼의 차이를 구별하지 못했습니다.", `틀린 ${quiz.zoom}명 중 ${quiz.zoomRight}명은 '확대보기'의 맞는 설명을 틀렸다고 골랐습니다. '확대보기'는 화면 일부를 돋보기처럼 키우고, '가+'는 글자를 키웁니다.`),
     missed('주문 낱말', quiz.words, '주문 외래어 설명 중 틀린 것을 고르지 못했습니다.', `틀린 ${quiz.words}명 중 ${quiz.wordsToGo}명은 맞는 설명인 '투고(포장)'를 골랐습니다. 정답인 '드라이브 스루'는 배달이 아니라 차에 탄 채 주문하고 받는 방식입니다.`),
-    missed('컵 크기', quiz.cup, '가장 큰 컵을 고르지 못했습니다.', `틀린 ${quiz.cup}명 중 ${quiz.cupTall}명이 '톨'을 가장 큰 컵으로 골랐습니다. 가장 큰 컵은 '벤티'입니다.`),
+    missed('컵 크기', quiz.cup, '가장 큰 컵을 고르지 못했습니다.', `틀린 ${quiz.cup}명 중 ${quiz.cupTall}명이 '톨'을 가장 큰 컵으로 골랐습니다. '톨'은 '벤티'보다 작은 컵이고, 가장 큰 컵은 '벤티'입니다.`),
     {
       title: '알아보기 쉬운 화면',
       poll: true,
@@ -332,8 +333,8 @@ export const quizStory: Story = {
           label: '화면 고르기',
           line: <><strong>{TOTAL}명 중 {quiz.pickMore}명</strong>이 제목은 크게, 설명은 작게 나눈 화면을 골랐습니다.</>,
           options: [
-            { name: '가', count: quiz.pickLess, src: 'quiz-pick-read-a.webp', size: [902, 1185], line: '설명까지 크게 채운 화면입니다.', alt: '가 화면. 아이스 아메리카노 카드와 포장 카드의 제목과 설명이 비슷한 크기의 글자로 빽빽하게 차 있다.' },
-            { name: '나', count: quiz.pickMore, src: 'quiz-pick-read-b.webp', size: [902, 1185], line: '제목은 크게, 설명은 작게 나눈 화면입니다.', alt: '나 화면. 아이스 아메리카노 카드와 포장 카드의 제목은 크고, 설명은 작은 글자로 띄어 놓았다.' },
+            { name: '가', count: quiz.pickLess, src: 'quiz-pick-read-a.webp', size: [902, 1185], line: '설명까지 크게 채운 화면입니다.', sub: '제목과 설명의 글자 크기가 비슷하고, 글자가 빈틈없이 차 있습니다.', alt: '가 화면. 아이스 아메리카노 카드와 포장 카드의 제목과 설명이 비슷한 크기의 글자로 빽빽하게 차 있다.' },
+            { name: '나', count: quiz.pickMore, src: 'quiz-pick-read-b.webp', size: [902, 1185], line: '제목은 크게, 설명은 작게 나눈 화면입니다.', sub: '제목과 설명의 글자 크기가 다르고, 글과 글 사이를 띄어 놓았습니다.', alt: '나 화면. 아이스 아메리카노 카드와 포장 카드의 제목은 크고, 설명은 작은 글자로 띄어 놓았다.' },
           ],
           sub: [`설명까지 크게 채운 화면도 ${quiz.pickLess}명이 골랐습니다.`],
         },
@@ -349,7 +350,7 @@ export const quizStory: Story = {
           label: '화면 고르기',
           line: <><strong>{TOTAL}명 중 {quiz.pickMore}명</strong>이 남은 시간을 알려 주고 직원을 부를 수 있는 안내를 골랐습니다.</>,
           options: [
-            { name: '가', count: quiz.pickLess, src: 'quiz-pick-idle-a.webp', size: [1108, 918], line: '이용 시간을 연장할지 묻는 안내입니다.', alt: "가 화면. '서비스 이용이 없어 홈으로 이동합니다. 이용시간을 연장하시겠습니까?' 아래에 '아니요'와 '네' 버튼이 있다." },
+            { name: '가', count: quiz.pickLess, src: 'quiz-pick-idle-a.webp', size: [1108, 918], line: '이용 시간을 연장할지 묻는 안내입니다.', sub: "'아니요'와 '네' 가운데 하나를 고릅니다. 남은 시간은 보여 주지 않습니다.", alt: "가 화면. '서비스 이용이 없어 홈으로 이동합니다. 이용시간을 연장하시겠습니까?' 아래에 '아니요'와 '네' 버튼이 있다." },
             { name: '나', count: quiz.pickMore, src: 'quiz-pick-idle-b.webp', size: [1108, 918], line: '남은 시간과 직원호출 버튼이 있습니다.', alt: "나 화면. '아직 주문중이시죠? 30초후 첫 화면으로 돌아갑니다. 어려운 점이 있을 시 직원의 도움을 받아보세요.' 아래에 '직원호출'과 '계속 주문' 버튼이 있다." },
           ],
           sub: ['시니어라고 모두 같은 화면을 편하게 느끼지는 않았습니다.'],
@@ -370,9 +371,9 @@ export const quizStory: Story = {
         {
           kind: 'insight',
           title: '외래어 이름으로는 컵 크기를 비교하기 어렵습니다',
-          why: "'톨'과 '벤티' 가운데 어느 쪽이 큰지 이름에 드러나지 않습니다.",
+          why: `'톨'과 '벤티' 가운데 어느 쪽이 큰지 이름에 드러나지 않습니다. 컵 크기를 틀린 ${quiz.cup}명 중 ${quiz.cupTall}명이 '톨'을 가장 큰 컵으로 골랐습니다.`,
           method: '쉬운 우리말로',
-          line: "가장 큰 컵의 이름을 '벤티'에서 '특대'로 바꿨습니다.",
+          line: "카페 키오스크에서 가장 큰 컵의 이름을 '벤티'에서 '특대'로 바꿨습니다.",
         },
         {
           kind: 'insight',

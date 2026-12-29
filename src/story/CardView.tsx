@@ -12,7 +12,7 @@ type Page = Card | (Omit<ResultCard, 'kind'> & { kind: 'count' })
 // 두 화면 중 고르기도 '가' 한 장, '나' 한 장으로 나눕니다. 나란히 두면 화면 속 글자가 너무 작습니다. 덧붙이는 문장은 마지막 장에만 두고, 사람 수를 되풀이하는 문장은 뺍니다.
 const split = (c: Card): Page[] =>
   c.kind === 'pick'
-    ? c.options.map((o, i) => ({ ...c, options: [o], line: o.line, sub: i === c.options.length - 1 ? c.phoneSub : undefined }))
+    ? c.options.map((o, i) => ({ ...c, options: [o], line: o.line, sub: i === c.options.length - 1 && c.phoneSub ? c.phoneSub : o.sub ? [o.sub] : undefined }))
     :
   c.kind === 'before' && c.dots
     ? [
