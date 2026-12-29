@@ -94,13 +94,9 @@ export function SharedNeeds() {
             {(n.br ?? [n.name]).map((t) => (
               <span key={t}>{t} </span>
             ))}
-            {n.some && <sup>*</sup>}
           </b>
         ))}
       </div>
-      <p className="needs__key">
-        <span>*</span> 낮은 화면은 시니어 가운데 휠체어 사용자나 키가 작은 분에게 필요합니다.
-      </p>
     </figure>
   )
 }

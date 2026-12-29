@@ -21,8 +21,6 @@ html[data-high-contrast] .needs__line { stroke: var(--ink); }
 .needs__name { left: 35.5%; width: 21.2%; font-size: max(.9375rem, 4.3cqi); font-weight: 600; line-height: 1.35; text-align: center; word-break: keep-all; }
 .needs__name span { white-space: nowrap; }
 .needs__name span + span { display: block; }
-.needs__name sup { font-size: .8em; line-height: 0; }
-.needs__key { margin: var(--space-sm) 0 0; color: var(--ink-soft); font-size: var(--fs-small); line-height: 1.5; word-break: keep-all; }
 
 /* ── 현장: 묶음 탭 → 서울 지도와 장소 칩 → 메모창 ── */
 .fmap { margin-bottom: 0; }
