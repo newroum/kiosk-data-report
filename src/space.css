@@ -34,14 +34,13 @@
 .scene__body > .speaker:not(:last-child) { margin-bottom: var(--space-md); }
 .scene__body > .speaker + * { margin-top: 0; }
 .scene__body > .lead + .hwlist { margin-top: var(--space-md); }
-/* 5장: 장 제목 바로 뒤에 소제목과 목록이 옵니다. 아래 '앞으로의 개선 계획'과 같은 왼쪽 끝에 맞춥니다 */
-.band + #hw-device > .scene__body { display: block; margin-left: 0; margin-right: 0; }
 
 /* lg: 이야기가 바뀔 때 */
 .bridge { margin-top: var(--space-lg); }
 .story { padding-top: var(--space-lg); }
 .story--ways { padding-top: 0; }
 .plan { margin-top: var(--space-lg); }
+.scene__body > h3 + .plan { margin-top: 0; }
 .colophon, .sitefoot { margin-top: var(--space-lg); }
 .colophon__list { margin-bottom: var(--space-md); }
 .colophon__list:has(+ .sitefoot) { margin-bottom: 0; }
