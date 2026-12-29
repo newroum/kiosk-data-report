@@ -46,13 +46,13 @@ function TextResizable() {
 }
 
 // 시니어와 다른 관람약자에게 어떤 기능이 필요한지 뒷받침하는 조사(12/29 Rom). 점 하나가 키오스크 한 대이고, 채운 점이 문제가 있던 기기입니다.
-// need = 당사자가 답한 것, dots = 점검에서 문제가 있던 기기. 보건복지부 숫자는 특정 기능이 아니라 '편의 기능이 부족해서 어려웠다'는 답입니다.
-const FOUND: { name: string; need: ReactNode; dots: string; count: number }[] = [
-  { name: '큰 글씨', need: <>불편을 겪은 60세 이상의 <strong>{kca.seniorSmallText}%</strong>가 작은 글씨를 이유로 꼽았습니다.<Ref n={2} /></>, dots: '글자가 기준보다 작은 기기', count: kca.text },
-  { name: '음성 안내', need: <>시각장애인의 <strong>{mohw.visual}%</strong>가 편의 기능이 부족해 사용하기 어려웠습니다.<Ref n={3} /></>, dots: '점자와 음성 안내가 부족한 기기', count: kca.voice },
-  { name: '글로 보는 안내', need: <>청각장애인의 <strong>{mohw.hearing.toFixed(1)}%</strong>가 편의 기능이 부족해 사용하기 어려웠습니다.<Ref n={3} /></>, dots: '직원과 전화로만 연결되는 기기', count: kca.hearing },
-  { name: '낮은 화면', need: <>휠체어 사용자의 <strong>{mohw.wheelchair}%</strong>가 편의 기능이 부족해 사용하기 어려웠습니다.<Ref n={3} /></>, dots: '화면이 기준보다 높은 기기', count: kca.height },
-  { name: '쉬운 말', need: <>불편을 겪은 60세 이상의 <strong>{kca.seniorTerms}%</strong>가 어려운 용어를 이유로 꼽았습니다.<Ref n={2} /></>, dots: '영어나 외국어로 적힌 기기', count: kca.words },
+// name = 점검에서 문제가 있던 기기, need = 당사자가 답한 것. 필요한 기능의 이름은 여기서 먼저 말하지 않고 다음 그림에서 보여 줍니다(12/30 Rom: 유도하는 것처럼 보임). 보건복지부 숫자는 특정 기능이 아니라 '편의 기능이 부족해서 어려웠다'는 답입니다.
+const FOUND: { name: string; need: ReactNode; count: number }[] = [
+  { name: '글자가 기준보다 작은 기기', need: <>불편을 겪은 60세 이상의 <strong>{kca.seniorSmallText}%</strong>가 작은 글씨를 이유로 꼽았습니다.<Ref n={2} /></>, count: kca.text },
+  { name: '점자와 음성 안내가 부족한 기기', need: <>시각장애인의 <strong>{mohw.visual}%</strong>가 편의 기능이 부족해 사용하기 어려웠습니다.<Ref n={3} /></>, count: kca.voice },
+  { name: '직원과 전화로만 연결되는 기기', need: <>청각장애인의 <strong>{mohw.hearing.toFixed(1)}%</strong>가 편의 기능이 부족해 사용하기 어려웠습니다.<Ref n={3} /></>, count: kca.hearing },
+  { name: '화면이 기준보다 높은 기기', need: <>휠체어 사용자의 <strong>{mohw.wheelchair}%</strong>가 편의 기능이 부족해 사용하기 어려웠습니다.<Ref n={3} /></>, count: kca.height },
+  { name: '영어나 외국어로 적힌 기기', need: <>불편을 겪은 60세 이상의 <strong>{kca.seniorTerms}%</strong>가 어려운 용어를 이유로 꼽았습니다.<Ref n={2} /></>, count: kca.words },
 ]
 function Evidence() {
   return (
@@ -60,8 +60,6 @@ function Evidence() {
       {FOUND.map((f) => (
         <li key={f.name}>
           <h3>{f.name}</h3>
-          <p className="found__why">{f.need}</p>
-          <p className="found__cap">{f.dots}</p>
           <p className="found__num">
             {kca.total}대 중 <strong>{f.count}대</strong>
           </p>
@@ -70,6 +68,7 @@ function Evidence() {
               <i key={i} className={i < f.count ? 'is-on' : undefined} />
             ))}
           </div>
+          <p className="found__why">{f.need}</p>
         </li>
       ))}
     </ul>
@@ -132,7 +131,6 @@ export function Opening() {
           불편을 겪은 사람들의 답과 키오스크 {kca.total}대를 점검한 결과를 함께 모았습니다.<Ref n={2} /> 점 하나는 키오스크 한 대입니다.
         </p>
         <Evidence />
-        <p className="found__senior">정부 고시도 이 다섯 가지를 키오스크가 갖춰야 할 기준으로 정했습니다.<Ref n={4} /></p>
         <Notes
           start={2}
           items={[
@@ -141,9 +139,6 @@ export function Opening() {
             </>,
             <>
               보건복지부, 『2024년 장애인차별금지법 이행 실태조사』. 박종환, <a href="https://www.nocutnews.co.kr/news/6382387" target="_blank" rel="noreferrer">“장애인 이용 어려운 키오스크…무인주문기&gt;무인결제기&gt;티켓 발권기”</a>, 노컷뉴스, 2025. 8. 8.에서 재인용.
-            </>,
-            <>
-              <a href="https://www.law.go.kr/행정규칙/디지털취약계층의정보접근및이용편의증진을위한고시" target="_blank" rel="noreferrer">「디지털취약계층의 정보 접근 및 이용 편의 증진을 위한 고시」</a>(과학기술정보통신부고시 제2026-1호, 2026. 1. 22. 시행), 별표 5, 3.g·3.h(큰 글씨), 3.a(음성 안내), 5.a(글로 보는 안내), 9.a·9.b(낮은 화면), 7.h(쉬운 말).
             </>,
           ]}
         />
@@ -157,6 +152,15 @@ export function Opening() {
             <span>시니어에게서 찾은 개선점을 바탕으로, 다른 관람약자에게 필요한 기능도 함께 살펴봤습니다.</span>
           </p>
           <SharedNeeds />
+          <p className="found__senior">정부 고시도 이 다섯 가지를 키오스크가 갖춰야 할 기준으로 정했습니다.<Ref n={4} /></p>
+          <Notes
+            start={4}
+            items={[
+            <>
+              <a href="https://www.law.go.kr/행정규칙/디지털취약계층의정보접근및이용편의증진을위한고시" target="_blank" rel="noreferrer">「디지털취약계층의 정보 접근 및 이용 편의 증진을 위한 고시」</a>(과학기술정보통신부고시 제2026-1호, 2026. 1. 22. 시행), 별표 5, 3.g·3.h·3.j(큰 글씨와 고대비), 3.a(음성 안내), 5.a(글로 보는 안내), 9.a·9.b(낮은 화면), 7.h(쉬운 말).
+            </>,
+            ]}
+          />
         </div>
       </Scene>
 
