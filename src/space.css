@@ -92,3 +92,51 @@
 .step--ask .step__pic { margin-top: 0; padding-top: .5rem; } /* 질문 바로 아래에 보기 */
 .step--ask .askopts li { padding-block: .375rem; }
 .step__pic .askphoto { margin-bottom: 1.5rem; }
+
+/* 다른 조사에서 찾은 근거(12/29 Rom): 흰 카드 하나에 다섯 줄. 점 하나가 키오스크 한 대 */
+.found, .learn { display: grid; margin: 0; padding: 1.5rem; list-style: none; background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r-card); word-break: keep-all; }
+/* 65세 이상 조사: 앞의 막대 카드와 같은 모양 */
+.also { margin-top: 1.5rem; }
+.also .chart-title { margin-top: 0; }
+.also .bars { margin-bottom: 0; padding: 1.5rem; background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r-card); }
+.found { gap: 2rem; }
+.found li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .5rem .75rem; }
+.found h3 { margin: 0; font-size: var(--t-key); font-weight: 600; line-height: 1.75rem; }
+.found__num { margin: 0; font-size: var(--fs-small); line-height: 1.75rem; white-space: nowrap; }
+.found__num strong { font-size: 1.25rem; font-weight: 700; }
+.found__dots { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: .25rem; max-width: 30rem; }
+.found__dots i { aspect-ratio: 1; border-radius: 50%; background: var(--g300); }
+.found__dots i.is-on { background: var(--ink); }
+.found__senior { margin: var(--space-md) 0 0; line-height: 1.6; word-break: keep-all; }
+
+/* 퀴즈 전에 보여 준 설명 */
+#learn { padding-top: var(--space-md); }
+.learn__title { margin: 0 0 var(--space-sm); font-size: var(--fs-card); line-height: 1.4; word-break: keep-all; }
+.learn__what { margin: 0 0 var(--space-md); line-height: 1.6; word-break: keep-all; }
+.learn__what strong { font-weight: 600; }
+.found, .learn { box-sizing: border-box; width: 100%; }
+.learn { gap: 1.25rem; }
+.learn li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); align-items: center; gap: 1rem; }
+.learn img { width: 4rem; height: 4rem; border-radius: 12px; background: #fff; }
+.learn h4 { margin: 0; font-size: var(--t-key); font-weight: 600; line-height: 1.75rem; }
+.learn p { margin: 0; font-size: 1rem; line-height: 1.5rem; }
+@media (min-width: 56rem) {
+  #found .scene__body, #learn .scene__body { max-width: none; width: auto; }
+  #found .opening__h, #senior-first .found__senior, .learn__title { max-width: none; text-align: center; }
+  .scene__body > .also { grid-column: 1 / -1; max-width: none; margin-top: var(--space-md); }
+  .also .bars { padding: 2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
+  .found-kiosks { max-width: 60rem; margin-inline: auto !important; }
+    .found { padding: 1rem 2.5rem; gap: 0; }
+  .found li { grid-template-columns: minmax(0, 1fr) 24rem 6.5rem; gap: 0 1.5rem; align-items: center; padding: 1rem 0; }
+  .found li + li { border-top: 1px solid var(--rule); }
+  .found h3 { grid-area: 1 / 1; }
+  .found__num { grid-area: 1 / 3; justify-self: end; }
+  .found__dots { grid-area: 1 / 2; width: 100%; max-width: none; }
+  #found .notes { max-width: 60rem; margin-inline: auto; }
+  .learn__what { max-width: none; text-align: center; }
+  .learn__what span { display: block; }
+  .learn { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; max-width: 70rem; margin-inline: auto; padding: 2rem 1.5rem; }
+  .learn li { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: center; text-align: center; }
+  .learn img { width: 6rem; height: 6rem; }
+  .learn p { margin-top: .25rem; text-wrap: balance; }
+}

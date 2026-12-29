@@ -4,7 +4,7 @@ import { Bridge, Notes, Ref, Scene } from '../components/parts'
 import { SharedNeeds } from '../components/SharedNeeds'
 import { useInView } from '../components/useInView'
 import { useRise } from '../components/useRise'
-import { ch0 } from '../data/numbers'
+import { ch0, kca, kcaSenior } from '../data/numbers'
 
 // 시작 파트 (v2 새 구성): 첫 화면 → 시니어가 겪는 불편 → 그래서 시니어부터 → 6.4% 장면 → 현장 11곳 지도 → 1장 퀴즈 (12/24 Rom이 정한 순서).
 // 현장 지도와 '시니어부터'는 v1 0장에서 가져왔습니다(12/24 Rom). 고궁과 카페를 골랐다는 문단은 1장 끝, 고궁 바로 앞에 있습니다. '키오스크가 불편했던 사람' 막대는 이미 있으므로 한 번만 둡니다.
@@ -23,10 +23,10 @@ function TextResizable() {
           {/* 움직이는 숫자는 화면 낭독기가 건너뜁니다. 같은 숫자가 바로 아래 문장에 있습니다 */}
           <p className="darkstat__num" aria-hidden="true">{shown.toFixed(1)}%</p>
           <p className="darkstat__line">
-            <span>키오스크 83만 대 가운데</span> <span>글자를 키울 수 있는 기기는 {ch0.textResizable}%뿐입니다.<Ref n={2} /></span>
+            <span>키오스크 83만 대 가운데</span> <span>글자를 키울 수 있는 기기는 {ch0.textResizable}%뿐입니다.<Ref n={4} /></span>
           </p>
           <Notes
-            start={2}
+            start={4}
             items={[
               <>
                 과학기술정보통신부, 『2025년 키오스크 정보접근성 현황 조사』. 강소현, <a href="https://www.ddaily.co.kr/page/view/2026092716200808219" target="_blank" rel="noreferrer">“키오스크 83만대 돌파했는데…정보접근성은 ‘제자리’”</a>, 디지털데일리, 2026. 9. 27.에서 재인용.
@@ -41,6 +41,37 @@ function TextResizable() {
         />
       </div>
     </section>
+  )
+}
+
+// 기기를 점검한 결과. 점 하나가 키오스크 한 대이고, 채운 점이 문제가 있던 기기입니다.
+// 사람에게 물은 조사와 기기를 점검한 조사는 기준이 다르므로 한 그래프에 섞지 않습니다(12/30 Rom).
+// 필요한 기능의 이름은 여기서 먼저 말하지 않고 다음 그림에서 보여 줍니다(12/30 Rom: 유도하는 것처럼 보임).
+// 다섯 이름은 띄어쓰기까지 14자로 맞췄습니다(12/30 Rom).
+const FOUND: { name: string; count: number }[] = [
+  { name: '글자가 기준보다 작은 기기', count: kca.text },
+  { name: '점자와 음성이 부족한 기기', count: kca.voice },
+  { name: '직원 호출이 전화뿐인 기기', count: kca.hearing },
+  { name: '화면이 기준보다 높은 기기', count: kca.height },
+  { name: '영어나 외국어가 적힌 기기', count: kca.words },
+]
+function Evidence() {
+  return (
+    <ul className="found">
+      {FOUND.map((f) => (
+        <li key={f.name}>
+          <h3>{f.name}</h3>
+          <p className="found__num">
+            {kca.total}대 중 <strong>{f.count}대</strong>
+          </p>
+          <div className="found__dots" aria-hidden="true">
+            {Array.from({ length: kca.total }, (_, i) => (
+              <i key={i} className={i < f.count ? 'is-on' : undefined} />
+            ))}
+          </div>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -84,11 +115,22 @@ export function Opening() {
           label={`55세 이상이 꼽은 불편한 이유: ${ch0.reasons.map((r) => `${r.name} ${r.value.toFixed(1)}%`).join(', ')}`}
           items={ch0.reasons.map((r) => ({ name: r.name, value: r.value, strong: true }))}
         />
+        {/* 다른 조사이고 나이 기준도 달라서 그래프를 따로 둡니다(12/30 Rom: 그래프로). 네 항목을 모두 보이고 글씨 항목만 진하게 */}
+        <div className="also">
+          <p className="chart-title">키오스크를 쓸 때 불편한 점 (65세 이상, 여러 개 선택)<Ref n={2} /></p>
+          <Bars
+            label={`65세 이상이 꼽은 불편한 점: ${kcaSenior.reasons.map((r) => `${r.name} ${r.value.toFixed(1)}%`).join(', ')}`}
+            items={kcaSenior.reasons.map((r) => ({ name: r.name, value: r.value, strong: r.name === kcaSenior.focus }))}
+          />
+        </div>
         <Notes
           start={1}
           items={[
             <>
               서울AI재단, <a href="https://saif.or.kr/research-report" target="_blank" rel="noreferrer">『2025년 서울시민 디지털역량실태조사』</a>(2026). 서울시민 5,500명이 답했습니다.
+            </>,
+            <>
+              한국소비자원, 『고령소비자 비대면 거래 실태조사』(2020), 65세 이상 키오스크 이용자 {kcaSenior.total}명, 복수 응답. 이승연, <a href="https://www.newscj.com/news/articleView.html?idxno=777390" target="_blank" rel="noreferrer">“키오스크에 소비 막힌 고령자… ‘어렵고, 주문실패 두렵다’”</a>, 천지일보, 2020. 9. 9.에서 재인용.
             </>,
           ]}
         />
@@ -102,12 +144,37 @@ export function Opening() {
             <span>시니어에게서 찾은 개선점을 바탕으로, 다른 관람약자에게 필요한 기능도 함께 살펴봤습니다.</span>
           </p>
           <SharedNeeds />
+          <p className="found__senior">이 다섯 가지는 정부가 고시한 키오스크 접근성 기준에도 들어 있습니다.<Ref n={3} /></p>
+          <Notes
+            start={3}
+            items={[
+            <>
+              <a href="https://www.law.go.kr/행정규칙/디지털취약계층의정보접근및이용편의증진을위한고시" target="_blank" rel="noreferrer">「디지털취약계층의 정보 접근 및 이용 편의 증진을 위한 고시」</a>(과학기술정보통신부고시 제2026-1호, 2026. 1. 22. 시행), 별표 5, 3.g·3.h·3.j(큰 글씨와 고대비), 3.a(음성 안내), 5.a(글로 보는 안내), 9.a·9.b(낮은 화면), 7.h(쉬운 말).
+            </>,
+            ]}
+          />
         </div>
       </Scene>
 
       <Bridge>그런데 키오스크는 얼마나 준비되어 있을까요?</Bridge>
 
       <TextResizable />
+
+      <Scene id="found">
+        <h2 className="opening__h">화면 높이와 안내 방식에도 문제가 있었습니다</h2>
+        <div className="found-kiosks">
+          <p className="chart-title">2022년 키오스크 {kca.total}대 점검 (점 하나가 한 대)<Ref n={5} /></p>
+          <Evidence />
+        </div>
+        <Notes
+          start={5}
+          items={[
+            <>
+              한국소비자원, <a href="https://clik.nanet.go.kr/clikr-collection/policyinfo/207/1037/2022/CLIKC6337614063940252_attach_1.pdf" target="_blank" rel="noreferrer">『키오스크(무인정보단말기) 이용 실태조사』</a>(2022), 38-47쪽. 당시 기준은 글자 높이 12mm, 화면 높이 1,220mm입니다.
+            </>,
+          ]}
+        />
+      </Scene>
 
       <Bridge>현장은 어떨까요?</Bridge>
 
