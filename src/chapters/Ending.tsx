@@ -147,11 +147,11 @@ function StepTitle({ no, step, children }: { no: string; step: string; children:
   )
 }
 
-// 요약 숫자. 5.1의 항목 수, 5.2의 검증 카드 수, 5.3의 확인 항목 수와 같아야 합니다.
+// 요약 숫자. 5.1의 항목 수, 5.2의 검증 카드 수, 5.3의 질문 수와 같아야 합니다.
 const KPI = [
   { step: '1단계 진단', n: 16, unit: '건', what: '고칠 항목', of: '고궁 7 · 카페 9' },
   { step: '2단계 검증', n: 3, unit: '건', what: '실제 기기에서 다시 확인', of: '카페 2 · 공통 1' },
-  { step: '3단계 실행', n: 8, unit: '개', what: 'GA4로 볼 행동 지표', of: '고궁 4 · 카페 4' },
+  { step: '3단계 실행', n: 5, unit: '개', what: 'GA4로 답할 질문', of: '공통 3 · 전용 2' },
 ]
 
 const TOP3 = ['큰 글자를 모든 글자에 적용', '고대비 화면의 알림 창도 잘 보이게', '직원을 불러도 고른 내용 유지']
@@ -318,7 +318,7 @@ export function Ending() {
 
       <Scene id="hw-usage">
         <StepTitle no="5.3" step="3단계">GA4 사용 기록 기반 행동 분석</StepTitle>
-        <p className="lead">GA4는 웹 화면에서 어떤 버튼을 눌렀는지 모아 보여 주는 구글의 분석 도구입니다. 고궁과 카페 키오스크 시제품에서 각각 네 가지를 먼저 확인할 계획입니다.</p>
+        <p className="lead">GA4는 웹 화면에서 어떤 버튼을 눌렀는지 모아 보여 주는 구글의 분석 도구입니다. 이 기록으로 다섯 가지 질문에 답할 계획입니다. 세 가지는 공통 질문이고, 나머지는 고궁과 카페에 하나씩 있습니다.</p>
         <Questions />
       </Scene>
 
