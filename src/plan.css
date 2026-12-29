@@ -86,11 +86,15 @@
 
 /* GA4: 검증 카드와 같은 흰 카드. 기록으로 답할 질문이 제목입니다 */
 .events > li { padding: 1.5rem 1.25rem; background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r-card); }
-.events .aicon { display: block; width: 2rem; height: 2rem; }
+.events__top { display: flex; align-items: center; justify-content: space-between; }
+.events .aicon { display: block; width: 2rem; height: 2rem; margin-left: -.125rem; }
+/* 배지: 누르는 것이 아니므로 알약이 아니라 모서리만 살짝 둥근 네모. 공통은 채우고 전용은 선만 */
+.who { padding: .125rem .5rem; border: 1px solid var(--g300); border-radius: 4px; background: var(--g300); font-size: .875rem; font-weight: 600; line-height: 1.5; }
+.who--only { border-color: var(--g500); background: none; }
 #homework .events h4 { margin: .75rem 0 0; font-size: var(--t-key); font-weight: 600 !important; line-height: 1.45; }
+#homework .events { grid-auto-rows: 1fr; }
 #homework .events .facts3 { margin-top: var(--space-sm); }
 .events .facts3 > div { grid-template-columns: 2.25rem minmax(0, 1fr); }
-#homework .events + .footnote { max-width: none; margin-top: var(--space-sm); }
 
 /* 부록: 눈에 덜 띄게 */
 .plan--files { margin-top: 0; }

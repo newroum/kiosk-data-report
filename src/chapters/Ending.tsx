@@ -165,34 +165,38 @@ const CHECKS: { title: string; who: string; on?: number; big?: string; label: st
 // 카드 제목은 기록으로 답하려는 질문입니다. 두 키오스크에 같은 질문은 한 카드에 묶습니다.
 // 고궁은 임시로 채운 내용입니다(12/29 Rom 요청). 시제품(cfk-app.vercel.app/kiosk-tour)에 실제로 있는 버튼과 단계로만 적었고,
 // 고궁 팀의 GA4 자료를 받으면 바꿉니다.
-const QUESTIONS: { q: string; icon: ReactNode; palace?: string; cafe?: string }[] = [
+// 카드마다 제목 한 줄, 내용 세 줄로 맞춥니다(12/29 Rom). 공통은 고궁·카페·기록, 전용은 화면·버튼·기록입니다.
+type Question = { q: string; who: '공통' | '고궁 전용' | '카페 전용'; icon: ReactNode; rows: [string, string][] }
+const QUESTIONS: Question[] = [
   {
     q: '발권과 주문을 끝까지 마치나요?',
-    icon: <><path d="M5 21V4M5 4.5h12.5l-2.8 4 2.8 4H5" /></>,
-    palace: '발권을 그만둔 단계, 단계마다 머문 시간',
-    cafe: '주문을 그만둔 화면, 화면마다 머문 시간',
+    who: '공통',
+    icon: <path d="M5 21V4M5 4.5h12.5l-2.8 4 2.8 4H5" />,
+    rows: [['고궁', '표 종류 선택부터 발권 완료까지'], ['카페', '주문 시작부터 결제까지'], ['기록', '그만둔 화면, 화면마다 머문 시간']],
   },
   {
     q: '도움 기능을 쓰나요?',
-    icon: <><path d="M3 19 8.5 5 14 19M5 14.5h7" /><path d="M18.5 8v7M15 11.5h7" /></>,
-    palace: '선명하게, 화면 내리기, 큰글자, 음성안내를 켠 횟수와 켜 둔 시간',
-    cafe: '큰 글씨, 고대비, 낮은 화면, 음성 안내를 켠 횟수와 켜 둔 시간',
+    who: '공통',
+    icon: <><circle cx="12" cy="12" r="9.5" /><circle cx="12" cy="7.2" r="1.1" /><path d="M7.5 10.2l4.5 1 4.5-1M12 11.2v3M9.6 18l2.4-3.8 2.4 3.8" /></>,
+    rows: [['고궁', '선명하게, 화면 내리기, 큰 글자, 음성 안내'], ['카페', '큰 글씨, 고대비, 낮은 화면, 음성 안내'], ['기록', '켠 횟수, 켜 둔 시간']],
   },
   {
     q: '어디에서 혼자 하기 어려워하나요?',
+    who: '공통',
     icon: <><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15L6 16.5Z" /><path d="M10 20.8h4M12 5V3" /></>,
-    palace: "'직원 도움'을 누른 화면",
-    cafe: "'직원 부르기'를 누른 화면",
+    rows: [['고궁', "'직원 도움' 버튼"], ['카페', "'직원 부르기' 버튼"], ['기록', '버튼을 누른 화면']],
   },
   {
-    q: '표를 사기 전에 무료 입장 대상인지 알아보나요?',
+    q: '무료 입장 대상인지 미리 알아보나요?',
+    who: '고궁 전용',
     icon: <><path d="M3.5 7h17v3.2a1.9 1.9 0 0 0 0 3.6V17h-17v-3.2a1.9 1.9 0 0 0 0-3.6V7Z" /><path d="m9.2 12 2 2 3.6-3.8" /></>,
-    palace: "'무료 입장 대상자인지 궁금하신가요?'를 누른 횟수, '자가진단 끝'까지 마친 횟수",
+    rows: [['화면', '첫 화면'], ['버튼', "'무료 입장 대상자인지 궁금하신가요?'"], ['기록', '누른 횟수, 자가진단을 마친 횟수']],
   },
   {
     q: '이전 화면으로 돌아가는 버튼을 찾나요?',
+    who: '카페 전용',
     icon: <path d="M9 6 4 11l5 5M4.5 11H15a5 5 0 0 1 0 10h-2.5" />,
-    cafe: "'메뉴로 돌아가기' 같은 이전 버튼을 누른 때",
+    rows: [['화면', '온도와 수량을 고르는 화면 등'], ['버튼', "'메뉴로 돌아가기' 같은 이전 버튼"], ['기록', '버튼을 누른 때']],
   },
 ]
 
@@ -201,13 +205,15 @@ function Questions() {
     <ul className="events">
       {QUESTIONS.map((e) => (
         <li key={e.q}>
-          <svg className="aicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            {e.icon}
-          </svg>
+          <div className="events__top">
+            <svg className="aicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {e.icon}
+            </svg>
+            <span className={e.who === '공통' ? 'who' : 'who who--only'}>{e.who}</span>
+          </div>
           <h4>{e.q}</h4>
           <dl className="facts3">
-            {e.palace && <div><dt>고궁</dt><dd>{e.palace}</dd></div>}
-            {e.cafe && <div><dt>카페</dt><dd>{e.cafe}</dd></div>}
+            {e.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
         </li>
       ))}
@@ -312,9 +318,8 @@ export function Ending() {
 
       <Scene id="hw-usage">
         <StepTitle no="5.3" step="3단계">GA4 사용 기록 기반 행동 분석</StepTitle>
-        <p className="lead">고궁과 카페 키오스크 시제품에서 각각 네 가지를 먼저 확인할 계획입니다. 아래 질문에 사용 기록으로 답합니다.</p>
+        <p className="lead">GA4는 웹 화면에서 어떤 버튼을 눌렀는지 모아 보여 주는 구글의 분석 도구입니다. 고궁과 카페 키오스크 시제품에서 각각 네 가지를 먼저 확인할 계획입니다.</p>
         <Questions />
-        <p className="footnote">GA4는 웹 화면에서 어떤 버튼을 눌렀는지 모아 보여 주는 구글의 분석 도구입니다.</p>
       </Scene>
 
       {/* 자문 파일은 이메일과 이름을 지운 것만 올립니다(12/23 Rom). 원본은 저장소에 넣지 않습니다. */}
