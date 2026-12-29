@@ -96,6 +96,9 @@
 #homework .events h4 { margin: .75rem 0 0; font-size: var(--t-key); font-weight: 600 !important; line-height: 1.45; }
 #homework .events { grid-auto-rows: 1fr; }
 #homework .events .facts3 { margin-top: var(--space-sm); }
+/* 휴대폰: 넘기는 카드 */
+.story--ask { display: block; width: 100%; padding-top: 0; }
+.card--ask { min-height: 0; gap: 0; }
 .events .facts3 > div { grid-template-columns: 2.25rem minmax(0, 1fr); }
 
 /* 부록: 눈에 덜 띄게 */

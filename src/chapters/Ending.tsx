@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 import { ChapterBand, Scene } from '../components/parts'
+import { CardDeck } from '../story/CardView'
 import { DotSet } from '../story/pieces'
+import { useWide } from '../story/StoryView'
 
 // 결말 '앞으로의 계획' (12/29 Rom: '남은 숙제'와 '앞으로의 개선 계획'을 합치고, 진단 → 검증 → 실행 순서로 다시 짬)
 // 1단계 전문가 자문, 2단계 실제 기기와 실제 사용 환경, 3단계 GA4 사용 기록. 자문 파일은 맨 끝 부록에 둡니다.
@@ -200,23 +202,35 @@ const QUESTIONS: Question[] = [
   },
 ]
 
+function QuestionBody({ e }: { e: Question }) {
+  return (
+    <>
+      <div className="events__top">
+        <svg className="aicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          {e.icon}
+        </svg>
+        <span className={e.who === '공통' ? 'who' : 'who who--only'}>{e.who}</span>
+      </div>
+      <h4>{e.q}</h4>
+      <dl className="facts3">
+        {e.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </>
+  )
+}
+
+// 휴대폰은 4장 '개선 방법'처럼 한 장씩 넘기는 카드, 태블릿과 컴퓨터는 다섯 장을 한눈에 봅니다(12/29 Rom).
 function Questions() {
+  const wide = useWide('(min-width: 48rem)')
+  if (!wide)
+    return (
+      <div className="story story--ask events events--deck">
+        <CardDeck title="GA4로 답할 질문" cards={QUESTIONS.map((e) => ({ kind: 'ask', topic: 0, title: e.q, face: <QuestionBody e={e} /> }))} />
+      </div>
+    )
   return (
     <ul className="events">
-      {QUESTIONS.map((e) => (
-        <li key={e.q}>
-          <div className="events__top">
-            <svg className="aicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              {e.icon}
-            </svg>
-            <span className={e.who === '공통' ? 'who' : 'who who--only'}>{e.who}</span>
-          </div>
-          <h4>{e.q}</h4>
-          <dl className="facts3">
-            {e.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-          </dl>
-        </li>
-      ))}
+      {QUESTIONS.map((e) => <li key={e.q}><QuestionBody e={e} /></li>)}
     </ul>
   )
 }
