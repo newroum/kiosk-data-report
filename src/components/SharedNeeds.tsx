@@ -50,7 +50,6 @@ export function SharedNeeds() {
   const { ref, seen } = useInView<HTMLDivElement>(0.25)
   return (
     <figure className="needs">
-      <figcaption className="needs__title">시니어와 다른 관람약자에게 함께 필요한 기능</figcaption>
       <div ref={ref} className={`needs__chart ${seen ? 'is-seen' : ''}`} role="img" aria-label={LABEL}>
         <svg viewBox={`0 0 ${W} ${H}`}>
           {/* 시니어에서 나온 선 하나가 세로선에서 다섯 기능으로 나뉩니다 */}

@@ -99,7 +99,7 @@ export function Opening() {
         <div className="first">
           <p className="first__why">
             <span>시니어가 사용하기 편한 환경은 다른 관람약자에게도 도움이 될 수 있습니다.</span>{' '}
-            <span>시니어를 대상으로 살펴본 개선점을 바탕으로, 다른 관람약자에게 필요한 기능도 함께 살펴봤습니다.</span>
+            <span>시니어에게서 찾은 개선점을 바탕으로, 다른 관람약자에게 필요한 기능도 함께 살펴봤습니다.</span>
           </p>
           <SharedNeeds />
         </div>
