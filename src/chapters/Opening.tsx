@@ -4,7 +4,7 @@ import { Bridge, Notes, Ref, Scene } from '../components/parts'
 import { SharedNeeds } from '../components/SharedNeeds'
 import { useInView } from '../components/useInView'
 import { useRise } from '../components/useRise'
-import { ch0, kca, kcaSenior, mohw } from '../data/numbers'
+import { ch0, kca, kcaSenior } from '../data/numbers'
 
 // 시작 파트 (v2 새 구성): 첫 화면 → 시니어가 겪는 불편 → 그래서 시니어부터 → 6.4% 장면 → 현장 11곳 지도 → 1장 퀴즈 (12/24 Rom이 정한 순서).
 // 현장 지도와 '시니어부터'는 v1 0장에서 가져왔습니다(12/24 Rom). 고궁과 카페를 골랐다는 문단은 1장 끝, 고궁 바로 앞에 있습니다. '키오스크가 불편했던 사람' 막대는 이미 있으므로 한 번만 둡니다.
@@ -23,10 +23,10 @@ function TextResizable() {
           {/* 움직이는 숫자는 화면 낭독기가 건너뜁니다. 같은 숫자가 바로 아래 문장에 있습니다 */}
           <p className="darkstat__num" aria-hidden="true">{shown.toFixed(1)}%</p>
           <p className="darkstat__line">
-            <span>키오스크 83만 대 가운데</span> <span>글자를 키울 수 있는 기기는 {ch0.textResizable}%뿐입니다.<Ref n={5} /></span>
+            <span>키오스크 83만 대 가운데</span> <span>글자를 키울 수 있는 기기는 {ch0.textResizable}%뿐입니다.<Ref n={4} /></span>
           </p>
           <Notes
-            start={5}
+            start={4}
             items={[
               <>
                 과학기술정보통신부, 『2025년 키오스크 정보접근성 현황 조사』. 강소현, <a href="https://www.ddaily.co.kr/page/view/2026092716200808219" target="_blank" rel="noreferrer">“키오스크 83만대 돌파했는데…정보접근성은 ‘제자리’”</a>, 디지털데일리, 2026. 9. 27.에서 재인용.
@@ -137,25 +137,11 @@ export function Opening() {
             <span>시니어가 사용하기 편한 환경은 다른 관람약자에게도 도움이 될 수 있습니다.</span>{' '}
             <span>시니어에게서 찾은 개선점을 바탕으로, 다른 관람약자에게 필요한 기능도 함께 살펴봤습니다.</span>
           </p>
-          <div className="found-people">
-            <p className="chart-title">편의 기능이 부족해 사용하기 어려웠던 사람<Ref n={3} /></p>
-            <Bars
-              label={`편의 기능이 부족해 키오스크를 사용하기 어려웠던 사람: 휠체어 사용자 ${mohw.wheelchair}%, 시각장애인 ${mohw.visual}%, 청각장애인 ${mohw.hearing}%`}
-              items={[
-                { name: '휠체어 사용자', value: mohw.wheelchair, strong: true },
-                { name: '시각장애인', value: mohw.visual, strong: true },
-                { name: '청각장애인', value: mohw.hearing, strong: true },
-              ]}
-            />
-          </div>
           <SharedNeeds />
-          <p className="found__senior">정부 고시도 이 다섯 가지를 키오스크가 갖춰야 할 기준으로 정했습니다.<Ref n={4} /></p>
+          <p className="found__senior">정부 고시도 이 다섯 가지를 키오스크가 갖춰야 할 기준으로 정했습니다.<Ref n={3} /></p>
           <Notes
             start={3}
             items={[
-            <>
-              보건복지부, 『2024년 장애인차별금지법 이행 실태조사』. 박종환, <a href="https://www.nocutnews.co.kr/news/6382387" target="_blank" rel="noreferrer">“장애인 이용 어려운 키오스크…무인주문기&gt;무인결제기&gt;티켓 발권기”</a>, 노컷뉴스, 2025. 8. 8.에서 재인용.
-            </>,
             <>
               <a href="https://www.law.go.kr/행정규칙/디지털취약계층의정보접근및이용편의증진을위한고시" target="_blank" rel="noreferrer">「디지털취약계층의 정보 접근 및 이용 편의 증진을 위한 고시」</a>(과학기술정보통신부고시 제2026-1호, 2026. 1. 22. 시행), 별표 5, 3.g·3.h·3.j(큰 글씨와 고대비), 3.a(음성 안내), 5.a(글로 보는 안내), 9.a·9.b(낮은 화면), 7.h(쉬운 말).
             </>,
@@ -171,11 +157,11 @@ export function Opening() {
       <Scene id="found">
         <h2 className="opening__h">화면 높이와 안내 방식에도 문제가 있었습니다</h2>
         <div className="found-kiosks">
-          <p className="chart-title">2022년 키오스크 {kca.total}대 점검 (점 하나가 한 대)<Ref n={6} /></p>
+          <p className="chart-title">2022년 키오스크 {kca.total}대 점검 (점 하나가 한 대)<Ref n={5} /></p>
           <Evidence />
         </div>
         <Notes
-          start={6}
+          start={5}
           items={[
             <>
               한국소비자원, <a href="https://clik.nanet.go.kr/clikr-collection/policyinfo/207/1037/2022/CLIKC6337614063940252_attach_1.pdf" target="_blank" rel="noreferrer">『키오스크(무인정보단말기) 이용 실태조사』</a>(2022), 38-47쪽. 당시 기준은 글자 높이 12mm, 화면 높이 1,220mm입니다.
