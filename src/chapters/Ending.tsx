@@ -318,7 +318,7 @@ export function Ending() {
 
       <Scene id="hw-usage">
         <StepTitle no="5.3" step="3단계">GA4 사용 기록 기반 행동 분석</StepTitle>
-        <p className="lead">GA4는 웹 화면에서 어떤 버튼을 눌렀는지 모아 보여 주는 구글의 분석 도구입니다. 이 기록으로 다섯 가지 질문에 답할 계획입니다. 세 가지는 공통 질문이고, 나머지는 고궁과 카페에 하나씩 있습니다.</p>
+        <p className="lead">GA4는 웹 화면에서 어떤 버튼을 눌렀는지 모아 보여 주는 구글의 분석 도구입니다. GA4로 아래와 같은 내용을 수집할 예정입니다.</p>
         <Questions />
       </Scene>
 
