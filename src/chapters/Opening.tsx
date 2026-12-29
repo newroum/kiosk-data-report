@@ -23,10 +23,10 @@ function TextResizable() {
           {/* 움직이는 숫자는 화면 낭독기가 건너뜁니다. 같은 숫자가 바로 아래 문장에 있습니다 */}
           <p className="darkstat__num" aria-hidden="true">{shown.toFixed(1)}%</p>
           <p className="darkstat__line">
-            <span>키오스크 83만 대 가운데</span> <span>글자를 키울 수 있는 기기는 {ch0.textResizable}%뿐입니다.<Ref n={4} /></span>
+            <span>키오스크 83만 대 가운데</span> <span>글자를 키울 수 있는 기기는 {ch0.textResizable}%뿐입니다.<Ref n={3} /></span>
           </p>
           <Notes
-            start={4}
+            start={3}
             items={[
               <>
                 과학기술정보통신부, 『2025년 키오스크 정보접근성 현황 조사』. 강소현, <a href="https://www.ddaily.co.kr/page/view/2026092716200808219" target="_blank" rel="noreferrer">“키오스크 83만대 돌파했는데…정보접근성은 ‘제자리’”</a>, 디지털데일리, 2026. 9. 27.에서 재인용.
@@ -130,7 +130,7 @@ export function Opening() {
           start={1}
           items={[
             <>
-              서울AI재단, <a href="https://saif.or.kr/research-report" target="_blank" rel="noreferrer">『2025년 서울시민 디지털역량실태조사』</a>(2026). 서울시민 5,500명이 답했습니다.
+              서울AI재단, <a href="https://saif.or.kr/research-report" target="_blank" rel="noreferrer">『2025년 서울시민 디지털역량실태조사』</a>(2026), 19세 이상 서울시민 5,500명(55세 이상 2,500명) 가운데 키오스크 이용자의 응답.
             </>,
             <>
               한국소비자원, 『고령소비자 비대면 거래 실태조사』(2020), 65세 이상 키오스크 이용자 {kcaSenior.total}명, 복수 응답. 이승연, <a href="https://www.newscj.com/news/articleView.html?idxno=777390" target="_blank" rel="noreferrer">“키오스크에 소비 막힌 고령자… ‘어렵고, 주문실패 두렵다’”</a>, 천지일보, 2020. 9. 9.에서 재인용.
@@ -147,15 +147,6 @@ export function Opening() {
             <span>시니어에게서 찾은 개선점을 바탕으로, 다른 관람약자에게 필요한 기능도 함께 살펴봤습니다.</span>
           </p>
           <SharedNeeds />
-          <p className="found__senior">이 다섯 가지는 정부가 고시한 키오스크 접근성 기준에도 들어 있습니다.<Ref n={3} /></p>
-          <Notes
-            start={3}
-            items={[
-            <>
-              <a href="https://www.law.go.kr/행정규칙/디지털취약계층의정보접근및이용편의증진을위한고시" target="_blank" rel="noreferrer">「디지털취약계층의 정보 접근 및 이용 편의 증진을 위한 고시」</a>(과학기술정보통신부고시 제2026-1호, 2026. 1. 22. 시행), 별표 5, 3.g·3.h·3.j(큰 글씨와 고대비), 3.a(음성 안내), 5.a(글로 보는 안내), 9.a·9.b(낮은 화면), 7.h(쉬운 말).
-            </>,
-            ]}
-          />
         </div>
       </Scene>
 
@@ -167,13 +158,13 @@ export function Opening() {
         <h2 className="opening__h">화면 높이와 안내 방식에도 문제가 있었습니다</h2>
         <div className="found-kiosks">
           <div className="found__head">
-            <p className="chart-title">2022년 키오스크 {kca.total}대 점검<Ref n={5} /></p>
+            <p className="chart-title">2022년 키오스크 {kca.total}대 점검<Ref n={4} /></p>
             <p className="key">점 하나당 한 대</p>
           </div>
           <Evidence />
         </div>
         <Notes
-          start={5}
+          start={4}
           items={[
             <>
               한국소비자원, <a href="https://clik.nanet.go.kr/clikr-collection/policyinfo/207/1037/2022/CLIKC6337614063940252_attach_1.pdf" target="_blank" rel="noreferrer">『키오스크(무인정보단말기) 이용 실태조사』</a>(2022), 38-47쪽. 당시 기준은 글자 높이 12mm, 화면 높이 1,220mm입니다.

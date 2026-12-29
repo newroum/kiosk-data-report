@@ -107,7 +107,6 @@
 .found__dots { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: .25rem; max-width: 30rem; }
 .found__dots i { aspect-ratio: 1; border-radius: 50%; background: var(--g300); }
 .found__dots i.is-on { background: var(--ink); }
-.found__senior { margin: var(--space-md) 0 0; line-height: 1.6; word-break: keep-all; }
 
 /* 퀴즈 전에 보여 준 설명 */
 #learn { padding-top: var(--space-md); }
@@ -122,7 +121,7 @@
 .learn p { margin: 0; font-size: 1rem; line-height: 1.5rem; }
 @media (min-width: 56rem) {
   #found .scene__body, #learn .scene__body { max-width: none; width: auto; }
-  #found .opening__h, #senior-first .found__senior, .learn__title { max-width: none; text-align: center; }
+  #found .opening__h, .learn__title { max-width: none; text-align: center; }
   .scene__body > .also { grid-column: 1 / -1; max-width: none; margin-top: var(--space-md); }
   .also .bars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
   .found-kiosks { max-width: 60rem; margin-inline: auto !important; }
