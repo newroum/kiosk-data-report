@@ -131,33 +131,6 @@ function Areas({ name, areas }: { name: string; areas: Area[] }) {
   )
 }
 
-// 지표 40개: 네모 하나가 지표 하나. 나머지는 '판단불가'와 '해당없음'을 더한 수입니다(고궁 19+6, 카페 24+4).
-const TOTAL = 40
-function Gauge({ name, fix, ok, good }: { name: string; fix: number; ok: number; good: string[] }) {
-  const rest = TOTAL - fix - ok
-  return (
-    <section className="gauge">
-      <h5>{name}</h5>
-      <p className="gauge__big"><strong>{fix}개</strong> 지표를 고쳐야 합니다</p>
-      <div className="gauge__cells" role="img" aria-label={`지표 ${TOTAL}개 가운데 개선 필요 ${fix}개, 기준 충족 ${ok}개, 판단 불가 또는 해당 없음 ${rest}개`}>
-        {Array.from({ length: TOTAL }, (_, i) => (
-          <i key={i} className={i < fix ? 'is-fix' : i < fix + ok ? 'is-ok' : 'is-rest'} />
-        ))}
-      </div>
-      <dl className="gauge__key">
-        <div><dt><i className="is-fix" />개선 필요</dt><dd>{fix}개</dd></div>
-        <div><dt><i className="is-ok" />기준 충족</dt><dd>{ok}개</dd></div>
-        <div className="gauge__sum"><dt>화면만 보고 판단한 지표</dt><dd>{fix + ok}개 / {TOTAL}개</dd></div>
-        <div><dt><i className="is-rest" />판단 불가·해당 없음</dt><dd>{rest}개</dd></div>
-      </dl>
-      <h6>캐어유가 꼽은 강점</h6>
-      <ul className="gauge__good">
-        {good.map((g) => <li key={g}>{g}</li>)}
-      </ul>
-    </section>
-  )
-}
-
 function StepTitle({ no, step, children }: { no: string; step: string; children: ReactNode }) {
   return (
     <h3>
@@ -296,21 +269,8 @@ export function Ending() {
         </section>
 
         <section className="plan">
-          <h4>(2) NIA·캐어유 진단 비교 요약</h4>
-          <p>NIA는 「무인정보단말기 접근성 표준」의 40개 지표로 진단했습니다. 네모 하나가 지표 하나입니다.</p>
-          <div className="gauges">
-            <Gauge name="고궁 키오스크" fix={12} ok={3} good={['네 단계 진행 표시', "모든 화면에 있는 '직원 도움' 버튼", '늘 같은 자리에 있는 이전 버튼']} />
-            <Gauge name="카페 키오스크" fix={4} ok={8} good={['남은 시간 안내', '결제 직전 금액 확인 창', '카드 넣는 그림', '큰 주문번호']} />
-          </div>
-          <aside className="views">
-            <b>카페를 본 두 기관의 의견</b>
-            <p>색상 구분은 의견이 달랐습니다. 캐어유는 기준을 충족한다고 보았고, NIA는 고쳐야 한다고 보았습니다. 음성 안내는 캐어유도 미흡하다고 평가했습니다.</p>
-          </aside>
-        </section>
-
-        <section className="plan">
-          <h4>(3) 개선 필요 항목</h4>
-          <p>고칠 항목은 고궁 7개, 카페 9개입니다. 두 기관의 의견을 함께 모았으므로 위의 지표 수와는 다릅니다.</p>
+          <h4>(2) 개선 필요 항목</h4>
+          <p>고칠 항목은 고궁 7개, 카페 9개입니다. 두 기관의 의견을 함께 모았습니다.</p>
           <Areas name="고궁 키오스크" areas={PALACE} />
           <Areas name="카페 키오스크" areas={CAFE} />
         </section>
