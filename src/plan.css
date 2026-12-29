@@ -1,5 +1,5 @@
 /* 5장 '앞으로의 계획'(12/29 Rom): 흰 카드만 되풀이하지 않도록 부분마다 모양을 달리합니다.
-   요약은 짙은 면, 지표는 바탕 위의 네모 그림, 먼저 고칠 것은 노란 면, 고칠 항목은 작은 흰 카드, 검증은 큰 흰 카드, GA4는 점선. 왼쪽에 선이 있는 카드는 쓰지 않습니다(12/29 Rom).
+   요약은 짙은 면, 지표는 바탕 위의 네모 그림, 먼저 고칠 것은 노란 면, 고칠 항목은 작은 흰 카드, 검증은 큰 흰 카드, GA4는 검증과 같은 흰 카드. 왼쪽에 선이 있는 카드는 쓰지 않습니다(12/29 Rom).
    노랑은 '고쳐야 할 것'과 '답한 사람'에만 씁니다. 글자 크기는 type.css, 간격은 space.css의 값을 씁니다. */
 #homework { --kiosk: var(--a3); word-break: keep-all; }
 #homework :is(h5, h6, dl, dd, ul, ol) { margin: 0; padding: 0; }
@@ -84,14 +84,13 @@
 .facts3 > div:last-child { padding-bottom: 0; }
 .facts3 dt { font-weight: 700; color: var(--ink-soft); }
 
-/* GA4: 앞으로 모을 기록이라 점선 */
-.events > li { padding: 1.25rem; border: 1.5px dashed var(--g500); border-radius: 8px; }
-#homework .events .facts3 { margin-top: .75rem; }
-.evgroup { max-width: none !important; margin-top: var(--space-md); }
-.evgroup h4 { margin: 0; font-size: var(--t-key); font-weight: 600 !important; line-height: 1.45; }
-.evgroup h4 span { margin-left: .25rem; font-weight: 400; color: var(--ink-soft); }
-#homework .evgroup .events { margin-top: var(--space-sm); }
-#homework .evgroup + .footnote { max-width: none; margin-top: var(--space-sm); }
+/* GA4: 검증 카드와 같은 흰 카드. 기록으로 답할 질문이 제목입니다 */
+.events > li { padding: 1.5rem 1.25rem; background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r-card); }
+.events .aicon { display: block; width: 2rem; height: 2rem; }
+#homework .events h4 { margin: .75rem 0 0; font-size: var(--t-key); font-weight: 600 !important; line-height: 1.45; }
+#homework .events .facts3 { margin-top: var(--space-sm); }
+.events .facts3 > div { grid-template-columns: 2.25rem minmax(0, 1fr); }
+#homework .events + .footnote { max-width: none; margin-top: var(--space-sm); }
 
 /* 부록: 눈에 덜 띄게 */
 .plan--files { margin-top: 0; }
@@ -103,12 +102,15 @@
   #homework .kpi { padding: 2rem .75rem; }
   .kpi li { padding: 0 1.5rem; }
   .orgs > div { padding: 1.25rem 1.5rem; }
-  .orgs, .gauges, .area ul, .events { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .orgs, .gauges, .area ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .top3 { padding: 2rem; }
   .top3 ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
   .top3 li { flex-direction: column; }
 }
 @media (min-width: 64rem) {
+  .events { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .events > li { grid-column: span 2; }
+  .events > li:nth-child(n + 4) { grid-column: span 3; }
   .checks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .checks > li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
 }

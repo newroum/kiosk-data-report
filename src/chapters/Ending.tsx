@@ -162,37 +162,56 @@ const CHECKS: { title: string; who: string; on?: number; big?: string; label: st
   { title: '실제 기기에 연결해도 잘 작동하는지', who: '공통', big: '고궁과 카페 모두', label: '캐어유의 조언', why: '캐어유가 두 키오스크 모두 실제 기기에 연결해 다시 시험해야 한다고 조언했습니다.', how: '실제 기기에 연결해 시험' },
 ]
 
+// 카드 제목은 기록으로 답하려는 질문입니다. 두 키오스크에 같은 질문은 한 카드에 묶습니다.
 // 고궁은 임시로 채운 내용입니다(12/29 Rom 요청). 시제품(cfk-app.vercel.app/kiosk-tour)에 실제로 있는 버튼과 단계로만 적었고,
 // 고궁 팀의 GA4 자료를 받으면 바꿉니다.
-const PALACE_EVENTS = [
-  { title: '발권 완료 여부', what: '발권을 그만둔 단계, 단계마다 머문 시간', why: '입장권을 끝까지 발권하는지 확인' },
-  { title: '무료 입장 확인', what: "'무료 입장 대상자인지 궁금하신가요?'를 누른 횟수, '자가진단 끝'까지 마친 횟수", why: '표를 사기 전에 무료 입장 대상인지 알아보는지 확인' },
-  { title: '도움 기능 사용', what: '선명하게, 화면 내리기, 큰글자, 음성안내를 켠 횟수와 켜 둔 시간', why: '도움 기능을 쓰는지 확인' },
-  { title: '직원 도움 요청', what: "'직원 도움'을 누른 화면", why: '혼자 하기 어려운 곳을 확인' },
-]
-const CAFE_EVENTS = [
-  { title: '주문 완료 여부', what: '주문을 그만둔 화면, 화면마다 머문 시간', why: '주문을 끝까지 마치는지 확인' },
-  { title: '이전 버튼 사용', what: "'메뉴로 돌아가기' 같은 이전 버튼을 누른 때", why: '이전 화면으로 돌아가는 버튼을 찾는지 확인' },
-  { title: '도움 기능 사용', what: '큰 글씨, 고대비, 낮은 화면, 음성 안내를 켠 횟수와 켜 둔 시간', why: '도움 기능을 쓰는지 확인' },
-  { title: '직원 호출', what: "'직원 부르기'를 누른 화면", why: '혼자 하기 어려운 곳을 확인' },
+const QUESTIONS: { q: string; icon: ReactNode; palace?: string; cafe?: string }[] = [
+  {
+    q: '발권과 주문을 끝까지 마치나요?',
+    icon: <><path d="M5 21V4M5 4.5h12.5l-2.8 4 2.8 4H5" /></>,
+    palace: '발권을 그만둔 단계, 단계마다 머문 시간',
+    cafe: '주문을 그만둔 화면, 화면마다 머문 시간',
+  },
+  {
+    q: '도움 기능을 쓰나요?',
+    icon: <><path d="M3 19 8.5 5 14 19M5 14.5h7" /><path d="M18.5 8v7M15 11.5h7" /></>,
+    palace: '선명하게, 화면 내리기, 큰글자, 음성안내를 켠 횟수와 켜 둔 시간',
+    cafe: '큰 글씨, 고대비, 낮은 화면, 음성 안내를 켠 횟수와 켜 둔 시간',
+  },
+  {
+    q: '어디에서 혼자 하기 어려워하나요?',
+    icon: <><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15L6 16.5Z" /><path d="M10 20.8h4M12 5V3" /></>,
+    palace: "'직원 도움'을 누른 화면",
+    cafe: "'직원 부르기'를 누른 화면",
+  },
+  {
+    q: '표를 사기 전에 무료 입장 대상인지 알아보나요?',
+    icon: <><path d="M3.5 7h17v3.2a1.9 1.9 0 0 0 0 3.6V17h-17v-3.2a1.9 1.9 0 0 0 0-3.6V7Z" /><path d="m9.2 12 2 2 3.6-3.8" /></>,
+    palace: "'무료 입장 대상자인지 궁금하신가요?'를 누른 횟수, '자가진단 끝'까지 마친 횟수",
+  },
+  {
+    q: '이전 화면으로 돌아가는 버튼을 찾나요?',
+    icon: <path d="M9 6 4 11l5 5M4.5 11H15a5 5 0 0 1 0 10h-2.5" />,
+    cafe: "'메뉴로 돌아가기' 같은 이전 버튼을 누른 때",
+  },
 ]
 
-function Events({ name, items }: { name: string; items: typeof CAFE_EVENTS }) {
+function Questions() {
   return (
-    <section className="evgroup">
-      <h4>{name} <span>{items.length}개</span></h4>
-      <ul className="events">
-        {items.map((e) => (
-          <li key={e.title}>
-            <h5>{e.title}</h5>
-            <dl className="facts3">
-              <div><dt>측정 내용</dt><dd>{e.what}</dd></div>
-              <div><dt>목적</dt><dd>{e.why}</dd></div>
-            </dl>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <ul className="events">
+      {QUESTIONS.map((e) => (
+        <li key={e.q}>
+          <svg className="aicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            {e.icon}
+          </svg>
+          <h4>{e.q}</h4>
+          <dl className="facts3">
+            {e.palace && <div><dt>고궁</dt><dd>{e.palace}</dd></div>}
+            {e.cafe && <div><dt>카페</dt><dd>{e.cafe}</dd></div>}
+          </dl>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -293,9 +312,8 @@ export function Ending() {
 
       <Scene id="hw-usage">
         <StepTitle no="5.3" step="3단계">GA4 사용 기록 기반 행동 분석</StepTitle>
-        <p className="lead">고궁과 카페 키오스크 시제품에서 각각 네 가지를 먼저 확인할 계획입니다.</p>
-        <Events name="고궁 키오스크" items={PALACE_EVENTS} />
-        <Events name="카페 키오스크" items={CAFE_EVENTS} />
+        <p className="lead">고궁과 카페 키오스크 시제품에서 각각 네 가지를 먼저 확인할 계획입니다. 아래 질문에 사용 기록으로 답합니다.</p>
+        <Questions />
         <p className="footnote">GA4는 웹 화면에서 어떤 버튼을 눌렀는지 모아 보여 주는 구글의 분석 도구입니다.</p>
       </Scene>
 
