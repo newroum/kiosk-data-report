@@ -48,18 +48,27 @@
 /* 넘기는 카드의 안쪽 여백은 상하좌우 24(12/29 Rom) */
 .card { padding: 1.5rem; }
 
-/* 1장 퀴즈 카드(12/29 Rom: 그래프 위아래는 너무 넓고 카드 아래쪽은 빠듯함)
-   카드 높이는 모두 같고, 남는 자리는 그래프와 그림의 위아래에 똑같이 나눕니다.
-   숫자를 키워 그 자리를 줄였습니다. 노란 카드는 선 없이 간격으로만 나눕니다 */
-#quiz .card { min-height: 26.5rem; }
-#quiz .card .sdots { margin-block: auto; }
-#quiz .card--result .dots__count strong { font-size: 4.5rem !important; }
-#quiz .card--pick { gap: 1rem; }
-#quiz .card--pick .picks { margin-block: auto; }
-#quiz .card .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 22rem; }
-#quiz .card .picks:last-child { margin-bottom: 0; } /* 아래 글이 없어도 카드 아래쪽은 24 */
-#quiz .card .pick { align-content: start; gap: 1rem; }
+/* 1장 퀴즈 카드(12/29 Rom: 카드 안 여백은 모두 4의 배수, 위아래는 24)
+   덩어리 사이 32(노란 카드 40), 글과 글 사이 8. 덩어리의 높이도 4의 배수로 맞춰 휴대폰 390px에서 열 장의 높이가 저절로 같습니다.
+   폭이 달라 줄 수가 바뀌면 남는 자리는 덩어리 사이에 똑같이 나눕니다. 노란 카드는 선 없이 제목을 크게 해서 나눕니다 */
+#quiz .card { justify-content: space-between; gap: 2rem; min-height: 0; }
+#quiz .card__head { height: 1.75rem; }
+#quiz .card__head h4 { line-height: 1.75rem !important; }
+#quiz .card .sline { line-height: 1.75rem; }
+#quiz .card :is(.ssub, .pick__line), #quiz .card--insight .sline { line-height: 1.5rem; }
+#quiz .card :is(.sdots, .picks, .card__big) { margin-block: 0 !important; }
+#quiz .card--result .sdots { min-height: 8.75rem; align-content: start; }
+#quiz .card--result .dots { gap: .5rem !important; }
+#quiz .card--result .dots__count strong { font-size: 4rem !important; }
+/* 고르기 카드: 아래 글이 없는 카드는 그림과 글 사이를 4씩 넓혀 높이를 맞춥니다 */
+#quiz .card .picks { --up: 1rem; --in: .5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; max-width: 19.375rem; min-height: 14.25rem; }
+#quiz .card .picks:last-child { --up: 1.25rem; --in: .75rem; min-height: 19.25rem; }
+#quiz .card .pick { align-content: start; gap: var(--up); } /* 숫자 아래가 더 비어 보여서 위쪽을 8 넓게 잡습니다 */
 #quiz .card .pick img { width: 100%; max-height: none; }
-.pick__line { display: block; margin-top: .75rem; line-height: 1.5; text-wrap: pretty; }
-#quiz .card--insight .card__big { margin-block: 1rem !important; }
-#quiz .card--insight .card__fix { margin-top: auto; padding-top: 0; border-top: 0; }
+#quiz .card .pick figcaption { line-height: 2.25rem; }
+#quiz .card .pick figcaption strong { line-height: 0; } /* 큰 숫자가 줄 높이를 밀지 않게 */
+.pick__line { display: block; margin-top: var(--in); text-wrap: pretty; }
+#quiz .card--insight { gap: 2.5rem; }
+#quiz .card--insight .card__big { font-size: min(1.75rem, 7vw) !important; line-height: 2.25rem !important; }
+#quiz .card--insight .card__fix { padding-top: 0; border-top: 0; gap: .5rem; }
+#quiz .card--insight .smethod { line-height: 1.25rem; }
