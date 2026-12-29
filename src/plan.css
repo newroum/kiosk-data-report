@@ -55,7 +55,7 @@
 .top3 ol { counter-reset: t; display: grid; gap: .75rem; }
 #homework .top3 ol { margin-top: var(--space-sm); }
 .top3 li { counter-increment: t; display: flex; align-items: baseline; gap: .75rem; font-size: var(--t-key); font-weight: 600; line-height: 1.45; }
-.top3 li::before { content: counter(t); flex: none; font-size: var(--t-num); font-weight: 700; line-height: 1; min-width: 1.5rem; }
+.top3 li::before { content: counter(t); flex: none; min-width: .75rem; font-weight: 700; }
 #homework .top3 p { max-width: none; margin: var(--space-sm) 0 0; font-size: .875rem; }
 
 /* 고칠 항목: 상자 없이 선으로 나눈 목록(12/30 Rom). 묶음 사이를 항목 사이보다 넓게 둡니다 */
@@ -127,7 +127,6 @@
   #homework .area li dl { margin-top: 0; }
   .top3 { padding: 2rem; }
   .top3 ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
-  .top3 li { flex-direction: column; }
 }
 @media (min-width: 64rem) {
   .events { grid-template-columns: repeat(6, minmax(0, 1fr)); }
