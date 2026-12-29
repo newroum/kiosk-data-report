@@ -162,12 +162,11 @@ const CHECKS: { title: string; who: string; on?: number; big?: string; label: st
   { title: '실제 기기에 연결해도 잘 작동하는지', who: '공통', big: '고궁과 카페 모두', label: '캐어유의 조언', why: '캐어유가 두 키오스크 모두 실제 기기에 연결해 다시 시험해야 한다고 조언했습니다.', how: '실제 기기에 연결해 시험' },
 ]
 
-// tag는 읽는 사람의 이해를 돕는 예시입니다. 실제로 쓰는 이벤트 이름이 아닙니다.
 const EVENTS = [
-  { title: '주문 완료 여부', tag: 'order_complete', what: '주문을 그만둔 화면, 화면마다 머문 시간', why: '주문을 끝까지 마치는지 확인' },
-  { title: '이전 버튼 사용', tag: 'click_back', what: "'메뉴로 돌아가기' 같은 이전 버튼을 누른 때", why: '이전 화면으로 돌아가는 버튼을 찾는지 확인' },
-  { title: '도움 기능 사용', tag: 'use_help', what: '큰 글씨, 고대비, 낮은 화면, 음성 안내를 켠 횟수와 켜 둔 시간', why: '도움 기능을 쓰는지 확인' },
-  { title: '직원 호출', tag: 'call_staff', what: "'직원 부르기'를 누른 화면", why: '혼자 하기 어려운 곳을 확인' },
+  { title: '주문 완료 여부', what: '주문을 그만둔 화면, 화면마다 머문 시간', why: '주문을 끝까지 마치는지 확인' },
+  { title: '이전 버튼 사용', what: "'메뉴로 돌아가기' 같은 이전 버튼을 누른 때", why: '이전 화면으로 돌아가는 버튼을 찾는지 확인' },
+  { title: '도움 기능 사용', what: '큰 글씨, 고대비, 낮은 화면, 음성 안내를 켠 횟수와 켜 둔 시간', why: '도움 기능을 쓰는지 확인' },
+  { title: '직원 호출', what: "'직원 부르기'를 누른 화면", why: '혼자 하기 어려운 곳을 확인' },
 ]
 
 const ADVICE_FILES = [
@@ -270,9 +269,8 @@ export function Ending() {
         <p className="lead">카페 키오스크 시제품에서 네 가지를 먼저 확인할 계획입니다.</p>
         <ul className="events">
           {EVENTS.map((e) => (
-            <li key={e.tag}>
+            <li key={e.title}>
               <h4>{e.title}</h4>
-              <code><span>예시</span>{e.tag}</code>
               <dl className="facts3">
                 <div><dt>측정 내용</dt><dd>{e.what}</dd></div>
                 <div><dt>목적</dt><dd>{e.why}</dd></div>
@@ -280,7 +278,7 @@ export function Ending() {
             </li>
           ))}
         </ul>
-        <p className="footnote">GA4는 웹 화면에서 어떤 버튼을 눌렀는지 모아 보여 주는 구글의 분석 도구입니다. 영어로 적은 이름은 기록에 붙이는 이름의 예시입니다.</p>
+        <p className="footnote">GA4는 웹 화면에서 어떤 버튼을 눌렀는지 모아 보여 주는 구글의 분석 도구입니다.</p>
         {/* 고궁 키오스크에서 모을 기록은 자료를 받으면 여기에 넣습니다(12/24 Rom: 그때까지 빈 자리 문구를 숨김). */}
       </Scene>
 

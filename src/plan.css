@@ -86,8 +86,7 @@
 
 /* GA4: 앞으로 모을 기록이라 점선 */
 .events > li { padding: 1.25rem; border: 1.5px dashed var(--g500); border-radius: 8px; }
-.events code { display: inline-block; margin: .5rem 0 1rem; font-family: var(--mono); font-size: .875rem; line-height: 1.5; color: var(--ink-soft); }
-.events code span { margin-right: .5rem; font-family: Pretendard Variable, Pretendard, sans-serif; }
+#homework .events .facts3 { margin-top: .75rem; }
 #homework .events + .footnote { max-width: none; margin-top: var(--space-sm); }
 
 /* 부록: 눈에 덜 띄게 */
