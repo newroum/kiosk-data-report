@@ -377,9 +377,9 @@ export const quizStory: Story = {
       cards: [
         {
           kind: 'insight',
-          title: '같은 기능도 기기마다 버튼과 방식이 다릅니다',
-          why: `높이 조절 문항은 ${TOTAL}명 중 ${quiz.height}명이 틀려, 틀린 사람이 가장 많았습니다.`,
-          line: '기기가 달라도 같은 기능에는 같은 이름과 그림을 써야 합니다.',
+          title: '기기마다 다른 버튼 이름과 방식을 통일해야 합니다',
+          why: `높이 조절은 기기마다 버튼과 방식이 다릅니다. 이 문항은 ${TOTAL}명 중 ${quiz.height}명이 틀렸습니다.`,
+          line: '어느 기기에서나 알아보게 아이콘과 기능 이름을 함께 적어야 합니다.',
         },
         {
           kind: 'insight',
