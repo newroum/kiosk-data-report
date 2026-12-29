@@ -105,6 +105,7 @@
 #homework .files__go { padding: 0; border: 0; background: none; font-size: .875rem; text-decoration: underline; text-underline-offset: .2em; }
 
 @media (min-width: 48rem) {
+  .nextline { display: block; }
   #homework .kpi { padding: 2rem .75rem; }
   .kpi li { padding: 0 1.5rem; }
   .orgs > div { padding: 1.25rem 1.5rem; }
