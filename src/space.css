@@ -179,3 +179,6 @@
   .darkstat__line { margin-top: var(--space-xs); }
   .scene--dark .grid100 { max-width: none; margin: 0; gap: .25rem; }
 }
+
+/* 묶음 제목은 컴퓨터에서 20px(12/30 Rom). 글자 단계: 구역 24/40, 소제목 18/24, 묶음 제목 16/20(카드 제목은 휴대폰 18), 항목·본문 16/18, 작은 이름 14/16 */
+@media (min-width: 80rem) { .found h3, .learn h4 { font-size: var(--t-sub); } }
