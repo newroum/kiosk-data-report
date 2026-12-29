@@ -76,7 +76,7 @@
 .checks, .events { max-width: none !important; display: grid; gap: var(--space-sm); }
 #homework :is(.checks, .events) { margin-top: var(--space-md); }
 .checks > li { display: flex; flex-direction: column; padding: 1.5rem 1.25rem; background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r-card); }
-:is(.checks, .events) h4 { margin: 0; font-size: var(--t-key); font-weight: 600 !important; line-height: 1.45; }
+.checks h4 { margin: 0; font-size: var(--t-key); font-weight: 600 !important; line-height: 1.45; }
 .checks__fig { margin: var(--space-sm) 0; }
 .checks__big { margin: 0; font-size: var(--t-big); font-weight: 600; line-height: 1.35; }
 .checks__big span { display: block; margin-bottom: .25rem; font-size: var(--fs-small); font-weight: 400; }
@@ -87,7 +87,11 @@
 /* GA4: 앞으로 모을 기록이라 점선 */
 .events > li { padding: 1.25rem; border: 1.5px dashed var(--g500); border-radius: 8px; }
 #homework .events .facts3 { margin-top: .75rem; }
-#homework .events + .footnote { max-width: none; margin-top: var(--space-sm); }
+.evgroup { max-width: none !important; margin-top: var(--space-md); }
+.evgroup h4 { margin: 0; font-size: var(--t-key); font-weight: 600 !important; line-height: 1.45; }
+.evgroup h4 span { margin-left: .25rem; font-weight: 400; color: var(--ink-soft); }
+#homework .evgroup .events { margin-top: var(--space-sm); }
+#homework .evgroup + .footnote { max-width: none; margin-top: var(--space-sm); }
 
 /* 부록: 눈에 덜 띄게 */
 .plan--files { margin-top: 0; }

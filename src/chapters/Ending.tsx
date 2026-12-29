@@ -151,7 +151,7 @@ function StepTitle({ no, step, children }: { no: string; step: string; children:
 const KPI = [
   { step: '1단계 진단', n: 16, unit: '건', what: '고칠 항목', of: '고궁 7 · 카페 9' },
   { step: '2단계 검증', n: 3, unit: '건', what: '실제 기기에서 다시 확인', of: '카페 2 · 공통 1' },
-  { step: '3단계 실행', n: 4, unit: '개', what: 'GA4로 볼 행동 지표', of: '카페' },
+  { step: '3단계 실행', n: 8, unit: '개', what: 'GA4로 볼 행동 지표', of: '고궁 4 · 카페 4' },
 ]
 
 const TOP3 = ['큰 글자를 모든 글자에 적용', '고대비 화면의 알림 창도 잘 보이게', '직원을 불러도 고른 내용 유지']
@@ -162,12 +162,39 @@ const CHECKS: { title: string; who: string; on?: number; big?: string; label: st
   { title: '실제 기기에 연결해도 잘 작동하는지', who: '공통', big: '고궁과 카페 모두', label: '캐어유의 조언', why: '캐어유가 두 키오스크 모두 실제 기기에 연결해 다시 시험해야 한다고 조언했습니다.', how: '실제 기기에 연결해 시험' },
 ]
 
-const EVENTS = [
+// 고궁은 임시로 채운 내용입니다(12/29 Rom 요청). 시제품(cfk-app.vercel.app/kiosk-tour)에 실제로 있는 버튼과 단계로만 적었고,
+// 고궁 팀의 GA4 자료를 받으면 바꿉니다.
+const PALACE_EVENTS = [
+  { title: '발권 완료 여부', what: '발권을 그만둔 단계, 단계마다 머문 시간', why: '입장권을 끝까지 발권하는지 확인' },
+  { title: '무료 입장 확인', what: "'무료 입장 대상자인지 궁금하신가요?'를 누른 횟수, '자가진단 끝'까지 마친 횟수", why: '표를 사기 전에 무료 입장 대상인지 알아보는지 확인' },
+  { title: '도움 기능 사용', what: '선명하게, 화면 내리기, 큰글자, 음성안내를 켠 횟수와 켜 둔 시간', why: '도움 기능을 쓰는지 확인' },
+  { title: '직원 도움 요청', what: "'직원 도움'을 누른 화면", why: '혼자 하기 어려운 곳을 확인' },
+]
+const CAFE_EVENTS = [
   { title: '주문 완료 여부', what: '주문을 그만둔 화면, 화면마다 머문 시간', why: '주문을 끝까지 마치는지 확인' },
   { title: '이전 버튼 사용', what: "'메뉴로 돌아가기' 같은 이전 버튼을 누른 때", why: '이전 화면으로 돌아가는 버튼을 찾는지 확인' },
   { title: '도움 기능 사용', what: '큰 글씨, 고대비, 낮은 화면, 음성 안내를 켠 횟수와 켜 둔 시간', why: '도움 기능을 쓰는지 확인' },
   { title: '직원 호출', what: "'직원 부르기'를 누른 화면", why: '혼자 하기 어려운 곳을 확인' },
 ]
+
+function Events({ name, items }: { name: string; items: typeof CAFE_EVENTS }) {
+  return (
+    <section className="evgroup">
+      <h4>{name} <span>{items.length}개</span></h4>
+      <ul className="events">
+        {items.map((e) => (
+          <li key={e.title}>
+            <h5>{e.title}</h5>
+            <dl className="facts3">
+              <div><dt>측정 내용</dt><dd>{e.what}</dd></div>
+              <div><dt>목적</dt><dd>{e.why}</dd></div>
+            </dl>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
 
 const ADVICE_FILES = [
   { src: 'advice-palace.pdf', name: '고궁_NIA자문결과.pdf', size: '2MB' },
@@ -266,20 +293,10 @@ export function Ending() {
 
       <Scene id="hw-usage">
         <StepTitle no="5.3" step="3단계">GA4 사용 기록 기반 행동 분석</StepTitle>
-        <p className="lead">카페 키오스크 시제품에서 네 가지를 먼저 확인할 계획입니다.</p>
-        <ul className="events">
-          {EVENTS.map((e) => (
-            <li key={e.title}>
-              <h4>{e.title}</h4>
-              <dl className="facts3">
-                <div><dt>측정 내용</dt><dd>{e.what}</dd></div>
-                <div><dt>목적</dt><dd>{e.why}</dd></div>
-              </dl>
-            </li>
-          ))}
-        </ul>
+        <p className="lead">고궁과 카페 키오스크 시제품에서 각각 네 가지를 먼저 확인할 계획입니다.</p>
+        <Events name="고궁 키오스크" items={PALACE_EVENTS} />
+        <Events name="카페 키오스크" items={CAFE_EVENTS} />
         <p className="footnote">GA4는 웹 화면에서 어떤 버튼을 눌렀는지 모아 보여 주는 구글의 분석 도구입니다.</p>
-        {/* 고궁 키오스크에서 모을 기록은 자료를 받으면 여기에 넣습니다(12/24 Rom: 그때까지 빈 자리 문구를 숨김). */}
       </Scene>
 
       {/* 자문 파일은 이메일과 이름을 지운 것만 올립니다(12/23 Rom). 원본은 저장소에 넣지 않습니다. */}
