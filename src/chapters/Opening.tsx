@@ -1,61 +1,25 @@
-import { Bars, Grid100 } from '../components/charts'
+import { Bars } from '../components/charts'
 import { FieldMap } from '../components/FieldMap'
 import { Bridge, Notes, Ref, Scene } from '../components/parts'
 import { SharedNeeds } from '../components/SharedNeeds'
-import { useInView } from '../components/useInView'
-import { useRise } from '../components/useRise'
 import { ch0, kca, kcaSenior } from '../data/numbers'
 
-// 시작 파트 (v2 새 구성): 첫 화면 → 시니어가 겪는 불편 → 그래서 시니어부터 → 6.4% 장면 → 현장 11곳 지도 → 1장 퀴즈 (12/24 Rom이 정한 순서).
+// 시작 파트 (v2 새 구성): 첫 화면 → 시니어가 겪는 불편 → 그래서 시니어부터 → 키오스크 20대 점검 → 현장 11곳 지도 → 1장 퀴즈 (12/24 Rom이 정한 순서).
 // 현장 지도와 '시니어부터'는 v1 0장에서 가져왔습니다(12/24 Rom). 고궁과 카페를 골랐다는 문단은 1장 끝, 고궁 바로 앞에 있습니다. '키오스크가 불편했던 사람' 막대는 이미 있으므로 한 번만 둡니다.
 // v1 0장의 표지·관람약자 뜻풀이·연표는 대문(프로젝트 소개)이 가져갑니다.
 // 숫자와 출처는 v1 0장 그대로이고, 문장만 합니다체로 바꿨습니다. v1에 없던 세 문장(첫 화면 소개, 제목 두 개)은 12/22 Rom이 확인했습니다.
 const HOME = 'https://code-for-korea.github.io/barrier-free-kiosk/'
 
-// 6.4%: 점 그림이 보이면 숫자와 점이 함께 서서히 차오릅니다(12/28 Rom).
-function TextResizable() {
-  const { ref, seen } = useInView<HTMLDivElement>(0.4)
-  const shown = useRise(ch0.textResizable, seen)
-  return (
-    <section className="scene scene--dark" aria-label="키오스크 가운데 글자를 키울 수 있는 기기의 비율">
-      <div className="darkstat">
-        <div className="darkstat__text">
-          {/* 움직이는 숫자는 화면 낭독기가 건너뜁니다. 같은 숫자가 바로 아래 문장에 있습니다 */}
-          <p className="darkstat__num" aria-hidden="true">{shown.toFixed(1)}%</p>
-          <p className="darkstat__line">
-            <span>키오스크 83만 대 가운데</span> <span>글자를 키울 수 있는 기기는 {ch0.textResizable}%뿐입니다.<Ref n={3} /></span>
-          </p>
-          <Notes
-            start={3}
-            items={[
-              <>
-                과학기술정보통신부, 『2025년 키오스크 정보접근성 현황 조사』(이정헌 의원실 제출 자료). 강소현, <a href="https://www.ddaily.co.kr/page/view/2026092716200808219" target="_blank" rel="noreferrer">“키오스크 83만대 돌파했는데…정보접근성은 ‘제자리’”</a>, 디지털데일리, 2026. 9. 27.에서 재인용.
-              </>,
-            ]}
-          />
-        </div>
-        <div className="darkstat__chart">
-          <Grid100
-            gridRef={ref}
-            value={shown}
-            label={`키오스크 100대 가운데 글자를 키울 수 있는 기기는 ${ch0.textResizable}대꼴입니다.`}
-          />
-          <p className="key key--point" aria-hidden="true">점 하나당 1%</p>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 // 기기를 점검한 결과. 점 하나가 키오스크 한 대이고, 채운 점이 문제가 있던 기기입니다.
 // 사람에게 물은 조사와 기기를 점검한 조사는 기준이 다르므로 한 그래프에 섞지 않습니다(12/30 Rom).
 // 필요한 기능의 이름은 여기서 먼저 말하지 않고 다음 그림에서 보여 줍니다(12/30 Rom: 유도하는 것처럼 보임).
-// 네 이름은 띄어쓰기까지 14자로 맞췄습니다(12/30 Rom).
-// 글자 크기(20대 중 14대)는 바로 위의 6.4%와 주제가 겹쳐서 뺐고, 제목 순서대로 화면 높이를 맨 앞에 둡니다(12/30 Rom).
+// 다섯 이름은 띄어쓰기까지 14자로 맞췄습니다(12/30 Rom).
+// 6.4%(과기정통부 의원실 제출 자료)는 공개 원문이 없어 지우고, 소비자원 보고서의 다섯 줄만 씁니다(12/30 Rom).
 const FOUND: { name: string; count: number }[] = [
-  { name: '화면이 기준보다 높은 기기', count: kca.height },
+  { name: '글자가 기준보다 작은 기기', count: kca.text },
   { name: '점자와 음성이 부족한 기기', count: kca.voice },
   { name: '직원 호출이 전화뿐인 기기', count: kca.hearing },
+  { name: '화면이 기준보다 높은 기기', count: kca.height },
   { name: '영어나 외국어가 적힌 기기', count: kca.words },
 ]
 function Evidence() {
@@ -152,21 +116,19 @@ export function Opening() {
 
       <Bridge>그런데 키오스크는 얼마나 준비되어 있을까요?</Bridge>
 
-      <TextResizable />
-
       <Scene id="found">
         <div className="found-kiosks">
           <div className="found__head">
-            <p className="chart-title">2022년 키오스크 {kca.total}대 점검<Ref n={4} /></p>
+            <p className="chart-title">2022년 키오스크 {kca.total}대 점검<Ref n={3} /></p>
             <p className="key">점 하나당 한 대</p>
           </div>
           <Evidence />
         </div>
         <Notes
-          start={4}
+          start={3}
           items={[
             <>
-              한국소비자원, <a href="https://clik.nanet.go.kr/clikr-collection/policyinfo/207/1037/2022/CLIKC6337614063940252_attach_1.pdf" target="_blank" rel="noreferrer">『키오스크(무인정보단말기) 이용 실태조사』</a>(2022), 38, 42-46쪽. 당시 화면 높이 기준은 1,220mm입니다.
+              한국소비자원, <a href="https://clik.nanet.go.kr/clikr-collection/policyinfo/207/1037/2022/CLIKC6337614063940252_attach_1.pdf" target="_blank" rel="noreferrer">『키오스크(무인정보단말기) 이용 실태조사』</a>(2022), 38-46쪽. 당시 기준은 글자 높이 12mm, 화면 높이 1,220mm입니다.
             </>,
           ]}
         />
