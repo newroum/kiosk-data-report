@@ -379,7 +379,7 @@ export const quizStory: Story = {
           kind: 'insight',
           title: '기기마다 다른 버튼 이름과 방식을 통일해야 합니다',
           why: `높이 조절은 기기마다 버튼과 방식이 다릅니다. 이 문항은 ${TOTAL}명 중 ${quiz.height}명이 틀렸습니다.`,
-          line: '어느 기기에서나 알아보게 아이콘과 기능 이름을 함께 적어야 합니다.',
+          line: '같은 기능에는 어느 기기에서나 같은 이름과 아이콘을 써야 합니다.',
         },
         {
           kind: 'insight',

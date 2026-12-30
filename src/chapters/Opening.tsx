@@ -1,56 +1,22 @@
-import { Bars, Grid100 } from '../components/charts'
+import { useEffect } from 'react'
+import { Bars } from '../components/charts'
 import { FieldMap } from '../components/FieldMap'
 import { Bridge, Notes, Ref, Scene } from '../components/parts'
 import { SharedNeeds } from '../components/SharedNeeds'
-import { useInView } from '../components/useInView'
-import { useRise } from '../components/useRise'
 import { ch0, kca, kcaSenior } from '../data/numbers'
+import { foundView, Kiosk, PROBLEM } from './FoundDraft'
 
-// 시작 파트 (v2 새 구성): 첫 화면 → 시니어가 겪는 불편 → 그래서 시니어부터 → 6.4% 장면 → 현장 11곳 지도 → 1장 퀴즈 (12/24 Rom이 정한 순서).
+// 시작 파트 (v2 새 구성): 첫 화면 → 시니어가 겪는 불편 → 그래서 시니어부터 → 키오스크 20대 점검 → 현장 11곳 지도 → 1장 퀴즈 (12/24 Rom이 정한 순서).
 // 현장 지도와 '시니어부터'는 v1 0장에서 가져왔습니다(12/24 Rom). 고궁과 카페를 골랐다는 문단은 1장 끝, 고궁 바로 앞에 있습니다. '키오스크가 불편했던 사람' 막대는 이미 있으므로 한 번만 둡니다.
 // v1 0장의 표지·관람약자 뜻풀이·연표는 대문(프로젝트 소개)이 가져갑니다.
 // 숫자와 출처는 v1 0장 그대로이고, 문장만 합니다체로 바꿨습니다. v1에 없던 세 문장(첫 화면 소개, 제목 두 개)은 12/22 Rom이 확인했습니다.
 const HOME = 'https://code-for-korea.github.io/barrier-free-kiosk/'
 
-// 6.4%: 점 그림이 보이면 숫자와 점이 함께 서서히 차오릅니다(12/28 Rom).
-function TextResizable() {
-  const { ref, seen } = useInView<HTMLDivElement>(0.4)
-  const shown = useRise(ch0.textResizable, seen)
-  return (
-    <section className="scene scene--dark" aria-label="키오스크 가운데 글자를 키울 수 있는 기기의 비율">
-      <div className="darkstat">
-        <div className="darkstat__text">
-          {/* 움직이는 숫자는 화면 낭독기가 건너뜁니다. 같은 숫자가 바로 아래 문장에 있습니다 */}
-          <p className="darkstat__num" aria-hidden="true">{shown.toFixed(1)}%</p>
-          <p className="darkstat__line">
-            <span>키오스크 83만 대 가운데</span> <span>글자를 키울 수 있는 기기는 {ch0.textResizable}%뿐입니다.<Ref n={3} /></span>
-          </p>
-          <Notes
-            start={3}
-            items={[
-              <>
-                과학기술정보통신부, 『2025년 키오스크 정보접근성 현황 조사』. 강소현, <a href="https://www.ddaily.co.kr/page/view/2026092716200808219" target="_blank" rel="noreferrer">“키오스크 83만대 돌파했는데…정보접근성은 ‘제자리’”</a>, 디지털데일리, 2026. 9. 27.에서 재인용.
-              </>,
-            ]}
-          />
-        </div>
-        <div className="darkstat__chart">
-          <Grid100
-            gridRef={ref}
-            value={shown}
-            label={`키오스크 100대 가운데 글자를 키울 수 있는 기기는 ${ch0.textResizable}대꼴입니다.`}
-          />
-          <p className="key key--point" aria-hidden="true">점 하나당 1%</p>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 // 기기를 점검한 결과. 점 하나가 키오스크 한 대이고, 채운 점이 문제가 있던 기기입니다.
 // 사람에게 물은 조사와 기기를 점검한 조사는 기준이 다르므로 한 그래프에 섞지 않습니다(12/30 Rom).
 // 필요한 기능의 이름은 여기서 먼저 말하지 않고 다음 그림에서 보여 줍니다(12/30 Rom: 유도하는 것처럼 보임).
 // 다섯 이름은 띄어쓰기까지 14자로 맞췄습니다(12/30 Rom).
+// 6.4%(과기정통부 의원실 제출 자료)는 공개 원문이 없어 지우고, 소비자원 보고서의 다섯 줄만 씁니다(12/30 Rom).
 const FOUND: { name: string; count: number }[] = [
   { name: '글자가 기준보다 작은 기기', count: kca.text },
   { name: '점자와 음성이 부족한 기기', count: kca.voice },
@@ -59,18 +25,33 @@ const FOUND: { name: string; count: number }[] = [
   { name: '영어나 외국어가 적힌 기기', count: kca.words },
 ]
 function Evidence() {
+  // 시안 주소로 들어오면 바로 이 그래프로 내려갑니다
+  useEffect(() => {
+    if (!foundView) return
+    const t = setTimeout(() => document.getElementById('found')?.scrollIntoView({ behavior: 'instant' }), 600)
+    return () => clearTimeout(t)
+  }, [])
   return (
-    <ul className="found">
-      {FOUND.map((f) => (
+    <ul className={foundView ? `found found--${foundView}` : 'found'}>
+      {FOUND.map((f, n) => (
         <li key={f.name}>
+          {foundView === 'c' && (
+            <div className="found__pic">
+              <Kiosk>{PROBLEM[n]}</Kiosk>
+            </div>
+          )}
           <h3>{f.name}</h3>
           <p className="found__num">
             {kca.total}대 중 <strong>{f.count}대</strong>
           </p>
           <div className="found__dots" aria-hidden="true">
-            {Array.from({ length: kca.total }, (_, i) => (
-              <i key={i} className={i < f.count ? 'is-on' : undefined} />
-            ))}
+            {Array.from({ length: kca.total }, (_, i) =>
+              foundView === 'a' ? (
+                <Kiosk key={i} on={i < f.count} />
+              ) : (
+                <i key={i} className={i < f.count ? 'is-on' : undefined} />
+              ),
+            )}
           </div>
         </li>
       ))}
@@ -133,7 +114,7 @@ export function Opening() {
               서울AI재단, <a href="https://saif.or.kr/research-report" target="_blank" rel="noreferrer">『2025년 서울시민 디지털역량실태조사』</a>(2026), 19세 이상 서울시민 5,500명(55세 이상 2,500명) 가운데 키오스크 이용자의 응답.
             </>,
             <>
-              한국소비자원, 『고령소비자 비대면 거래 실태조사』(2020), 65세 이상 키오스크 이용자 {kcaSenior.total}명, 복수 응답. 이승연, <a href="https://www.newscj.com/news/articleView.html?idxno=777390" target="_blank" rel="noreferrer">“키오스크에 소비 막힌 고령자… ‘어렵고, 주문실패 두렵다’”</a>, 천지일보, 2020. 9. 9.에서 재인용.
+              한국소비자원, <a href="https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE10476759" target="_blank" rel="noreferrer">『고령소비자 비대면 거래 실태조사』</a>(2020), 65세 이상 키오스크 이용자 {kcaSenior.total}명, 복수 응답 가운데 일부.
             </>,
           ]}
         />
@@ -152,22 +133,19 @@ export function Opening() {
 
       <Bridge>그런데 키오스크는 얼마나 준비되어 있을까요?</Bridge>
 
-      <TextResizable />
-
       <Scene id="found">
-        <h2 className="opening__h">화면 높이와 안내 방식에도 문제가 있었습니다</h2>
         <div className="found-kiosks">
           <div className="found__head">
-            <p className="chart-title">2022년 키오스크 {kca.total}대 점검<Ref n={4} /></p>
-            <p className="key">점 하나당 한 대</p>
+            <p className="chart-title">2022년 키오스크 {kca.total}대 점검<Ref n={3} /></p>
+            {foundView === 'a' ? <p className="key key--kiosk">키오스크 하나당 한 대</p> : <p className="key">점 하나당 한 대</p>}
           </div>
           <Evidence />
         </div>
         <Notes
-          start={4}
+          start={3}
           items={[
             <>
-              한국소비자원, <a href="https://clik.nanet.go.kr/clikr-collection/policyinfo/207/1037/2022/CLIKC6337614063940252_attach_1.pdf" target="_blank" rel="noreferrer">『키오스크(무인정보단말기) 이용 실태조사』</a>(2022), 38-47쪽. 당시 기준은 글자 높이 12mm, 화면 높이 1,220mm입니다.
+              한국소비자원, <a href="https://clik.nanet.go.kr/clikr-collection/policyinfo/207/1037/2022/CLIKC6337614063940252_attach_1.pdf" target="_blank" rel="noreferrer">『키오스크(무인정보단말기) 이용 실태조사』</a>(2022), 38-46쪽. 당시 기준은 글자 높이 12mm, 화면 높이 1,220mm입니다.
             </>,
           ]}
         />
