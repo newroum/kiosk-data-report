@@ -149,8 +149,7 @@
 .sc__what .key--none::before { background: #d3d3c9; }
 .darkstat .key { margin-top: var(--space-sm); color: var(--g50); }
 .darkstat .key::before { background: var(--palace); }
-.found__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin-bottom: .6rem; }
-.found__head .chart-title { margin: 0; }
+.found__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 0 1rem; margin-bottom: .75rem; }
 
 /* 범례 글자(12/30 Rom): 휴대폰과 태블릿 12, 컴퓨터(1280px 이상) 14 */
 .key, .sc__what .key, .darkstat .key, .dots__unit { font-size: .75rem; }
@@ -196,7 +195,6 @@
 /* 키오스크 스무 대 점검(12/30 Rom): 휴대폰과 태블릿은 퀴즈 결과와 같은 넘기는 카드, 컴퓨터(1280px 이상)는 상자 없이 아이콘이 붙은 다섯 줄 */
 .picon { display: block; }
 .found-kiosks--cards { max-width: none !important; }
-#opening .found-kiosks--cards .chart-title { margin: 0 0 var(--space-xs); }
 .card--found { min-height: 0; gap: 1.5rem; }
 .card--found h3 { margin: 0; font-size: var(--t-card); font-weight: 600; line-height: 1.75rem; }
 .fcard { display: flex; align-items: center; justify-content: space-between; }

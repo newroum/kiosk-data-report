@@ -38,12 +38,11 @@ function KioskDots({ count }: { count: number }) {
 // 휴대폰과 태블릿은 퀴즈 결과와 같은 넘기는 카드(12/30 Rom), 컴퓨터(1280px 이상)는 다섯 줄을 한눈에
 function Evidence() {
   const wide = useWide()
-  const title = '키오스크 스무 대를 점검한 결과 (2022년)' // '20대'는 나이로 읽힐 수 있어 '스무 대'로 적습니다(12/30 Rom)
-  const head = <p className="chart-title">{title}<Ref n={3} /></p>
+  // 제목 줄은 뺐고 각주 3은 바로 위 질문 끝에 붙입니다(12/30 Rom). 아래 title은 화면 낭독기만 읽습니다
+  const title = '키오스크 스무 대를 점검한 결과 (2022년)'
   if (!wide)
     return (
       <div className="found-kiosks found-kiosks--cards">
-        {head}
         <CardDeck
           title={title}
           tabs={FOUND.map((f) => f.tab)}
@@ -73,10 +72,9 @@ function Evidence() {
   return (
     <div className="found-kiosks">
       <div className="found__head">
-        {head}
         <p className="key">점 하나당 한 대</p>
       </div>
-      <ul className="found">
+      <ul className="found" aria-label={title}>
         {FOUND.map((f, n) => (
           <li key={f.name}>
             <ProblemIcon n={n} />
@@ -165,7 +163,7 @@ export function Opening() {
         </div>
       </Scene>
 
-      <Bridge>그런데 키오스크는 얼마나 준비되어 있을까요?</Bridge>
+      <Bridge>그런데 키오스크는 얼마나 준비되어 있을까요?<Ref n={3} /></Bridge>
 
       <Scene id="found">
         <Evidence />
