@@ -117,26 +117,20 @@ export function Opening() {
         <h2 className="opening__h">
           젊은 성인보다 55세 이상이 키오스크를 훨씬 더 불편해했습니다
         </h2>
-        <p className="chart-title">연령별 키오스크 불편 경험<Ref n={1} /></p>
-        {/* 막대 없이 퍼센트만 보여 주고, 성인의 숫자는 55세 이상의 절반 크기입니다(12/30 Rom). 이유는 아래 막대로 */}
-        <ul className="agepct">
-          <li className="is-strong">
-            <strong>{ch0.troubleSenior.toFixed(1)}%</strong>
-            <span>55세 이상</span>
-          </li>
-          <li>
-            <strong>{ch0.troubleAdult.toFixed(1)}%</strong>
-            <span>성인(19~54세)</span>
-          </li>
-        </ul>
-        <p className="chart-title">불편한 이유 (55세 이상, 2개까지)<Ref n={1} /></p>
+        {/* 막대 없이 63.3%만 크게, 성인은 작은 글자로(12/30 Rom). 이유는 막대그래프로 */}
+        <p className="agepct">
+          <strong>{ch0.troubleSenior.toFixed(1)}%</strong>
+          <b>55세 이상의 키오스크 불편 경험<Ref n={1} /></b>
+          <span>성인(19~54세)은 {ch0.troubleAdult.toFixed(1)}%</span>
+        </p>
+        <p className="chart-title">불편한 이유 <span className="chart-title__who">(55세 이상, 2개까지)<Ref n={1} /></span></p>
         <Bars
           label={`55세 이상이 꼽은 불편한 이유: ${ch0.reasons.map((r) => `${r.name} ${r.value.toFixed(1)}%`).join(', ')}`}
           items={ch0.reasons.map((r) => ({ name: r.name, value: r.value, strong: true }))}
         />
         {/* 다른 조사이고 나이 기준도 달라서 그래프를 따로 둡니다(12/30 Rom: 그래프로, 네 막대 모두 녹색) */}
         <div className="also">
-          <p className="chart-title">키오스크를 쓸 때 불편한 점 (65세 이상, 여러 개 선택)<Ref n={2} /></p>
+          <p className="chart-title">키오스크를 쓸 때 불편한 점 <span className="chart-title__who">(65세 이상, 여러 개 선택)<Ref n={2} /></span></p>
           <Bars
             label={`65세 이상이 꼽은 불편한 점: ${kcaSenior.reasons.map((r) => `${r.name} ${r.value.toFixed(1)}%`).join(', ')}`}
             items={kcaSenior.reasons.map((r) => ({ name: r.name, value: r.value, strong: true }))}
