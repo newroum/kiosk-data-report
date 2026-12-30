@@ -20,7 +20,7 @@ type Chip = { name: string; where: '고궁' | '카페' }
 type Way = { title: string; chips: Chip[]; rule: ReactNode; did: ReactNode; result: ReactNode }
 
 const NOTICE_URL = 'https://www.law.go.kr/행정규칙/디지털취약계층의정보접근및이용편의증진을위한고시'
-const GUIDE_URL = 'https://www.khan.co.kr/kh_storytelling/2022/kiosk_quiz/data/kiosk_guide.pdf'
+const GUIDE_URL = 'https://smart.seoul.go.kr/board/41/7241/board_view.do'
 
 // 결과 숫자는 고궁·카페 장에 나온 것만 다시 씁니다.
 const WAYS: Way[] = [

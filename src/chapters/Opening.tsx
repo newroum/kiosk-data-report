@@ -29,7 +29,7 @@ function TextResizable() {
             start={3}
             items={[
               <>
-                과학기술정보통신부, 『2025년 키오스크 정보접근성 현황 조사』. 강소현, <a href="https://www.ddaily.co.kr/page/view/2026092716200808219" target="_blank" rel="noreferrer">“키오스크 83만대 돌파했는데…정보접근성은 ‘제자리’”</a>, 디지털데일리, 2026. 9. 27.에서 재인용.
+                과학기술정보통신부, 『2025년 키오스크 정보접근성 현황 조사』(이정헌 의원실 제출 자료). 강소현, <a href="https://www.ddaily.co.kr/page/view/2026092716200808219" target="_blank" rel="noreferrer">“키오스크 83만대 돌파했는데…정보접근성은 ‘제자리’”</a>, 디지털데일리, 2026. 9. 27.에서 재인용.
               </>,
             ]}
           />
@@ -133,7 +133,7 @@ export function Opening() {
               서울AI재단, <a href="https://saif.or.kr/research-report" target="_blank" rel="noreferrer">『2025년 서울시민 디지털역량실태조사』</a>(2026), 19세 이상 서울시민 5,500명(55세 이상 2,500명) 가운데 키오스크 이용자의 응답.
             </>,
             <>
-              한국소비자원, 『고령소비자 비대면 거래 실태조사』(2020), 65세 이상 키오스크 이용자 {kcaSenior.total}명, 복수 응답 가운데 일부. 이승연, <a href="https://www.newscj.com/news/articleView.html?idxno=777390" target="_blank" rel="noreferrer">“키오스크에 소비 막힌 고령자… ‘어렵고, 주문실패 두렵다’”</a>, 천지일보, 2020. 9. 9.에서 재인용.
+              한국소비자원, <a href="https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE10476759" target="_blank" rel="noreferrer">『고령소비자 비대면 거래 실태조사』</a>(2020), 65세 이상 키오스크 이용자 {kcaSenior.total}명, 복수 응답 가운데 일부.
             </>,
           ]}
         />
