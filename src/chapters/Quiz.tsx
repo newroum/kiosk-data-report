@@ -1,4 +1,5 @@
 import { Bridge, ChapterBand, Footnote, Scene, Speaker } from '../components/parts'
+import { LearnIcon } from '../components/LearnIcon'
 import { surveys } from '../data/numbers'
 import { quizStory } from '../story/data'
 import { StoryView } from '../story/StoryView'
@@ -11,13 +12,13 @@ import { StoryView } from '../story/StoryView'
 // 장 제목 '키오스크 교육과 퀴즈'(12/22 Rom). 청주에서는 강사가 따로 강의하지 않았고, 퀴즈 안에 설명(교육 내용)이 들어 있었습니다. '강의를 듣고'라고 쓰지 않습니다.
 const TOTAL = surveys.quiz.total
 
-// 퀴즈를 풀기 전에 보여 준 설명(12/29 Rom). 그림은 퀴즈 4쪽의 원본을 리포트 색으로 바꿨고, 글은 원문을 한 문장으로 줄였습니다.
+// 퀴즈를 풀기 전에 보여 준 설명(12/29 Rom). 그림은 선 아이콘이고(components/LearnIcon.tsx, 12/30 Rom), 글은 원문을 한 문장으로 줄였습니다.
 const LEARN = [
-  { img: 'contrast', name: '고대비', text: '배경과 글자의 색을 뚜렷하게 구분해 보여 줍니다.' },
-  { img: 'zoom', name: '확대 보기', text: '화면의 글자와 그림을 부분 확대합니다.' },
-  { img: 'text', name: '가+', text: '글자 크기 자체를 키웁니다.' },
-  { img: 'height', name: '높낮이 조절', text: '기기의 높낮이나 화면의 배치를 조절합니다.' },
-  { img: 'staff', name: '직원 호출', text: '누르면 직원이 직접 찾아옵니다.' },
+  { name: '고대비', text: '배경과 글자의 색을 뚜렷하게 구분해 보여 줍니다.' },
+  { name: '확대 보기', text: '화면의 글자와 그림을 부분 확대합니다.' },
+  { name: '가+', text: '글자 크기 자체를 키웁니다.' },
+  { name: '높낮이 조절', text: '기기의 높낮이나 화면의 배치를 조절합니다.' },
+  { name: '직원 호출', text: '누르면 직원이 직접 찾아옵니다.' },
 ]
 
 export function Quiz() {
@@ -40,9 +41,9 @@ export function Quiz() {
           <span>배리어프리(barrier-free)는 '장벽이 없다'는 뜻입니다. 아래의 도움 기능 다섯 가지가 대표적인 예입니다.</span>
         </p>
         <ul className="learn">
-          {LEARN.map((l) => (
-            <li key={l.img}>
-              <img src={`${import.meta.env.BASE_URL}img/quiz-learn-${l.img}.webp`} alt="" width={224} height={224} loading="lazy" />
+          {LEARN.map((l, i) => (
+            <li key={l.name}>
+              <LearnIcon n={i} />
               <div>
                 <h4>{l.name}</h4>
                 <p>{l.text}</p>
