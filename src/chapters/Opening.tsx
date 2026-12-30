@@ -1,8 +1,10 @@
+import { useEffect } from 'react'
 import { Bars } from '../components/charts'
 import { FieldMap } from '../components/FieldMap'
 import { Bridge, Notes, Ref, Scene } from '../components/parts'
 import { SharedNeeds } from '../components/SharedNeeds'
 import { ch0, kca, kcaSenior } from '../data/numbers'
+import { foundView, Kiosk, PROBLEM } from './FoundDraft'
 
 // 시작 파트 (v2 새 구성): 첫 화면 → 시니어가 겪는 불편 → 그래서 시니어부터 → 키오스크 20대 점검 → 현장 11곳 지도 → 1장 퀴즈 (12/24 Rom이 정한 순서).
 // 현장 지도와 '시니어부터'는 v1 0장에서 가져왔습니다(12/24 Rom). 고궁과 카페를 골랐다는 문단은 1장 끝, 고궁 바로 앞에 있습니다. '키오스크가 불편했던 사람' 막대는 이미 있으므로 한 번만 둡니다.
@@ -23,18 +25,33 @@ const FOUND: { name: string; count: number }[] = [
   { name: '영어나 외국어가 적힌 기기', count: kca.words },
 ]
 function Evidence() {
+  // 시안 주소로 들어오면 바로 이 그래프로 내려갑니다
+  useEffect(() => {
+    if (!foundView) return
+    const t = setTimeout(() => document.getElementById('found')?.scrollIntoView({ behavior: 'instant' }), 600)
+    return () => clearTimeout(t)
+  }, [])
   return (
-    <ul className="found">
-      {FOUND.map((f) => (
+    <ul className={foundView ? `found found--${foundView}` : 'found'}>
+      {FOUND.map((f, n) => (
         <li key={f.name}>
+          {foundView === 'c' && (
+            <div className="found__pic">
+              <Kiosk>{PROBLEM[n]}</Kiosk>
+            </div>
+          )}
           <h3>{f.name}</h3>
           <p className="found__num">
             {kca.total}대 중 <strong>{f.count}대</strong>
           </p>
           <div className="found__dots" aria-hidden="true">
-            {Array.from({ length: kca.total }, (_, i) => (
-              <i key={i} className={i < f.count ? 'is-on' : undefined} />
-            ))}
+            {Array.from({ length: kca.total }, (_, i) =>
+              foundView === 'a' ? (
+                <Kiosk key={i} on={i < f.count} />
+              ) : (
+                <i key={i} className={i < f.count ? 'is-on' : undefined} />
+              ),
+            )}
           </div>
         </li>
       ))}
@@ -120,7 +137,7 @@ export function Opening() {
         <div className="found-kiosks">
           <div className="found__head">
             <p className="chart-title">2022년 키오스크 {kca.total}대 점검<Ref n={3} /></p>
-            <p className="key">점 하나당 한 대</p>
+            {foundView === 'a' ? <p className="key key--kiosk">키오스크 하나당 한 대</p> : <p className="key">점 하나당 한 대</p>}
           </div>
           <Evidence />
         </div>
