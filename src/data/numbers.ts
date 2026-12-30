@@ -77,7 +77,6 @@ export const kcaSenior = {
   reasons: [
     { name: '복잡한 단계', value: 51.4 },
     { name: '다음 단계 버튼을 찾기 어려움', value: 51.0 },
-    { name: '뒷사람 눈치', value: 49.0 },
     { name: '그림과 글씨가 잘 안 보임', value: 44.1 },
   ],
 } as const

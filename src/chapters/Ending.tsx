@@ -270,7 +270,7 @@ export function Ending() {
 
         <section className="plan">
           <h4>(2) 개선 필요 항목</h4>
-          <p>고칠 항목은 고궁 7개, 카페 9개입니다. 두 기관의 의견을 함께 모았습니다.</p>
+          <p>두 기관의 의견을 함께 모았습니다.</p>
           <Areas name="고궁 키오스크" areas={PALACE} />
           <Areas name="카페 키오스크" areas={CAFE} />
         </section>

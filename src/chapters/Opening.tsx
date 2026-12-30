@@ -50,12 +50,12 @@ function TextResizable() {
 // 기기를 점검한 결과. 점 하나가 키오스크 한 대이고, 채운 점이 문제가 있던 기기입니다.
 // 사람에게 물은 조사와 기기를 점검한 조사는 기준이 다르므로 한 그래프에 섞지 않습니다(12/30 Rom).
 // 필요한 기능의 이름은 여기서 먼저 말하지 않고 다음 그림에서 보여 줍니다(12/30 Rom: 유도하는 것처럼 보임).
-// 다섯 이름은 띄어쓰기까지 14자로 맞췄습니다(12/30 Rom).
+// 네 이름은 띄어쓰기까지 14자로 맞췄습니다(12/30 Rom).
+// 글자 크기(20대 중 14대)는 바로 위의 6.4%와 주제가 겹쳐서 뺐고, 제목 순서대로 화면 높이를 맨 앞에 둡니다(12/30 Rom).
 const FOUND: { name: string; count: number }[] = [
-  { name: '글자가 기준보다 작은 기기', count: kca.text },
+  { name: '화면이 기준보다 높은 기기', count: kca.height },
   { name: '점자와 음성이 부족한 기기', count: kca.voice },
   { name: '직원 호출이 전화뿐인 기기', count: kca.hearing },
-  { name: '화면이 기준보다 높은 기기', count: kca.height },
   { name: '영어나 외국어가 적힌 기기', count: kca.words },
 ]
 function Evidence() {
@@ -133,7 +133,7 @@ export function Opening() {
               서울AI재단, <a href="https://saif.or.kr/research-report" target="_blank" rel="noreferrer">『2025년 서울시민 디지털역량실태조사』</a>(2026), 19세 이상 서울시민 5,500명(55세 이상 2,500명) 가운데 키오스크 이용자의 응답.
             </>,
             <>
-              한국소비자원, 『고령소비자 비대면 거래 실태조사』(2020), 65세 이상 키오스크 이용자 {kcaSenior.total}명, 복수 응답. 이승연, <a href="https://www.newscj.com/news/articleView.html?idxno=777390" target="_blank" rel="noreferrer">“키오스크에 소비 막힌 고령자… ‘어렵고, 주문실패 두렵다’”</a>, 천지일보, 2020. 9. 9.에서 재인용.
+              한국소비자원, 『고령소비자 비대면 거래 실태조사』(2020), 65세 이상 키오스크 이용자 {kcaSenior.total}명, 복수 응답 가운데 일부. 이승연, <a href="https://www.newscj.com/news/articleView.html?idxno=777390" target="_blank" rel="noreferrer">“키오스크에 소비 막힌 고령자… ‘어렵고, 주문실패 두렵다’”</a>, 천지일보, 2020. 9. 9.에서 재인용.
             </>,
           ]}
         />
@@ -167,7 +167,7 @@ export function Opening() {
           start={4}
           items={[
             <>
-              한국소비자원, <a href="https://clik.nanet.go.kr/clikr-collection/policyinfo/207/1037/2022/CLIKC6337614063940252_attach_1.pdf" target="_blank" rel="noreferrer">『키오스크(무인정보단말기) 이용 실태조사』</a>(2022), 38-47쪽. 당시 기준은 글자 높이 12mm, 화면 높이 1,220mm입니다.
+              한국소비자원, <a href="https://clik.nanet.go.kr/clikr-collection/policyinfo/207/1037/2022/CLIKC6337614063940252_attach_1.pdf" target="_blank" rel="noreferrer">『키오스크(무인정보단말기) 이용 실태조사』</a>(2022), 38-47쪽. 당시 화면 높이 기준은 1,220mm입니다.
             </>,
           ]}
         />
