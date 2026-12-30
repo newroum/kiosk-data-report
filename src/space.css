@@ -183,26 +183,23 @@
 /* 묶음 제목은 컴퓨터에서 20px(12/30 Rom). 글자 단계: 구역 24/40, 소제목 18/24, 묶음 제목 16/20(카드 제목은 휴대폰 18), 항목·본문 16/18, 작은 이름 14/16 */
 @media (min-width: 80rem) { .found h3, .learn h4 { font-size: var(--t-sub); } }
 
-/* 시안(12/30): ?found=a, b, c로만 보입니다. FoundDraft.tsx와 함께 하나만 남기고 지웁니다 */
-.found svg { display: block; width: 100%; }
-.key--kiosk::before { display: none; }
-.found--a .found__dots { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .5rem; max-width: 24rem; }
-.found--b .found__dots { padding-bottom: .25rem; }
-.found--b .found__dots i { box-shadow: 0 4px 0 #b4b9a7, 0 7px 4px rgb(0 0 0 / .14); }
-.found--b .found__dots i.is-on { background: #3d5c40; box-shadow: 0 4px 0 #152618, 0 7px 4px rgb(0 0 0 / .25); }
-.found--c { gap: 1.5rem; }
-.found--c li { grid-template-columns: 4rem minmax(0, 1fr); gap: 0 1rem; }
-.found--c .found__pic { grid-row: 1 / 4; align-self: center; }
-.found--c .found__num { grid-column: 2; }
-.found--c .found__dots { grid-column: 2; gap: .1875rem; margin-top: .25rem; }
-@media (min-width: 56rem) {
-  .found--a li { grid-template-columns: minmax(0, 1fr) 28rem 6.5rem; }
-  .found--a .found__dots { grid-template-columns: repeat(20, minmax(0, 1fr)); gap: .125rem; max-width: none; }
-  .found--c { gap: 0; }
-  .found--c li { grid-template-columns: 3.5rem minmax(0, 1fr) 24rem 6.5rem; gap: 0 1.5rem; padding: .75rem 0; }
-  .found--c .found__pic { grid-area: 1 / 1; }
-  .found--c h3 { grid-area: 1 / 2; }
-  .found--c .found__dots { grid-area: 1 / 3; gap: .25rem; margin-top: 0; }
-  .found--c .found__num { grid-area: 1 / 4; }
+/* 20대 점검(12/30 Rom): 휴대폰과 태블릿은 퀴즈 결과와 같은 넘기는 카드, 컴퓨터(1280px 이상)는 그림이 붙은 다섯 줄 */
+.pkiosk { display: block; }
+.found-kiosks--cards { max-width: none !important; }
+.found-kiosks--cards .chart-title { margin: 0 0 var(--space-xs); }
+.card--found { min-height: 0; gap: 1.5rem; }
+.card--found h3 { margin: 0; font-size: var(--t-card); font-weight: 600; line-height: 1.75rem; }
+.fcard { display: flex; align-items: flex-end; justify-content: space-between; }
+.fcard__num { margin: 0; line-height: 1; color: var(--ink-soft); }
+.fcard__num strong { font-size: 4.5rem; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.fcard .pkiosk { width: 6.5rem; margin-block: -.5rem 0; }
+.card--found .found__dots { max-width: none; grid-template-columns: repeat(20, minmax(0, 1fr)); }
+.card--found .found__dots i:not(.is-on) { background: none; border: 1px solid var(--g500); box-sizing: border-box; }
+.card--found .key { margin-top: 1rem; }
+@media (min-width: 80rem) {
+  .found li { grid-template-columns: 3.5rem minmax(0, 1fr) 24rem 6.5rem; padding: .75rem 0; }
+  .found .pkiosk { grid-area: 1 / 1; }
+  .found h3 { grid-area: 1 / 2; }
+  .found__dots { grid-area: 1 / 3; }
+  .found__num { grid-area: 1 / 4; }
 }
-@media (min-width: 80rem) { .found--a li { grid-template-columns: minmax(0, 1fr) 34rem 6.5rem; } }
