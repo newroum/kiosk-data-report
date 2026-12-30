@@ -118,14 +118,17 @@ export function Opening() {
           젊은 성인보다 55세 이상이 키오스크를 훨씬 더 불편해했습니다
         </h2>
         <p className="chart-title">연령별 키오스크 불편 경험<Ref n={1} /></p>
-        <Bars
-          big
-          label={`연령별 키오스크 불편 경험: 성인(19~54세) ${ch0.troubleAdult}%, 55세 이상 ${ch0.troubleSenior}%`}
-          items={[
-            { name: '성인(19~54세)', value: ch0.troubleAdult },
-            { name: '55세 이상', value: ch0.troubleSenior, strong: true },
-          ]}
-        />
+        {/* 막대 없이 퍼센트만 보여 주고, 성인의 숫자는 55세 이상의 절반 크기입니다(12/30 Rom). 이유는 아래 막대로 */}
+        <ul className="agepct">
+          <li className="is-strong">
+            <strong>{ch0.troubleSenior.toFixed(1)}%</strong>
+            <span>55세 이상</span>
+          </li>
+          <li>
+            <strong>{ch0.troubleAdult.toFixed(1)}%</strong>
+            <span>성인(19~54세)</span>
+          </li>
+        </ul>
         <p className="chart-title">불편한 이유 (55세 이상, 2개까지)<Ref n={1} /></p>
         <Bars
           label={`55세 이상이 꼽은 불편한 이유: ${ch0.reasons.map((r) => `${r.name} ${r.value.toFixed(1)}%`).join(', ')}`}
