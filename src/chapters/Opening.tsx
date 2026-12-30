@@ -1,7 +1,7 @@
 import { Bars } from '../components/charts'
 import { FieldMap } from '../components/FieldMap'
 import { Bridge, Notes, Ref, Scene } from '../components/parts'
-import { ProblemKiosk } from '../components/ProblemKiosk'
+import { ProblemIcon } from '../components/ProblemIcon'
 import { SharedNeeds } from '../components/SharedNeeds'
 import { ch0, kca, kcaSenior } from '../data/numbers'
 import { CardDeck } from '../story/CardView'
@@ -38,7 +38,7 @@ function KioskDots({ count }: { count: number }) {
 // 휴대폰과 태블릿은 퀴즈 결과와 같은 넘기는 카드(12/30 Rom), 컴퓨터(1280px 이상)는 다섯 줄을 한눈에
 function Evidence() {
   const wide = useWide()
-  const title = `2022년 키오스크 ${kca.total}대 점검`
+  const title = '키오스크 스무 대를 점검한 결과 (2022년)' // '20대'는 나이로 읽힐 수 있어 '스무 대'로 적습니다(12/30 Rom)
   const head = <p className="chart-title">{title}<Ref n={3} /></p>
   if (!wide)
     return (
@@ -56,9 +56,9 @@ function Evidence() {
                 <h3>{f.name}</h3>
                 <div className="fcard">
                   <p className="fcard__num">
-                    <strong>{f.count}</strong> / {kca.total}대
+                    <strong>{f.count}</strong> / 총 {kca.total}대
                   </p>
-                  <ProblemKiosk n={n} />
+                  <ProblemIcon n={n} />
                 </div>
                 <div>
                   <KioskDots count={f.count} />
@@ -79,11 +79,11 @@ function Evidence() {
       <ul className="found">
         {FOUND.map((f, n) => (
           <li key={f.name}>
-            <ProblemKiosk n={n} />
+            <ProblemIcon n={n} />
             <h3>{f.name}</h3>
             <KioskDots count={f.count} />
             <p className="found__num">
-              {kca.total}대 중 <strong>{f.count}대</strong>
+              총 {kca.total}대 중 <strong>{f.count}대</strong>
             </p>
           </li>
         ))}
@@ -121,6 +121,7 @@ export function Opening() {
         </h2>
         <p className="chart-title">연령별 키오스크 불편 경험<Ref n={1} /></p>
         <Bars
+          big
           label={`연령별 키오스크 불편 경험: 성인(19~54세) ${ch0.troubleAdult}%, 55세 이상 ${ch0.troubleSenior}%`}
           items={[
             { name: '성인(19~54세)', value: ch0.troubleAdult },
