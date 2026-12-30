@@ -1,6 +1,6 @@
 import { Bars } from '../components/charts'
 import { FieldMap } from '../components/FieldMap'
-import { Bridge, Notes, Ref, Scene } from '../components/parts'
+import { Bridge, Ref, Scene } from '../components/parts'
 import { ProblemIcon } from '../components/ProblemIcon'
 import { SharedNeeds } from '../components/SharedNeeds'
 import { ch0, kca, kcaSenior } from '../data/numbers'
@@ -136,17 +136,6 @@ export function Opening() {
             items={kcaSenior.reasons.map((r) => ({ name: r.name, value: r.value, strong: true }))}
           />
         </div>
-        <Notes
-          start={1}
-          items={[
-            <>
-              서울AI재단, <a href="https://saif.or.kr/research-report" target="_blank" rel="noreferrer">『2025년 서울시민 디지털역량실태조사』</a>(2026), 19세 이상 서울시민 5,500명(55세 이상 2,500명) 가운데 키오스크 이용자의 응답.
-            </>,
-            <>
-              한국소비자원, <a href="https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE10476759" target="_blank" rel="noreferrer">『고령소비자 비대면 거래 실태조사』</a>(2020), 65세 이상 키오스크 이용자 {kcaSenior.total}명, 복수 응답 가운데 일부.
-            </>,
-          ]}
-        />
       </Scene>
 
       <Scene id="senior-first">
@@ -164,14 +153,6 @@ export function Opening() {
 
       <Scene id="found">
         <Evidence />
-        <Notes
-          start={3}
-          items={[
-            <>
-              한국소비자원, <a href="https://clik.nanet.go.kr/clikr-collection/policyinfo/207/1037/2022/CLIKC6337614063940252_attach_1.pdf" target="_blank" rel="noreferrer">『키오스크(무인정보단말기) 이용 실태조사』</a>(2022), 38-46쪽. 당시 기준은 글자 높이 12mm, 화면 높이 1,220mm입니다.
-            </>,
-          ]}
-        />
       </Scene>
 
       <Bridge>현장은 어떨까요?</Bridge>
