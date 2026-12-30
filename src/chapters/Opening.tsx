@@ -155,7 +155,6 @@ export function Opening() {
       <TextResizable />
 
       <Scene id="found">
-        <h2 className="opening__h">화면 높이와 안내 방식에도 문제가 있었습니다</h2>
         <div className="found-kiosks">
           <div className="found__head">
             <p className="chart-title">2022년 키오스크 {kca.total}대 점검<Ref n={4} /></p>
@@ -167,7 +166,7 @@ export function Opening() {
           start={4}
           items={[
             <>
-              한국소비자원, <a href="https://clik.nanet.go.kr/clikr-collection/policyinfo/207/1037/2022/CLIKC6337614063940252_attach_1.pdf" target="_blank" rel="noreferrer">『키오스크(무인정보단말기) 이용 실태조사』</a>(2022), 38-47쪽. 당시 화면 높이 기준은 1,220mm입니다.
+              한국소비자원, <a href="https://clik.nanet.go.kr/clikr-collection/policyinfo/207/1037/2022/CLIKC6337614063940252_attach_1.pdf" target="_blank" rel="noreferrer">『키오스크(무인정보단말기) 이용 실태조사』</a>(2022), 38, 42-46쪽. 당시 화면 높이 기준은 1,220mm입니다.
             </>,
           ]}
         />
