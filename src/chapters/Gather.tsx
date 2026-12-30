@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react'
-import { Bridge, ChapterBand, Notes, Ref, Scene } from '../components/parts'
+import { Bridge, ChapterBand, Ref, Scene } from '../components/parts'
 import { CardDeck } from '../story/CardView'
 import { useWide } from '../story/StoryView'
 
@@ -19,8 +19,6 @@ import { useWide } from '../story/StoryView'
 type Chip = { name: string; where: '고궁' | '카페' }
 type Way = { title: string; chips: Chip[]; rule: ReactNode; did: ReactNode; result: ReactNode }
 
-const NOTICE_URL = 'https://www.law.go.kr/행정규칙/디지털취약계층의정보접근및이용편의증진을위한고시'
-const GUIDE_URL = 'https://smart.seoul.go.kr/board/41/7241/board_view.do'
 
 // 결과 숫자는 고궁·카페 장에 나온 것만 다시 씁니다.
 const WAYS: Way[] = [
@@ -125,17 +123,6 @@ export function Gather() {
         ) : (
           <WayDeck />
         )}
-        <Notes
-          start={4}
-          items={[
-            <>
-              <a href={NOTICE_URL} target="_blank" rel="noreferrer">「디지털취약계층의 정보 접근 및 이용 편의 증진을 위한 고시」</a>(과학기술정보통신부고시 제2026-1호, 2026. 1. 22. 시행), 별표 5, <span className="nowrap">7.h(방법 1)</span>, 7.f(방법 2), 7.c(방법 3), 3.g(방법 4).
-            </>,
-            <>
-              서울디지털재단, <a href={GUIDE_URL} target="_blank" rel="noreferrer">『고령층 친화 디지털 접근성 표준: 무인정보단말기(키오스크) 적용가이드』</a>(2021), 11-12쪽.
-            </>,
-          ]}
-        />
       </Scene>
 
       <Bridge>화면을 바꾼 뒤에도 풀어야 할 숙제가 남았습니다.</Bridge>

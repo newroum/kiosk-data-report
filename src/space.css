@@ -22,7 +22,7 @@
 .methods .chips { margin: var(--space-sm) 0; }
 .scene__body > h3:has(+ .lead), .scene h2.opening__h:has(+ .first), .scene h2.opening__h:has(+ .field) { margin-bottom: var(--space-sm) !important; }
 .story .story__title { margin-bottom: var(--space-sm); }
-.facts + .footnote, .scene__body > .notes, .darkstat .notes { margin-top: var(--space-sm) !important; }
+.facts + .footnote { margin-top: var(--space-sm) !important; }
 .band__top { margin-top: var(--space-sm); }
 @media (max-width: 79.99rem) { .advisors > div + div { margin-top: var(--space-sm); } }
 .colophon h2 { margin-bottom: var(--space-sm); }
@@ -131,7 +131,6 @@
   .found h3 { grid-area: 1 / 1; }
   .found__num { grid-area: 1 / 3; justify-self: end; }
   .found__dots { grid-area: 1 / 2; width: 100%; max-width: none; }
-  #found .notes { max-width: 60rem; margin-inline: auto; }
   .learn__what { max-width: none; text-align: center; }
   .learn__what span { display: block; }
   .learn { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; max-width: 70rem; margin-inline: auto; padding: 2rem 1.5rem; }
@@ -180,7 +179,6 @@
 #opening .bars__track { height: .5rem; }
 #opening .agepct + .chart-title, #opening .also { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--stroke); }
 #opening .chart-title { margin-bottom: 1.25rem; }
-#opening .also { margin-bottom: 1.25rem; }
 /* 연령별 퍼센트(48/80): 휴대폰은 막대그래프 위에, 컴퓨터는 퍼센트와 막대그래프 둘을 세 칸으로 나란히 */
 .agepct { display: grid; margin: 0; word-break: keep-all; }
 .agepct strong { font-size: 3rem; font-weight: 700; line-height: 3.5rem; letter-spacing: -.02em; }
@@ -192,9 +190,8 @@
   .agepct strong { font-size: 5rem; line-height: 5.5rem; }
   .agepct b { font-size: 1.375rem; line-height: 2rem; white-space: nowrap; }
   #opening .agepct + .chart-title { grid-area: 2 / 2; margin-top: 0; padding-top: 0; border-top: 0; }
-  #opening .scene__body > .bars { grid-area: 3 / 2; margin-bottom: 1.5rem; }
+  #opening .scene__body > .bars { grid-area: 3 / 2; }
   #opening .also { grid-area: 2 / 3 / 4 / 4; margin-top: 0; padding-top: 0; border-top: 0; }
-  #opening .scene__body:has(> .agepct) > .notes { grid-column: 1 / -1; }
   .chart-title__who { display: block; }
 }
 
@@ -218,3 +215,10 @@
   .found__dots { grid-area: 1 / 3; }
   .found__num { grid-area: 1 / 4; }
 }
+
+/* 출처(12/30 Rom): 각주 다섯 개를 리포트 맨 아래에 모읍니다 */
+.sources { grid-column: 1 / -1; }
+.sources .notes { max-width: 48rem; margin: 0; }
+/* 번호를 눌러 온 출처는 흰 바탕으로 표시합니다 */
+.notes li:focus { outline: none; background: var(--card); box-shadow: 0 0 0 .5rem var(--card), -1.25rem 0 0 .5rem var(--card); }
+.notes__back { white-space: nowrap; padding: .5rem 0; }

@@ -114,7 +114,6 @@
   #gather { --ways: calc((2 * var(--content) - var(--g)) / 3); }
   .methods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g); max-width: none; }
   .band + .scene > .scene__body > .methods { align-self: center; width: var(--ways); }
-  .band + .scene > .scene__body > .notes { align-self: center; width: var(--ways); max-width: none; }
   .methods > li { display: flex; flex-direction: column; padding: 2rem; }
   .methods .chips { margin: 1rem 0 2rem; }
   .methods > li > .method__result { margin-top: auto; }
