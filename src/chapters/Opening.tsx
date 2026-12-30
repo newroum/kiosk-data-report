@@ -1,10 +1,11 @@
-import { useEffect } from 'react'
 import { Bars } from '../components/charts'
 import { FieldMap } from '../components/FieldMap'
 import { Bridge, Notes, Ref, Scene } from '../components/parts'
+import { ProblemKiosk } from '../components/ProblemKiosk'
 import { SharedNeeds } from '../components/SharedNeeds'
 import { ch0, kca, kcaSenior } from '../data/numbers'
-import { foundView, Kiosk, PROBLEM } from './FoundDraft'
+import { CardDeck } from '../story/CardView'
+import { useWide } from '../story/StoryView'
 
 // 시작 파트 (v2 새 구성): 첫 화면 → 시니어가 겪는 불편 → 그래서 시니어부터 → 키오스크 20대 점검 → 현장 11곳 지도 → 1장 퀴즈 (12/24 Rom이 정한 순서).
 // 현장 지도와 '시니어부터'는 v1 0장에서 가져왔습니다(12/24 Rom). 고궁과 카페를 골랐다는 문단은 1장 끝, 고궁 바로 앞에 있습니다. '키오스크가 불편했던 사람' 막대는 이미 있으므로 한 번만 둡니다.
@@ -17,45 +18,77 @@ const HOME = 'https://code-for-korea.github.io/barrier-free-kiosk/'
 // 필요한 기능의 이름은 여기서 먼저 말하지 않고 다음 그림에서 보여 줍니다(12/30 Rom: 유도하는 것처럼 보임).
 // 다섯 이름은 띄어쓰기까지 14자로 맞췄습니다(12/30 Rom).
 // 6.4%(과기정통부 의원실 제출 자료)는 공개 원문이 없어 지우고, 소비자원 보고서의 다섯 줄만 씁니다(12/30 Rom).
-const FOUND: { name: string; count: number }[] = [
-  { name: '글자가 기준보다 작은 기기', count: kca.text },
-  { name: '점자와 음성이 부족한 기기', count: kca.voice },
-  { name: '직원 호출이 전화뿐인 기기', count: kca.hearing },
-  { name: '화면이 기준보다 높은 기기', count: kca.height },
-  { name: '영어나 외국어가 적힌 기기', count: kca.words },
+const FOUND: { tab: string; name: string; count: number }[] = [
+  { tab: '글자 크기', name: '글자가 기준보다 작은 기기', count: kca.text },
+  { tab: '점자와 음성', name: '점자와 음성이 부족한 기기', count: kca.voice },
+  { tab: '직원 호출', name: '직원 호출이 전화뿐인 기기', count: kca.hearing },
+  { tab: '화면 높이', name: '화면이 기준보다 높은 기기', count: kca.height },
+  { tab: '외국어', name: '영어나 외국어가 적힌 기기', count: kca.words },
 ]
-function Evidence() {
-  // 시안 주소로 들어오면 바로 이 그래프로 내려갑니다
-  useEffect(() => {
-    if (!foundView) return
-    const t = setTimeout(() => document.getElementById('found')?.scrollIntoView({ behavior: 'instant' }), 600)
-    return () => clearTimeout(t)
-  }, [])
+function KioskDots({ count }: { count: number }) {
   return (
-    <ul className={foundView ? `found found--${foundView}` : 'found'}>
-      {FOUND.map((f, n) => (
-        <li key={f.name}>
-          {foundView === 'c' && (
-            <div className="found__pic">
-              <Kiosk>{PROBLEM[n]}</Kiosk>
-            </div>
-          )}
-          <h3>{f.name}</h3>
-          <p className="found__num">
-            {kca.total}대 중 <strong>{f.count}대</strong>
-          </p>
-          <div className="found__dots" aria-hidden="true">
-            {Array.from({ length: kca.total }, (_, i) =>
-              foundView === 'a' ? (
-                <Kiosk key={i} on={i < f.count} />
-              ) : (
-                <i key={i} className={i < f.count ? 'is-on' : undefined} />
-              ),
-            )}
-          </div>
-        </li>
+    <div className="found__dots" aria-hidden="true">
+      {Array.from({ length: kca.total }, (_, i) => (
+        <i key={i} className={i < count ? 'is-on' : undefined} />
       ))}
-    </ul>
+    </div>
+  )
+}
+
+// 휴대폰과 태블릿은 퀴즈 결과와 같은 넘기는 카드(12/30 Rom), 컴퓨터(1280px 이상)는 다섯 줄을 한눈에
+function Evidence() {
+  const wide = useWide()
+  const title = `2022년 키오스크 ${kca.total}대 점검`
+  const head = <p className="chart-title">{title}<Ref n={3} /></p>
+  if (!wide)
+    return (
+      <div className="found-kiosks found-kiosks--cards">
+        {head}
+        <CardDeck
+          title={title}
+          tabs={FOUND.map((f) => f.tab)}
+          cards={FOUND.map((f, n) => ({
+            kind: 'found',
+            topic: n,
+            title: f.name,
+            face: (
+              <>
+                <h3>{f.name}</h3>
+                <div className="fcard">
+                  <p className="fcard__num">
+                    <strong>{f.count}</strong> / {kca.total}대
+                  </p>
+                  <ProblemKiosk n={n} />
+                </div>
+                <div>
+                  <KioskDots count={f.count} />
+                  <p className="key">점 하나당 한 대</p>
+                </div>
+              </>
+            ),
+          }))}
+        />
+      </div>
+    )
+  return (
+    <div className="found-kiosks">
+      <div className="found__head">
+        {head}
+        <p className="key">점 하나당 한 대</p>
+      </div>
+      <ul className="found">
+        {FOUND.map((f, n) => (
+          <li key={f.name}>
+            <ProblemKiosk n={n} />
+            <h3>{f.name}</h3>
+            <KioskDots count={f.count} />
+            <p className="found__num">
+              {kca.total}대 중 <strong>{f.count}대</strong>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
@@ -134,13 +167,7 @@ export function Opening() {
       <Bridge>그런데 키오스크는 얼마나 준비되어 있을까요?</Bridge>
 
       <Scene id="found">
-        <div className="found-kiosks">
-          <div className="found__head">
-            <p className="chart-title">2022년 키오스크 {kca.total}대 점검<Ref n={3} /></p>
-            {foundView === 'a' ? <p className="key key--kiosk">키오스크 하나당 한 대</p> : <p className="key">점 하나당 한 대</p>}
-          </div>
-          <Evidence />
-        </div>
+        <Evidence />
         <Notes
           start={3}
           items={[
