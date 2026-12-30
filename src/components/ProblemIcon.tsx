@@ -2,17 +2,19 @@ import type { ReactNode } from 'react'
 
 // 키오스크 스무 대 점검의 항목마다 붙이는 선 아이콘(12/30 Rom: 키오스크 그림은 빼고 아이콘만).
 // Opening.tsx의 FOUND와 같은 순서: 글자 크기, 꺼진 소리, 전화기, 높이, 외국어(지구본 앞에 말풍선, 12/30 Rom)
+// 눈에 같은 크기와 굵기로 보이게 보정했습니다(12/30 Rom): 폭과 높이는 24칸 가운데 17~20칸,
+// 선이 성긴 스피커와 화살표는 조금 굵게(1.6), 선이 촘촘한 외국어는 조금 가늘게(1.4)
 const ICONS: ReactNode[] = [
-  <path key="text" d="M2.5 7V4.5h11V7M8 4.5v15M5.5 19.5h5M14.5 13v-1.5h7V13M18 11.5v8M16.5 19.5h3" />,
-  <path key="voice" d="M11 5L6.5 9H3v6h3.5l4.5 4zM16 9.5l5 5M21 9.5l-5 5" />,
-  <path key="call" d="M21 16.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.4 2.1L8.5 10.6a14 14 0 0 0 5 5l1.2-1.2a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.6 1.9z" />,
-  <path key="height" d="M4 3.5h16M12 20.5v-12M7 13l5-5 5 5" />,
-  <path key="words" d="M8.18 12A7 7 0 1 1 13 15.84M11.79 12A3 7 0 0 1 14.5 2A3 7 0 0 1 14.5 16M7.5 9h14M4 12h7a2 2 0 0 1 2 2v3.5a2 2 0 0 1-2 2H7.5L4 22v-2.5a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2zM5 14.6h5M5 17h5" />,
+  <path key="text" strokeWidth="1.5" d="M2.5 7.25V4h12v3.25M8.5 4v16M5.75 20h5.5M14.5 13.75V12h7v1.75M18 12v8M16.25 20h3.5" />,
+  <path key="voice" strokeWidth="1.6" d="M11.5 4L6.75 8.25H2.5v7.5h4.25L11.5 20zM16 9.25l5.5 5.5M21.5 9.25L16 14.75" />,
+  <path key="call" strokeWidth="1.55" d="M21.25 16.6v2.9a2 2 0 0 1-2.2 2A17.8 17.8 0 0 1 2.5 4.95 2 2 0 0 1 4.5 2.75h2.9a2 2 0 0 1 2 1.7c.1.9.35 1.85.65 2.7a2 2 0 0 1-.45 2.1L8.4 10.45a14.4 14.4 0 0 0 5.15 5.15l1.2-1.2a2 2 0 0 1 2.1-.45c.85.3 1.8.55 2.7.65a2 2 0 0 1 1.7 2z" />,
+  <path key="height" strokeWidth="1.6" d="M3.5 3.25h17M12 21V8M5.75 14L12 7.75 18.25 14" />,
+  <path key="words" strokeWidth="1.47" transform="translate(.6 .4) scale(.95)" d="M7.75 11.25A7 7 0 1 1 14 15.98M11.3 11.25A3.1 7 0 0 1 14.5 2A3.1 7 0 0 1 14.5 16M8.05 6.5h12.9M4 11.25h8a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7.5L4.25 22v-2.75H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zM5.5 15.25h5" />,
 ]
 
 export function ProblemIcon({ n }: { n: number }) {
   return (
-    <svg className="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg className="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {ICONS[n]}
     </svg>
   )
