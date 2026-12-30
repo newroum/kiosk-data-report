@@ -98,7 +98,6 @@
 /* 65세 이상 조사: 앞의 막대 카드와 같은 모양 */
 .also { margin-top: 1.5rem; }
 .also .chart-title { margin-top: 0; }
-.also .bars { margin-bottom: 0; background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r-card); }
 .found { gap: 2rem; }
 .found li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .5rem .75rem; }
 .found h3 { margin: 0; font-size: var(--t-key); font-weight: 600; line-height: 1.75rem; }
@@ -123,7 +122,6 @@
   #found .scene__body, #learn .scene__body { max-width: none; width: auto; }
   #found .opening__h, .learn__title { max-width: none; text-align: center; }
   .scene__body > .also { grid-column: 1 / -1; max-width: none; margin-top: var(--space-md); }
-  .also .bars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
   .found-kiosks { max-width: 60rem; margin-inline: auto !important; }
   .found { gap: 0; }
   .found li { grid-template-columns: minmax(0, 1fr) 24rem 6.5rem; gap: 0 1.5rem; align-items: center; padding: 1rem 0; }
@@ -154,14 +152,6 @@
 .found__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin-bottom: .6rem; }
 .found__head .chart-title { margin: 0; }
 
-/* 인트로 그래프 카드의 안쪽 여백은 모두 같게(12/30 Rom). 첫 줄 글자의 빈 위쪽만큼 padding-top을 줄여, 눈에 보이는 위아래가 24(컴퓨터 32)가 됩니다 */
-#opening .bars, #opening .found { padding: 1.25rem 1.5rem 1.5rem; }
-#opening .bars__row :is(.bars__name, .bars__value), #opening .found :is(h3, .found__num) { line-height: 1.5rem; }
-@media (min-width: 56rem) {
-  #opening .bars, #opening .found { padding: 1.75rem 2rem 2rem; }
-  #opening .found { padding-bottom: 1.5rem; }
-}
-
 /* 범례 글자(12/30 Rom): 휴대폰과 태블릿 12, 컴퓨터(1280px 이상) 14 */
 .key, .sc__what .key, .darkstat .key, .dots__unit { font-size: .75rem; }
 @media (min-width: 80rem) { .key, .sc__what .key, .darkstat .key, .dots__unit { font-size: .875rem; } }
@@ -183,22 +173,43 @@
 /* 묶음 제목은 컴퓨터에서 20px(12/30 Rom). 글자 단계: 구역 24/40, 소제목 18/24, 묶음 제목 16/20(카드 제목은 휴대폰 18), 항목·본문 16/18, 작은 이름 14/16 */
 @media (min-width: 80rem) { .found h3, .learn h4 { font-size: var(--t-sub); } }
 
-/* 20대 점검(12/30 Rom): 휴대폰과 태블릿은 퀴즈 결과와 같은 넘기는 카드, 컴퓨터(1280px 이상)는 그림이 붙은 다섯 줄 */
-.pkiosk { display: block; }
+/* 인트로 그래프(12/30 Rom: 카드에 갇혀서 오히려 복잡함): 상자 없이 배경 위에 바로 두고, 그래프 사이는 얇은 선 하나로 나눕니다 */
+#opening .bars { gap: 1.25rem; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+#opening .bars__row { row-gap: .5rem; }
+#opening .bars__row :is(.bars__name, .bars__value) { line-height: 1.5rem; }
+#opening .bars__name { font-size: var(--fs-body); }
+#opening .bars__track { height: .5rem; }
+#opening .bars + .chart-title, #opening .also { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--stroke); }
+#opening .chart-title { margin-bottom: 1.25rem; }
+#opening .bars--big .bars__value { font-size: 2.25rem; font-weight: 700; line-height: 2.5rem; letter-spacing: -.02em; }
+#opening .bars--big .bars__track { height: 1.25rem; }
+#opening .also { margin-bottom: 1.25rem; }
+@media (min-width: 80rem) {
+  #opening .bars + .chart-title { margin-top: 0; padding-top: 0; border-top: 0; }
+  #opening .scene__body:has(> .bars) { column-gap: 5rem; }
+  #opening .also { margin-top: 3rem; padding-top: 3rem; }
+  #opening .also .bars { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; }
+  #opening .bars--big .bars__value { font-size: 4rem; line-height: 4.5rem; }
+  #opening .bars--big .bars__track { height: 2rem; }
+}
+
+/* 키오스크 스무 대 점검(12/30 Rom): 휴대폰과 태블릿은 퀴즈 결과와 같은 넘기는 카드, 컴퓨터(1280px 이상)는 상자 없이 아이콘이 붙은 다섯 줄 */
+.picon { display: block; }
 .found-kiosks--cards { max-width: none !important; }
-.found-kiosks--cards .chart-title { margin: 0 0 var(--space-xs); }
+#opening .found-kiosks--cards .chart-title { margin: 0 0 var(--space-xs); }
 .card--found { min-height: 0; gap: 1.5rem; }
 .card--found h3 { margin: 0; font-size: var(--t-card); font-weight: 600; line-height: 1.75rem; }
-.fcard { display: flex; align-items: flex-end; justify-content: space-between; }
+.fcard { display: flex; align-items: center; justify-content: space-between; }
 .fcard__num { margin: 0; line-height: 1; color: var(--ink-soft); }
 .fcard__num strong { font-size: 4.5rem; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
-.fcard .pkiosk { width: 6.5rem; margin-block: -.5rem 0; }
-.card--found .found__dots { max-width: none; grid-template-columns: repeat(20, minmax(0, 1fr)); }
+.fcard .picon { width: 4rem; }
+.card--found .found__dots { max-width: none; }
 .card--found .found__dots i:not(.is-on) { background: none; border: 1px solid var(--g500); box-sizing: border-box; }
 .card--found .key { margin-top: 1rem; }
 @media (min-width: 80rem) {
-  .found li { grid-template-columns: 3.5rem minmax(0, 1fr) 24rem 6.5rem; padding: .75rem 0; }
-  .found .pkiosk { grid-area: 1 / 1; }
+  .found { padding: 0; border: 0; border-top: 1px solid var(--stroke); border-bottom: 1px solid var(--stroke); border-radius: 0; background: none; }
+  .found li, .found li:first-child, .found li:last-child { grid-template-columns: 2.5rem minmax(0, 1fr) 24rem 7.5rem; padding: 1.25rem 0; }
+  .found .picon { grid-area: 1 / 1; }
   .found h3 { grid-area: 1 / 2; }
   .found__dots { grid-area: 1 / 3; }
   .found__num { grid-area: 1 / 4; }
