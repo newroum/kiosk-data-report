@@ -9,16 +9,14 @@ export function Bars({
   items,
   max = 100,
   label,
-  big,
 }: {
   items: { name: string; value: number; strong?: boolean }[]
   max?: number
   label: string
-  big?: boolean // 숫자를 크게 보여 줄 때
 }) {
   const { ref, seen } = useInView<HTMLDivElement>(0.3)
   return (
-    <div ref={ref} className={`bars ${big ? 'bars--big' : ''} ${seen ? 'is-seen' : ''}`} role="img" aria-label={label}>
+    <div ref={ref} className={`bars ${seen ? 'is-seen' : ''}`} role="img" aria-label={label}>
       {items.map((it) => (
         <div key={it.name} className={`bars__row ${it.strong ? 'is-strong' : ''}`} aria-hidden="true">
           <span className="bars__name">{it.name}</span>
