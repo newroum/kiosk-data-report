@@ -138,10 +138,10 @@ html[data-high-contrast] .band__num { box-shadow: 0 0 0 2px var(--ink); }
 
 /* ══ 글자와 여백 위계 (12/23) ══
    줄 간격 넷: 장 제목 1.2, 구역·카드 제목 1.3, 본문 1.6, 작은 글 1.5. 글자 크기(12/23 Rom, 레퍼런스 표 그대로): 장·구역 제목 32 / 카드 제목 20 / 본문 16 / 작은 글 12.
-   여백은 가까운 것부터: 이름과 문장 8 / 문장과 문장, 카드와 카드 16 / 글과 그림, 카드 안쪽 24 / 장면 48 / 구역 80 / 장 120. */
+   여백은 space.css의 네 단계(12/29 Rom). --s1~--s4는 그 네 단계의 다른 이름이고, 장과 장 사이만 --s6(120)입니다. */
 :root {
   --fs-display: 2rem; --fs-title: 2rem; --fs-section: 2rem; --fs-card: 1.25rem; --fs-body: 1rem; --fs-small: .75rem;
-  --s1: .5rem; --s2: 1rem; --s3: 1.5rem; --s4: 3rem; --s5: 5rem; --s6: 7.5rem;
+  --s1: var(--space-xs); --s2: var(--space-sm); --s3: var(--space-md); --s4: var(--space-lg); --s5: 5rem; --s6: 7.5rem;
 }
 body { line-height: 1.6; }
 
@@ -189,8 +189,15 @@ body { line-height: 1.6; }
 /* 방법마다: 할 일 한 줄, 근거와 예시, 확인한 결과 */
 .method__rule { display: grid; gap: .25rem; margin-bottom: var(--s2); }
 .method__rule p { margin: 0; line-height: 1.6; }
-.method__rule .method__src { font-size: var(--fs-small); line-height: 1.5; color: var(--ink-soft); }
+.method__rule .method__did { font-size: .875rem; line-height: 1.5; color: var(--ink-soft); }
 .methods + .footnote { margin-top: var(--s2); }
+/* 각주: 카드의 작은 번호와, 카드 아래에서 기준 원문으로 잇는 목록 */
+.ref { font-size: .75em; line-height: 0; }
+.ref a { padding: .5rem .1rem; color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+.notes { margin: var(--s2) 0 0; padding-left: 1.25rem; font-size: .875rem; line-height: 1.6; color: var(--ink-soft); word-break: keep-all; }
+.notes li { list-style: decimal; scroll-margin-top: 6rem; }
+.notes li + li { margin-top: .5rem; }
+.notes a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
 .insights { gap: var(--s2); margin: 0; }
 .insights h4 { display: block; }
 .insights h4 b { display: block; margin-bottom: .25rem; font-size: var(--fs-body); }
@@ -296,36 +303,5 @@ body { line-height: 1.6; }
   .focus__step + .focus__step { margin-top: 60vh; margin-top: 60svh; }
 }
 
-/* ── 시작: 현장 지도와 '시니어부터'(12/24 Rom, v1 0장에서 가져옴) ── */
-#field, #senior-first { --map: var(--g300); --map-on: var(--palace); --care-bg: var(--g200); --ink-faint: var(--ink-soft); --lime: var(--palace); }
-#field .ask__sub { color: var(--ink); }
-#field .fmap { margin-bottom: var(--s3); }
-#field .ftabs button { min-height: 3rem; font-size: var(--fs-body); font-weight: 500; }
-#field .fchip { min-height: 2.75rem; border-radius: 12px; background: var(--card); font-size: var(--fs-small); }
-#field .fchip.is-on { background: var(--ink); }
-#field .fmemo { border-radius: var(--r-card); scroll-margin: 1rem; }
-.field__end { display: grid; gap: var(--s1); }
-.first { display: grid; gap: var(--s3); }
-.first__why { margin: var(--s3) 0 0; }
-.first .needsmap { width: 100%; margin: 0 auto; }
-/* 컴퓨터: 현장 지도는 글이 왼쪽, 지도가 오른쪽 */
-@media (min-width: 80rem) {
-  #field .scene__body, #senior-first .scene__body { max-width: none; width: auto; }
-  .field, .first { max-width: none !important; }
-  .field { display: grid; grid-template-columns: 5fr 7fr; grid-template-rows: auto 1fr; column-gap: 3.5rem; }
-  .field__head { grid-column: 1; }
-  .field__end { grid-column: 1; align-content: start; gap: var(--s2); padding-top: var(--s2); }
-  .field > .fmap { grid-column: 2; grid-row: 1 / 3; min-width: 0; margin: 0; }
-  #field .ask__tip { margin-bottom: 0; }
-  /* '시니어부터'는 한 줄로 쌓고 가운데로(12/24 Rom) */
-  #senior-first .opening__h, .first__why { text-align: center; }
-  .first { justify-items: center; }
-  .first > div:first-child { width: 100%; max-width: 48rem; }
-  .first__why span { display: block; }
-  .first .needsmap { max-width: 38rem; }
-  #senior-first .lineup__one .who { height: 6rem; }
-  #senior-first .lineup__one.is-front .who { height: 10rem; }
-  .field__head, .field__end { max-width: 30rem; }
-}
 /* 1180px 폭에서 "편할까요?"만 둘째 줄에 남지 않게 */
 #field h2.opening__h { text-wrap: balance; }

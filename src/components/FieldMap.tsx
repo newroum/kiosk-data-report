@@ -8,14 +8,14 @@ import {
   type KeyboardEvent,
 } from "react";
 import { sites } from "../data/fieldwork";
-import { HANGARAM, HUB, MAP_H, MAP_W, seoulGu } from "../data/seoulMap";
+import { HANGARAM, HUB, LAND_H, LAND_TOP, MAP_W, seoulGu } from "../data/seoulMap";
 
-// 0장 현장 12대 (12/17 Rom 확정 시안 23)
+// 현장 12대 (12/17 Rom 확정 시안 23. 12/28 전국 지도와 비교한 뒤 이 모습으로 되돌림. 메모창은 그림자 없이 테두리)
 // - 묶음 탭을 고르면 서울 지도 위에 그 묶음의 장소 이름 칩이 뜹니다. 서울 밖은 아래 '그 외' 줄에 칩으로 둡니다.
 // - 칩을 누르면 그 칩 바로 아래에 메모창이 열리고, 아래 내용은 메모창 길이만큼 내려갑니다.
 // - 같은 칩을 다시 누르거나, 닫기·빈 곳·Esc로 닫습니다. 이전·다음 버튼은 두지 않습니다.
 // - 사진은 원본 화질이 낮아 뺐습니다(원본을 구하면 메모창 맨 위에 다시 넣기).
-// - 메모창 순서: 큰 문장 → 사용해 보니(나머지 관찰) → 관람약자를 위한 것('없습니다.'면 칸을 뺌)
+// - 메모창 순서: 이름 → 장소 정보 → 큰 문장 → 사용해 보니(나머지 관찰) → 관람약자를 위한 것('없습니다.'면 칸을 뺌)
 // - 큰 문장은 관찰 문장 가운데 하나를 그대로 고릅니다. 새로 쓰지 않습니다.
 
 type GroupKey = "none" | "hard" | "good";
@@ -65,10 +65,10 @@ const fan: Record<string, [number, number, Dir]> = {
   gogung: [-92, 18, "w"],
   minsok: [-20, -92, "n"],
   gongye: [92, -6, "e"],
-  pascucci: [-78, 58, "sw"],
+  pascucci: [-54, 58, "sw"],
   sejong: [-78, 58, "sw"],
   mmca: [78, -58, "ne"],
-  hangaram: [-24, 46, "sw"],
+  hangaram: [-24, 28, "sw"],
 };
 const seoulIds = new Set(Object.keys(fan));
 const guOf: Record<string, string> = { hangaram: "서초구" };
@@ -93,10 +93,10 @@ function Memo({ id, onClose }: { id: string; onClose: () => void }) {
       <button type="button" className="fmemo__x" onClick={onClose}>
         닫기
       </button>
+      <h4 className="fmemo__name">{s.name}</h4>
       <p className="fmemo__meta">
         {regionOf(id)} · {s.where} · {s.form}
       </p>
-      <h4 className="fmemo__name">{s.name}</h4>
       <p className="fmemo__lead">{glue(lead)}</p>
       {rest.length > 0 && (
         <div className="fmemo__sec">
@@ -109,7 +109,7 @@ function Memo({ id, onClose }: { id: string; onClose: () => void }) {
         </div>
       )}
       {care.length > 0 && (
-        <div className="fmemo__sec fmemo__sec--care">
+        <div className="fmemo__sec">
           <p className="fmemo__lab">관람약자를 위한 것</p>
           <ul className="fmemo__list">
             {care.map((t) => (
@@ -259,7 +259,7 @@ export function FieldMap() {
       >
         <div className="fmap__canvas">
           <svg
-            viewBox={`0 0 ${MAP_W} ${MAP_H}`}
+            viewBox={`0 ${LAND_TOP} ${MAP_W} ${LAND_H}`}
             role="img"
             aria-label="서울 지도. 고른 묶음의 장소가 있는 구를 진하게 칠했습니다."
           >
@@ -308,7 +308,7 @@ export function FieldMap() {
               id,
               {
                 left: `${((px + dx) / MAP_W) * 100}%`,
-                top: `${((py + dy) / MAP_H) * 100}%`,
+                top: `${((py + dy - LAND_TOP) / LAND_H) * 100}%`,
               },
               dir,
             );

@@ -1,4 +1,5 @@
 import { Bridge, ChapterBand, Footnote, Scene, Speaker } from '../components/parts'
+import { LearnIcon } from '../components/LearnIcon'
 import { surveys } from '../data/numbers'
 import { quizStory } from '../story/data'
 import { StoryView } from '../story/StoryView'
@@ -11,21 +12,45 @@ import { StoryView } from '../story/StoryView'
 // 장 제목 '키오스크 교육과 퀴즈'(12/22 Rom). 청주에서는 강사가 따로 강의하지 않았고, 퀴즈 안에 설명(교육 내용)이 들어 있었습니다. '강의를 듣고'라고 쓰지 않습니다.
 const TOTAL = surveys.quiz.total
 
+// 퀴즈를 풀기 전에 보여 준 설명(12/29 Rom). 그림은 선 아이콘이고(components/LearnIcon.tsx, 12/30 Rom), 글은 원문을 한 문장으로 줄였습니다.
+const LEARN = [
+  { name: '고대비', text: '배경과 글자의 색을 뚜렷하게 구분해 보여 줍니다.' },
+  { name: '확대 보기', text: '화면의 글자와 그림을 부분 확대합니다.' },
+  { name: '가+', text: '글자 크기 자체를 키웁니다.' },
+  { name: '높낮이 조절', text: '기기의 높낮이나 화면의 배치를 조절합니다.' },
+  { name: '직원 호출', text: '누르면 직원이 직접 찾아옵니다.' },
+]
+
 export function Quiz() {
   return (
     <article className="chapter" id="quiz">
-      <ChapterBand num="1" title="키오스크 교육과 퀴즈">
-        <p className="band__lead">
-          키오스크의 도움 기능과 주문 외래어를 시니어가 얼마나 알고 있는지 퀴즈로 살펴봤습니다.
-        </p>
-      </ChapterBand>
+      <ChapterBand num="1" title="키오스크 교육과 퀴즈" />
 
       <Scene>
         <Speaker kind="reader" who="할아버지 (고개를 갸웃하는 모습)" senior={{ person: 'grandpa', mood: 'puzzled' }}>
           이 버튼은 누르면 어떻게 되는 거지?
         </Speaker>
-        <p className="lead">별도 강의 없이, 퀴즈 안에 도움 기능과 외래어 설명을 넣어 바로 확인했습니다.</p>
+        <p className="lead">키오스크의 도움 기능과 주문 외래어를 시니어가 얼마나 알고 있는지 퀴즈로 살펴봤습니다.</p>
         <Footnote>2026년 8월 청주 박람회에서 50~70대 {TOTAL}명이 답했습니다.</Footnote>
+      </Scene>
+
+      <Scene id="learn">
+        <h3 className="learn__title">퀴즈를 풀기 전에 배리어프리 키오스크를 먼저 설명했습니다</h3>
+        <p className="learn__what">
+          <span><strong>배리어프리 키오스크</strong>는 나이가 많거나 장애가 있어도 누구나 어려움 없이 사용할 수 있게 만든 키오스크입니다.</span>{' '}
+          <span>배리어프리(barrier-free)는 '장벽이 없다'는 뜻입니다. 아래의 도움 기능 다섯 가지가 대표적인 예입니다.</span>
+        </p>
+        <ul className="learn">
+          {LEARN.map((l, i) => (
+            <li key={l.name}>
+              <LearnIcon n={i} />
+              <div>
+                <h4>{l.name}</h4>
+                <p>{l.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </Scene>
 
       <StoryView story={quizStory} />

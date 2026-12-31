@@ -1,21 +1,24 @@
 import { type ReactNode } from 'react'
-import { Bridge, ChapterBand, Footnote, Scene } from '../components/parts'
+import { Bridge, ChapterBand, Ref, Scene } from '../components/parts'
 import { CardDeck } from '../story/CardView'
 import { useWide } from '../story/StoryView'
 
 // 모아 보기: 고궁과 카페에서 손본 곳을 네 가지 방법으로 묶습니다.
 // 12/24 Rom: '알아야 할 것은 먼저'를 뺌. 무료 입장과 단체 요금은 2장에 그대로 있고 여기서는 묶지 않습니다.
-// 12/24 Rom: 방법마다 근거를 적되 '권장합니다'를 되풀이하지 않습니다. '도움 기능 버튼'은 방법 2에만 둡니다.
-// 휴대폰과 태블릿은 넘기는 카드, 컴퓨터는 한눈에 보는 2×2입니다(컴퓨터 배치는 Rom이 고르는 중).
+// 12/24 Rom: '도움 기능 버튼'은 방법 2에만 둡니다.
+// 12/28 Rom: 카드 안에 바꾼 것과 근거를 함께 적고(Rom이 쓴 문구), 카드 아래 각주에서 기준 원문으로 잇습니다. 네 카드의 줄 수를 맞췄으니 문구를 고치면 다시 보세요.
+// 고시 별표 5의 항목은 모두 '~해야 한다'라서 '권장'이 아니라 '기준'이라고 적습니다. 10mm는 서울디지털재단이 권하는 크기입니다.
+// 휴대폰과 태블릿은 넘기는 카드, 컴퓨터는 한눈에 보는 2×2입니다(12/28 Rom이 고름).
 //
 // 근거(2026-12-24 확인)
-//  - 고시: 과기정통부 「장애인·고령자 등의 정보 접근 및 이용 편의 증진을 위한 고시」 별표 5
+//  - 고시: 과기정통부 「디지털취약계층의 정보 접근 및 이용 편의 증진을 위한 고시」 별표 5 (2026. 1. 22.부터 이 이름. 전에는 「장애인·고령자 등의 …」)
 //    방법 1은 7.h(쉬운 용어), 방법 2는 7.f(기호와 문자), 방법 3은 7.c(단순한 배치), 방법 4는 3.g(글자 높이 7.25mm)
 //  - 10mm: 서울디지털재단 「고령층 친화 디지털 접근성 표준」 무인정보단말기 적용가이드(2021) 1-1. 화면에서 자로 잰 크기
 //  - 9.8mm: 실제로 잰 값이 아니라 계산한 값. 시제품(cfk-app.vercel.app/kiosk-tour)은 1080×1920, 27인치 기준으로 디자인함(Rom).
 //    36px × 0.3113mm(27인치에서 1px) × 0.875(Pretendard 한글의 높이 비율, 가운데값)
 type Chip = { name: string; where: '고궁' | '카페' }
-type Way = { title: string; chips: Chip[]; rule: ReactNode; why: string[]; result: ReactNode }
+type Way = { title: string; chips: Chip[]; rule: ReactNode; did: ReactNode; result: ReactNode }
+
 
 // 결과 숫자는 고궁·카페 장에 나온 것만 다시 씁니다.
 const WAYS: Way[] = [
@@ -25,8 +28,8 @@ const WAYS: Way[] = [
       { name: '야간관람 안내', where: '고궁' },
       { name: '옵션 낱말', where: '카페' },
     ],
-    rule: <>외래어와 전문용어는 <strong>일상에서 쓰는 말</strong>로 바꿉니다.</>,
-    why: ['정부 고시도 어려운 외래어는 피하라고 정했습니다.', "그래서 카페의 가장 큰 컵은 이제 '벤티'가 아니라 '특대'입니다."],
+    rule: <>낯선 용어는 <strong>쉬운 말</strong>로 풀어 씁니다.</>,
+    did: <>'벤티'를 '특대'로 바꾼 것처럼, 어려운 외래어를 피하라는 과기정통부 접근성 고시의 기준을 반영했습니다.<Ref n={4} /></>,
     result: <>카페에서 <strong>11명 중 8명</strong>이 풀어서 적은 <span className="nowrap">'크기-기본'</span>의 뜻을 맞혔습니다.</>,
   },
   {
@@ -35,22 +38,22 @@ const WAYS: Way[] = [
       { name: '도움 기능 버튼', where: '카페' },
       { name: '장바구니 버튼', where: '카페' },
     ],
-    rule: <>그림 옆에는 <strong>글자를 함께</strong> 적습니다.</>,
-    why: ['기호를 문자와 함께 보여 주는 것은 정부 고시의 기준이기도 합니다.', "카페의 도움 기능 버튼에는 '큰 글씨', '직원 부르기' 같은 이름이 생겼습니다."],
+    rule: <>아이콘 옆에 <strong>알기 쉬운 이름</strong>을 붙입니다.</>,
+    did: <>연필 아이콘을 '선택 바꾸기'로 바꾼 것처럼, 기호와 문자를 함께 두라는 정부 고시 기준을 따랐습니다.<Ref n={4} /></>,
     result: <>카페에서 이름을 붙인 버튼 두 개는 각각 <strong>11명 중 7명</strong>이 맞혔습니다.</>,
   },
   {
     title: '고를 것은 하나씩',
     chips: [{ name: '크기 고르기 화면', where: '카페' }], // 카드 이름은 '옵션 낱말'이지만 방법 1과 겹쳐 보여서 바뀐 화면의 이름으로 적음(12/24)
-    rule: <>한 화면에서는 <strong>한 가지만</strong> 묻습니다.</>,
-    why: ['화면을 단순하게 두라는 정부 고시와도 맞습니다.', '카페에서는 온도, 크기, 카페인을 차례로 고릅니다.'],
+    rule: <>한 화면에서는 <strong>하나만</strong> 고르게 합니다.</>,
+    did: <>온도·크기·카페인 순으로 단계를 나눠, 화면을 단순하게 배치하라는 정부 고시 기준을 반영했습니다.<Ref n={4} /></>,
     result: <>카페에서 <strong>11명 모두</strong> 다음에 무엇을 고를지 알 수 있었다고 답했습니다.</>,
   },
   {
     title: '글자는 크게',
     chips: [{ name: '글자', where: '고궁' }],
-    rule: <>서울디지털재단은 글자의 가로와 세로를 모두 <strong>10mm 이상</strong>으로 권합니다.</>,
-    why: ['정부 고시의 최소 기준은 글자 높이 7.25mm입니다.', '고궁 시제품에서 가장 많이 쓴 글자는 36px이고, 27인치 화면 기준으로 계산하면 높이가 약 9.8mm입니다.'],
+    rule: <>가로·세로 모두 <strong>10mm 이상</strong>을 권장합니다.</>,
+    did: <>정부 고시의 최소 높이(7.25mm)<Ref n={4} />보다 여유 있게 잡은 서울디지털재단 기준을 참고했습니다.<Ref n={5} /></>,
     result: <>고궁에서 글자가 작다는 답이 <strong>18명 중 13명에서 3명</strong>으로 줄었습니다.</>,
   },
 ]
@@ -68,11 +71,7 @@ function WayBody({ way }: { way: Way }) {
       </ul>
       <div className="method__rule">
         <p>{way.rule}</p>
-        {way.why.map((t) => (
-          <p key={t} className="method__src">
-            {t}
-          </p>
-        ))}
+        <p className="method__did">{way.did}</p>
       </div>
       <p className="method__result">{way.result}</p>
     </>
@@ -83,7 +82,7 @@ function WayDeck() {
   return (
     <div className="story story--ways">
       <CardDeck
-        title="개선 방법 네 가지"
+        title="개선 방법"
         cards={WAYS.map((way, i) => ({
           kind: 'way',
           topic: 0,
@@ -107,9 +106,8 @@ export function Gather() {
   const wide = useWide()
   return (
     <article className="chapter" id="gather">
-      <ChapterBand num="4" title="개선 방법 네 가지" />
+      <ChapterBand num="4" title="개선 방법" />
       <Scene>
-        <Footnote>결과는 고궁 설문 18명과 카페 설문 11명의 답입니다.</Footnote>
         {wide ? (
           <ol className="methods">
             {WAYS.map((way, i) => (
@@ -125,7 +123,6 @@ export function Gather() {
         ) : (
           <WayDeck />
         )}
-        <Footnote>개선 방법의 근거는 서울디지털재단의 고령층 친화 키오스크 적용가이드(2021)와 과학기술정보통신부 고시의 무인정보단말기 접근성 검증 기준입니다.</Footnote>
       </Scene>
 
       <Bridge>화면을 바꾼 뒤에도 풀어야 할 숙제가 남았습니다.</Bridge>

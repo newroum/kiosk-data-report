@@ -2,6 +2,32 @@
 // 정보를 밝히는 자리라 명사로 끝맺는 짧은 줄로 씁니다(Rom 결정 12/16). 숫자 옆 꼬리표 이름과 같은 이름을 씁니다.
 // 4장 근거 표시 'NIA 자문'이 이곳(id method)으로 이어집니다.
 
+import type { ReactNode } from 'react'
+import { Notes } from '../components/parts'
+import { kcaSenior } from '../data/numbers'
+
+const NOTICE_URL = 'https://www.law.go.kr/행정규칙/디지털취약계층의정보접근및이용편의증진을위한고시'
+const GUIDE_URL = 'https://smart.seoul.go.kr/board/41/7241/board_view.do'
+
+// 본문의 작은 번호 1~5와 같은 순서입니다. 본문 아래에 있으면 헷갈려서 맨 아래로 모았습니다(12/30 Rom)
+const SOURCES: ReactNode[] = [
+  <>
+  서울AI재단, <a href="https://saif.or.kr/research-report" target="_blank" rel="noreferrer">『2025년 서울시민 디지털역량실태조사』</a>(2026), 19세 이상 서울시민 5,500명(55세 이상 2,500명) 가운데 키오스크 이용자의 응답.
+  </>,
+  <>
+  한국소비자원, <a href="https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE10476759" target="_blank" rel="noreferrer">『고령소비자 비대면 거래 실태조사』</a>(2020), 65세 이상 키오스크 이용자 {kcaSenior.total}명, 복수 응답 가운데 일부.
+  </>,
+  <>
+  한국소비자원, <a href="https://clik.nanet.go.kr/clikr-collection/policyinfo/207/1037/2022/CLIKC6337614063940252_attach_1.pdf" target="_blank" rel="noreferrer">『키오스크(무인정보단말기) 이용 실태조사』</a>(2022), 38-46쪽. 당시 기준은 글자 높이 12mm, 화면 높이 1,220mm입니다.
+  </>,
+  <>
+  <a href={NOTICE_URL} target="_blank" rel="noreferrer">「디지털취약계층의 정보 접근 및 이용 편의 증진을 위한 고시」</a>(과학기술정보통신부고시 제2026-1호, 2026. 1. 22. 시행), 별표 5, <span className="nowrap">7.h(방법 1)</span>, 7.f(방법 2), 7.c(방법 3), 3.g(방법 4).
+  </>,
+  <>
+  서울디지털재단, <a href={GUIDE_URL} target="_blank" rel="noreferrer">『고령층 친화 디지털 접근성 표준: 무인정보단말기(키오스크) 적용가이드』</a>(2021), 11-12쪽.
+  </>,
+]
+
 type Row = { name: string; lines: string[] }
 
 const SURVEYS: Row[] = [
@@ -27,10 +53,6 @@ const SURVEYS: Row[] = [
     lines: ['2026년 11월', '시니어 11명(50~70대)', '개선 후 화면을 휴대폰·컴퓨터로 사용 후 응답'],
   },
   { name: '전문가 자문', lines: ['NIA', '「무인정보단말기 접근성 표준」으로 두 시제품 화면 점검', '캐어유', '고궁·카페 시제품 화면 검토'] },
-  {
-    name: '바깥 통계',
-    lines: ['과학기술정보통신부 2025년 키오스크 정보접근성 현황 조사', '서울AI재단 2025년 서울시민 디지털역량 실태조사'],
-  },
 ]
 
 const CREDITS: Row[] = [
@@ -67,6 +89,10 @@ export function Method() {
       <List rows={SURVEYS} />
       <h2>만든 사람들</h2>
       <List rows={CREDITS} />
+      <section className="sources">
+        <h2>출처</h2>
+        <Notes items={SOURCES} />
+      </section>
       {/* 12/17 Rom: 표지 아래에 있던 '코드포코리아 · 2026년 12월'을 맨 아래 카피라이트로 옮김 */}
       <footer className="sitefoot">
         <p>© 코드포코리아 · 2026년 12월</p>

@@ -1,0 +1,227 @@
+/* 여백 네 단계(12/29 Rom): 숫자가 아니라 위아래 두 요소의 사이로 고릅니다. 값은 화면 크기마다 다릅니다.
+   xs 한 묶음 안 / sm 바로 이어지는 글 / md 같은 이야기의 다음 요소 / lg 이야기가 바뀔 때
+   여기에 없는 것: 장과 장 사이(--s6), 카드 안쪽 여백, 나란한 카드의 칸 사이(--g), 스크롤 화면의 긴 여백(움직임에 필요한 거리) */
+:root { --space-xs: .5rem; --space-sm: 1rem; --space-md: 1.5rem; --space-lg: 3.5rem; }
+@media (min-width: 56rem) { :root { --space-md: 2rem; --space-lg: 4rem; } }
+@media (min-width: 80rem) { :root { --space-sm: 1.25rem; --space-md: 2.5rem; --space-lg: 4.5rem; } }
+
+/* xs: 한 묶음 안 */
+.hwlist h4 { margin-bottom: 0; }
+@media (max-width: 79.99rem) { .advisors dd { margin-top: var(--space-xs); } .hwlist li > h4 + p { margin-top: var(--space-xs); } }
+.bars__row { row-gap: var(--space-xs); }
+.colophon__list > div { row-gap: var(--space-xs); }
+.files { gap: var(--space-xs); }
+.facts { gap: var(--space-xs) 3rem; }
+.sc__step { gap: var(--space-xs); }
+.method__rule, .card__fix { gap: var(--space-xs); }
+
+/* sm: 바로 이어지는 글 */
+.opening .opening__part { margin-bottom: 0; }
+.opening .opening__lead { margin-top: var(--space-sm); }
+.scene__body > h3 + .lead { margin-top: 0; }
+.methods .chips { margin: var(--space-sm) 0; }
+.scene__body > h3:has(+ .lead), .scene h2.opening__h:has(+ .first), .scene h2.opening__h:has(+ .field) { margin-bottom: var(--space-sm) !important; }
+.story .story__title { margin-bottom: var(--space-sm); }
+.facts + .footnote { margin-top: var(--space-sm) !important; }
+.band__top { margin-top: var(--space-sm); }
+@media (max-width: 79.99rem) { .advisors > div + div { margin-top: var(--space-sm); } }
+.colophon h2 { margin-bottom: var(--space-sm); }
+
+/* md: 같은 이야기의 다음 요소. 잇는 문장은 뒤에 오는 장면에 붙습니다 */
+.opening__home { margin-top: var(--space-md); }
+.bridge + .scene { padding-top: var(--space-md); }
+.plan > :is(p, .plan__good) + .hwlist { margin-top: var(--space-md); }
+.scene__body > .speaker:not(:last-child) { margin-bottom: var(--space-md); }
+.scene__body > .speaker + * { margin-top: 0; }
+.scene__body > .lead + .hwlist { margin-top: var(--space-md); }
+
+/* lg: 이야기가 바뀔 때 */
+.bridge { margin-top: var(--space-lg); }
+.story { padding-top: var(--space-lg); }
+.story--ways { padding-top: 0; }
+.plan { margin-top: var(--space-lg); }
+.scene__body > h3 + .plan { margin-top: 0; }
+.colophon, .sitefoot { margin-top: var(--space-lg); }
+.colophon__list { margin-bottom: var(--space-md); }
+.colophon__list:has(+ .sitefoot) { margin-bottom: 0; }
+
+/* 넘기는 카드의 안쪽 여백은 상하좌우 24(12/29 Rom) */
+.card { padding: 1.5rem; }
+
+/* 1장 퀴즈 카드(12/29 Rom: 카드 안 여백은 모두 4의 배수, 위아래는 24)
+   덩어리 사이 36, 글과 글 사이 8. 덩어리의 높이도 4의 배수로 맞춰 휴대폰 390px에서 열 장의 높이가 저절로 같습니다.
+   폭이 달라 줄 수가 바뀌면 남는 자리는 덩어리 사이에 똑같이 나눕니다. 노란 카드는 선 없이 제목을 크게 해서 나눕니다 */
+.card__way-to { font-size: var(--fs-small); line-height: 1.25rem; color: var(--ink-soft); }
+#quiz .card { justify-content: space-between; gap: 2.25rem; min-height: 0; }
+#quiz .card__head { height: 1.75rem; }
+#quiz .card__head h4 { line-height: 1.75rem !important; }
+#quiz .card .sline { line-height: 1.75rem; }
+#quiz .card .ssub, #quiz .card--insight > .sline { line-height: 1.5rem; }
+#quiz .card :is(.sdots, .picks, .card__big) { margin-block: 0 !important; }
+#quiz .card--result .sdots { min-height: 9.75rem; align-content: start; }
+#quiz .card--result .dots { gap: .75rem !important; }
+#quiz .card--result .dots__count strong { font-size: 4.5rem !important; }
+#quiz .card .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 19.375rem; min-height: 14.75rem; align-content: start; }
+#quiz .card .picks:has(+ .card__text .ssub) { gap: .5rem; min-height: 11.25rem; } /* 가로로 긴 그림은 글자가 작아서 조금 더 크게 */
+#quiz .card .pick { align-content: start; gap: .75rem; }
+#quiz .card .picks:has(+ .card__text .ssub) .pick { gap: 1rem; }
+#quiz .card .pick img { width: 100%; max-height: none; }
+#quiz .card .pick figcaption { line-height: 2.25rem; }
+#quiz .card .pick figcaption strong { line-height: 0; } /* 큰 숫자가 줄 높이를 밀지 않게 */
+#quiz .card--pick .sline { font-size: var(--t-key); }
+#quiz .card--pick .sline strong { font-weight: 600; }
+#quiz .card--insight .card__big { font-size: min(2rem, 8.2vw) !important; line-height: 2.5rem !important; text-wrap: balance; }
+#quiz .card--insight .card__fix { padding-top: 0; border-top: 0; gap: .75rem; }
+#quiz .card--insight .card__fix .sline { font-size: var(--t-key); font-weight: 600; }
+
+/* 퀴즈 문항 카드: 사진, 질문 한 줄, 보기. 휴대폰 390px에서 사진 144(컵은 108) + 보기 104(네 개는 140)로 결과 카드와 높이가 같습니다 */
+.askphoto { display: block; width: 100%; max-width: 19.375rem; height: auto; aspect-ratio: 310 / 144; object-fit: contain; }
+.askphoto[src*="cup"] { aspect-ratio: 310 / 108; }
+.askopts { display: grid; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.askopts li { display: flex; align-items: center; gap: .5rem; min-height: 2rem; padding: 0 .75rem; border: 1px solid var(--g300); border-radius: 8px; font-size: 1rem; line-height: 1.5rem; }
+.askopts li span { flex: none; min-width: .75rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.askopts li b { flex: none; margin-left: auto; font-weight: 600; }
+.askopts li.is-answer { border-color: transparent; background: var(--btn); font-weight: 600; }
+.askopts--2 { gap: .5rem; }
+.askopts--2 li { min-height: 3rem; }
+.askopts--7 li { min-height: 2.25rem; }
+#quiz .card--ask .card__text { gap: 1rem; }
+#quiz .card--ask .card__text:has(.askopts--7) { gap: 1.5rem; }
+#quiz .card--ask .sline { font-size: var(--t-key); font-weight: 600; }
+.step--ask .sline { font-weight: 600; }
+.step--ask .step__pic { margin-top: 0; padding-top: .5rem; } /* 질문 바로 아래에 보기 */
+.step--ask .askopts li { padding-block: .375rem; }
+.step__pic .askphoto { margin-bottom: 1.5rem; }
+
+/* 다른 조사에서 찾은 근거(12/29 Rom): 흰 카드 하나에 다섯 줄. 점 하나가 키오스크 한 대 */
+.found { display: grid; margin: 0; padding: 1.5rem; list-style: none; background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r-card); word-break: keep-all; }
+/* 65세 이상 조사: 앞의 막대 카드와 같은 모양 */
+.also { margin-top: 1.5rem; }
+.also .chart-title { margin-top: 0; }
+.found { gap: 2rem; }
+.found li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .5rem .75rem; }
+.found h3 { margin: 0; font-size: var(--t-key); font-weight: 600; line-height: 1.75rem; }
+.found__num { margin: 0; font-size: var(--fs-small); line-height: 1.75rem; white-space: nowrap; }
+.found__num strong { font-size: 1.25rem; font-weight: 700; }
+.found__dots { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: .25rem; max-width: 30rem; }
+.found__dots i { aspect-ratio: 1; border-radius: 50%; background: var(--g300); }
+.found__dots i.is-on { background: var(--ink); }
+
+/* 퀴즈 전에 보여 준 설명 */
+#learn { padding-top: var(--space-md); }
+.learn__title { margin: 0 0 var(--space-sm); font-size: var(--fs-card); line-height: 1.4; word-break: keep-all; }
+.learn__what { margin: 0 0 var(--space-md); line-height: 1.6; word-break: keep-all; }
+.learn__what strong { font-weight: 600; }
+.found, .learn { box-sizing: border-box; width: 100%; }
+/* 도움 기능 목록(12/30 Rom, N26 참고): 상자와 구분선 없이 여백으로만 나누고, 연한 동그라미 안에 얇은 선 아이콘 */
+.learn { display: grid; gap: 2rem; margin: 0; padding: 0; list-style: none; word-break: keep-all; }
+.learn li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-items: start; gap: 1rem; }
+.learn__icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #e9e5da; color: var(--ink); }
+.learn__icon svg { width: 1.5rem; height: 1.5rem; }
+.learn h4 { margin: 0; font-size: var(--t-key); font-weight: 600; line-height: 1.75rem; }
+.learn p { margin: 0; font-size: 1rem; line-height: 1.5rem; color: var(--ink-soft); }
+@media (min-width: 56rem) {
+  #found .scene__body, #learn .scene__body { max-width: none; width: auto; }
+  #found .opening__h, .learn__title { max-width: none; text-align: center; }
+  .scene__body > .also { grid-column: 1 / -1; max-width: none; margin-top: var(--space-md); }
+  .found-kiosks { max-width: 60rem; margin-inline: auto !important; }
+  .found { gap: 0; }
+  .found li { grid-template-columns: minmax(0, 1fr) 24rem 6.5rem; gap: 0 1.5rem; align-items: center; padding: 1rem 0; }
+  .found li:first-child { padding-top: 0; }
+  .found li:last-child { padding-bottom: 0; }
+  .found li + li { border-top: 1px solid var(--rule); }
+  .found h3 { grid-area: 1 / 1; }
+  .found__num { grid-area: 1 / 3; justify-self: end; }
+  .found__dots { grid-area: 1 / 2; width: 100%; max-width: none; }
+  .learn__what { max-width: none; text-align: center; }
+  .learn__what span { display: block; }
+  .learn { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; max-width: 70rem; margin-inline: auto; }
+  .learn li { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: center; text-align: center; }
+  .learn__icon { width: 4rem; height: 4rem; }
+  .learn__icon svg { width: 2rem; height: 2rem; }
+  .learn p { margin-top: .25rem; text-wrap: balance; }
+}
+
+/* 그래프 범례(12/30 Rom: 제목의 괄호 대신). 그래프에 쓴 점과 같은 모양 + 점 하나가 뜻하는 것 */
+.key, .sc__what .key { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: var(--fs-small); line-height: 1.5; color: var(--ink-soft); }
+.key::before { content: ''; flex: none; box-sizing: border-box; width: .625rem; height: .625rem; border-radius: 50%; background: var(--ink); }
+.sc__what .key { margin-top: var(--space-xs); }
+.sc__what .key--point::before { border: 1.5px solid var(--ink); background: var(--kiosk); }
+.sc__what .key--before::before { border: 1.5px solid var(--ink); background: var(--g500); }
+.sc__what .key--none::before { background: #d3d3c9; }
+.darkstat .key { margin-top: var(--space-sm); color: var(--g50); }
+.darkstat .key::before { background: var(--palace); }
+.found__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 0 1rem; margin-bottom: .75rem; }
+
+/* 범례 글자(12/30 Rom): 휴대폰과 태블릿 12, 컴퓨터(1280px 이상) 14 */
+.key, .sc__what .key, .darkstat .key, .dots__unit { font-size: .75rem; }
+@media (min-width: 80rem) { .key, .sc__what .key, .darkstat .key, .dots__unit { font-size: .875rem; } }
+
+/* 6.4% 카드를 바로 아래 '키오스크 20대 점검' 카드와 같은 비율로(12/30 Rom): 같은 폭, 같은 안쪽 여백, 같은 점 크기(한 줄에 20개씩 다섯 줄) */
+.scene--dark { padding: 1.5rem !important; }
+.scene--dark .grid100 { grid-template-columns: repeat(20, minmax(0, 1fr)); gap: .25rem; width: 100%; max-width: 30rem; margin: var(--space-md) 0 0; }
+.darkstat__line { margin-top: var(--space-xs); }
+@media (min-width: 56rem) {
+  .scene--dark { box-sizing: border-box; width: 100%; max-width: 60rem; margin-inline: auto !important; padding: 2rem !important; }
+  .darkstat { grid-template-columns: minmax(0, 1fr) 24rem; column-gap: 2rem; align-items: center; }
+  .darkstat__text { grid-column: 1; display: block; }
+  .darkstat__chart { grid-column: 2; }
+  .darkstat__num { font-size: 4rem; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
+  .darkstat__line { margin-top: var(--space-xs); }
+  .scene--dark .grid100 { max-width: none; margin: 0; gap: .25rem; }
+}
+
+/* 묶음 제목은 컴퓨터에서 20px(12/30 Rom). 글자 단계: 구역 24/40, 소제목 18/24, 묶음 제목 16/20(카드 제목은 휴대폰 18), 항목·본문 16/18, 작은 이름 14/16 */
+@media (min-width: 80rem) { .found h3, .learn h4 { font-size: var(--t-sub); } }
+
+/* 인트로 그래프(12/30 Rom: 카드에 갇혀서 오히려 복잡함): 상자 없이 배경 위에 바로 두고, 그래프 사이는 얇은 선 하나로 나눕니다 */
+#opening .bars { gap: 1.25rem; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+#opening .bars__row { row-gap: .5rem; }
+#opening .bars__row :is(.bars__name, .bars__value) { line-height: 1.5rem; }
+#opening .bars__name { font-size: var(--fs-body); }
+#opening .bars__track { height: .5rem; }
+#opening .agepct + .chart-title, #opening .also { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--stroke); }
+#opening .chart-title { margin-bottom: 1.25rem; }
+/* 연령별 퍼센트(48/80): 휴대폰은 막대그래프 위에, 컴퓨터는 퍼센트와 막대그래프 둘을 세 칸으로 나란히 */
+.agepct { display: grid; margin: 0; word-break: keep-all; }
+.agepct strong { font-size: 3rem; font-weight: 700; line-height: 3.5rem; letter-spacing: -.02em; }
+.agepct b { font-size: var(--t-card); font-weight: 600; line-height: 1.75rem; }
+.agepct span { margin-top: .5rem; font-size: var(--fs-body); line-height: 1.5rem; }
+@media (min-width: 80rem) {
+  #opening .scene__body:has(> .agepct) { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 4rem; }
+  #opening .agepct { grid-area: 2 / 1 / 4 / 2; }
+  .agepct strong { font-size: 5rem; line-height: 5.5rem; }
+  .agepct b { font-size: 1.375rem; line-height: 2rem; white-space: nowrap; }
+  #opening .agepct + .chart-title { grid-area: 2 / 2; margin-top: 0; padding-top: 0; border-top: 0; }
+  #opening .scene__body > .bars { grid-area: 3 / 2; }
+  #opening .also { grid-area: 2 / 3 / 4 / 4; margin-top: 0; padding-top: 0; border-top: 0; }
+  .chart-title__who { display: block; }
+}
+
+/* 키오스크 스무 대 점검(12/30 Rom): 휴대폰과 태블릿은 퀴즈 결과와 같은 넘기는 카드, 컴퓨터(1280px 이상)는 상자 없이 아이콘이 붙은 다섯 줄 */
+.picon { display: block; }
+.found-kiosks--cards { max-width: none !important; }
+.card--found { min-height: 0; gap: 1.5rem; }
+.card--found h3 { margin: 0; font-size: var(--t-card); font-weight: 600; line-height: 1.75rem; }
+.fcard { display: flex; align-items: center; justify-content: space-between; }
+.fcard__num { margin: 0; line-height: 1; color: var(--ink-soft); }
+.fcard__num strong { font-size: 4.5rem; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.fcard .picon { width: 4rem; }
+.card--found .found__dots { max-width: none; }
+.card--found .found__dots i:not(.is-on) { background: none; border: 1px solid var(--g500); box-sizing: border-box; }
+.card--found .key { margin-top: 1rem; }
+@media (min-width: 80rem) {
+  .found { padding: 0; border: 0; border-top: 1px solid var(--stroke); border-bottom: 1px solid var(--stroke); border-radius: 0; background: none; }
+  .found li, .found li:first-child, .found li:last-child { grid-template-columns: 2.5rem minmax(0, 1fr) 24rem 7.5rem; padding: 1.25rem 0; }
+  .found .picon { grid-area: 1 / 1; }
+  .found h3 { grid-area: 1 / 2; }
+  .found__dots { grid-area: 1 / 3; }
+  .found__num { grid-area: 1 / 4; }
+}
+
+/* 출처(12/30 Rom): 각주 다섯 개를 리포트 맨 아래에 모읍니다 */
+.sources { grid-column: 1 / -1; }
+.sources .notes { max-width: 48rem; margin: 0; }
+/* 번호를 눌러 온 출처는 흰 바탕으로 표시합니다 */
+.notes li:focus { outline: none; background: var(--card); box-shadow: 0 0 0 .5rem var(--card), -1.25rem 0 0 .5rem var(--card); }
+.notes__back { white-space: nowrap; padding: .5rem 0; }

@@ -7,8 +7,7 @@ import type { ScrollStep } from './scroll'
 import { StepView } from './StepView'
 import type { Story } from './types'
 
-export function useWide() {
-  const q = '(min-width: 80rem)'
+export function useWide(q = '(min-width: 80rem)') {
   const [wide, setWide] = useState(() => window.matchMedia(q).matches)
   useEffect(() => {
     const mq = window.matchMedia(q)

@@ -1,0 +1,118 @@
+/* 5장 '앞으로의 계획'(12/29 Rom): 흰 카드만 되풀이하지 않도록 부분마다 모양을 달리합니다.
+   요약은 짙은 면, 고칠 항목은 선으로 나눈 목록, 검증은 큰 흰 카드, GA4는 검증과 같은 흰 카드. 왼쪽에 선이 있는 카드는 쓰지 않습니다(12/29 Rom).
+   노랑은 '고쳐야 할 것'과 '답한 사람'에만 씁니다. 글자 크기는 type.css, 간격은 space.css의 값을 씁니다. */
+#homework { --kiosk: var(--a3); word-break: keep-all; }
+#homework :is(h5, h6, dl, dd, ul, ol) { margin: 0; padding: 0; }
+#homework :is(.kpi, .areas ul, .checks, .events) { list-style: none; }
+.stepno { display: block; margin-bottom: var(--space-xs); font-size: var(--t-sub); font-weight: 600; line-height: 1.45; letter-spacing: 0; color: var(--ink-soft); }
+#homework h5 { font-size: var(--t-sub); font-weight: 600; line-height: 1.45; }
+#homework h5 span { margin-left: .25rem; font-weight: 400; color: var(--ink-soft); }
+/* 마지막 줄에 한 낱말만 남지 않게 */
+#homework .scene:not(.band + .scene) .lead { text-wrap: pretty; }
+#homework mark { padding: 0 .25em; background: var(--a3); color: inherit; font-weight: 600; }
+#homework .plan > :is(.orgs, .areas) { max-width: none; }
+
+/* 요약 숫자 셋 */
+#homework .kpi { align-self: stretch; max-width: none; margin-top: var(--space-md); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 1.5rem .25rem; background: var(--ink); color: var(--g50); border-radius: var(--r-card); }
+.kpi li { display: flex; flex-direction: column; padding: 0 .75rem; font-size: .875rem; line-height: 1.45; }
+.kpi li + li { border-left: 1px solid var(--green-hover); }
+.kpi__step { color: var(--g300); }
+.kpi strong { margin: .5rem 0; font-size: var(--t-num); font-weight: 700; line-height: 1.1; letter-spacing: -.015em; color: var(--a3); }
+.kpi strong small { margin-left: .1em; font-size: var(--t-sub); font-weight: 600; letter-spacing: 0; }
+.kpi b { font-weight: 600; }
+.kpi b + span { margin-top: auto; padding-top: .25rem; color: var(--g300); }
+
+/* 자문 기관 */
+.orgs { display: grid; gap: var(--space-sm); }
+.orgs > div { padding: 1rem 1.25rem; background: var(--card); border: 1px solid var(--stroke); border-radius: 14px; }
+.orgs dt { font-size: var(--t-sub); font-weight: 600; line-height: 1.45; }
+.orgs dt small { margin-left: .25rem; font-size: .875rem; font-weight: 400; color: var(--ink-soft); }
+.orgs dd { margin-top: .25rem !important; line-height: 1.6; }
+
+/* 고칠 항목: 상자 없이 선으로 나눈 목록(12/30 Rom). 묶음 사이를 항목 사이보다 넓게 둡니다 */
+.plan > .areas { margin-top: var(--space-lg); }
+#homework .areas + .areas { margin-top: 5rem; }
+.area { margin-top: 2.5rem; }
+.areas h5 + .area { margin-top: var(--space-md); }
+.area h6 { display: flex; align-items: center; gap: .5rem; padding-bottom: .75rem !important; border-bottom: 1.5px solid var(--ink); font-size: .875rem; font-weight: 700; line-height: 1.5; }
+.aicon { flex: none; width: 1.5rem; height: 1.5rem; }
+.area li { padding: 1.25rem 0; border-bottom: 1px solid var(--g400); }
+.area li b { display: block; font-weight: 500; line-height: 1.5; }
+#homework .area li dl { margin-top: .5rem; }
+.area li dl > div { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .5rem; font-size: .875rem; line-height: 1.5; color: var(--ink-soft); }
+.area li dl > div + div { margin-top: .5rem; }
+.area li dt { font-weight: 700; }
+.area li .is-next { color: var(--ink); }
+.area li .is-next dd { font-weight: 500; }
+/* 휴대폰: 줄 전체가 누르는 곳 */
+.area li:has(details) { padding: 0; }
+.area summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; list-style: none; cursor: pointer; }
+.area summary::-webkit-details-marker { display: none; }
+.area summary svg { flex: none; width: 1.25rem; height: 1.25rem; transition: transform .2s; }
+.area [open] summary { padding-bottom: 0; }
+.area [open] summary svg { transform: rotate(180deg); }
+.area [open] { padding-bottom: 1.25rem; }
+@media (max-width: 47.99rem) { #homework .plan > .areas { margin-inline: .25rem; } }
+@media (prefers-reduced-motion: reduce) { .area summary svg { transition: none; } }
+
+/* 검증 카드 */
+.checks, .events { max-width: none !important; display: grid; gap: var(--space-sm); }
+#homework :is(.checks, .events) { margin-top: var(--space-md); }
+.checks > li { display: flex; flex-direction: column; padding: 1.5rem 1.25rem; background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r-card); }
+.checks h4 { margin: 0; font-size: var(--t-key); font-weight: 600 !important; line-height: 1.45; }
+.checks__fig { margin: var(--space-sm) 0; }
+.checks__big { margin: 0; font-size: var(--t-big); font-weight: 600; line-height: 1.35; }
+.checks__big span { display: block; margin-bottom: .25rem; font-size: var(--fs-small); font-weight: 400; }
+.facts3 > div { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); gap: .75rem; padding: .625rem 0; border-top: 1px solid var(--rule); font-size: .875rem; line-height: 1.5; }
+.facts3 > div:last-child { padding-bottom: 0; }
+.facts3 dt { font-weight: 700; color: var(--ink-soft); }
+
+/* GA4: 검증 카드와 같은 흰 카드. 기록으로 답할 질문이 제목입니다 */
+.events > li { padding: 1.5rem 1.25rem; background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r-card); }
+.events__top { display: flex; align-items: center; justify-content: space-between; }
+.events .aicon { display: block; width: 2rem; height: 2rem; margin-left: -.125rem; }
+/* 배지: 누르는 것이 아니므로 알약이 아니라 모서리만 살짝 둥근 네모. 공통은 채우고 전용은 선만 */
+.who { padding: .125rem .5rem; border: 1px solid var(--g300); border-radius: 4px; background: var(--g300); font-size: .875rem; font-weight: 600; line-height: 1.5; }
+.who--only { border-color: var(--g500); background: none; }
+#homework .events h4 { margin: .75rem 0 0; font-size: var(--t-key); font-weight: 600 !important; line-height: 1.45; }
+#homework .events { grid-auto-rows: 1fr; }
+#homework .events .facts3 { margin-top: var(--space-sm); }
+/* 휴대폰: 넘기는 카드 */
+.story--ask { display: block; width: 100%; padding-top: 0; }
+.card--ask { min-height: 0; gap: 0; }
+.events .facts3 > div { grid-template-columns: 2.25rem minmax(0, 1fr); }
+
+/* 부록: 눈에 덜 띄게 */
+.plan--files { margin-top: 0; }
+#homework .files a { background: none; border-radius: 8px; }
+#homework .files a:hover { background: var(--g100); }
+#homework .files__go { padding: 0; border: 0; background: none; font-size: .875rem; text-decoration: underline; text-underline-offset: .2em; }
+
+@media (min-width: 48rem) {
+  .nextline { display: block; }
+  #homework .kpi { padding: 2rem .75rem; }
+  .kpi li { padding: 0 1.5rem; }
+  .orgs > div { padding: 1.25rem 1.5rem; }
+  .orgs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .area li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 2.5rem; }
+  #homework .area li dl { margin-top: 0; }
+}
+@media (min-width: 64rem) {
+  .events { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .events > li { grid-column: span 2; }
+  .events > li:nth-child(n + 4) { grid-column: span 3; }
+  .checks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .checks > li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+}
+@media (min-width: 80rem) {
+  #homework .kpi { padding: 2.5rem 1rem; }
+  .kpi li { padding: 0 2rem; font-size: var(--fs-body); }
+  .area { display: grid; grid-template-columns: 9rem minmax(0, 1fr); column-gap: 2.5rem; align-items: start; margin-top: 3.5rem; }
+  #homework .areas + .areas { margin-top: 6.5rem; }
+  .area h6 { padding: 1.625rem 0 0 !important; border: 0; font-size: 1rem; }
+  .area ul { border-top: 1.5px solid var(--ink); }
+  .area li { padding: 1.75rem 0; }
+  .area li dl > div { font-size: 1rem; grid-template-columns: 2.25rem minmax(0, 1fr); }
+  .checks > li, .events > li { padding: 2rem; }
+  .checks h4, #homework .events h4 { font-size: var(--t-sub); }
+}

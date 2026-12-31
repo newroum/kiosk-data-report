@@ -2,8 +2,8 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { StepActive } from '../components/Pinned'
 import { useInView } from '../components/useInView'
 import { Arrow } from './CardView'
-import { DotSet, labelOf, Picks, ResultText } from './pieces'
-import type { Card, Story } from './types'
+import { AskOptions, AskPhoto, DotSet, labelOf, Picks, ResultText } from './pieces'
+import type { Ask, Card, Story } from './types'
 
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -19,7 +19,7 @@ function Column({ card, title, count, first }: { card: Card; title: string; coun
           <p className="step__big">{card.title}</p>
           <p className="sline">{card.why}</p>
           <div className="step__pic step__fix">
-            <p className="smethod">{card.method}</p>
+            <p className="card__way-to">개선 방향</p>
             <p className="sline">{card.line}</p>
           </div>
         </>
@@ -31,6 +31,21 @@ function Column({ card, title, count, first }: { card: Card; title: string; coun
           </div>
         </>
       )}
+    </article>
+  )
+}
+
+// 결과 앞에 두는 문항 칸
+function AskColumn({ ask, count }: { ask: Ask; count: string }) {
+  return (
+    <article className="step step--first step--ask">
+      <p className="step__count">{count}</p>
+      <h4>퀴즈 문항</h4>
+      <p className="sline">{ask.line}</p>
+      <div className="step__pic">
+        <AskPhoto ask={ask} />
+        <AskOptions ask={ask} />
+      </div>
     </article>
   )
 }
@@ -126,7 +141,14 @@ export function StepView({ story }: { story: Story }) {
       <div className="steps2__row" ref={row} tabIndex={0} onKeyDown={onKey} onWheel={stop} onPointerDown={stop} role="group" aria-label="좌우 화살표 키로 넘길 수 있습니다">
         <StepActive.Provider value={seen}>
           {story.topics.flatMap((t, i) =>
-            t.cards.map((c, k) => <Column key={`${i}-${k}`} card={c} title={t.title} first={k === 0} count={t.poll ? `정답이 없는 ${story.unit} · ${t.title}` : i < total ? `${total}${story.unit} 중 ${i + 1}번째 · ${t.title}` : '\u00a0'} />),
+            t.cards.flatMap((c, k) => {
+              const count = t.poll ? `정답이 없는 ${story.unit} · ${t.title}` : i < total ? `${total}${story.unit} 중 ${i + 1}번째 · ${t.title}` : '\u00a0'
+              const ask = c.kind === 'result' ? c.ask : undefined
+              return [
+                ...(ask ? [<AskColumn key={`${i}-${k}-ask`} ask={ask} count={count} />] : []),
+                <Column key={`${i}-${k}`} card={c} title={t.title} first={k === 0 && !ask} count={count} />,
+              ]
+            }),
           )}
         </StepActive.Provider>
       </div>

@@ -27,7 +27,8 @@
   .darkstat__text { grid-column: 1 / 8; display: flex; flex-direction: column; }
   .darkstat__num { font-size: clamp(10rem, 14vw, 14rem); letter-spacing: -.06em; line-height: .85; }
   .darkstat__line { margin-top: auto; font-size: 1.75rem; line-height: 1.4; letter-spacing: -.02em; }
-  .darkstat .grid100 { grid-column: 8 / -1; max-width: none; width: 100%; gap: .5rem; }
+  .darkstat__chart { grid-column: 8 / -1; }
+  .darkstat .grid100 { max-width: none; width: 100%; gap: .5rem; }
 
   /* 장 제목(12/24): 가운데로 모으는 규칙은 design.css에 있음 */
   .band, .chapter--palace > .band, .chapter--cafe > .band { margin-bottom: 2.5rem; }
@@ -109,7 +110,10 @@
 
   /* 알게 된 점, 개선 방법 */
   .insights { gap: var(--g); } .insights > li { padding: 2rem; }
+  /* 개선 방법(12/28 Rom): 카드 한 장은 본문 폭을 셋으로 나눈 크기. 두 장씩 두 줄로 묶어 가운데에 놓습니다 */
+  #gather { --ways: calc((2 * var(--content) - var(--g)) / 3); }
   .methods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g); max-width: none; }
+  .band + .scene > .scene__body > .methods { align-self: center; width: var(--ways); }
   .methods > li { display: flex; flex-direction: column; padding: 2rem; }
   .methods .chips { margin: 1rem 0 2rem; }
   .methods > li > .method__result { margin-top: auto; }

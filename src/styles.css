@@ -987,10 +987,6 @@ html[data-high-contrast] .flip.is-open {
   border: 1px solid var(--ink);
   border-radius: 2px;
   background: linear-gradient(90deg, var(--ink) var(--shown, 0%), transparent var(--shown, 0%));
-  transition: background 0.4s ease;
-}
-.grid100.is-seen .grid100__cell {
-  --shown: var(--fill);
 }
 .big {
   font-size: 1.6em;
@@ -1092,8 +1088,7 @@ html[data-high-contrast] .lineup__one.is-front {
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
-  .bars__fill,
-  .grid100__cell {
+  .bars__fill {
     transition: none;
   }
   .reveal {
@@ -2386,68 +2381,6 @@ html {
   .pinned__img { animation: none; }
 }
 
-/* 0장 6번: 함께 필요한 것 연결 그림 (12/14) — 액체처럼 흘러나와 이어짐 */
-.needsmap {
-  margin: 1.75rem auto 0.5rem;
-  max-width: 30rem;
-}
-.needsmap svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.needsmap__dot {
-  fill: var(--ink);
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(0.2);
-  opacity: 0;
-  transition:
-    transform 1.3s cubic-bezier(0.45, 0, 0.25, 1) var(--d, 0ms),
-    opacity 0.5s ease var(--d, 0ms);
-}
-/* 시니어는 흘러든 이음새를 모아 천천히 부풀어 오름 */
-.needsmap__dot--senior {
-  transition:
-    transform 1.8s cubic-bezier(0.35, 0, 0.2, 1) var(--d, 0ms),
-    opacity 0.5s ease var(--d, 0ms);
-}
-.needsmap__line {
-  fill: none;
-  stroke: var(--ink);
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset var(--len, 1.4s) cubic-bezier(0.45, 0, 0.25, 1) var(--d, 0ms);
-}
-.needsmap__label {
-  fill: var(--bg);
-  font-family: inherit;
-  opacity: 0;
-  transition: opacity 0.9s ease var(--d, 0ms);
-}
-.needsmap.is-seen .needsmap__dot {
-  transform: none;
-  opacity: 1;
-}
-.needsmap.is-seen .needsmap__line {
-  stroke-dashoffset: 0;
-}
-.needsmap.is-seen .needsmap__label {
-  opacity: 1;
-}
-@media (prefers-reduced-motion: reduce) {
-  .needsmap__dot,
-  .needsmap__line,
-  .needsmap__label {
-    transform: none;
-    opacity: 1;
-    stroke-dashoffset: 0;
-    transition: none;
-  }
-}
-
 /* 0장 3번: 관람약자 정의 문장은 '관람약자라는 말을 만들었어요' 바로 아래에 붙임 (12/14) */
 .beat--pair .beat__def {
   margin-top: 0.25rem;
@@ -3339,6 +3272,7 @@ article[id] {
   color: #fff;
 }
 .darkstat__num {
+  font-variant-numeric: tabular-nums; /* 숫자가 올라갈 때 폭이 흔들리지 않게 */
   font-size: 3rem;
   font-weight: 500;
   line-height: 1;
@@ -3366,7 +3300,7 @@ article[id] {
 .darkstat__text {
   display: contents;
 }
-.darkstat .grid100 {
+.darkstat__chart {
   order: 2;
 }
 .darkstat .note {
@@ -3411,12 +3345,11 @@ article[id] {
 .grid100__cell {
   border: 0;
   border-radius: 50%;
-  background: linear-gradient(90deg, var(--g-on) var(--shown, 0%), var(--g-off) var(--shown, 0%));
+  background: linear-gradient(90deg, var(--g-on) var(--shown, 0%), var(--g-off) 0) 0 0 / 100% 100% no-repeat var(--g-off); /* 0%일 때 왼쪽 끝에 노란 선이 비치지 않게 */
 }
 
 /* ── 0장 현장 12대: 지도 (12/17 Rom 확정 시안 23) ─────────────
-   탭으로 묶음을 고르면 서울 지도 위에 장소 이름 칩이 뜹니다. 칩을 누르면 칩 바로 아래에 메모창이 열립니다.
-   지도 색은 갈색 계열(바탕 / 장소가 있는 구). 메모창은 테두리 없이 그림자로 띄웁니다. */
+   지도와 장소 목록의 모양은 field.css에 있습니다(12/28). 여기는 색 이름과 머리글만 둡니다. */
 :root {
   --map: #ebe1d4;
   --map-on: #c7a585;
@@ -3438,245 +3371,6 @@ html[data-high-contrast] {
   color: var(--ink-faint);
   word-break: keep-all;
 }
-.fmap {
-  margin-bottom: 2.5rem;
-}
-.ftabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-bottom: 1px solid var(--rule);
-}
-.ftabs button {
-  padding: 0.7rem 0.25rem 0.75rem;
-  margin-bottom: -1px;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  background: none;
-  font: inherit;
-  font-size: var(--fs-small);
-  font-weight: 700;
-  color: var(--ink-soft);
-  cursor: pointer;
-  word-break: keep-all;
-}
-.ftabs button[aria-selected='true'] {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
-}
-.fmap :focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-.fmap__seoul {
-  position: relative;
-  margin-top: 1.25rem;
-  transition: padding-bottom 0.2s;
-}
-.fmap__seoul svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.fgu {
-  fill: var(--map);
-  stroke: var(--bg);
-  stroke-width: 1.5;
-  transition: fill 0.3s;
-}
-.fgu.is-on {
-  fill: var(--map-on);
-}
-.fpin {
-  fill: var(--ink);
-  stroke: var(--bg);
-  stroke-width: 3;
-}
-.flead {
-  stroke: var(--ink);
-  stroke-width: 1.5;
-}
-.fhub {
-  font-size: 18px;
-  font-weight: 700;
-  fill: var(--ink-soft);
-}
-.fchip {
-  display: inline-block;
-  padding: 0.35rem 0.65rem;
-  border: 1.5px solid var(--ink);
-  border-radius: 6px;
-  background: var(--bg);
-  color: var(--ink);
-  font: inherit;
-  font-size: var(--fs-small);
-  font-weight: 700;
-  line-height: 1.25;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-}
-.fchip.is-on {
-  background: var(--ink);
-  color: var(--bg);
-}
-.fmap__canvas {
-  position: relative;
-}
-.fmap__canvas .fchip {
-  position: absolute;
-}
-.fchip--nw { transform: translate(-100%, -100%); }
-.fchip--w { transform: translate(-100%, -50%); }
-.fchip--sw { transform: translate(-100%, 0); }
-.fchip--n { transform: translate(-50%, -100%); }
-.fchip--ne { transform: translate(0, -100%); }
-.fchip--e { transform: translate(0, -50%); }
-.fmap__out {
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--rule);
-}
-.fmap__out > div {
-  position: relative;
-}
-.fmap__outt {
-  margin: 0;
-  font-size: var(--fs-small);
-  font-weight: 700;
-  color: var(--ink-soft);
-}
-.fmap__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0.4rem 0;
-}
-.fmap__reg {
-  min-width: 4.5rem;
-  font-size: var(--fs-small);
-  font-weight: 700;
-  color: var(--ink-soft);
-}
-.fmap__none {
-  font-size: var(--fs-small);
-  color: var(--ink-faint);
-}
-
-/* 메모창: 테두리 없이 그림자. 꼭지는 몸통과 같은 색 삼각형이라 이음매가 없습니다. */
-.fmemo {
-  position: absolute;
-  z-index: 10;
-  padding: 1.1rem 1.1rem 1.15rem;
-  background: var(--card);
-  border-radius: 14px;
-  filter: drop-shadow(0 8px 18px rgba(31, 27, 24, 0.16)) drop-shadow(0 1px 2px rgba(31, 27, 24, 0.14));
-  animation: fmemo-up 0.22s ease-out;
-  scroll-margin: 1rem;
-}
-.fmemo::before {
-  content: '';
-  position: absolute;
-  top: -9px;
-  left: calc(var(--nx, 40px) - 10px);
-  width: 20px;
-  height: 10px;
-  background: var(--card);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-.fmemo--flow {
-  position: relative;
-  margin: 0.75rem 0 0.6rem;
-}
-html[data-high-contrast] .fmemo {
-  filter: none;
-  border: 1.5px solid var(--ink);
-}
-@keyframes fmemo-up {
-  from { transform: translateY(10px); opacity: 0; }
-  to { transform: none; opacity: 1; }
-}
-.fmemo__x {
-  position: absolute;
-  right: 1rem;
-  top: 0.9rem;
-  padding: 0.2rem 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: var(--fs-small);
-  font-weight: 700;
-  color: var(--ink-soft);
-  cursor: pointer;
-}
-.fmemo__meta {
-  margin: 0;
-  padding-right: 3.5rem;
-  font-size: var(--fs-small);
-  color: var(--ink-soft);
-}
-.fmemo__name {
-  margin: 0.2rem 0 0;
-  padding-right: 3.5rem;
-  font-size: var(--fs-body);
-  font-weight: 700;
-  line-height: 1.4;
-}
-.fmemo__lead {
-  margin: 0.85rem 0 0;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--ink);
-  font-size: var(--fs-lead);
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: -0.015em;
-}
-.fmemo__sec {
-  margin-top: 1.1rem;
-}
-.fmemo__lab {
-  margin: 0 0 0.2rem;
-  font-size: var(--fs-small);
-  font-weight: 700;
-  color: var(--ink-soft);
-}
-.fmemo__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.fmemo__list li {
-  padding: 0.55rem 0;
-  border-top: 1px solid var(--rule);
-  font-size: var(--fs-body);
-  line-height: 1.6;
-}
-.fmemo__list li:first-child {
-  border-top: 0;
-  padding-top: 0.1rem;
-}
-.fmemo__sec--care {
-  padding: 0.75rem 0.9rem;
-  background: var(--care-bg);
-  border-radius: 10px;
-}
-/* 줄바꿈: 어절로 끊고, 마지막 줄에 한 단어만 남지 않게 */
-.ask, .ask__sub, .ask__tip, .fmemo__name, .fmemo__lead, .fmemo__list li {
-  word-break: keep-all;
-  overflow-wrap: break-word;
-}
-.ask, .fmemo__name, .fmemo__lead {
-  text-wrap: balance;
-}
-.ask__sub, .ask__tip, .fmemo__list li {
-  text-wrap: pretty;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fmemo { animation: none; }
-  .fmap__seoul, .fgu, .fchip { transition: none; }
-}
-
 /* ── v2 새 구성(12/21 Rom): 장소로 묶고, 고궁·카페는 같은 세 칸 ── */
 
 /* 장 표지 아래 한 줄: 이 장에서 볼 것 */
