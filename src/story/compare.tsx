@@ -5,7 +5,7 @@ import type { Rect } from './types'
 // 컴퓨터(1280px 이상)에서 쓰는 고궁·카페의 개선 전후 비교 카드(12/23 Rom이 정한 규칙).
 //  1. 카드는 한 줄에 하나. 왼쪽 칸은 개선 전, 오른쪽 칸은 개선 후이고 숫자, 점 그림, 화면이 모두 자기 칸에 들어갑니다.
 //  2. 칸의 맨 위에 '개선 전 N명', '개선 후 N명'을 가장 크게. 분모가 다르면 숫자 옆에 'OO명 중'을 붙입니다.
-//  3. 채운 점은 늘 좋아진 쪽(이해했거나 불편을 고르지 않은 사람). 무응답은 연한 회색 점이고, 그 점이 나오는 카드에서만 뜻을 적습니다.
+//  3. 채운 점은 늘 좋아진 쪽(이해한 사람). 고궁 '글자'만 예외로 불편을 고른 사람을 세어, 줄어든 것이 바로 보이게 합니다(2027-01-02 Rom). 무응답은 연한 회색 점이고, 그 점이 나오는 카드에서만 뜻을 적습니다.
 //  4. 같은 숫자를 글에서 되풀이하지 않습니다. 점 그림은 전후 비교에만 씁니다.
 //  5. 화면은 바뀐 곳만 잘라 칸 폭의 절반 이상으로. 전체 화면은 작은 그림으로 위치만. 흐린 사진은 확대하지 않습니다.
 //  6. 노랑은 제목 형광펜, '개선 후' 이름표, 개선 후 채운 점에만.
@@ -49,9 +49,9 @@ export const palaceCompare: Compare = {
     {
       title: '글자',
       head: <>기본 글자를 키우고, 더 크게 볼 수 있는 <mark>'큰글자' 버튼</mark>을 두었습니다</>,
-      // 고칠 점을 고르는 문항이라 '충분하다'는 답이 없습니다. 고르지 않은 사람 = 전체 - 고른 사람 - 무응답
-      before: { count: ch3.palaceTextBefore.total - ch3.palaceTextBefore.count - ch3.palaceTextBefore.noAnswer, total: 18, none: ch3.palaceTextBefore.noAnswer, what: "'글자 크기를 크게 볼 수 있으면 좋겠다'를 고르지 않은 사람" },
-      after: { count: ch3.palaceTextAfter.total - ch3.palaceTextAfter.count - ch3.palaceTextAfter.noAnswer, total: 18, none: ch3.palaceTextAfter.noAnswer, what: "'아직도 글자 크기가 작다'를 고르지 않은 사람" },
+      // 고칠 점을 고르는 문항입니다. 제목('줄었습니다')과 4장 방법 4(13명에서 3명)에 맞춰 고른 사람을 셉니다(2027-01-02 Rom)
+      before: { count: ch3.palaceTextBefore.count, total: 18, none: ch3.palaceTextBefore.noAnswer, what: "'글자 크기를 크게 볼 수 있으면 좋겠다'를 고른 사람" },
+      after: { count: ch3.palaceTextAfter.count, total: 18, none: ch3.palaceTextAfter.noAnswer, what: "'아직도 글자 크기가 작다'를 고른 사람" },
       lines: ['개선 전에는 입장권 이름과 가격, 설명이 한 줄에 작은 글자로 붙어 있었습니다.'],
       note: '글자가 아직 작다고 고른 사람도 남아 있습니다.',
       was: { src: 'palace-before-full.webp', ratio: FULL, rect: [6, 51.5, 64, 16.5], alt: '개선 전 화면의 입장권 목록. 이름과 가격, 설명이 작은 글자로 적혀 있다.' },

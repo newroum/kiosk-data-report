@@ -42,7 +42,9 @@ const result = (pair: Pair, head: string, lines: ReactNode[]): ResultStep => ({
 // found: 결과 문장, lines: 결과 칸의 덧붙임(비우면 compare.tsx의 lines 그대로. 앞 칸에서 이미 말한 문장은 뺍니다)
 type Extra = { found: string; says?: string; pre?: Shot; more?: Omit<ScreenStep, 'topic' | 'first'>; lines?: (all: ReactNode[]) => ReactNode[] }
 
-function build(story: Story, { pairs, totals }: Compare, extra: Record<string, Extra>, overall: { head: string; says?: string }): ScrollStep[] {
+type Overall = { head: string; says?: string; lines?: ReactNode[] }
+
+function build(story: Story, { pairs, totals }: Compare, extra: Record<string, Extra>, overall: Overall): ScrollStep[] {
   return story.topics.flatMap(({ title, cards }): ScrollStep[] => {
     const pair = pairs.find((p) => p.title === title)
     if (!pair) return [total(title, totals, overall)]
@@ -68,14 +70,14 @@ function build(story: Story, { pairs, totals }: Compare, extra: Record<string, E
   })
 }
 
-const total = (topic: string, totals: Total[], { head, says }: { head: string; says?: string }): ResultStep => ({
+const total = (topic: string, totals: Total[], { head, says, lines = [] }: Overall): ResultStep => ({
   kind: 'result',
   topic,
   first: true,
   sides: totals.map(({ count, total: all, what }) => ({ side: { count, total: all, what } })),
   says,
   head,
-  lines: [],
+  lines,
 })
 
 export const palaceSteps = build(
@@ -96,7 +98,7 @@ export const palaceSteps = build(
         line: '버튼을 누르면 무료 입장 대상자인지 확인할 수 있습니다.',
       },
     },
-    글자: { found: '글자가 작다고 고른 사람이 크게 줄었습니다.', lines: () => [] },
+    글자: { found: '글자가 작다고 답한 사람이 크게 줄었습니다.', lines: () => [] },
     '단체 요금': { found: '거의 모두 단체 요금이 10명부터인 것을 맞혔습니다.' },
   },
   { head: '대부분 개선 전보다 편해졌다고 답했습니다.', says: '이번엔 어디에 뭐가 있는지 한눈에 보여.' },
@@ -112,7 +114,7 @@ export const cafeSteps = build(
       lines: () => ['설문에서는 도움 기능 버튼 가운데 화면을 낮추는 버튼의 뜻을 물었습니다.'],
     },
     '옵션 낱말': { found: '풀어서 적은 옵션은 절반이 넘는 사람이 뜻을 맞혔습니다.', says: '뭐가 보통이라는 거지?', lines: (all) => all.slice(1) },
-    '장바구니 버튼': { found: "절반이 넘는 사람이 '메뉴 더 고르기'를 골랐습니다.", lines: () => [] },
+    '장바구니 버튼': { found: "절반이 넘는 사람이 '메뉴 더 고르기'를 골랐습니다.", lines: () => ["개선 전에는 '닫기'를 고른 사람이 절반에 못 미쳤습니다."] },
   },
-  { head: '더 어려웠다고 답한 사람은 없었습니다.' },
+  { head: '절반이 넘는 사람이 평소 사용하던 키오스크보다 쉬웠다고 답했습니다.', lines: ['더 어려웠다고 답한 사람은 없었습니다.'] },
 )

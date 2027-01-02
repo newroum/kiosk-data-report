@@ -106,8 +106,12 @@ export function Opening() {
             정말 모두에게 편할까요?
           </p>
           <p className="opening__home">
-            <a className="homelink" href={HOME}>
+            <a className="homelink" href={HOME} target="_blank" rel="noreferrer" aria-label="프로젝트 소개 보기, 새 창에서 열림">
               프로젝트 소개 보기
+              {/* 리포트를 떠나지 않게 새 창으로 엽니다(2027-01-02 Rom) */}
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4.5 11.5l7-7M5.5 4.5h6v6" />
+              </svg>
             </a>
           </p>
         </div>
