@@ -163,7 +163,7 @@ export const cafeCompare: Compare = {
         '설문에서는 도움 기능 버튼 가운데 화면을 낮추는 버튼의 뜻을 물었습니다. 개선 전에는 휠체어 사용자 전용 버튼으로 생각한 사람도 있었습니다.',
       ],
       note: OTHERS,
-      // 개선 전 사진(cafe-before-help.webp)은 늘리면 흐려서 원본보다 작게만 쓰고, 버튼은 다시 그립니다.
+      // 개선 전 사진(cafe-before-help.webp)은 글과 버튼을 다시 그려 넣은 그림입니다(docs/redraw).
       screens: [
         [
           { src: 'cafe-before-help.webp', alt: '카페 키오스크 화면 구석의 도움 기능 버튼 세 개', ratio: 348 / 720, view: [34, 0, 66, 100], items: [{ title: '그림만 있어 어떤 기능인지 알기 어려웠습니다', rect: [37.8, 64.2, 53.6, 34.4], shape: 'icons' }] },

@@ -1,0 +1,51 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/300.css"><link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/400.css"><link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/500.css"><link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/600.css"><link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/700.css">
+<style>*{margin:0}svg{display:block;width:1800px;height:3200px}text{font-family:'Noto Sans KR'}.n{font-family:'Liberation Sans'}#pop{display:none}body.free #pop{display:block}</style></head><body>
+<!-- 좌표는 원본 720×1280의 두 배입니다. 글의 폭은 textLength로 원본과 맞춥니다 -->
+<svg viewBox="0 0 1440 2560" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="bg" x1="0" y1="768" x2="0" y2="2560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#113c5e"/><stop offset=".03" stop-color="#113e61"/><stop offset=".4" stop-color="#15466a"/><stop offset=".72" stop-color="#1c5276"/><stop offset="1" stop-color="#255d81"/></linearGradient>
+<linearGradient id="btn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f09b3a"/><stop offset="1" stop-color="#e37a1c"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#58a6e0"/><stop offset=".45" stop-color="#d9e25f"/><stop offset=".6" stop-color="#e9d14e"/><stop offset="1" stop-color="#ee9a3c"/></linearGradient></defs>
+<rect width="1440" height="2560" fill="#fff"/><rect y="768" width="1440" height="1792" fill="url(#bg)"/>
+<image href="palace-emblem.svg" x="1210" y="30" width="58" height="56"/>
+<g id="t"></g>
+<g id="pop"><rect width="1440" height="2560" fill="#000" opacity=".5"/>
+<rect x="171" y="939" width="1091" height="794" fill="#1a2a47" stroke="url(#edge)" stroke-width="7"/>
+<rect x="598" y="1487" width="237" height="136" rx="16" fill="url(#btn)"/><g id="pt"></g></g>
+</svg>
+<script>
+const NS='http://www.w3.org/2000/svg',T=document.getElementById('t'),P=document.getElementById('pt');
+const el=(g,n,a,s)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;g.append(e);return e};
+// x0, x1: 원본에서 글자가 차지하는 왼쪽과 오른쪽, y: 글자 밑선
+const t=(s,x0,x1,y,size,w,fill,o={},g=T)=>el(g,'text',{x:x0,y,'font-size':size,'font-weight':w,fill,textLength:x1-x0,lengthAdjust:o.sp?'spacing':'spacingAndGlyphs',...(o.n?{class:'n'}:{}),...(o.op?{opacity:o.op}:{})},s);
+const r=(x,y,w,h,fill,rx=0,o={})=>el(T,'rect',{x,y,width:w,height:h,fill,rx,...o});
+t('국가유산청',1280,1361,52,17,500,'#444');t('궁능유적본부',1280,1416,79,24,500,'#333');
+t('반갑습니다.',76,440,175,76,600,'#000');t('궁능유적본부 경복궁관리소입니다.',76,1143,288,76,600,'#000');
+t('무인발권기에서는 신용카드 결제만 가능',76,1298,401,76,600,'#fb0007');t('합니다.',76,302,514,76,600,'#000');
+t('(야간관람 제외)',328,662,513,53,600,'#0b72bd');t('무료관람객 및 할인대상자는 유인매표소를 이용해 주십시요.',76,1226,664,49,400,'#000');
+// 단계
+const arrow=(x,first,fill)=>el(T,'path',{d:first?`M${x} 845h288l36 48-36 48h-288z`:`M${x} 845h288l36 48-36 48h-288l36-48z`,fill});
+[[95,1,'01','프로그램선택',149,220,366],[405,0,'02','회차선택',484,554,651],[715,0,'03','관람권선택',782,851,973],[1025,0,'04','확인 및 결제',1084,1153,1291]].forEach(([x,f,n,s,a,b,c])=>{const on=n=='03';arrow(x,f,on?'#fff':'#8aa3b3');const k=on?'#26323c':'#3d586b';t('STEP',a,a+48,874,18,400,k,{n:1});t(n,a-2,a+50,921,45,400,k,{n:1});t(s,b,c,902,27,on?700:600,k)});
+t('티켓 권종에 맞는 수량을 선택하시고 "결제종류" 버튼을 클릭해주세요.',98,1036,1026,34,700,'#fff');
+r(98,1076,1240,2,'#3f6b89');r(98,1124,1240,102,'#fff',14);r(430,1124,2,102,'#e5e7ea');
+t('선택된 프로그램',152,330,1183,27,600,'#222');t('경복궁관람',477,623,1185,31,500,'#333');
+const chev=(y,d)=>el(T,'path',{d:`M694 ${y}l28 ${d}l27 ${-d}`,fill:'none',stroke:'#7d9ab0','stroke-width':11,'stroke-linecap':'round','stroke-linejoin':'round'});
+chev(1297,-26);chev(2016,26);
+// 권종
+r(98,1335,1240,639,'#0b3559',14);
+[['대인','₩3,000',48,92,['내국인(만24세~만64세),','외국인(19세~64세)'],[271,215]],['경로우대','₩0',97,39,['만65세이상','(* 경로만 발행시 매표소를 이용해','주세요 *)'],[126,366,100]],['청소년','₩0',73,39,['만7세~만24세(내국인)'],[249]],['유아','₩0',48,39,['만 6세이하'],[119]]].forEach(([a,p,aw,pw,d,dw],i)=>{const y=1358+i*138.7;
+r(124,y,1187,122,'#fff',12);r(350,y,2,122,'#e5e7ea');r(791,y,87,122,'#1c956c');
+t(a,165,165+aw,y+51,26,600,'#222');t(p,164,164+pw,y+89,25,700,'#222',{n:1});
+const m=d.length,mid=y+61+9-(m-1)*18;d.forEach((s,k)=>t(s,376,376+dw[k],mid+k*36,26,500,'#333'));
+[['0',834,'#fff'],['0',921],['+1',1007],['+2',1094],['+5',1180],['-1',1267]].forEach(([s,x,c='#333'],k)=>{el(T,'text',{x,y:y+74,'font-size':36,class:'n',fill:c,'text-anchor':'middle'},s);if(k>1)r(x-43,y,2,122,'#e5e7ea')})});
+// 합계
+r(98,2075,1240,159,'#173553',12);t('선택된 티켓 수량',136,368,2132,34,700,'#fff');t('지불해야 할 총액',136,368,2195,34,700,'#fff');
+el(T,'text',{x:815,y:2135,'font-size':42,class:'n',fill:'#f2f08a','text-anchor':'end'},'0');t('₩0',754,815,2198,42,400,'#f2f08a',{n:1});
+r(1057,2102,254,106,'#000',12,{opacity:.25,transform:'translate(0 4)'});r(1057,2098,254,107,'#ff8a1e',12);t('카드결제',1123,1245,2162,34,700,'#fff');
+r(98,2313,1240,3,'#3f7697');r(98,2382,184,85,'#f2f1ec',12);
+el(T,'path',{d:'M157 2410l14 11.500v14.500h-9v-8h-10v8h-9v-14.500z',fill:'#b9bcb2'});t('처음',192,240,2433,26,500,'#444');
+t('2026.12.11 FRI',1096,1341,2404,36,700,'#fff',{n:1,sp:1});t('PM 5:22',1176,1340,2460,40,700,'#fff',{n:1,sp:1});
+// 알림 창
+[['무인발권기는 무료티켓만 구입',328,1103,1122],['이 불가능합니다.',502,934,1206],['유인 매표소를 이용 하시기 바랍',310,1124,1291],['니다.',657,780,1376]].forEach(([s,a,b,y])=>t(s,a,b,y,60,300,'#fff',{sp:1},P));
+t('확인',674,757,1570,45,500,'#fff',{},P);
+</script></body></html>
