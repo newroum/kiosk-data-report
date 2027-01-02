@@ -104,9 +104,12 @@ export function Picks({ card }: { card: PickCard }) {
     <div className={`picks ${card.options.length > 1 ? 'picks--two' : ''}`}>
       {card.options.map((o) => (
         <figure key={o.name} className="pick">
-          <img src={url(o.src)} width={o.size[0]} height={o.size[1]} alt={o.alt} loading="lazy" draggable={false} />
+          <div className="pick__tile">
+            <b>{o.name}</b>
+            <img src={url(o.src)} width={o.size[0]} height={o.size[1]} alt={o.alt} loading="lazy" draggable={false} />
+          </div>
           <figcaption>
-            {o.name} <strong>{o.count}</strong>/ {card.total}명
+            <strong>{o.count}</strong>/ {card.total}명
           </figcaption>
         </figure>
       ))}

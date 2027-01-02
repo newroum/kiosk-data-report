@@ -152,7 +152,7 @@
   .qstep__text .sline { font-size: var(--t-key); text-wrap: pretty; }
   .qstep__text .sdots { margin-bottom: .5rem; }
   .qstep .pick img { width: 100%; height: auto; max-height: none; }
-  .qstep .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 22rem; }
+  .qstep .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 
   .sdots .dots__count strong { font-size: 4rem; }
 
@@ -277,6 +277,9 @@
 /* 두 화면 중 고르기 */
 .picks--two { display: grid; grid-template-columns: repeat(2, max-content); gap: 1rem; }
 .card--pick .picks { margin-block: auto; }
+/* 선택지마다 바탕 하나에 이름표와 그림을 묶습니다. '화면 높이 조절' 그림의 1, 2, 3과 같은 모양(2027-01-02 Rom: 가/나가 선택지로 느껴지게) */
+.pick__tile { display: grid; gap: .25rem; justify-items: start; padding: .5rem .5rem .75rem; border-radius: 12px; background: #eceae0; }
+.pick__tile b { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: #0c0c0c; color: #fff; font-size: 1rem; font-weight: 600; line-height: 1; }
 .pick { display: grid; gap: .5rem; margin: 0; }
 .pick img { display: block; width: auto; max-width: 100%; height: auto; max-height: 13.25rem; } /* 그림자 없음(2027-01-02 Rom). 연한 테두리는 그림 파일에 들어 있습니다 */
 .card--pick .pick img { margin-inline: auto; }
