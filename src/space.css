@@ -242,21 +242,22 @@
 /* 지원 표기: 카피라이트 바로 위 */
 .sitefoot__fund { margin: 0 0 var(--space-xs); font-size: var(--fs-body); line-height: 1.6; color: var(--ink); word-break: keep-all; }
 
-/* 퀴즈에서 찾은 개선점(2027-01-02 Rom): 퀴즈 결과 카드와 나눠, 상자 없이 네 가지를 한눈에 */
-.finds { padding-top: var(--space-lg); word-break: keep-all; }
-.finds h3 { margin: 0 0 var(--space-md); font-size: var(--t-section, 1.5rem); line-height: 1.35; }
-.finds ol { display: grid; gap: 2rem; margin: 0; padding: 0; list-style: none; }
-.finds li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); column-gap: .75rem; }
-.finds li > * { grid-column: 2; }
-.finds .finds__no { grid-area: 1 / 1; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--a3); color: var(--ink); font-size: var(--fs-small); font-weight: 700; }
-.finds h4 { margin: 0; font-size: var(--t-card); font-weight: 600; line-height: 1.75rem; }
-.finds p { margin: .5rem 0 0; font-size: var(--fs-body); line-height: 1.6; color: var(--ink-soft); }
-.finds .finds__fix { color: var(--ink); font-weight: 500; }
-.finds__fix b { display: block; margin-bottom: .125rem; font-size: var(--fs-small); font-weight: 700; }
+/* 퀴즈에서 찾은 개선점(2027-01-02 Rom): 흰 카드에 번호, 제목, 이유, 맨 아래 개선 방향 */
+.finds { word-break: keep-all; }
+.finds :is(h4, p) { margin: 0; }
+.find__no { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--a3); color: var(--ink); font-size: var(--fs-small); font-weight: 700; }
+.find__title { font-size: var(--t-big); font-weight: 600; line-height: 1.4; letter-spacing: -.02em; text-wrap: balance; }
+.find__why { font-size: var(--fs-body); line-height: 1.6; color: var(--ink-soft); }
+.find__fix { margin-top: auto; padding-top: 1.25rem; display: grid; gap: .25rem; }
+.find__fix p:first-child { font-size: var(--fs-small); line-height: 1.5; color: var(--ink-soft); }
+.find__fix p:last-child { font-size: var(--t-key); font-weight: 600; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+#quiz .card--find { justify-content: flex-start; gap: .75rem; min-height: 0; padding: 1.5rem; }
+.card--find .find__title { margin-top: .25rem; }
 @media (min-width: 80rem) {
-  .finds h3 { text-align: center; }
-  .finds ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem; }
-  .finds li { grid-template-columns: minmax(0, 1fr); align-content: start; }
-  .finds li > *, .finds .finds__no { grid-column: 1; grid-row: auto; }
-  .finds h4 { margin-top: 1rem; font-size: var(--t-sub); }
+  .finds .story__title { text-align: center; margin-bottom: var(--space-md); }
+  .finds__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  /* 네 장의 제목, 이유, 개선 방향이 같은 줄에서 시작하게 맞춥니다 */
+  .find { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: .75rem; padding: 1.75rem; border-radius: 24px; background: var(--card); }
+  .find__fix { margin-top: 0; }
+  .find__title { margin-top: .5rem !important; font-size: var(--t-card); }
 }

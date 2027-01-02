@@ -2,7 +2,8 @@ import { Bridge, ChapterBand, Footnote, Scene, Speaker } from '../components/par
 import { LearnIcon } from '../components/LearnIcon'
 import { surveys } from '../data/numbers'
 import { quizFindings, quizStory } from '../story/data'
-import { StoryView } from '../story/StoryView'
+import { CardDeck } from '../story/CardView'
+import { StoryView, useWide } from '../story/StoryView'
 
 // 청주 박람회 UX/UI 키오스크 퀴즈 (v2 새 구성, 12/21 Rom): v1에 없던 장이라 새로 썼습니다.
 // 문장은 12/22 Rom이 보낸 문구안입니다. %를 뺐고, 해설 세 개와 끝 문장은 응답 자료로 확인되는 내용으로 바꿨습니다(12/22 Rom). 말풍선은 문구안에 없어 처음 쓴 것을 그대로 두었습니다.
@@ -20,6 +21,41 @@ const LEARN = [
   { name: '높낮이 조절', text: '기기의 높낮이나 화면의 배치를 조절합니다.' },
   { name: '직원 호출', text: '누르면 직원이 직접 찾아옵니다.' },
 ]
+
+// 퀴즈에서 찾은 개선점(2027-01-02 Rom: 카드로). 휴대폰과 태블릿은 퀴즈 결과처럼 넘기는 카드, 컴퓨터는 네 장을 나란히 둡니다.
+function FindBody({ f, n }: { f: (typeof quizFindings)[number]; n: number }) {
+  return (
+    <>
+      <span className="find__no" aria-hidden="true">{n}</span>
+      <h4 className="find__title">{f.title}</h4>
+      <p className="find__why">{f.why}</p>
+      <div className="find__fix">
+        <p>개선 방향</p>
+        <p>{f.line}</p>
+      </div>
+    </>
+  )
+}
+
+function Findings() {
+  const wide = useWide()
+  return (
+    <section className="story finds" id="quiz-findings">
+      <h3 className="story__title">퀴즈에서 찾은 개선점</h3>
+      {wide ? (
+        <ol className="finds__row">
+          {quizFindings.map((f, i) => (
+            <li key={f.title} className="find">
+              <FindBody f={f} n={i + 1} />
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <CardDeck title="퀴즈에서 찾은 개선점" cards={quizFindings.map((f, i) => ({ kind: 'find', topic: 0, title: f.title, face: <FindBody f={f} n={i + 1} /> }))} />
+      )}
+    </section>
+  )
+}
 
 export function Quiz() {
   return (
@@ -54,20 +90,7 @@ export function Quiz() {
       </Scene>
 
       <StoryView story={quizStory} />
-
-      <section className="finds" id="quiz-findings">
-        <h3>퀴즈에서 찾은 개선점</h3>
-        <ol>
-          {quizFindings.map((f, i) => (
-            <li key={f.title}>
-              <span className="finds__no" aria-hidden="true">{i + 1}</span>
-              <h4>{f.title}</h4>
-              <p>{f.why}</p>
-              <p className="finds__fix"><b>개선 방향</b>{f.line}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Findings />
 
       <Bridge>실제 키오스크에서는 어디에서 멈췄을까요?</Bridge>
       <p className="bridge__sub">
