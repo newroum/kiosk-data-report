@@ -7,7 +7,7 @@
 <linearGradient id="btn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f09b3a"/><stop offset="1" stop-color="#e37a1c"/></linearGradient>
 <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#58a6e0"/><stop offset=".45" stop-color="#d9e25f"/><stop offset=".6" stop-color="#e9d14e"/><stop offset="1" stop-color="#ee9a3c"/></linearGradient></defs>
 <rect width="1440" height="2560" fill="#fff"/><rect y="768" width="1440" height="1792" fill="url(#bg)"/>
-<image href="palace-emblem.svg" x="1210" y="30" width="58" height="56"/>
+<image href="palace-emblem.svg" x="1210" y="30" width="58" height="56" style="filter:blur(9px)"/>
 <g id="t"></g>
 <g id="pop"><rect width="1440" height="2560" fill="#000" opacity=".5"/>
 <rect x="171" y="939" width="1091" height="794" fill="#1a2a47" stroke="url(#edge)" stroke-width="7"/>
@@ -17,9 +17,9 @@
 const NS='http://www.w3.org/2000/svg',T=document.getElementById('t'),P=document.getElementById('pt');
 const el=(g,n,a,s)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;g.append(e);return e};
 // x0, x1: 원본에서 글자가 차지하는 왼쪽과 오른쪽, y: 글자 밑선
-const t=(s,x0,x1,y,size,w,fill,o={},g=T)=>el(g,'text',{x:x0,y,'font-size':size,'font-weight':w,fill,textLength:x1-x0,lengthAdjust:o.sp?'spacing':'spacingAndGlyphs',...(o.n?{class:'n'}:{}),...(o.op?{opacity:o.op}:{})},s);
+const t=(s,x0,x1,y,size,w,fill,o={},g=T)=>el(g,'text',{x:x0,y,'font-size':size,'font-weight':w,fill,textLength:x1-x0,lengthAdjust:o.sp?'spacing':'spacingAndGlyphs',...(o.n?{class:'n'}:{}),...(o.op?{opacity:o.op}:{}),...(o.blur?{style:'filter:blur(7px)'}:{})},s);
 const r=(x,y,w,h,fill,rx=0,o={})=>el(T,'rect',{x,y,width:w,height:h,fill,rx,...o});
-t('국가유산청',1280,1361,52,17,500,'#444');t('궁능유적본부',1280,1416,79,24,500,'#333');
+t('국가유산청',1280,1361,52,17,500,'#444',{blur:1});t('궁능유적본부',1280,1416,79,24,500,'#333',{blur:1});
 t('반갑습니다.',76,440,175,76,600,'#000');t('궁능유적본부 경복궁관리소입니다.',76,1143,288,76,600,'#000');
 t('무인발권기에서는 신용카드 결제만 가능',76,1298,401,76,600,'#fb0007');t('합니다.',76,302,514,76,600,'#000');
 t('(야간관람 제외)',328,662,513,53,600,'#0b72bd');t('무료관람객 및 할인대상자는 유인매표소를 이용해 주십시요.',76,1226,664,49,400,'#000');
