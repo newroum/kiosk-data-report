@@ -241,3 +241,22 @@
 
 /* 지원 표기: 카피라이트 바로 위 */
 .sitefoot__fund { margin: 0 0 var(--space-xs); font-size: var(--fs-body); line-height: 1.6; color: var(--ink); word-break: keep-all; }
+
+/* 퀴즈에서 찾은 개선점(2027-01-02 Rom): 퀴즈 결과 카드와 나눠, 상자 없이 네 가지를 한눈에 */
+.finds { padding-top: var(--space-lg); word-break: keep-all; }
+.finds h3 { margin: 0 0 var(--space-md); font-size: var(--t-section, 1.5rem); line-height: 1.35; }
+.finds ol { display: grid; gap: 2rem; margin: 0; padding: 0; list-style: none; }
+.finds li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); column-gap: .75rem; }
+.finds li > * { grid-column: 2; }
+.finds .finds__no { grid-area: 1 / 1; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--a3); color: var(--ink); font-size: var(--fs-small); font-weight: 700; }
+.finds h4 { margin: 0; font-size: var(--t-card); font-weight: 600; line-height: 1.75rem; }
+.finds p { margin: .5rem 0 0; font-size: var(--fs-body); line-height: 1.6; color: var(--ink-soft); }
+.finds .finds__fix { color: var(--ink); font-weight: 500; }
+.finds__fix b { display: block; margin-bottom: .125rem; font-size: var(--fs-small); font-weight: 700; }
+@media (min-width: 80rem) {
+  .finds h3 { text-align: center; }
+  .finds ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem; }
+  .finds li { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .finds li > *, .finds .finds__no { grid-column: 1; grid-row: auto; }
+  .finds h4 { margin-top: 1rem; font-size: var(--t-sub); }
+}
