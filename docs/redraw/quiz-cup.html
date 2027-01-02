@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:transparent}svg{display:block}</style>
+<!-- 퀴즈 '컵 크기' 그림. 원래 그림이 흐려 모양을 따라 선으로 다시 그림. 네 컵은 뚜껑과 몸통 폭이 같고 높이만 다름 -->
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1989" height="714" viewBox="0 0 1989 714" stroke="#1d1a1b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="none"></svg>
+<script>
+const rise=[0,-40,-85,-128], band=[0,-18,-66,-108]
+s.innerHTML=rise.map((t,i)=>{const b=band[i], L=y=>112+(y-t-345)*(158-112)/(635-345-t), R=y=>440-(y-t-320)*(440-403)/(630-320-t)
+return `<g transform="translate(${i*500} 0)">
+<path d="M112 ${335+t}L158 633Q205 681 280 681Q357 681 403 631L441 ${312+t}Z" fill="#fff"/>
+<path d="M114 ${398+b}Q275 ${451+b} 437 ${398+b}L419 ${576+b}Q280 ${646+b} 139 ${576+b}Z" fill="#ab916f" stroke-width="8"/>
+<g transform="translate(0 ${t})">
+<path d="M385 245C425 246 455 264 456 288C457 318 400 356 290 355C200 353 130 338 100 318L200 250Z" fill="#fff" stroke="none"/>
+<path d="M385 247C428 247 456 265 456 290C456 318 400 354 290 355H233M222 354Q175 351 130 338"/>
+<path d="M380 262C414 263 436 275 435 291C433 318 345 342 200 334L300 270Z" fill="#1d1a1b" stroke="none"/>
+<path d="M44 240C60 200 130 165 262 163C312 162 340 172 351 196L360 212L374 213L377 230L388 240C386 268 330 303 262 320C200 336 140 342 92 338C50 334 29 318 30 300C31 286 40 282 42 272Z" fill="#fff"/>
+<path d="M54 256C95 272 140 273 182 266M194 264C270 252 348 226 351 196M54 306C110 318 180 316 246 300M263 295C320 282 368 258 377 232M144 201C180 186 225 181 273 182M146 245L304 183" stroke-width="7"/>
+<path d="M264 232Q275 224 287 224" stroke-width="12"/></g></g>`}).join('')
+</script>

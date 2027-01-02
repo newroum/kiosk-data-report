@@ -148,12 +148,12 @@
   .qstep__label { margin: 0; font-size: var(--fs-small); color: var(--ink-soft); }
   .qstep__ask .sline { font-size: var(--t-key); font-weight: 600; }
   .qstep__ask .askphoto { max-width: none; }
+  .qstep__ask .askphoto:is([src*='staff'], [src*='zoom']) { max-width: 18rem; } /* 두 장짜리는 세 장짜리보다 한 장이 커 보여 줄입니다(2027-01-02 Rom) */
   .qstep__ask .askopts li { min-height: 2.5rem; }
   .qstep__text .sline { font-size: var(--t-key); text-wrap: pretty; }
   .qstep__text .sdots { margin-bottom: .5rem; }
   .qstep .pick img { width: 100%; height: auto; max-height: none; }
-  .qstep .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-  .qstep__cols--pick { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); }
+  .qstep .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 22rem; }
 
   .sdots .dots__count strong { font-size: 4rem; }
 
