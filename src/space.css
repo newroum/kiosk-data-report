@@ -61,7 +61,7 @@
 #quiz .card--result .sdots { min-height: 9.75rem; align-content: start; }
 #quiz .card--result .dots { gap: .75rem !important; }
 #quiz .card--result .dots__count strong { font-size: 4.5rem !important; }
-#quiz .card .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 19.375rem; min-height: 14.75rem; align-content: start; }
+#quiz .card .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; max-width: 19.375rem; min-height: 14.75rem; align-content: start; }
 #quiz .card .picks:has(+ .card__text .ssub) { gap: .5rem; min-height: 11.25rem; } /* 가로로 긴 그림은 글자가 작아서 조금 더 크게 */
 #quiz .card .pick { align-content: start; gap: .75rem; }
 #quiz .card .picks:has(+ .card__text .ssub) .pick { gap: 1rem; }
