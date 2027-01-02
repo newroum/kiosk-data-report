@@ -277,12 +277,12 @@
 /* 두 화면 중 고르기 */
 .picks--two { display: grid; grid-template-columns: repeat(2, max-content); gap: 1rem; }
 .card--pick .picks { margin-block: auto; }
-/* 선택지의 이름표를 그림 왼쪽 위에 작게 둡니다. 바탕은 없고, 선택지 사이를 넓게 띄워 한 묶음으로 보이게 합니다(2027-01-02 Rom) */
-.pick__tile { display: grid; gap: .5rem; justify-items: start; }
+/* 선택지의 이름표와 고른 사람 수를 그림의 가운데에 맞춥니다. 바탕은 없고, 선택지 사이를 넓게 띄워 한 묶음으로 보이게 합니다(2027-01-02 Rom) */
+.pick__tile { display: grid; gap: .5rem; justify-items: center; }
 .pick__tile b { display: grid; place-items: center; width: 1.375rem; height: 1.375rem; border-radius: 50%; background: #0c0c0c; color: #fff; font-size: .8125rem; font-weight: 600; line-height: 1; }
 .pick { display: grid; gap: .5rem; margin: 0; }
 .pick img { display: block; width: auto; max-width: 100%; height: auto; max-height: 13.25rem; } /* 그림자 없음(2027-01-02 Rom). 연한 테두리는 그림 파일에 들어 있습니다 */
 .card--pick .pick img { margin-inline: auto; }
-.pick figcaption { margin: 0; font-size: var(--fs-body); }
+.pick figcaption { margin: 0; text-align: center; font-size: var(--fs-body); }
 .pick figcaption strong { font-size: 2rem; font-weight: 500; line-height: 1; letter-spacing: -.04em; margin-right: .3rem; }
 .card--pick { gap: .75rem; }
