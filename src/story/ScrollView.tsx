@@ -13,7 +13,8 @@ const url = (src: string) => `${import.meta.env.BASE_URL}img/${src}`
 // enter: 카드 윗변이 창 높이의 이만큼까지 올라오면 새 칸, near: 여기까지 올라오면 화면으로 다가감
 // top: 무대 위쪽 이름표 자리(px), foot: 시니어가 말할 때 비우는 아래쪽(px), edge: 말이 없을 때의 아래쪽(px)
 const WIDE = { enter: 0.92, near: 0.66, top: 72, foot: 190, edge: 32, phone: false }
-const PHONE = { enter: 0.97, near: 0.76, top: 48, foot: 92, edge: 16, phone: true }
+// 휴대폰의 enter는 앞 카드가 무대 밑으로 다 들어가는 때와 맞춥니다: 위쪽 메뉴 56px + 무대 54% + 칸 사이 24%(scroll.css)
+const PHONE = { enter: 0.86, near: 0.72, top: 48, foot: 92, edge: 16, phone: true }
 type Layout = typeof WIDE
 const NAMES = { before: '개선 전', after: '개선 후', result: '결과' } as const
 const KINDS = ['before', 'after', 'result'] as const
@@ -129,6 +130,16 @@ export function ScrollView({ steps, person, phone }: { steps: ScrollStep[]; pers
   const topics = useMemo(() => [...new Set(steps.map((s) => s.topic))], [steps])
 
   const step = steps[active]
+  // 무대 위 이름표를 누르면 같은 주제의 그 칸으로 갑니다(2027-01-02 Rom). 카드가 읽을 자리에 오게 멈춥니다
+  const indexOf = (k: ScrollStep['kind']) => steps.findIndex((s) => s.topic === step.topic && s.kind === k)
+  const go = (k: ScrollStep['kind']) => {
+    const el = refs.current[indexOf(k)]
+    const room = stage.current
+    if (!el || !room) return
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const gap = phone ? room.getBoundingClientRect().bottom + 24 : window.innerHeight * 0.35
+    window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - gap, behavior: still ? 'auto' : 'smooth' })
+  }
   // 결과 칸에서는 직전 화면을 뒤에 흐리게 남겨 둡니다
   const last = steps.slice(0, active + 1).filter((s): s is ScreenStep => s.kind !== 'result').pop()!
   const isResult = step.kind === 'result'
@@ -181,9 +192,9 @@ export function ScrollView({ steps, person, phone }: { steps: ScrollStep[]; pers
         ))}
       </div>
 
-      <div className={`sc__stage sc__stage--${kind}`} aria-hidden="true">
+      <div className={`sc__stage sc__stage--${kind}`}>
         <div className="sc__room" ref={stage}>
-          <div className="sc__camera" style={{ transform: `translate(${cam.x}px, ${cam.y}px) scale(${cam.s})`, '--s': cam.s } as CSSProperties}>
+          <div className="sc__camera" aria-hidden="true" style={{ transform: `translate(${cam.x}px, ${cam.y}px) scale(${cam.s})`, '--s': cam.s } as CSSProperties}>
             {shots.map((x) => {
               const d = sizeOf(x.ratio, box, layout)
               const on = x.src === shot.src
@@ -193,7 +204,7 @@ export function ScrollView({ steps, person, phone }: { steps: ScrollStep[]; pers
                   className={`sc__kiosk ${x.ratio < 1 ? 'sc__kiosk--photo' : ''} ${on ? 'is-on' : ''}`}
                   style={{ width: d.w, height: d.h, left: (box.w - d.w) / 2, top: layout.top + (box.h - layout.top - layout.edge - d.h) / 2 }}
                 >
-                  <img src={url(x.src)} alt="" draggable={false} />
+                  <img src={url(x.src)} alt="" loading="lazy" draggable={false} />
                   {on && marked && <Mark key={active} rect={last.rect} />}
                 </div>
               )
@@ -201,7 +212,7 @@ export function ScrollView({ steps, person, phone }: { steps: ScrollStep[]; pers
           </div>
 
           {(!isResult || step.says) && (
-            <div className={`sc__senior ${step.says && (close || isResult) ? 'is-saying' : ''}`}>
+            <div aria-hidden="true" className={`sc__senior ${step.says && (close || isResult) ? 'is-saying' : ''}`}>
               <Senior person={person} mood={kind === 'before' ? 'puzzled' : 'hopeful'} label="" />
               {step.says && (
                 <p key={active} className={`sc__say ${!isResult && step.aloud ? 'sc__say--aloud' : ''}`}>
@@ -212,7 +223,7 @@ export function ScrollView({ steps, person, phone }: { steps: ScrollStep[]; pers
           )}
 
           {isResult && (
-            <div key={active} className={`sc__result ${step.says ? 'sc__result--says' : ''}`}>
+            <div key={active} aria-hidden="true" className={`sc__result ${step.says ? 'sc__result--says' : ''}`}>
               {step.sides.map((s, i) => (
                 <Count key={i} {...s} wait={i * 700} unit={i === 0 && steps.findIndex((x) => x.kind === 'result') === active} />
               ))}
@@ -220,14 +231,14 @@ export function ScrollView({ steps, person, phone }: { steps: ScrollStep[]; pers
           )}
 
           <div className="sc__bar">
-            <p className="sc__switch" style={{ '--at': KINDS.indexOf(kind) } as CSSProperties}>
+            <div className="sc__switch" role="group" aria-label={`${step.topic} 장면 고르기`} style={{ '--at': KINDS.indexOf(kind) } as CSSProperties}>
               {KINDS.map((k) => (
-                <span key={k} className={k === kind ? 'is-now' : undefined}>
+                <button key={k} type="button" className={k === kind ? 'is-now' : undefined} aria-current={k === kind || undefined} disabled={indexOf(k) < 0} onClick={() => go(k)}>
                   {NAMES[k]}
-                </span>
+                </button>
               ))}
-            </p>
-            <p className="sc__topic">
+            </div>
+            <p className="sc__topic" aria-hidden="true">
               <b>{step.topic}</b> <span>{topics.indexOf(step.topic) + 1} / {topics.length}</span>
             </p>
           </div>

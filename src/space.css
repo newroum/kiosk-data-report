@@ -154,8 +154,7 @@
 .found__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 0 1rem; margin-bottom: .75rem; }
 
 /* 범례 글자(12/30 Rom): 휴대폰과 태블릿 12, 컴퓨터(1280px 이상) 14 */
-.key, .sc__what .key, .darkstat .key, .dots__unit { font-size: .75rem; }
-@media (min-width: 80rem) { .key, .sc__what .key, .darkstat .key, .dots__unit { font-size: .875rem; } }
+.key, .sc__what .key, .darkstat .key, .dots__unit { font-size: .875rem; }
 
 /* 6.4% 카드를 바로 아래 '키오스크 20대 점검' 카드와 같은 비율로(12/30 Rom): 같은 폭, 같은 안쪽 여백, 같은 점 크기(한 줄에 20개씩 다섯 줄) */
 .scene--dark { padding: 1.5rem !important; }
@@ -225,3 +224,4 @@
 /* 번호를 눌러 온 출처는 흰 바탕으로 표시합니다 */
 .notes li:focus { outline: none; background: var(--card); box-shadow: 0 0 0 .5rem var(--card), -1.25rem 0 0 .5rem var(--card); }
 .notes__back { white-space: nowrap; padding: .5rem 0; }
+.homelink svg { margin-left: .4rem; vertical-align: -.1em; }
