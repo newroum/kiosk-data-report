@@ -66,6 +66,10 @@
 #quiz .card .pick { align-content: start; gap: .75rem; }
 #quiz .card .picks:has(+ .card__text .ssub) .pick { gap: 1rem; }
 #quiz .card .pick img { width: 100%; max-height: none; }
+/* 선택지 바탕이 생겨 길어진 만큼 덩어리 사이를 24로 줄여, 카드 높이를 다른 문항과 맞춥니다 */
+#quiz .card--pick { gap: 1.5rem; }
+#quiz .card .picks:not(:has(+ .card__text .ssub)) .pick__tile { padding-inline: .75rem; }
+#quiz .card .picks:not(:has(+ .card__text .ssub)) .pick__tile b { margin-left: -.25rem; }
 #quiz .card .pick figcaption { line-height: 2.25rem; }
 #quiz .card .pick figcaption strong { line-height: 0; } /* 큰 숫자가 줄 높이를 밀지 않게 */
 #quiz .card--pick .sline { font-size: var(--t-key); }
