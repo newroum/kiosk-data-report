@@ -4,14 +4,19 @@
 <defs><linearGradient id="bg" x2=".3" y2="1"><stop stop-color="#e3eaf4"/><stop offset="1" stop-color="#cbd6e6"/></linearGradient>
 <linearGradient id="red" y2="1" x2="0"><stop stop-color="#bd2f2c"/><stop offset="1" stop-color="#a82523"/></linearGradient>
 <filter id="sh" x="-.3" y="-.3" width="1.6" height="1.6"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="big" x="-.3" y="-.3" width="1.6" height="1.6"><feGaussianBlur stdDeviation="45"/></filter>
 <clipPath id="a"><rect width="151" height="144" rx="10"/></clipPath><clipPath id="b"><rect x="159" width="151" height="144" rx="10"/></clipPath></defs>
 <g clip-path="url(#a)"><rect width="151" height="144" fill="url(#bg)"/>
 <path d="M-9 -9H49V153H-9Z" fill="#1c2b4a" opacity=".16" filter="url(#sh)"/><path d="M-9 -9H47V153H-9Z" fill="#f4f7fb"/>
 <path d="M0 20H33M0 34H36M0 48H30M0 62H35M0 92H34M0 106H29M0 120H36" stroke="#b4bfd0" stroke-width="3" stroke-linecap="round"/>
-<rect x="76" y="28" width="46" height="92" rx="8" fill="#1c2b4a" opacity=".3" filter="url(#sh)"/><rect x="76" y="26" width="46" height="92" rx="8" fill="url(#red)"/>
-<text x="95.500" y="55.500" font-size="21">가</text><path d="M109 48.500V58.500M104 53.500H114" stroke="#fff" stroke-width="2.200"/>
-<path d="M84 72H114" stroke="#fff" stroke-opacity=".75" stroke-width="1.200"/>
-<path d="M87.500 95L99 84.500L110.500 95M90.500 92.500V105.500H95.800V98.500H102.200V105.500H107.500V92.500" fill="none" stroke="#fff" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/></g>
+<!-- 단위는 원래 사진을 12배로 키운 그림의 px. 글자, '+', 줄, 집의 자리를 사진에서 잰 대로 둠 -->
+<g transform="translate(76.800 12) scale(.074) translate(-135 -125)">
+<rect x="135" y="155" width="600" height="1620" rx="130" fill="#1c2b4a" opacity=".3" filter="url(#big)"/><rect x="135" y="125" width="600" height="1620" rx="130" fill="url(#red)"/>
+<g fill="none" stroke="#fff" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+<path d="M262 424H362V462Q360 520 272 566M422 396V616M422 484H468"/>
+<path d="M535 580V714M468 647H602" stroke-width="36"/>
+<path d="M250 940H620" stroke-width="20"/>
+<path d="M272 1342L436 1172L600 1342M336 1342V1488H396V1428Q396 1394 430 1394H442Q476 1394 476 1428V1488H538V1342"/></g></g></g>
 <g clip-path="url(#b)"><rect x="159" width="151" height="144" fill="url(#bg)"/>
 <path d="M150 -9H320V19H150Z" fill="#1c2b4a" opacity=".16" filter="url(#sh)"/><path d="M150 -9H320V17H150Z" fill="#f4f7fb"/>
 <path d="M159 6H268" stroke="#b4bfd0" stroke-width="3" stroke-linecap="round"/>
