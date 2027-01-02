@@ -74,19 +74,17 @@
 #quiz .card--insight .card__fix { padding-top: 0; border-top: 0; gap: .75rem; }
 #quiz .card--insight .card__fix .sline { font-size: var(--t-key); font-weight: 600; }
 
-/* 퀴즈 문항 카드: 사진, 질문 한 줄, 보기. 휴대폰 390px에서 사진 144(컵은 108) + 보기 104(네 개는 140)로 결과 카드와 높이가 같습니다 */
+/* 퀴즈 문항 카드: 사진, 질문 한 줄, 보기. 휴대폰 390px에서 사진 144(컵은 104) + 보기 112(네 개는 152)로 카드마다 높이가 같습니다. 보기 사이는 모두 8, 그림의 위아래에 빈 바탕을 두지 않아 그림 밑 여백도 같습니다(2027-01-02 Rom) */
 .askphoto { display: block; width: 100%; max-width: 19.375rem; height: auto; aspect-ratio: 310 / 144; object-fit: contain; }
-.askphoto[src*="cup"] { aspect-ratio: 310 / 108; }
-.askopts { display: grid; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.askphoto[src*="cup"] { aspect-ratio: 310 / 104; }
+.askopts { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
 .askopts li { display: flex; align-items: center; gap: .5rem; min-height: 2rem; padding: 0 .75rem; border: 1px solid var(--g300); border-radius: 8px; font-size: 1rem; line-height: 1.5rem; }
 .askopts li span { flex: none; min-width: .75rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .askopts li b { flex: none; margin-left: auto; font-weight: 600; }
 .askopts li.is-answer { border-color: transparent; background: var(--btn); font-weight: 600; }
-.askopts--2 { gap: .5rem; }
-.askopts--2 li { min-height: 3rem; }
-.askopts--7 li { min-height: 2.25rem; }
+.askopts--2 li { min-height: 3.25rem; }
+.askopts--7 { min-height: 18.25rem; }
 #quiz .card--ask .card__text { gap: 1rem; }
-#quiz .card--ask .card__text:has(.askopts--7) { gap: 1.5rem; }
 #quiz .card--ask .sline { font-size: var(--t-key); font-weight: 600; }
 
 /* 다른 조사에서 찾은 근거(12/29 Rom): 흰 카드 하나에 다섯 줄. 점 하나가 키오스크 한 대 */
