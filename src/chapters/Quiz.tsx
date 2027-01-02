@@ -1,7 +1,7 @@
 import { Bridge, ChapterBand, Footnote, Scene, Speaker } from '../components/parts'
 import { LearnIcon } from '../components/LearnIcon'
 import { surveys } from '../data/numbers'
-import { quizStory } from '../story/data'
+import { quizFindings, quizStory } from '../story/data'
 import { StoryView } from '../story/StoryView'
 
 // 청주 박람회 UX/UI 키오스크 퀴즈 (v2 새 구성, 12/21 Rom): v1에 없던 장이라 새로 썼습니다.
@@ -54,6 +54,20 @@ export function Quiz() {
       </Scene>
 
       <StoryView story={quizStory} />
+
+      <section className="finds" id="quiz-findings">
+        <h3>퀴즈에서 찾은 개선점</h3>
+        <ol>
+          {quizFindings.map((f, i) => (
+            <li key={f.title}>
+              <span className="finds__no" aria-hidden="true">{i + 1}</span>
+              <h4>{f.title}</h4>
+              <p>{f.why}</p>
+              <p className="finds__fix"><b>개선 방향</b>{f.line}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <Bridge>실제 키오스크에서는 어디에서 멈췄을까요?</Bridge>
       <p className="bridge__sub">
