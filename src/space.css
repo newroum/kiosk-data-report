@@ -258,6 +258,6 @@
   .finds__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
   /* 네 장의 제목, 이유, 개선 방향이 같은 줄에서 시작하게 맞춥니다 */
   .find { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: .75rem; padding: 1.75rem; border-radius: 24px; background: var(--card); }
-  .find__fix { margin-top: 0; }
+  .find__fix { margin-top: 0; align-content: start; }
   .find__title { margin-top: .5rem !important; font-size: var(--t-card); }
 }
