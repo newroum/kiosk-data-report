@@ -145,9 +145,8 @@
   .qstep h4 { margin: .25rem 0 2rem; font-size: var(--t-card); font-weight: 600; line-height: 1.4; letter-spacing: -.01em; }
   .qstep__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; align-items: start; }
   .qstep__ask, .qstep__text { display: grid; gap: 1rem; align-content: start; min-width: 0; }
-  .qstep__label { margin: 0; font-size: var(--fs-small); color: var(--ink-soft); }
   .qstep__ask .sline { font-size: var(--t-key); font-weight: 600; }
-  .qstep__ask .askphoto { max-width: none; margin-bottom: .5rem; } /* 그림과 보기 사이는 24 */
+  .qstep__ask .askphoto { max-width: none; }
   .qstep__ask .askphoto:is([src*='staff'], [src*='zoom']) { max-width: 18rem; } /* 두 장짜리는 세 장짜리보다 한 장이 커 보여 줄입니다(2027-01-02 Rom) */
   .qstep__ask .askopts li { min-height: 2.5rem; }
   .qstep__text .sline { font-size: var(--t-key); text-wrap: pretty; }

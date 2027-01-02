@@ -24,7 +24,7 @@ const split = (c: Card): Page[] =>
       : [c]
 
 function Face({ card, title }: { card: Page; title: string }) {
-  const stage = card.kind === 'count' ? card.label : card.kind === 'ask' ? '퀴즈 문항' : labelOf(card)
+  const stage = card.kind === 'count' ? card.label : card.kind === 'ask' ? null : labelOf(card)
   const head = (
     <header className="card__head">
       {stage && <span className="card__stage">{stage}</span>}
@@ -35,9 +35,9 @@ function Face({ card, title }: { card: Page; title: string }) {
     return (
       <>
         {head}
-        <AskPhoto ask={card} />
         <div className="card__text">
           <p className="sline">{card.line}</p>
+          <AskPhoto ask={card} />
           <AskOptions ask={card} />
         </div>
       </>

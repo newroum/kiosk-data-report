@@ -21,7 +21,6 @@ function Body({ card }: { card: Card }) {
     <div className="qstep__cols">
       {card.ask && (
         <div className="qstep__ask">
-          <p className="qstep__label">퀴즈 문항</p>
           <p className="sline">{card.ask.line}</p>
           <AskPhoto ask={card.ask} />
           <AskOptions ask={card.ask} />
