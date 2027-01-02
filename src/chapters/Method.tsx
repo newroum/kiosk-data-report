@@ -57,13 +57,50 @@ const SURVEYS: Row[] = [
 
 const CREDITS: Row[] = [
   { name: '주관', lines: ['코드포코리아'] },
-  { name: '후원', lines: ['아름다운재단 공익콘텐츠 제작 지원사업'] },
+  { name: '후원', lines: ['아름다운재단 공익 콘텐츠 제작 지원사업'] },
   { name: '고궁 키오스크 팀', lines: ['플루잇토 PM·기획·디자인·QA', '진호 개발', '슬기로운 생활 제안·행정 지원·개발'] },
   { name: '카페 키오스크 팀', lines: ['새롬 기획·디자인·퍼블리싱', '도윤 개발·코드 검토·QA'] },
   { name: '웹 데이터 리포트', lines: ['김새롬', '플루잇토'] },
   { name: '함께한 곳', lines: ['동작구 자원봉사센터(설문 진행)', 'NIA(자문)', '캐어유(자문)'] },
   { name: '고마운 분들', lines: ['함께투어와 설문에 참여해 주신 시니어 참여자분들'] },
 ]
+
+// 시제품의 디자인과 코드(2027-01-02 Rom). 주소를 받으면 url에 넣습니다. 비어 있으면 '준비 중'으로 보입니다.
+type Share = { name: string; links: { label: string; url: string }[] }
+const SHARES: Share[] = [
+  { name: '고궁 키오스크', links: [{ label: 'Figma 디자인', url: '' }, { label: 'GitHub 코드', url: '' }] },
+  { name: '카페 키오스크', links: [{ label: 'Figma 디자인', url: '' }, { label: 'GitHub 코드', url: 'https://github.com/Code-for-Korea/senior-cafe-kiosk-design' }] },
+  { name: '웹 데이터 리포트', links: [{ label: 'GitHub 코드', url: 'https://github.com/newroum/kiosk-data-report' }] },
+]
+
+function ShareLinks() {
+  return (
+    <section className="share">
+      <h2>공유 자료</h2>
+      <ul>
+        {SHARES.map((s) => (
+          <li key={s.name}>
+            <h3>{s.name}</h3>
+            <p>
+              {s.links.map((l) =>
+                l.url ? (
+                  <a key={l.label} className="share__go" href={l.url} target="_blank" rel="noreferrer" aria-label={`${s.name} ${l.label}, 새 창에서 열림`}>
+                    {l.label}
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M4.5 11.5l7-7M5.5 4.5h6v6" />
+                    </svg>
+                  </a>
+                ) : (
+                  <span key={l.label} className="share__go share__go--wait">{l.label} 준비 중</span>
+                ),
+              )}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
 
 function List({ rows }: { rows: Row[] }) {
   return (
@@ -89,12 +126,14 @@ export function Method() {
       <List rows={SURVEYS} />
       <h2>만든 사람들</h2>
       <List rows={CREDITS} />
+      <ShareLinks />
       <section className="sources">
         <h2>출처</h2>
         <Notes items={SOURCES} />
       </section>
       {/* 12/17 Rom: 표지 아래에 있던 '코드포코리아 · 2026년 12월'을 맨 아래 카피라이트로 옮김 */}
       <footer className="sitefoot">
+        <p className="sitefoot__fund">이 리포트는 아름다운재단 '공익 콘텐츠 제작 지원사업'의 지원을 받아 만들었습니다.</p>
         <p>© 코드포코리아 · 2026년 12월</p>
       </footer>
     </article>

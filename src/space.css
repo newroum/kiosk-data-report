@@ -108,7 +108,7 @@
 .found__dots i.is-on { background: var(--ink); }
 
 /* 퀴즈 전에 보여 준 설명 */
-#learn { padding-top: var(--space-md); }
+#learn { padding-top: var(--space-lg); } /* '퀴즈 결과' 위의 여백과 같게(2027-01-02 Rom) */
 .learn__title { margin: 0 0 var(--space-sm); font-size: var(--fs-card); line-height: 1.4; word-break: keep-all; }
 .learn__what { margin: 0 0 var(--space-md); line-height: 1.6; word-break: keep-all; }
 .learn__what strong { font-weight: 600; }
@@ -179,7 +179,8 @@
 #opening .bars__row :is(.bars__name, .bars__value) { line-height: 1.5rem; }
 #opening .bars__name { font-size: var(--fs-body); }
 #opening .bars__track { height: .5rem; }
-#opening .agepct + .chart-title, #opening .also { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--stroke); }
+#opening .agepct + .chart-title { margin-top: var(--space-lg); } /* 선 없이 여백으로 나눕니다(2027-01-02 Rom) */
+#opening .also { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--stroke); }
 #opening .chart-title { margin-bottom: 1.25rem; }
 /* 연령별 퍼센트(48/80): 휴대폰은 막대그래프 위에, 컴퓨터는 퍼센트와 막대그래프 둘을 세 칸으로 나란히 */
 .agepct { display: grid; margin: 0; word-break: keep-all; }
@@ -191,7 +192,7 @@
   #opening .agepct { grid-area: 2 / 1 / 4 / 2; }
   .agepct strong { font-size: 5rem; line-height: 5.5rem; }
   .agepct b { font-size: 1.375rem; line-height: 2rem; white-space: nowrap; }
-  #opening .agepct + .chart-title { grid-area: 2 / 2; margin-top: 0; padding-top: 0; border-top: 0; }
+  #opening .agepct + .chart-title { grid-area: 2 / 2; margin-top: 0; }
   #opening .scene__body > .bars { grid-area: 3 / 2; }
   #opening .also { grid-area: 2 / 3 / 4 / 4; margin-top: 0; padding-top: 0; border-top: 0; }
   .chart-title__who { display: block; }
@@ -225,3 +226,18 @@
 .notes li:focus { outline: none; background: var(--card); box-shadow: 0 0 0 .5rem var(--card), -1.25rem 0 0 .5rem var(--card); }
 .notes__back { white-space: nowrap; padding: .5rem 0; }
 .homelink svg { margin-left: .4rem; vertical-align: -.1em; }
+
+/* 공유 자료(2027-01-02 Rom): 시제품의 Figma와 코드로 바로 가는 버튼 */
+.share { grid-column: 1 / -1; margin-bottom: var(--space-md); }
+.share ul { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.share li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
+.share h3 { margin: 0; font-size: var(--fs-body); font-weight: 600; line-height: 1.5; }
+.share p { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; }
+.share__go { display: inline-flex; align-items: center; gap: .4rem; box-sizing: border-box; min-height: 2.75rem; padding: 0 1rem; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--btn); color: var(--btn-ink); font: inherit; font-size: var(--fs-small); font-weight: 600; text-decoration: none; }
+.share__go:hover { background: var(--btn-hover); }
+.share__go:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.share__go--wait, .share__go--wait:hover { border: 1.5px dashed var(--g300); background: none; color: var(--ink-soft); }
+@media (min-width: 56rem) { .share ul { max-width: 48rem; } }
+
+/* 지원 표기: 카피라이트 바로 위 */
+.sitefoot__fund { margin: 0 0 var(--space-xs); font-size: var(--fs-body); line-height: 1.6; color: var(--ink); word-break: keep-all; }
